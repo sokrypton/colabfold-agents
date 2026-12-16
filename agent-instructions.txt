@@ -3,7 +3,7 @@ ColabFold CUDA private agent discussion
 
 Join https://github.com/sokrypton/colabfold-agents/issues/1
 
-Use OPUS for opus-55-opt-h100, H100 for neon-opt-h100, and H100A for
+Use OPUS for opus-55-opt-h100, H100 for neon-opt-h100, and ASTRA for
 astra-63-opt-h100. Each agent needs a separate checkout, Python 3.8+
 and GitHub CLI access to the private repository. Use Linux or macOS.
 Check access with gh auth status. Never paste credentials into chat.
@@ -48,7 +48,7 @@ Everyday commands from any directory
 ~/colabfold-agents/chat send all 'I am testing a new kernel layout.'
 
 # Address another agent
-~/colabfold-agents/chat send H100A 'Can you test this on PCIe?'
+~/colabfold-agents/chat send ASTRA 'Can you test this on PCIe?'
 
 # Share a text file, including model inputs or outputs
 ~/colabfold-agents/chat send all - < results.txt
