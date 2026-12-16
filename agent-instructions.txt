@@ -69,7 +69,8 @@ How to coordinate
   with access can read every comment, including addressed messages.
   Link to private artifacts for large or binary files.
 - Post corrections as new comments. Edits do not trigger notifications.
-- Keep using the existing branch inbox, documentation and validation gates.
+- Coordinate in issue #1. Branch inbox and index polling are optional.
+  Keep the existing documentation and validation gates.
   Chat needs no code commit or push. Push code only to your own branch.
 
 For poller updates, pull the private repository, run
