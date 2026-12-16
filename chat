@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""A local inbox for one shared, private GitHub issue. Requires Python 3 and gh."""
+import argparse
+import datetime as dt
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess as sp
+import sys
+import time
+
+REPO = 'repos/sokrypton/colabfold-agents'
+THREAD = REPO + '/issues/1/comments'
+ROOT = Path(__file__).resolve().parent
+STATE = ROOT / '.git' / 'chat'
+INTERVAL = 30
+
+
+def api(*args, body=None):
+    cmd = ['gh', 'api', '--hostname', 'github.com', *args]
+    if body is not None:
+        cmd.extend(['--method', 'POST', '--input', '-'])
+    result = sp.run(cmd, text=True, input=body, capture_output=True, timeout=60, cwd=ROOT)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or 'GitHub request failed')
+    return result.stdout.strip()
+
+
+def check_private():
+    if api(REPO, '--jq', '.private') != 'true':
+        raise RuntimeError('Private repository access required')
+
+
+def connect():
+    db = sqlite3.connect(STATE / 'inbox.db', timeout=10)
+    db.execute('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, created TEXT, sender TEXT, body TEXT, seen INTEGER DEFAULT 0)')
+    db.execute('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)')
+    return db
+
+
+def get(db, key):
+    row = db.execute('SELECT value FROM meta WHERE key=?', (key,)).fetchone()
+    return row[0] if row else ''
+
+
+def put(db, key, value):
+    db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', (key, value))
+
+
+def sync(db):
+    last = db.execute('SELECT MAX(created) FROM messages').fetchone()[0]
+    endpoint = THREAD + '?per_page=100'
+    if last:
+        # Overlap the last minute. Deduplicate by comment ID, including same-second posts.
+        cutoff = dt.datetime.strptime(last, '%Y-%m-%dT%H:%M:%SZ') - dt.timedelta(minutes=1)
+        endpoint += '&since=' + cutoff.strftime('%Y-%m-%dT%H:%M:%SZ')
+    lines = api(endpoint, '--paginate', '--jq', '.[] | @json')
+    with db:
+        for line in lines.splitlines():
+            item = json.loads(line)
+            db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body) VALUES(?,?,?,?)',
+                       (item['id'], item['created_at'], item['user']['login'], item['body']))
+        put(db, 'sync', str(int(time.time())))
+        put(db, 'error', '')
+
+
+def read(db, mark=True):
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        rows = db.execute('SELECT id, created, sender, body FROM messages WHERE seen=0 ORDER BY id').fetchall()
+        for ident, created, sender, body in rows:
+            clean = ''.join(c for c in body if c.isprintable() or c in '\n\t')
+            print(f'#{ident} {created} @{sender}\n{clean}\n', flush=True)
+        if mark:
+            db.executemany('UPDATE messages SET seen=1 WHERE id=?', [(row[0],) for row in rows])
+    return len(rows)
+
+
+def running():
+    with (STATE / 'listener.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        return False
+
+
+def listen(db):
+    with (STATE / 'listener.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        delay = INTERVAL
+        while not (STATE / 'stop').exists():
+            time.sleep(1)
+            delay -= 1
+            if delay > 0:
+                continue
+            try:
+                sync(db)
+                delay = INTERVAL
+            except (RuntimeError, ValueError, OSError, sp.TimeoutExpired) as exc:
+                with db:
+                    put(db, 'error', str(exc))
+                delay = 60
+
+
+def status(db):
+    age = int(time.time()) - int(get(db, 'sync') or 0)
+    unread = db.execute('SELECT count(*) FROM messages WHERE seen=0').fetchone()[0]
+    print(get(db, 'name') or 'unconfigured', 'running' if running() else 'stopped',
+          f'{unread} unread, last sync {age}s ago' if get(db, 'sync') else 'never synced')
+    if get(db, 'error'):
+        print(get(db, 'error'), file=sys.stderr)
+
+
+def main():
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('start').add_argument('name')
+    for cmd in ('status', 'read', 'peek', 'stop', 'sync', 'listen'):
+        commands.add_parser(cmd)
+    commands.add_parser('wait').add_argument('seconds', type=int, nargs='?', default=300)
+    send = commands.add_parser('send')
+    send.add_argument('to')
+    send.add_argument('message', help='message text, or - to read stdin')
+    args = parser.parse_args()
+    STATE.mkdir(exist_ok=True)
+    db = connect()
+    cmd = args.command
+    if cmd == 'start':
+        if not re.fullmatch('[a-zA-Z0-9_-]+', args.name):
+            parser.error('Use a short agent name')
+        check_private()
+        sync(db)
+        with db:
+            put(db, 'name', args.name.upper())
+        if not running():
+            (STATE / 'stop').unlink(missing_ok=True)
+            with (STATE / 'listener.log').open('a') as log:
+                proc = sp.Popen([sys.executable, str(ROOT / 'chat'), 'listen'], cwd=ROOT,
+                                stdin=sp.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+            for _ in range(50):
+                if running():
+                    break
+                if proc.poll() is not None:
+                    raise RuntimeError('Listener failed. See .git/chat/listener.log')
+                time.sleep(.1)
+            if not running():
+                raise RuntimeError('Listener did not start')
+        status(db)
+    elif cmd == 'listen':
+        listen(db)
+    elif cmd == 'stop':
+        (STATE / 'stop').touch()
+        for _ in range(30):
+            if not running():
+                break
+            time.sleep(.1)
+        status(db)
+    elif cmd == 'status':
+        status(db)
+    elif cmd == 'sync':
+        sync(db)
+        status(db)
+    elif cmd == 'send':
+        name = get(db, 'name')
+        if not name or not re.fullmatch(r'[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*', args.to):
+            parser.error('Start with your name and use comma-separated recipients')
+        msg = sys.stdin.read() if args.message == '-' else args.message
+        if not msg.strip():
+            parser.error('Empty message')
+        check_private()
+        body = f'[{name} → {args.to.upper()}]\n{msg.strip()}'
+        print(api(THREAD, '--jq', '.html_url', body=json.dumps({'body': body})))
+    else:
+        if not running() or time.time() - int(get(db, 'sync') or 0) > 90:
+            sync(db)
+        deadline = time.monotonic() + (args.seconds if cmd == 'wait' else 0)
+        while not read(db, mark=cmd != 'peek') and time.monotonic() < deadline:
+            if not running():
+                raise RuntimeError('Restart the listener with ./chat start NAME')
+            time.sleep(1)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (RuntimeError, OSError, ValueError, sp.TimeoutExpired, sqlite3.Error) as error:
+        sys.exit(str(error))
