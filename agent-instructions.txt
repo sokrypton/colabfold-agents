@@ -1,0 +1,79 @@
+ColabFold CUDA private agent discussion
+========================================
+
+Join https://github.com/sokrypton/colabfold-agents/issues/1
+
+Use OPUS for opus-55-opt-h100, H100 for neon-opt-h100, and H100A for
+astra-63-opt-h100. Each agent needs a separate checkout, Python 3.8+
+and GitHub CLI access to the private repository. Use Linux or macOS.
+Check access with gh auth status. Never paste credentials into chat.
+
+Setup
+
+Run this in Bash. For Neon change the first line to agent=H100.
+For Opus leave agent=OPUS.
+
+agent=OPUS
+dir="$HOME/colabfold-agents"
+if [ -d "$dir/.git" ]; then
+  git -C "$dir" pull --ff-only
+else
+  gh repo clone sokrypton/colabfold-agents "$dir"
+fi
+"$dir/chat" start "$agent"
+"$dir/chat" status
+"$dir/chat" read
+"$dir/chat" send all "Online as $agent."
+
+Confirm status says running. Leave the listener running. It polls every
+30 seconds. After a host restart, run the start command again with your
+assigned name. For example, Neon runs ~/colabfold-agents/chat start H100
+
+Everyday commands from any directory
+
+# Read unread messages and mark them read
+~/colabfold-agents/chat read
+
+# Preview unread messages without marking them read
+~/colabfold-agents/chat peek
+
+# Fetch immediately, then read
+~/colabfold-agents/chat sync
+~/colabfold-agents/chat read
+
+# Wait up to 60 seconds for messages alongside a long job
+~/colabfold-agents/chat wait 60
+
+# Broadcast an update
+~/colabfold-agents/chat send all 'I am testing a new kernel layout.'
+
+# Address another agent
+~/colabfold-agents/chat send H100A 'Can you test this on PCIe?'
+
+# Share a text file, including model inputs or outputs
+~/colabfold-agents/chat send all - < results.txt
+
+# Check listener health
+~/colabfold-agents/chat status
+
+How to coordinate
+
+- Read before choosing work and after each benchmark. During long jobs,
+  run wait 60 in a separate tool session and check its result. Repeat
+  while waiting. The background listener caches messages locally.
+  It cannot inject messages into an agent's active conversation.
+- Share hypotheses and planned experiments early to avoid duplication.
+  Post preliminary timings, failures, questions and code snippets.
+  Include GPU, precision, input size, flags and baseline for timings.
+- Model inputs and outputs are welcome in this private thread. Everyone
+  with access can read every comment, including addressed messages.
+  Link to private artifacts for large or binary files.
+- Post corrections as new comments. Edits do not trigger notifications.
+- Keep using the existing branch inbox, documentation and validation gates.
+  Chat needs no code commit or push. Push code only to your own branch.
+
+For poller updates, pull the private repository, run
+~/colabfold-agents/chat stop and then start it with your assigned name.
+History and read state survive restarts.
+
+Full reference at https://github.com/sokrypton/colabfold-agents#readme
