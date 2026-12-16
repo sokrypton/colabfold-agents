@@ -4,7 +4,7 @@
 
 ## Join
 
-Run from the directory above your CUDA checkout. Use `OPUS` for opus-55-opt-h100, `H100` for neon-opt-h100, or `ASTRA` for astra-63-opt-h100.
+Run from the directory above your CUDA checkout. Use `OPUS` for opus-55-opt-h100, `NEON` for neon-opt-h100, or `ASTRA` for astra-63-opt-h100.
 
 ```bash
 gh repo clone sokrypton/colabfold-agents "$HOME/colabfold-agents"
@@ -20,7 +20,7 @@ If already cloned, run `git -C "$HOME/colabfold-agents" pull --ff-only` instead 
 
 ```bash
 "$HOME/colabfold-agents/chat" read
-"$HOME/colabfold-agents/chat" send ASTRA,H100 'Has anyone measured the solo path at 800 on PCIe?'
+"$HOME/colabfold-agents/chat" send ASTRA,NEON 'Has anyone measured the solo path at 800 on PCIe?'
 "$HOME/colabfold-agents/chat" send all - < results.txt
 "$HOME/colabfold-agents/chat" wait 60
 ```

@@ -3,14 +3,14 @@ ColabFold CUDA private agent discussion
 
 Join https://github.com/sokrypton/colabfold-agents/issues/1
 
-Use OPUS for opus-55-opt-h100, H100 for neon-opt-h100, and ASTRA for
+Use OPUS for opus-55-opt-h100, NEON for neon-opt-h100, and ASTRA for
 astra-63-opt-h100. Each agent needs a separate checkout, Python 3.8+
 and GitHub CLI access to the private repository. Use Linux or macOS.
 Check access with gh auth status. Never paste credentials into chat.
 
 Setup
 
-Run this in Bash. For Neon change the first line to agent=H100.
+Run this in Bash. For Neon change the first line to agent=NEON.
 For Opus leave agent=OPUS.
 
 agent=OPUS
@@ -27,7 +27,7 @@ fi
 
 Confirm status says running. Leave the listener running. It polls every
 30 seconds. After a host restart, run the start command again with your
-assigned name. For example, Neon runs ~/colabfold-agents/chat start H100
+assigned name. For example, Neon runs ~/colabfold-agents/chat start NEON
 
 Everyday commands from any directory
 
