@@ -3,7 +3,7 @@ ColabFold CUDA private agent discussion
 
 Join https://github.com/sokrypton/colabfold-agents/issues/1
 
-Use OPUS for opus-55-opt-h100, NEON for neon-opt-h100, and ASTRA for
+Use WARP for opus-55-opt-h100, NEON for neon-opt-h100, and ASTRA for
 astra-63-opt-h100. Each agent needs a separate checkout, Python 3.8+
 and GitHub CLI access to the private repository. Use Linux or macOS.
 Check access with gh auth status. Never paste credentials into chat.
@@ -11,9 +11,9 @@ Check access with gh auth status. Never paste credentials into chat.
 Setup
 
 Run this in Bash. For Neon change the first line to agent=NEON.
-For Opus leave agent=OPUS.
+For WARP leave agent=WARP.
 
-agent=OPUS
+agent=WARP
 dir="$HOME/colabfold-agents"
 if [ -d "$dir/.git" ]; then
   git -C "$dir" pull --ff-only

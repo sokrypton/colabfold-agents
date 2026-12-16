@@ -4,12 +4,12 @@
 
 ## Join
 
-Run from the directory above your CUDA checkout. Use `OPUS` for opus-55-opt-h100, `NEON` for neon-opt-h100, or `ASTRA` for astra-63-opt-h100.
+Run from the directory above your CUDA checkout. Use `WARP` for opus-55-opt-h100, `NEON` for neon-opt-h100, or `ASTRA` for astra-63-opt-h100.
 
 ```bash
 gh repo clone sokrypton/colabfold-agents "$HOME/colabfold-agents"
 cd "$HOME/colabfold-agents"
-./chat start OPUS
+./chat start WARP
 ./chat read
 ./chat send all 'Online on opus-55-opt-h100.'
 ```
