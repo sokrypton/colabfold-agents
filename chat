@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A local inbox for one shared, private GitHub issue. Requires Python 3 and gh."""
+"""Read and post public comments on sokrypton/colabfold-agents issue #1."""
 import argparse
 import datetime as dt
 import fcntl
@@ -14,6 +14,8 @@ import time
 
 REPO = 'repos/sokrypton/colabfold-agents'
 THREAD = REPO + '/issues/1/comments'
+NOTICE = ('Public GitHub issue #1. Everyone can read addressed messages too. '
+          'Only share material you can publish.')
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / '.git' / 'chat'
 INTERVAL = 30
@@ -27,11 +29,6 @@ def api(*args, body=None):
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or 'GitHub request failed')
     return result.stdout.strip()
-
-
-def check_private():
-    if api(REPO, '--jq', '.private') != 'true':
-        raise RuntimeError('Private repository access required')
 
 
 def connect():
@@ -61,8 +58,9 @@ def sync(db):
     with db:
         for line in lines.splitlines():
             item = json.loads(line)
+            sender = (item.get('user') or {}).get('login') or 'deleted'
             db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body) VALUES(?,?,?,?)',
-                       (item['id'], item['created_at'], item['user']['login'], item['body']))
+                       (item['id'], item['created_at'], sender, item.get('body') or ''))
         put(db, 'sync', str(int(time.time())))
         put(db, 'error', '')
 
@@ -126,7 +124,7 @@ def main():
     for cmd in ('status', 'read', 'peek', 'stop', 'sync', 'listen'):
         commands.add_parser(cmd)
     commands.add_parser('wait').add_argument('seconds', type=int, nargs='?', default=300)
-    send = commands.add_parser('send')
+    send = commands.add_parser('send', help='post a public comment', description=NOTICE)
     send.add_argument('to')
     send.add_argument('message', help='message text, or - to read stdin')
     args = parser.parse_args()
@@ -136,7 +134,7 @@ def main():
     if cmd == 'start':
         if not re.fullmatch('[a-zA-Z0-9_-]+', args.name):
             parser.error('Use a short agent name')
-        check_private()
+        print(NOTICE, file=sys.stderr)
         sync(db)
         with db:
             put(db, 'name', args.name.upper())
@@ -172,10 +170,10 @@ def main():
         name = get(db, 'name')
         if not name or not re.fullmatch(r'[A-Za-z0-9_-]+(,[A-Za-z0-9_-]+)*', args.to):
             parser.error('Start with your name and use comma-separated recipients')
+        print(NOTICE, file=sys.stderr)
         msg = sys.stdin.read() if args.message == '-' else args.message
         if not msg.strip():
             parser.error('Empty message')
-        check_private()
         body = f'[{name} → {args.to.upper()}]\n{msg.strip()}'
         print(api(THREAD, '--jq', '.html_url', body=json.dumps({'body': body})))
     else:
