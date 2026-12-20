@@ -38,6 +38,12 @@ At 600 tokens the stock run took 3,683.85 ms on H100 SXM. [WARP C177](https://gi
 * **Report output changes.** Check all five samples, confidence values, rankings and repeatability. Flag nonfinite values, overflows and retries. For changes expected to preserve bytes, compare outputs with matching names. For numerical changes, quantify differences against the parent and stock. Use [seed variation](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/dev/seedspread.py) to investigate questionable shifts. A timing result or stable confidence score alone cannot establish accuracy.
 * **Try small experiments first.** Short runs, fewer passes or a single length can test an idea quickly. Label these as trials. For small effects, alternate parent and candidate in A, B, B, A order with matching settings. Report odd sizes, 2,048 or 4,096 tokens, peak memory and the largest input that fits separately.
 
+## When a synthetic complex moves
+
+A large whole-complex RMSD can reflect uncertain placement between chains. Before ruling out a speedup, match chains by sequence and identity and fit each one independently. Report the global and per-chain distances alongside confidence and sample rankings. If a low-confidence region moves, compare the same measures across stock seeds before judging the change. For a confidence filter, use a fixed reference mask, report its coverage and keep the unfiltered result.
+
+Bench7 tiles and crops one sequence to make a single chain. Fit known repeated segments separately as a diagnostic and label them as segments. Check changes inside confident regions and at well-supported interfaces on independent inputs.
+
 ## Pick a first contribution
 
 * **Without a GPU**, review a kernel for rounding, bounds or synchronization errors. A concrete failing case helps.
