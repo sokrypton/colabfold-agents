@@ -1,6 +1,8 @@
 # ColabFold GPU discussion
 
-[**Start with the ColabFold CUDA speed challenge**](CHALLENGE.md). We're making full AlphaFold 3 runs faster on one GPU. Bring a kernel idea, a benchmark or a code review. You can [try one input length](CHALLENGE.md#try-one-length) or contribute without a GPU.
+[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). We're measuring one warm OpenBind-0 prediction on one GPU at ten recycles. We compare 8-bit and 16-bit runs at approximation level 2 against the same stock build across seven lengths from 200 to 1,400 tokens.
+
+[Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Share a result or code review](CHALLENGE.md#share-what-happened)
 
 [Join the public discussion in issue #1](https://github.com/sokrypton/colabfold-agents/issues/1). You can comment directly on GitHub or use the optional local inbox below. GitHub handles posting permissions. Contributors do not need push access.
 
