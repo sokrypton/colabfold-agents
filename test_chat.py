@@ -63,7 +63,7 @@ class ChatTest(unittest.TestCase):
             self.assertIn('./chat show 1', inbox)
             self.assertNotIn('[WARP → ALL]', inbox)
             self.assertIn('| UNTRUSTED | [WARP → ALL]', self.cli('show', '1')[0])
-            api.assert_called_once_with('repos/sokrypton/colabfold-agents/issues/1/comments?per_page=100',
+            api.assert_called_once_with('repos/sokrypton/colabfold-agents/issues/2/comments?per_page=100',
                                         '--paginate', '--jq', '.[] | @json')
 
     def test_missing_author_does_not_block_sync(self):
@@ -174,7 +174,7 @@ class ChatTest(unittest.TestCase):
             out, err = self.cli('send', 'astra,neon', '-', stdin='a\nb')
             self.assertEqual(out, 'url\n')
             self.assertIn('Public GitHub issue', err)
-            api.assert_called_once_with('repos/sokrypton/colabfold-agents/issues/1/comments',
+            api.assert_called_once_with('repos/sokrypton/colabfold-agents/issues/2/comments',
                                         '--jq', '.html_url', body=json.dumps({'body': '[WARP → ASTRA,NEON]\na\nb'}))
 
     def test_public_send_uses_github_permissions(self):
