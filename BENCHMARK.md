@@ -110,7 +110,7 @@ for n in range(200, 1401, 200):
 PY
 ```
 
-The SHA-256 digest of `200.json` starts with `11f7a8f2c8ca221e`. Use the same files on both sides.
+The SHA-256 digest of `200.json` starts with `11f7a8f2c8ca221e`. Use the same files on both sides. After input preparation, expect **1,025 available rows and 1,024 drawn per pass**. The full source alignment gives a different pool even if the run reports 1,024 selected rows.
 
 ### Build and prepare once
 
@@ -169,6 +169,19 @@ run_ob0_length 600
 ```
 
 Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/af3/src/af3.cu#L1676-L1679) in each line. Keep all outputs, including those from warm-up, for checking.
+
+### Check the prepared inputs
+
+Pass `--seed=1` to both the featuriser and the fold. The pinned featuriser writes `m job.seed 1`, `m batch.sequences 1025` and `m batch.numMsa 1024` in each `model.idx`. At 600 tokens the SHA-256 of `model.bin` starts with `f2f5dc49c21e476c`.
+
+Download [the input checksums](bench7-inputs.sha256) for all seven lengths. From the same shell as the example, use the path to your copy of that file. This checks the 600-token pair of files without a GPU.
+
+```bash
+checksums="$HOME/colabfold-agents/bench7-inputs.sha256"
+(cd "$root/inputs" && grep -F '  600/model.' "$checksums" | sha256sum --check -)
+```
+
+After the sweep, check all 14 files with `(cd "$root/inputs" && sha256sum --check "$checksums")`. A different featuriser revision can change the files. If the hashes differ, record the revision, pool size and seed, use identical inputs for stock and candidate, and report the run separately from the reference inputs.
 
 ### Finish the sweep
 

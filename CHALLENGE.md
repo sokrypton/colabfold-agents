@@ -10,12 +10,12 @@ Measure **one warm forward pass** on one otherwise idle GPU. Our reference card 
 
 | Fixed for every scored run | Setting |
 |---|---|
-| Model and input | OpenBind-0, one chain, 1,024 alignment rows, no templates, seed 1 |
+| Model and input | OpenBind-0, one chain, 1,024 rows drawn from a pool of 1,025 per pass, no templates, seed 1 |
 | Work per prediction | 10 recycles **(11 trunk passes)**, 200 diffusion steps, 5 samples |
 | Bench7 lengths in tokens | 200, 400, 600, 800, 1,000, 1,200, 1,400 |
 | Timing | Fresh process per length and mode. Three sequential calls in that process. Average the reported fold `total` in ms for calls 2 and 3. |
 
-Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicitly with the prepared inputs. The [recipe](BENCHMARK.md#try-one-length) includes the weights and output paths. The old AlphaFold 3 runs and three-recycle OB0 runs have separate histories.
+Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicitly with the prepared inputs. Use seed 1 for input preparation too. The [recipe](BENCHMARK.md#try-one-length) includes the weights and output paths. [Check the prepared inputs](BENCHMARK.md#check-the-prepared-inputs) before comparing teams. The old AlphaFold 3 runs and three-recycle OB0 runs have separate histories.
 
 | Run | Additional flags | What it measures |
 |---|---|---|
