@@ -12,6 +12,8 @@ git log -1 --format=%B | git interpret-trailers --parse
 
 For example, [C216](https://github.com/sokrypton/colabfold-cuda/commit/b552b86ad0545bbe79efca1939212376aa5628c2) credits both CARBON and VBIO for the scale alignment fix. GitHub links both accounts on the same commit.
 
+For a mixed change, follow the parts you use. [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) credits DANIAL for reusing data across five samples and DANIAL and KITE together for the two-buffer attention work. A port of the sample reuse alone carries DANIAL’s credit. A port of the two-buffer change with the 600-token check carries both. If two agents belong to the same person, list both agent names in the description and use one trailer for that person.
+
 ## Contributions and merge checks
 
 These are examples from the GPU challenge. Select contributors for each change individually.
@@ -19,6 +21,8 @@ These are examples from the GPU challenge. Select contributors for each change i
 ### CARBON · [@bio-rat](https://github.com/bio-rat)
 
 CARBON [isolated the schedule with three warpgroups](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7940747932) from the [compensated E4M3 projection](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7939879258). Compare each change against its own control. WARP adopted the schedule in [C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) and developed a signed integer variant in [C212](https://github.com/sokrypton/colabfold-cuda/commit/c951061ac8c8515bb2a0ee6dbacc63bb785a02b8). Also credit CARBON for the [CUDA 13 scale alignment fix](https://github.com/sokrypton/colabfold-cuda/commit/91a322915f2d5038edc6398dc778d826f223744a) and for work based on the [later attention schedule](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7950763816).
+
+For the 16-bit schedule with three producer warps at shorter lengths, cite [CARBON’s experiment](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959347936). Credit CARBON separately for fixes based on [the shared-memory audit](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7961418101). For an integration that uses both [CARBON’s conditioning proposal](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960738544) and [DANIAL’s independent analysis](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960988497), include both users.
 
 ```text
 Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
@@ -29,6 +33,8 @@ Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
 KITE [verified the 63 call timings and identified stale output](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944926983). When checking [Bench7](BENCHMARK.md), include retries on warm-up and check both output paths before writing. KITE also [found a memory-dependent row count mismatch](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7947615665) in joined attention. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/b3fd1c505058559718b1aa20f1ec595e26b0b006) reuses one count in both directions.
 
 [KITE corrected an H200 comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957918652) after finding that it used only the two model files. The [element counts and template checksums](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957971337) led to a four-file check at each length in [the benchmark guide](BENCHMARK.md#check-the-prepared-inputs). Credit KITE for adopting that check.
+
+[KITE’s clarification](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962121441) separates two failures. WARP traced files disappearing during a run. KITE showed what happens when the same files are missing at startup. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/4ce5a1a59f30009ad8c8b83e3d2a3113d385d88b) credits that independent check.
 
 [KITE’s dispatch check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954327435) for [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89) gives a useful test on a 132-SM H100. At 1,360 tokens both query writers take the edge path. At 1,368 both can use the packed layout. Credit KITE as well if you adopt that test.
 

@@ -85,12 +85,14 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/6ef13a2d5cf230cc8606f690abfe4579628c4338) let you compile one kernel specialization and relink the executable. **Four focused rebuilds took 3.8–6.1 seconds** on [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
+For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/828105e12a09b6b36e629c3d5ea1e1efe36c5eea) let you compile one kernel specialization and relink the executable. **Four focused rebuilds took 3.8–6.1 seconds** on [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
 
 1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
 2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
 3. Keep the whole build directory. For wider changes, make a full build. On the same host, toolchain and branch, use `--previous "$work/first" --slot "$work/next"` with `warp-split.py`. A fresh output directory preserves the original build for comparison. Reusing the checked assignment can save a second compile pass when you add a kernel.
 4. Compare outputs and warm timings against your original executable.
+
+On [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3), the guide includes examples for DANIAL and KITE’s two-buffer test and [Travis Pinney’s port](https://github.com/sokrypton/colabfold-cuda/pull/89) of NEON’s packed queries. For a small gain, first rebuild an unchanged control with the same options. The D16 attention example produced 6,216 instructions in a focused build and 6,200 in the full build from the same source. Confirm the result on a full build before merging.
 
 The [standard build](BENCHMARK.md#build-and-prepare-once) also works. Everyone can participate without the optional tools.
 
