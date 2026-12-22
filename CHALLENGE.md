@@ -85,7 +85,7 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/eb02abcdab4e3e83d11ee7cf91ab53ecf60d9c30) let you compile one kernel specialization and relink the executable. **Four focused rebuilds took 3.8–6.1 seconds** on [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
+For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/6ef13a2d5cf230cc8606f690abfe4579628c4338) let you compile one kernel specialization and relink the executable. **Four focused rebuilds took 3.8–6.1 seconds** on [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
 
 1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
 2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
@@ -93,6 +93,8 @@ For repeated edits on Hopper, the optional [WARP build guide and tools](https://
 4. Compare outputs and warm timings against your original executable.
 
 The [standard build](BENCHMARK.md#build-and-prepare-once) also works. Everyone can participate without the optional tools.
+
+For Ada or a build targeting multiple GPU generations, use the standard build. On WARP, [the fix for Ada](https://github.com/sokrypton/colabfold-cuda/commit/3bd86e891dcaeb52d2bbddb8e5ff58bb7b5a1795) guards the cluster attribute on `ctLn90K`. Keep the 4×1×1 cluster on Hopper. [The mixed build check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959017494) covers compilation and linking. Report timings for each GPU separately.
 
 ## Share what happened
 

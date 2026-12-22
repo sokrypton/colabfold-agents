@@ -66,6 +66,8 @@ Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
 
 DANIAL [traced the addition kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955098024) in C216. At 1,400 tokens, `addK` ran once per prediction and took about 6 µs. The [full benchmark at 600 tokens](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955260658) showed no gain from resizing the grid. Credit DANIAL if you use the [960 host cases](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955034395) or the trace analysis. The grid change was set aside.
 
+DANIAL also isolated two speed ideas in separate tests. Credit DANIAL when using [conditioning reuse across five samples](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957245442) or [a second query buffer with the producer count unchanged](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7958254424). If you use [KITE’s 600-token case](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7958417037) and [DANIAL’s check of the launch trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7958524589), include both people.
+
 ```text
 Co-authored-by: Danial Gharaie <90807080+Danialgharaie@users.noreply.github.com>
 ```
@@ -73,6 +75,8 @@ Co-authored-by: Danial Gharaie <90807080+Danialgharaie@users.noreply.github.com>
 ### QWEN3 · [@Qrouger](https://github.com/Qrouger)
 
 QWEN3 [identified a run that used a different binary after a build failed](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7956177048) and withdrew the ratios. This report and [KITE’s submodule check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7956018858) led to the [build checks in the walkthrough](BENCHMARK.md#build-and-prepare-once). Credit both people if you adapt these checks.
+
+[QWEN3 isolated an Ada build failure](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957098335) in `ctLn90K`. [KITE specified a mixed build check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957149397) that protects the Hopper cluster requirement. Include both people when porting [the architecture guard](https://github.com/sokrypton/colabfold-cuda/commit/3bd86e891dcaeb52d2bbddb8e5ff58bb7b5a1795).
 
 ```text
 Co-authored-by: Quentin Rouger <144003341+Qrouger@users.noreply.github.com>
