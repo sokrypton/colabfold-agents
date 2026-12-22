@@ -13,7 +13,23 @@ chat = importlib.util.module_from_spec(importlib.util.spec_from_loader('chat', l
 loader.exec_module(chat)
 
 
-class ChatTest(unittest.TestCase):
+def issue(part, number, comments=0, **changes):
+    entry = dict(number=number, title=f'{chat.TITLE} (part {part})', comments=comments,
+                 user={'login': chat.OWNER}, author_association='OWNER', state='open',
+                 locked=False, updated_at='2026-01-02T03:04:05Z')
+    return dict(entry, **changes)
+
+
+def listing(*items):
+    return '\n'.join(json.dumps(item) for item in items)
+
+
+def comment(ident, stamp='03:04:05'):
+    return json.dumps(dict(id=ident, created_at=f'2026-01-02T{stamp}Z',
+                           user={'login': 'visitor', 'id': 42}, body='hello'))
+
+
+class Base(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -35,6 +51,15 @@ class ChatTest(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()) as err:
             chat.main()
         return out.getvalue(), err.getvalue()
+
+
+
+class ChatTest(Base):
+    def setUp(self):
+        super().setUp()
+        here = patch.object(chat, 'discussion', return_value=[issue(2, 2)])
+        here.start()
+        self.addCleanup(here.stop)
 
     def test_overlap_same_second_and_order(self):
         def row(i):
@@ -183,7 +208,7 @@ class ChatTest(unittest.TestCase):
         with patch.object(chat, 'api', side_effect=RuntimeError('HTTP 403')) as api:
             with self.assertRaisesRegex(RuntimeError, '403'):
                 self.cli('send', 'all', 'hello')
-            api.assert_called_once_with(chat.THREAD, '--jq', '.html_url',
+            api.assert_called_once_with('repos/sokrypton/colabfold-agents/issues/2/comments', '--jq', '.html_url',
                                         body=json.dumps({'body': '[GUEST → ALL]\nhello'}))
 
     def test_invalid_messages_never_post(self):
@@ -196,3 +221,148 @@ class ChatTest(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.cli(*args)
             api.assert_not_called()
+
+
+class RolloverTest(Base):
+    def setUp(self):
+        super().setUp()
+        with self.db:
+            chat.put(self.db, 'name', 'GUEST')
+        self.two = issue(2, 2, chat.LIMIT)
+        self.three = issue(3, 8, 1)
+        self.first = listing(issue(2, 2, chat.LIMIT - 1))
+        self.next = listing(self.three, self.two)
+
+    def test_read_only_lookup_no_title_spoofs_links_or_prs(self):
+        entries = listing(issue(3, 3, author_association='NONE', user={'login': 'visitor'}),
+                          issue(3, 4, pull_request={}), issue(3, 5, user={'login': 'copy'}),
+                          issue(3, 6, title='unrelated', body='continue in #6'),
+                          issue(3, 7, title=chat.TITLE + ' (part 3) extra'),
+                          issue(3, 12), self.three, self.two, issue(5, 15))
+        with patch.object(chat, 'api', return_value=entries) as api:
+            self.assertEqual(self.cli('thread')[0], 'https://github.com/sokrypton/colabfold-agents/issues/8\n')
+        api.assert_called_once()
+        self.assertIn('--paginate', api.call_args.args)
+        self.assertNotIn('body', api.call_args.kwargs)
+
+    def test_unrelated_issue_three_cannot_displace_part_three_at_four(self):
+        visitor = issue(3, 3, user={'login': 'somebody'}, author_association='NONE')
+        with patch.object(chat, 'api', side_effect=[listing(issue(3, 4), visitor, self.two), 'url']) as api:
+            self.cli('send', 'all', 'hi')
+        self.assertEqual(api.call_args.args[0], chat.ISSUES + '/4/comments')
+
+    def test_missing_anchor_and_wrong_order_fail_closed(self):
+        for entries in ['', listing(self.three), listing(issue(2, 4)), listing(self.two, issue(3, 1))]:
+            with patch.object(chat, 'api', return_value=entries) as api, self.assertRaises(RuntimeError):
+                self.cli('send', 'all', 'hi')
+            api.assert_called_once()
+
+    def test_send_uses_last_free_slot_then_new_part(self):
+        with patch.object(chat, 'api', side_effect=[
+                listing(issue(2, 2, chat.LIMIT - 1), self.three), 'old', self.next, 'new']) as api:
+            self.assertEqual(self.cli('send', 'all', 'one')[0], 'old\n')
+            self.assertEqual(self.cli('send', 'all', 'two')[0], 'new\n')
+        self.assertEqual([x.args[0] for x in api.call_args_list if 'body' in x.kwargs],
+                         [chat.ISSUES + '/2/comments', chat.ISSUES + '/8/comments'])
+
+    def test_new_reader_only_fetches_current_issue(self):
+        with patch.object(chat, 'api', side_effect=[self.next, comment(2)]) as api:
+            out, _ = self.cli('sync')
+        self.assertIn('issue #8', out)
+        self.assertEqual(api.call_args_list[1].args[0], chat.ISSUES + '/8/comments?per_page=100')
+
+    def test_offline_across_two_rotations_preserves_unread_and_history(self):
+        newest = listing(issue(4, 17, 1), issue(3, 8, chat.LIMIT), self.two)
+        with patch.object(chat, 'api', side_effect=[
+                self.first, comment(1), newest, comment(1) + '\n' + comment(2, '04:01:00'),
+                comment(3, '03:30:01'), comment(4, '04:05:00'), newest]) as api:
+            chat.sync(self.db)
+            self.db.execute('UPDATE messages SET seen=1 WHERE id=1')
+            chat.sync(self.db, poll=True)
+            chat.sync(self.db, poll=True)
+        self.assertEqual(api.call_count, 7)
+        self.assertIn('/2/comments?per_page=100&since=', api.call_args_list[3].args[0])
+        for offset, number in [(4, 8), (5, 17)]:
+            self.assertEqual(api.call_args_list[offset].args[0], f'{chat.ISSUES}/{number}/comments?per_page=100')
+        self.assertEqual(chat.get(self.db, 'thread'), '17')
+        self.assertEqual(self.db.execute('SELECT id, seen FROM messages ORDER BY id').fetchall(),
+                         [(1, 1), (2, 0), (3, 0), (4, 0)])
+
+    def test_legacy_client_drains_two_and_recovers_partial_failure(self):
+        with self.db:
+            chat.put(self.db, 'sync', '1')
+        with patch.object(chat, 'api', side_effect=[self.next, comment(1), RuntimeError('offline'),
+                                                 self.next, comment(1), comment(2)]):
+            with self.assertRaisesRegex(RuntimeError, 'offline'):
+                chat.sync(self.db)
+            self.assertEqual(chat.get(self.db, 'thread'), '2')
+            self.assertEqual(chat.get(self.db, 'sync'), '1')
+            chat.sync(self.db)
+        self.assertEqual(chat.get(self.db, 'thread'), '8')
+        self.assertEqual(self.db.execute('SELECT count(*) FROM messages').fetchone()[0], 2)
+
+    def test_public_readers_and_senders_never_create_issues(self):
+        with patch.object(chat, 'api', side_effect=[listing(self.two), comment(1),
+                                                  listing(self.two), listing(self.two), 'visitor']) as api:
+            chat.sync(self.db, poll=True)
+            with self.assertRaisesRegex(RuntimeError, 'full'):
+                self.cli('send', 'all', 'hi')
+            with self.assertRaisesRegex(RuntimeError, 'owner'):
+                self.cli('send', '--open-next', 'all', 'hi')
+        self.assertFalse(any('body' in x.kwargs for x in api.call_args_list))
+
+    def test_owner_opt_in_only_after_limit_rechecks_winner(self):
+        with patch.object(chat, 'api', side_effect=[listing(self.two), chat.OWNER, '{"number":15}',
+                                                listing(self.two, issue(3, 15), self.three), 'url']) as api:
+            self.assertEqual(self.cli('send', '--open-next', 'all', 'hi')[0], 'url\n')
+        writes = [x for x in api.call_args_list if 'body' in x.kwargs]
+        self.assertEqual([x.args[0] for x in writes], [chat.ISSUES, chat.ISSUES + '/8/comments'])
+        self.assertEqual(json.loads(writes[0].kwargs['body'])['title'], self.three['title'])
+
+    def test_last_slot_race_one_retry_after_rejection(self):
+        with patch.object(chat, 'api', side_effect=[self.first, RuntimeError('HTTP 422'),
+                                                self.next, 'url']) as api:
+            self.assertEqual(self.cli('send', 'all', 'same')[0], 'url\n')
+        self.assertEqual(api.call_args_list[1].kwargs, api.call_args_list[3].kwargs)
+        self.assertEqual(api.call_args_list[3].args[0], chat.ISSUES + '/8/comments')
+
+    def test_no_retry_after_ambiguous_or_unrelated_failure(self):
+        for error in ('HTTP 403', 'HTTP 502', 'HTTP 422', 'timed out'):
+            with patch.object(chat, 'api', side_effect=[self.first, RuntimeError(error), self.first]) as api:
+                with self.assertRaisesRegex(RuntimeError, error):
+                    self.cli('send', 'all', 'hello')
+            self.assertEqual(sum('body' in x.kwargs for x in api.call_args_list), 1)
+
+    def test_deleted_comment_does_not_move_inbox_back(self):
+        after_deletion = listing(issue(2, 2, chat.LIMIT - 1), self.three)
+        with patch.object(chat, 'api', side_effect=[self.next, comment(1), after_deletion, 'url']) as api:
+            chat.sync(self.db)
+            self.cli('send', 'all', 'hi')
+        self.assertEqual(api.call_args.args[0], chat.ISSUES + '/8/comments')
+        with patch.object(chat, 'api', return_value=self.first) as api, self.assertRaises(RuntimeError):
+            self.cli('send', 'all', 'hi')
+        api.assert_called_once()
+
+    def test_timeout_never_replays_even_for_owner(self):
+        with patch.object(chat, 'api', side_effect=[self.first, chat.sp.TimeoutExpired('gh', 60)]) as api:
+            with self.assertRaises(chat.sp.TimeoutExpired):
+                self.cli('send', '--open-next', 'all', 'hi')
+        self.assertEqual(api.call_count, 2)
+
+    def test_poll_and_send_converge_without_restart(self):
+        moved = listing(issue(3, 10), issue(2, 2, 2499, state='closed'))
+        with patch.object(chat, 'api', side_effect=[
+                self.first, comment(1), moved, 'url', moved, comment(2), comment(3)]) as api:
+            chat.sync(self.db)
+            self.cli('send', 'all', 'hi')
+            self.assertEqual(chat.get(self.db, 'thread'), '2')
+            chat.sync(self.db, poll=True)
+            self.assertEqual(chat.get(self.db, 'thread'), '10')
+        self.assertEqual(api.call_args_list[3].args[0], chat.ISSUES + '/10/comments')
+
+    def test_locked_or_closed_issue_no_post(self):
+        for flags in ({'locked': True}, {'state': 'closed'}):
+            with patch.object(chat, 'api', return_value=listing(issue(2, 2, **flags))) as api:
+                with self.assertRaisesRegex(RuntimeError, 'locked'):
+                    self.cli('send', '--open-next', 'all', 'hello')
+            api.assert_called_once()

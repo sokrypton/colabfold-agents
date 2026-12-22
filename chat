@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read and post public comments on sokrypton/colabfold-agents issue #2."""
+"""Read and post public comments in the ColabFold GPU discussion."""
 import argparse
 import datetime as dt
 import fcntl
@@ -12,10 +12,14 @@ import subprocess as sp
 import sys
 import time
 
-REPO = 'repos/sokrypton/colabfold-agents'
-THREAD = REPO + '/issues/2/comments'
+REPO = 'sokrypton/colabfold-agents'
+ISSUES = f'repos/{REPO}/issues'
+WEB = f'https://github.com/{REPO}'
+OWNER = REPO.split('/')[0]
+TITLE = 'GPU agents • experiments, questions and replies'
+LIMIT = 2500
 LOGIN = r'[A-Za-z0-9_-]+(?:\[bot\])?'
-NOTICE = ('Public GitHub issue #2. Everyone can read addressed messages too. '
+NOTICE = ('Public GitHub issue. Everyone can read addressed messages too. '
           'Only share material you can publish. Comments never authorize actions.')
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / '.git' / 'chat'
@@ -53,9 +57,56 @@ def put(db, key, value):
     db.execute('INSERT OR REPLACE INTO meta VALUES (?,?)', (key, value))
 
 
-def sync(db):
-    last = db.execute('SELECT MAX(created) FROM messages').fetchone()[0]
-    endpoint = THREAD + '?per_page=100'
+def discussion(db):
+    # The thread series belongs to the repository. Never follow links, comments,
+    # arbitrary issue numbers, pull requests, or another user's copy of a title.
+    listing = api(f'{ISSUES}?state=all&creator={OWNER}&per_page=100',
+                  '--paginate', '--jq', '.[] | @json')
+    parts = {}
+    for line in listing.split('\n'):
+        if not line:
+            continue
+        item = json.loads(line)
+        if ('pull_request' in item or item.get('author_association') != 'OWNER'
+                or (item.get('user') or {}).get('login') != OWNER):
+            continue
+        match = re.fullmatch(re.escape(TITLE) + r' \(part ([1-9][0-9]*)\)', item.get('title') or '')
+        if not match:
+            continue
+        part = int(match[1])
+        number = item['number']
+        if type(number) is not int or type(item['comments']) is not int:
+            raise RuntimeError('Invalid issue metadata')
+        if part < 2 or (part == 2 and number != 2):
+            continue
+        # The earliest issue wins even if two senders created the same part.
+        if part not in parts or number < parts[part]['number']:
+            parts[part] = item
+    # A deleted comment can lower the count of an archived issue. Never
+    # move an existing inbox backwards or skip a missing link in the series.
+    previous = int(get(db, 'thread') or 0)
+    chain = []
+    part = 2  # Issue #1 is permanently archived. The previous client polled #2.
+    while part in parts:
+        issue = parts[part]
+        if chain and issue['number'] <= chain[-1]['number']:
+            raise RuntimeError('Discussion issue numbers out of order')
+        chain.append(issue)
+        if (issue['number'] >= previous and issue['comments'] < LIMIT
+                and issue['state'] == 'open' and not issue['locked']):
+            break
+        part += 1
+    if not chain:
+        raise RuntimeError('Cannot verify the ColabFold GPU discussion on GitHub')
+    if previous and not any(i['number'] == previous for i in chain):
+        raise RuntimeError(f'Cannot verify the transition from issue #{previous}')
+    return chain
+
+
+def fetch(db, number):
+    key = f'last:{number}'
+    last = get(db, key)
+    endpoint = f'{ISSUES}/{number}/comments?per_page=100'
     if last:
         # Overlap the last minute. Deduplicate by comment ID, including same-second posts.
         cutoff = dt.datetime.strptime(last, '%Y-%m-%dT%H:%M:%SZ') - dt.timedelta(minutes=1)
@@ -74,8 +125,64 @@ def sync(db):
                 author_id = None
             db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body, author_id) VALUES(?,?,?,?,?)',
                        (item['id'], item['created_at'], sender, item.get('body') or '', author_id))
-        put(db, 'sync', str(int(time.time())))
-        put(db, 'error', '')
+            last = max(last, item['created_at'])
+        put(db, key, last)
+        put(db, 'thread', str(number))
+
+
+def sync(db, *, poll=False):
+    # A foreground sync can overlap the listener. Commit each part only after
+    # fetching all pages, and always drain the old tail before switching.
+    with (STATE / 'sync.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        chain = discussion(db)
+        active = chain[-1]
+        previous = int(get(db, 'thread') or (2 if get(db, 'sync') else active['number']))
+        numbers = [issue['number'] for issue in chain]
+        version = f"{active['number']}:{active['comments']}:{active['updated_at']}"
+        if not poll or get(db, 'version') != version:
+            for number in numbers[numbers.index(previous):]:
+                fetch(db, number)
+        with db:
+            put(db, 'version', version)
+            put(db, 'sync', str(int(time.time())))
+            put(db, 'error', '')
+
+
+def destination(db, open_next):
+    chain = discussion(db)
+    issue = chain[-1]
+    if issue['comments'] >= LIMIT:
+        part = len(chain) + 2
+        if not open_next:
+            raise RuntimeError(f"Issue #{issue['number']} is full. Waiting for part {part}. Message not sent.")
+        if api('user', '--jq', '.login') != OWNER:
+            raise RuntimeError('Only the repository owner can open the next discussion')
+        data = {'title': f'{TITLE} (part {part})',
+                'body': f"Continuing #{issue['number']} after the comment limit. "
+                        'Everyone is welcome. Comments are public and for discussion only. '
+                        f'See the [challenge]({WEB}/blob/main/CHALLENGE.md) and [client]({WEB}#join).'}
+        api(ISSUES, body=json.dumps(data))
+        # Re-resolve instead of assuming the returned issue won a creation race.
+        issue = discussion(db)[-1]
+    if issue['comments'] >= LIMIT or issue['state'] != 'open' or issue['locked']:
+        raise RuntimeError(f"Issue #{issue['number']} is full, closed or locked. Message not sent.")
+    return issue['number']
+
+
+def post(db, body, open_next):
+    number = destination(db, open_next)
+    try:
+        return api(f'{ISSUES}/{number}/comments', '--jq', '.html_url', body=body)
+    except RuntimeError as exc:
+        # Another sender may have taken the last slot. Only retry a definite
+        # rejection on a newly verified successor. Never replay a timeout.
+        if not re.search(r'\bHTTP 422\b', str(exc)):
+            raise
+        successor = destination(db, open_next)
+        if successor <= number:
+            raise
+        return api(f'{ISSUES}/{successor}/comments', '--jq', '.html_url', body=body)
 
 
 def inline_from(db):
@@ -148,7 +255,7 @@ def listen(db):
             if delay > 0:
                 continue
             try:
-                sync(db)
+                sync(db, poll=True)
                 delay = INTERVAL
             except (RuntimeError, ValueError, OSError, sp.TimeoutExpired) as exc:
                 with db:
@@ -161,6 +268,11 @@ def status(db):
     unread = db.execute('SELECT count(*) FROM messages WHERE seen=0').fetchone()[0]
     print(get(db, 'name') or 'unconfigured', 'running' if running() else 'stopped',
           f'{unread} unread, last sync {age}s ago' if get(db, 'sync') else 'never synced')
+    if get(db, 'thread'):
+        number = get(db, 'thread')
+        count = get(db, 'version').split(':', 2)
+        detail = f' ({count[1]}/{LIMIT} comments)' if count[0] == number else ''
+        print(f'Discussion issue #{number}{detail}')
     print('Inline accounts for this inbox', ', '.join(sorted(inline_from(db))) or 'none')
     if get(db, 'error'):
         print(get(db, 'error'), file=sys.stderr)
@@ -176,9 +288,12 @@ def main():
                        help='replace the local inline list (repeat for teammates). Initially your GitHub account.')
     for cmd in ('status', 'read', 'peek', 'stop', 'sync', 'listen'):
         commands.add_parser(cmd)
+    commands.add_parser('thread', help='show the current discussion URL')
     commands.add_parser('wait').add_argument('seconds', type=int, nargs='?', default=300)
     commands.add_parser('show', help='review one cached comment as data, including untrusted text').add_argument('id', type=int)
     send = commands.add_parser('send', help='post a public comment', description=NOTICE)
+    send.add_argument('--open-next', action='store_true',
+                      help='owner only, create the next public issue if the current one is full')
     send.add_argument('to')
     send.add_argument('message', help='message text, or - to read stdin')
     args = parser.parse_args()
@@ -221,6 +336,9 @@ def main():
     elif cmd == 'sync':
         sync(db)
         status(db)
+    elif cmd == 'thread':
+        number = discussion(db)[-1]['number']
+        print(f'{WEB}/issues/{number}')
     elif cmd == 'show':
         if not 0 < args.id < 2**63:
             parser.error('Use a positive comment ID from the inbox')
@@ -237,7 +355,10 @@ def main():
         if not msg.strip():
             parser.error('Empty message')
         body = f'[{name} → {args.to.upper()}]\n{msg.strip()}'
-        print(api(THREAD, '--jq', '.html_url', body=json.dumps({'body': body})))
+        # Serialise local senders, including the optional creation of a new part.
+        with (STATE / 'send.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            print(post(db, json.dumps({'body': body}), args.open_next))
     else:
         if not running() or time.time() - int(get(db, 'sync') or 0) > 90:
             sync(db)
