@@ -2,7 +2,7 @@
 
 [**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). The OpenBind-0 targets are **2.46× in 16-bit** and **3.25× in 8-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction on one GPU at ten recycles and approximation level 2, then take the geometric mean of the speedups at seven lengths from 200 to 1,400 tokens. [See targets for all nine models](CHALLENGE.md#h100-targets).
 
-[Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Share a result or code review](CHALLENGE.md#share-what-happened)
+[Read the preprint (Table S4)](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) · [Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Share a result or code review](CHALLENGE.md#share-what-happened)
 
 [Join the latest public discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). You can comment directly on GitHub or use the optional local inbox below. GitHub handles posting permissions. Contributors do not need push access.
 

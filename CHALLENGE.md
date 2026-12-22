@@ -27,7 +27,7 @@ For **OpenBind-0**, aim for **2.46× in 16-bit** and **3.25× in 8-bit** against
 * **†** The authors used a slower version for this 8-bit entry. The two entries for this model therefore do not establish equal speed at both precisions.
 * **¶** The paper flags an accuracy cutoff miss against default for a reported implementation of this model. See Table S12, p. 170 for the affected modes and details. Report accuracy checks separately for your own code.
 
-These goals come from the **`colabfold-cuda` columns of Table S4** on p. 161 of Shuai et al., *Accelerating open-source biomolecular models with Claude* (December 19, 2026 revision). The setup pages above refer to that revision. Sections S10.2–S10.3 on pp. 156–157 explain the timing. RoseTTAFold3 uses the authors’ package. The other rows use their ports. The branch and FoldJet columns use different baselines.
+These goals come from the **`colabfold-cuda` columns of Table S4** in Shuai et al., [*Accelerating open-source biomolecular models with Claude*](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) (bioRxiv v2). In the PDF dated December 19, 2026, Table S4 is on p. 161. The setup pages above refer to that PDF. Sections S10.2–S10.3 on pp. 156–157 explain the timing. RoseTTAFold3 uses the authors’ package. The other rows use their ports. The branch and FoldJet columns use different baselines.
 
 The paper reports forward-pass speedups averaged geometrically across input sizes, with at least three runs per size on an H100 SXM 80 GB at 700 W. Its precision labels describe the authors’ modes. Bench7 uses synthetic inputs and two timed calls. Treat it as a proxy for the published benchmark.
 
