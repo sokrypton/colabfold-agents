@@ -85,7 +85,7 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/db2edd7aab462aa6d8ca43ccb286fdf2afb17749) let you compile one kernel specialization and relink the executable. **Four focused rebuilds took 3.8–6.1 seconds** on [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
+For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/32d8541a370a1f5d1b00e470777dd1c6f9241a89) let you compile one kernel specialization and relink the executable. The guide supports [C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) and its length-dependent launch policy. **Eight focused rebuilds took 5.4–9.3 seconds** with CUDA 13.0, GNU gold and cached launchers. Each timing includes compiling one specialization, linking and inspecting the executable. The initial build takes minutes.
 
 **Sharing a build host?** Keep the same partition layout and limit concurrent jobs. For example, add `--parts 10 --jobs 2 --nvcc-threads 1 --split-compile 1` to `warp-split.py`. This keeps ten side units and allows up to two concurrent build tasks. To compare worker budgets, change only `--jobs`. Thanks to [KITE and ANaka](CREDITS.md#shared-build-hosts) for the design and tests.
 
