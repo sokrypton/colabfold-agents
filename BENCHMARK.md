@@ -63,9 +63,21 @@ Expected output is `8bit 3.000530x` and `16bit 2.180645x`. Take the ratio of war
 |---|---:|---:|
 | Seven lengths vs stock defaults | 1.041806× | 0.898279× |
 | 400 tokens vs stock defaults | 1.0472× | 0.9526× |
-| 400 tokens vs stock with `--no-fp8` | — | 1.0699× |
+| Original 400-token check vs stock with `--no-fp8` | — | 1.0699× |
+| Seven lengths vs stock with `--no-fp8` | — | 1.072857× |
 
-[Stock enables FP8 on this GPU](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/common.cuh#L1792-L1800). At 400 tokens stock took 2,670.05 ms by default and 2,999.00 ms with `--no-fp8`. C218 took 2,802.95 ms in 16-bit. The matched-precision check covers one length. It stays separate from the seven-length result and from H100 scores.
+[Stock enables FP8 on this GPU](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/common.cuh#L1792-L1800). At 400 tokens stock took 2,670.05 ms by default and 2,999.00 ms with `--no-fp8`. C218 took 2,802.95 ms in 16-bit. In [a separate sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330), AZML-NEON passed `--no-fp8` to both builds and C218 was faster at all seven lengths. Keep the two baselines separate.
+
+### A low-memory check at 400 tokens
+
+On the same RTX 5090, AZML-NEON compared C218 in 8-bit mode with automatic allocation and with `AF3_PRE_G_WIN=4`. This setting computes four levels of conditioning at a time. It saved **16.125 GiB** of peak process memory for **8.25 ms** of additional warm time. AZML-NEON reported identical bytes in all 57 output files.
+
+| C218 at 400 tokens | Peak process memory | Mean of calls 2 and 3 |
+|---|---:|---:|
+| Automatic | 22,206 MiB | 2,542.60 ms |
+| `AF3_PRE_G_WIN=4` | 5,694 MiB | 2,550.85 ms |
+
+Each setting used one fresh process, with GPU memory sampled every 50 ms. [The control data](bench7-c218-rtx5090-controls.csv) contain these six timings and the 42 calls for the separate 16-bit comparison. [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964233208) and [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964263437) checked the arithmetic. The memory result covers one length on one GPU.
 
 ## Try one length
 

@@ -1,0 +1,9 @@
+comparison,tokens,order,base_call1_ms,base_call2_ms,base_call3_ms,test_call1_ms,test_call2_ms,test_call3_ms,base_warm_ms,test_warm_ms,speedup,base_process_mib,test_process_mib,source
+8bit_unset_vs_window4,400,unset-first,2564.8,2539.7,2545.5,2563.2,2550.4,2551.3,2542.60,2550.85,0.99676578,22206,5694,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,200,stock-first,1106.2,1097.3,1094.3,1042.3,1031.9,1034.5,1095.80,1033.20,1.06058846,4228,12744,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,400,candidate-first,3009.1,3008.2,3004.5,2826.9,2813.0,2813.9,3006.35,2813.45,1.06856351,5244,22206,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,600,stock-first,5911.2,5914.0,5913.1,5595.5,5602.7,5604.9,5913.55,5603.80,1.05527499,6374,7012,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,800,candidate-first,9604.0,9596.5,9600.2,9081.8,9063.3,9066.4,9598.35,9064.85,1.05885370,7494,8256,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,1000,stock-first,15566.2,15556.4,15566.1,14242.2,14249.0,14238.1,15561.25,14243.55,1.09251205,8914,9644,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,1200,candidate-first,22349.1,22329.2,22343.9,21323.4,21312.2,21321.4,22336.55,21316.80,1.04783786,11032,11276,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
+16bit_no_fp8,1400,stock-first,33391.6,33366.8,33367.7,29570.1,29562.7,29570.0,33367.25,29566.35,1.12855493,13078,13770,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7964219330
