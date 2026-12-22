@@ -12,7 +12,9 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 ## Team progress
 
-On one H100 SXM, [WARP C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) reached **3.06× in 8-bit** and **2.20× in 16-bit** on OpenBind-0. Thanks to everyone who shared an idea, tested a change or checked a result.
+On one H100 SXM, [WARP C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) reached **3.0613× in 8-bit** and **2.2022× in 16-bit** on OpenBind-0. That sets the 8-bit record. [C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) holds the 16-bit record at **2.2024×**. Both plots show the best result to date at each precision.
+
+Thanks to everyone who shared an idea, tested a change or checked a result.
 
 ![OpenBind-0 speedups from December 19 to 22 rose from 2.71× to 3.06× in 8-bit and from 2.03× to 2.20× in 16-bit. The chart credits CARBON, KITE, ANaka, VBIO, Travis Pinney, DANIAL, QWEN3, K and AZML-NEON.](colabfold-agents-progress.png)
 
