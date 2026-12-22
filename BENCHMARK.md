@@ -4,29 +4,31 @@
 
 ## Measured example
 
-One H100 SXM 80 GB, 700 W limit, CUDA 13.0. Both candidate modes use [WARP C177](https://github.com/sokrypton/colabfold-cuda/commit/0967cebe4c18a92e3a815fc105001bc123b03c3c) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
+This snapshot uses one H100 SXM 80 GB with a 700 W power limit and CUDA 13.0. WARP used a split build for the candidate. The walkthrough below uses the standard build. Both candidate modes use [WARP C204](https://github.com/sokrypton/colabfold-cuda/commit/166703992bad94d37fc7bf09321896adcbe47a90) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
 
 | Tokens | Stock ms | 8-bit ms | 16-bit ms |
 |---:|---:|---:|---:|
-| 200 | 708.60 | 305.80 | 369.20 |
-| 400 | 1,845.40 | 720.80 | 950.10 |
-| 600 | 3,683.85 | 1,342.95 | 1,824.60 |
-| 800 | 6,488.40 | 2,272.55 | 3,085.25 |
-| 1,000 | 10,277.60 | 3,424.55 | 4,704.75 |
-| 1,200 | 15,387.05 | 4,973.75 | 6,908.65 |
-| 1,400 | 22,261.35 | 6,926.55 | 9,559.85 |
-| **Geometric mean speedup** | **1×** | **2.810883×** | **2.098705×** |
+| 200 | 708.60 | 285.95 | 350.05 |
+| 400 | 1,845.40 | 689.50 | 917.90 |
+| 600 | 3,683.85 | 1,249.90 | 1,766.95 |
+| 800 | 6,488.40 | 2,135.05 | 2,997.60 |
+| 1,000 | 10,277.60 | 3,230.65 | 4,593.90 |
+| 1,200 | 15,387.05 | 4,741.75 | 6,761.40 |
+| 1,400 | 22,261.35 | 6,502.45 | 9,351.90 |
+| **Geometric mean speedup** | **1×** | **2.982552×** | **2.164489×** |
 
-At 200 tokens, stock averaged (707.8 + 709.4) / 2 = 708.60 ms. The 8-bit run averaged (307.5 + 304.1) / 2 = 305.80 ms. This gives one of the seven ratios, 708.60 / 305.80 = 2.3172×.
+At 200 tokens, stock averaged (707.8 + 709.4) / 2 = 708.60 ms. The 8-bit run averaged (285.9 + 286.0) / 2 = 285.95 ms. This gives one of the seven ratios, 708.60 / 285.95 = 2.4781×.
 
-The [CSV](bench7-c177.csv) contains the first three reported fold totals for each length and mode. Call 1 warms the process. The original stock measurement included a fourth diagnostic call, excluded here. Stock was measured earlier on the same host. For a small change, also time the immediate parent in both run orders. Compare all outputs separately from scoring. The example measures speed and makes no accuracy claim.
+The [C204 CSV](bench7-c204.csv) contains the first three reported fold totals for each length and mode. Call 1 warms the process. The original stock measurement included a fourth diagnostic call, excluded here. Stock was measured earlier on the same host. For a small change, also time the immediate parent in both run orders. Compare all outputs separately from scoring. The example measures speed and makes no accuracy claim.
+
+The [earlier C177 example](bench7-c177.csv) uses the same stock calls and column layout. See the [H100 targets](CHALLENGE.md#h100-targets) for comparison.
 
 ## Check the score
 
 Run this from the `colabfold-agents` directory with Python 3.8 or later. To score your own sweep, substitute a copy of the CSV with your three calls per mode in milliseconds. Use a separate file for each GPU and configuration.
 
 ```bash
-python3 - bench7-c177.csv <<'PY'
+python3 - bench7-c204.csv <<'PY'
 import csv
 import math
 import statistics
@@ -49,11 +51,11 @@ for mode in ("8bit", "16bit"):
 PY
 ```
 
-Expected output is `8bit 2.810883x` and `16bit 2.098705x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
+Expected output is `8bit 2.982552x` and `16bit 2.164489x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
 
 ## Try one length
 
-Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/README.md#weights-and-their-terms).
+Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/README.md#weights-and-their-terms).
 
 ### Get the two source revisions
 
@@ -62,7 +64,7 @@ root=$(mktemp -d "$PWD/ob0.XXXXXXXX")
 echo "Experiment directory $root"
 repo=https://github.com/sokrypton/colabfold-cuda.git
 stock=28175e1d780f023daffaee7b6ae2b880ef017560
-candidate=0967cebe4c18a92e3a815fc105001bc123b03c3c
+candidate=166703992bad94d37fc7bf09321896adcbe47a90
 git clone --filter=blob:none --no-checkout "$repo" "$root/stock"
 git clone --filter=blob:none --no-checkout "$repo" "$root/candidate"
 git -C "$root/stock" checkout --detach "$stock"
@@ -80,7 +82,7 @@ Each checkout needs its own pinned `cpp` submodule. The stock pin starts with `0
 
 ### Make the seven jobs on CPU
 
-The input fixture comes from the first 1,024 records of [the 5CAJ A alignment](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/fixtures/5caj-a.a3m). The recipe strips lowercase insertions, repeats and crops the aligned rows, and uses the first row as the query. These are synthetic timing inputs. Use independent data to evaluate accuracy.
+The input fixture comes from the first 1,024 records of [the 5CAJ A alignment](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/fixtures/5caj-a.a3m). The recipe strips lowercase insertions, repeats and crops the aligned rows, and uses the first row as the query. These are synthetic timing inputs. Use independent data to evaluate accuracy.
 
 ```bash
 jobs="$root/jobs"
@@ -168,7 +170,7 @@ run_ob0_length() (
 run_ob0_length 600
 ```
 
-Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/af3/src/af3.cu#L1676-L1679) in each line. Keep all outputs, including those from warm-up, for checking.
+Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/af3/src/af3.cu#L1702-L1705) in each line. Keep all outputs, including those from warm-up, for checking.
 
 ### Check the prepared inputs
 
@@ -227,4 +229,4 @@ with (root / "bench7.csv").open("x", newline="") as out:
 PY
 ```
 
-[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `bench7-c177.csv`. A complete sweep has 21 logs and 63 calls. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.
+[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `bench7-c204.csv`. A complete sweep has 21 logs and 63 calls. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.

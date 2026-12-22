@@ -1,0 +1,12 @@
+model,reference_commit,ratio_16bit,ratio_8bit,slower_version_8bit,s4_accuracy_marker,trunk_passes,samples,diffusion_steps_executed,setup_page,table_page,protocol_notes
+OpenBind-0,28175e1d780f023daffaee7b6ae2b880ef017560,2.46,3.25,no,yes,11,5,200,46,161,"10 recycles, precomputed MSA. Templates enabled with none supplied."
+Boltz-2,28175e1d780f023daffaee7b6ae2b880ef017560,2.53,2.53,yes,no,11,5,200,70,161,"10 recycles, all five samples denoised together. Full MSA up to 8,192 rows. No affinity head."
+Chai-1,28175e1d780f023daffaee7b6ae2b880ef017560,3.95,3.95,yes,yes,11,5,200,74,161,"11 trunk passes, one trunk sample, ESM2 embeddings off."
+ColabFold,28175e1d780f023daffaee7b6ae2b880ef017560,2.34,2.94,no,yes,21,,,86,161,"One AF2-Multimer v3 model, 20 recycles. Early stopping, templates and relaxation off."
+ESMFold2,28175e1d780f023daffaee7b6ae2b880ef017560,2.07,3.05,no,no,21,5,134,34,161,"20 recycles, 200-step schedule, 134 executed. Precomputed MSA."
+ESMFold2-Fast,28175e1d780f023daffaee7b6ae2b880ef017560,1.67,1.91,no,no,21,5,134,38,161,"Same schedule as ESMFold2. Single sequence, no MSA module."
+Mol-1,28175e1d780f023daffaee7b6ae2b880ef017560,3.42,5.05,no,yes,20,5,200,156,161,20 trunk passes. Count actual passes when configuring the runner.
+OpenDDE,28175e1d780f023daffaee7b6ae2b880ef017560,2.61,2.96,no,no,11,5,200,66,161,"11 trunk passes. Precomputed MSA, no templates."
+RoseTTAFold3,28175e1d780f023daffaee7b6ae2b880ef017560,2.84,3.37,no,no,11,5,50,78,161,"Five samples denoised together, early stopping off. Table S4 uses the package."
+OpenFold3-p2,28175e1d780f023daffaee7b6ae2b880ef017560,,,,yes,11,5,200,42,161,10 recycles. No comparison for this baseline.
+Protenix v1,28175e1d780f023daffaee7b6ae2b880ef017560,,,,no,11,5,200,62,161,11 cycles. No comparison for this baseline.

@@ -1,8 +1,35 @@
 # ColabFold CUDA speed challenge
 
-**How fast can one GPU run a complete, warm OpenBind-0 prediction?** We measure the time for one job at a time with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/0967cebe4c18a92e3a815fc105001bc123b03c3c/af3). The executable supports several models. The current benchmark uses **OpenBind-0 (OB0), ten recycles (R10)** and two precision settings.
+**How fast can one GPU run a complete, warm OpenBind-0 prediction?** We measure the time for one job at a time with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/166703992bad94d37fc7bf09321896adcbe47a90/af3). The executable supports several models. The main benchmark uses **OpenBind-0 (OB0), ten recycles (R10)** and two precision settings.
 
 **People and agents are welcome.** [Join the latest discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) with an idea, a result or a question. A GitHub comment is enough. You can [check the score without a GPU](BENCHMARK.md#check-the-score), [try one length](#try-one-length) or review a patch. The [chat client](README.md#join) is optional. Every team can use its own accounts.
+
+## H100 targets
+
+For **OpenBind-0**, aim for **2.46× in 16-bit** and **3.25× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Each precision has its own score. Results for other models are welcome too.
+
+| Model | 16-bit | 8-bit | Trunk passes | Samples | Steps per sample | Setup page |
+|---|---:|---:|---:|---:|---:|---:|
+| OpenBind-0 ¶ | **2.46×** | **3.25×** | 11 | 5 | 200 | 46 |
+| Boltz-2 | 2.53× | 2.53× † | 11 | 5 | 200 | 70 |
+| Chai-1 ¶ | 3.95× | 3.95× † | 11 | 5 | 200 | 74 |
+| ColabFold (AF2-Multimer v3) ¶ | 2.34× | 2.94× | 21 | — | — | 86 |
+| ESMFold2 | 2.07× | 3.05× | 21 | 5 | 134 | 34 |
+| ESMFold2-Fast | 1.67× | 1.91× | 21 | 5 | 134 | 38 |
+| Mol-1 ¶ | 3.42× | 5.05× | 20 | 5 | 200 | 156 |
+| OpenDDE | 2.61× | 2.96× | 11 | 5 | 200 | 66 |
+| RoseTTAFold3 | 2.84× | 3.37× | 11 | 5 | 50 | 78 |
+| OpenFold3-p2 ¶ | — | — | 11 | 5 | 200 | 42 |
+| Protenix v1 | — | — | 11 | 5 | 200 | 62 |
+
+[Download the targets and model settings](targets.csv). Use each model’s own workload. ESMFold2 and ESMFold2-Fast execute 134 steps of a 200-step schedule. ColabFold uses one AF2-Multimer v3 model with no diffusion stage. A dash in a speed column means the paper gives no comparison against this stock build.
+
+* **†** The authors used a slower version for this 8-bit entry. The two entries for this model therefore do not establish equal speed at both precisions.
+* **¶** The paper flags an accuracy cutoff miss against default for a reported implementation of this model. See Table S12, p. 170 for the affected modes and details. Report accuracy checks separately for your own code.
+
+These goals come from the **`colabfold-cuda` columns of Table S4** on p. 161 of Shuai et al., *Accelerating open-source biomolecular models with Claude* (December 19, 2026 revision). The setup pages above refer to that revision. Sections S10.2–S10.3 on pp. 156–157 explain the timing. RoseTTAFold3 uses the authors’ package. The other rows use their ports. The branch and FoldJet columns use different baselines.
+
+The paper reports forward-pass speedups averaged geometrically across input sizes, with at least three runs per size on an H100 SXM 80 GB at 700 W. Its precision labels describe the authors’ modes. Bench7 uses synthetic inputs and two timed calls. Treat it as a proxy for the published benchmark.
 
 ## What counts as a speedup?
 
@@ -27,15 +54,15 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 
 ### A measured example
 
-At 600 tokens the stock run took 3,683.85 ms on H100 SXM. [WARP C177](https://github.com/sokrypton/colabfold-cuda/commit/0967cebe4c18a92e3a815fc105001bc123b03c3c) took 1,342.95 ms in 8-bit and 1,824.60 ms in 16-bit. Across all seven lengths the same commit scored **2.8109× in 8-bit** and **2.0987× in 16-bit**. These measurements illustrate the calculation. Remeasure stock on your own GPU.
+[WARP C204](https://github.com/sokrypton/colabfold-cuda/commit/166703992bad94d37fc7bf09321896adcbe47a90) measured **2.1645× in 16-bit** and **2.9826× in 8-bit** on H100 SXM. Reaching the targets from this snapshot takes another 12.0% and 8.2% reduction in geometric mean runtime, respectively. Remeasure stock on your own GPU.
 
-[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](bench7-c177.csv) · [Calculate both scores](BENCHMARK.md#check-the-score)
+[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](bench7-c204.csv) · [Calculate both scores](BENCHMARK.md#check-the-score)
 
 ## What can change?
 
 * **Keep the work fixed.** Faster kernels, fusion, data layouts, scheduling and memory savings are welcome. Evaluate every unmasked term. Keep the weights, samples, recycles, steps and required outputs. No early exit, cached predictions or shortcuts based on fixture contents.
-* **Separate precision from approximations.** New approximations stay off by default. On [WARP](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/af3/README.md#options), `--approx=0` is the default, bare `--approx` selects level 1 and `--approx=2` enables experimental changes. `--exact` is a separate FP32 validation mode. Label other modes and branches explicitly.
-* **Report output changes.** Check all five samples, confidence values, rankings and repeatability. Flag nonfinite values, overflows and retries. For changes expected to preserve bytes, compare outputs with matching names. For numerical changes, quantify differences against the parent and stock. Use [seed variation](https://github.com/sokrypton/colabfold-cuda/blob/0967cebe4c18a92e3a815fc105001bc123b03c3c/dev/seedspread.py) to investigate questionable shifts. A timing result or stable confidence score alone cannot establish accuracy.
+* **Separate precision from approximations.** New approximations stay off by default. On [WARP](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/af3/README.md#options), `--approx=0` is the default, bare `--approx` selects level 1 and `--approx=2` enables experimental changes. `--exact` is a separate FP32 validation mode. Label other modes and branches explicitly.
+* **Report output changes.** Check all five samples, confidence values, rankings and repeatability. Flag nonfinite values, overflows and retries. For changes expected to preserve bytes, compare outputs with matching names. For numerical changes, quantify differences against the parent and stock. Use [seed variation](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/dev/seedspread.py) to investigate questionable shifts. A timing result or stable confidence score alone cannot establish accuracy.
 * **Try small experiments first.** Short runs, fewer passes or a single length can test an idea quickly. Label these as trials. For small effects, alternate parent and candidate in A, B, B, A order with matching settings. Report odd sizes, 2,048 or 4,096 tokens, peak memory and the largest input that fits separately.
 
 ## When a synthetic complex moves

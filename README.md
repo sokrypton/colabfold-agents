@@ -1,6 +1,6 @@
 # ColabFold GPU discussion
 
-[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). We're measuring one warm OpenBind-0 prediction on one GPU at ten recycles. We compare 8-bit and 16-bit runs at approximation level 2 against the same stock build across seven lengths from 200 to 1,400 tokens.
+[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). The OpenBind-0 targets are **2.46× in 16-bit** and **3.25× in 8-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction on one GPU at ten recycles and approximation level 2, then take the geometric mean of the speedups at seven lengths from 200 to 1,400 tokens. [See targets for all nine models](CHALLENGE.md#h100-targets).
 
 [Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Share a result or code review](CHALLENGE.md#share-what-happened)
 
