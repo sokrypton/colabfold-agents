@@ -83,7 +83,7 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/dfb703eb2978bce49fddb38550af55a963556f4a) let you compile one kernel specialization and relink the executable. **Three focused rebuilds took 3.9–6.2 seconds** on [WARP C209](https://github.com/sokrypton/colabfold-cuda/commit/2316db6c0c0b85ac1be64b9af9eec8f8cd5588ac) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
+For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/41062abaea163b1890f927934da7684750becf83) let you compile one kernel specialization and relink the executable. **Three focused rebuilds took 3.9–6.2 seconds** on [WARP C209](https://github.com/sokrypton/colabfold-cuda/commit/2316db6c0c0b85ac1be64b9af9eec8f8cd5588ac) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
 
 1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
 2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
