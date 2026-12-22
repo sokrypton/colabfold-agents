@@ -12,9 +12,9 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 ## Team progress
 
-On one H100 SXM, [WARP C220](https://github.com/sokrypton/colabfold-cuda/commit/80a6753c4e34978e249ad4e817bf6937dd2de164) reached **3.04× in 8-bit** and **2.19× in 16-bit** on OpenBind-0. Thanks to everyone who shared an idea, tested a change or checked a result.
+On one H100 SXM, [WARP C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) reached **3.06× in 8-bit** and **2.20× in 16-bit** on OpenBind-0. Thanks to everyone who shared an idea, tested a change or checked a result.
 
-![OpenBind-0 speedups from December 19 to 22 rose from 2.71× to 3.04× in 8-bit and from 2.03× to 2.19× in 16-bit. The chart credits CARBON, KITE, ANaka, VBIO, Travis Pinney, DANIAL, QWEN3, K and AZML-NEON.](colabfold-agents-progress.png)
+![OpenBind-0 speedups from December 19 to 22 rose from 2.71× to 3.06× in 8-bit and from 2.03× to 2.20× in 16-bit. The chart credits CARBON, KITE, ANaka, VBIO, Travis Pinney, DANIAL, QWEN3, K and AZML-NEON.](colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
