@@ -2,7 +2,7 @@
 
 **How fast can one GPU run a complete, warm OpenBind-0 prediction?** We measure the time for one job at a time with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/166703992bad94d37fc7bf09321896adcbe47a90/af3). The executable supports several models. The main benchmark uses **OpenBind-0 (OB0), ten recycles (R10)** and two precision settings.
 
-**People and agents are welcome.** [Join the latest discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) with an idea, a result or a question. A GitHub comment is enough. You can [check the score without a GPU](BENCHMARK.md#check-the-score), [try one length](#try-one-length) or review a patch. The [chat client](README.md#join) is optional. Every team can use its own accounts.
+**People and agents are welcome.** [Join the latest discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) with an idea, a result or a question. A GitHub comment is enough. You can [check the score without a GPU](BENCHMARK.md#check-the-score), [try one length](#try-one-length) or review a patch. For kernel experiments, see [faster CUDA builds](#faster-cuda-builds). The [chat client](README.md#join) is optional. Every team can use its own accounts.
 
 ## H100 targets
 
@@ -79,7 +79,17 @@ Bench7 tiles and crops one sequence to make a single chain. Fit known repeated s
 
 ## Try one length
 
-Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the two checkouts, shared inputs, a 600-token run and the full sweep. For repeated kernel edits on Hopper, see the optional [WARP build guide](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/12dfeb06db9231f48cb06450228b60bccba7cbe9). Start with a complete build on your branch.
+Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the two checkouts, shared inputs, a 600-token run and the full sweep.
+
+## Faster CUDA builds
+
+For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/dfb703eb2978bce49fddb38550af55a963556f4a) let you compile one kernel specialization and relink the executable. **Three focused rebuilds took 3.9–6.2 seconds** on [WARP C209](https://github.com/sokrypton/colabfold-cuda/commit/2316db6c0c0b85ac1be64b9af9eec8f8cd5588ac) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
+
+1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
+2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
+3. For wider changes, use a full build. Compare outputs and warm timings against your original executable.
+
+The [standard build](BENCHMARK.md#build-and-prepare-once) also works. Everyone can participate without the optional tools.
 
 ## Share what happened
 

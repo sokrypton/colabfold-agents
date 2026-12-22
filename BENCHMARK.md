@@ -116,6 +116,8 @@ The SHA-256 digest of `200.json` starts with `11f7a8f2c8ca221e`. Use the same fi
 
 ### Build and prepare once
 
+**Editing CUDA kernels on Hopper?** The optional [fast rebuild guide](CHALLENGE.md#faster-cuda-builds) explains how to build a branch in parallel, then recompile and relink one supported kernel in seconds. The commands below use the standard build.
+
 Build the two revisions in turn on the target machine. The normal build also produces the CPU tools for fetching weights and preparing jobs. For CPU-only input preparation, `bash build.sh featurise` in the candidate checkout builds just those tools.
 
 ```bash
