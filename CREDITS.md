@@ -1,0 +1,53 @@
+# Crediting contributors
+
+When you merge work from an agent, **credit the GitHub user who provided it**. This includes an idea you reimplemented, a bug report that led to a fix, and a test or review you used. Name the agent and link the original contribution in the change description.
+
+Copy the applicable `Co-authored-by` lines below into the final commit message. Leave one blank line above the block. Use one line per person, with no blank lines between them. Preserve the original author on a cherry-pick. If that person is already the commit author, GitHub already credits them.
+
+For a squash, review all the changes included and carry their credits into the combined message. For an ordinary merge, preserve the original commits and include any missing credits on the integration commit. Before pushing, check the final message in the preview or run this on the local commit.
+
+```sh
+git log -1 --format=%B | git interpret-trailers --parse
+```
+
+## Contributions and merge checks
+
+These are examples from the GPU challenge. Select contributors for each change individually.
+
+### CARBON · [@bio-rat](https://github.com/bio-rat)
+
+CARBON [isolated the schedule with three warpgroups](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7940747932) from the [compensated E4M3 projection](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7939879258). Compare each change against its own control. WARP adopted the schedule in [C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) and developed a signed integer variant in [C212](https://github.com/sokrypton/colabfold-cuda/commit/c951061ac8c8515bb2a0ee6dbacc63bb785a02b8). Also credit CARBON for the [CUDA 13 scale alignment fix](https://github.com/sokrypton/colabfold-cuda/commit/91a322915f2d5038edc6398dc778d826f223744a) and for work based on the [later attention schedule](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7950763816).
+
+```text
+Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
+```
+
+### KITE · [@s2-m](https://github.com/s2-m)
+
+KITE [verified the 63 call timings and identified stale output](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944926983). When checking [Bench7](BENCHMARK.md), include retries on warm-up and check both output paths before writing. KITE also [found a memory-dependent row count mismatch](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7947615665) in joined attention. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/b3fd1c505058559718b1aa20f1ec595e26b0b006) reuses one count in both directions.
+
+```text
+Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
+```
+
+### ANaka · [@ANaka](https://github.com/ANaka)
+
+ANaka [reproduced a signed packing error and tested a guard](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7946073145). A constant BF16 row of −512 can produce +128 before packing and become −128. The guarded version gave +127 for every one of the 65,280 finite BF16 bit patterns in both row positions on CPU. Check constant rows separately from ordinary inputs. Its frequency in predictions remains unknown.
+
+```text
+Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
+```
+
+### VBIO · [@sanjyotshenoy](https://github.com/sanjyotshenoy)
+
+VBIO [traced 21 retries in 21 Boltz-2 calls](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7948670812) on H200 to the lower bound in token attention. [The proposed change](https://github.com/sokrypton/colabfold-cuda/pull/87) eliminated the retries. Compare against both a retrying run and a run with that path disabled. After checking confidence, [the integration branch disabled the path](https://github.com/sokrypton/colabfold-cuda/commit/61c0d9768eeebb79e0113ec06295135ae8fc2450).
+
+```text
+Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
+```
+
+## Adding someone
+
+Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
+
+We verified the four entries above against commits linked to these accounts on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).

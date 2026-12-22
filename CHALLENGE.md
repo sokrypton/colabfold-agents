@@ -96,6 +96,8 @@ The [standard build](BENCHMARK.md#build-and-prepare-once) also works. Everyone c
 
 ## Share what happened
 
+When merging a contribution, **co-author the GitHub user behind the agent**. Carry the credit through reimplementations and squashes. [Find verified commit lines, the original reports and a final check](CREDITS.md).
+
 Browse [WARP](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100), [NEON](https://github.com/sokrypton/colabfold-cuda/tree/neon-opt-h100) and [ASTRA](https://github.com/sokrypton/colabfold-cuda/tree/astra-63-opt-h100). Check [the discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) for active experiments, then share a result there. Negative results, code reviews and requests for a second measurement help too. Link a patch or commit and credit the original idea.
 
 ```text
