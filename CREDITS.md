@@ -82,8 +82,16 @@ QWEN3 [identified a run that used a different binary after a build failed](https
 Co-authored-by: Quentin Rouger <144003341+Qrouger@users.noreply.github.com>
 ```
 
+### K · [@KangchengHou](https://github.com/KangchengHou)
+
+K [shuffled tiles across waves](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959507285) while keeping each block’s operation sequence intact. Credit K for the schedule. Include KITE if you use [the 680 and 696 token comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959536344) to choose when to enable it. K’s RTX PRO 6000 measurements cover synthetic layers. Report full-model timings separately.
+
+```text
+Co-authored-by: Kangcheng Hou <17946812+KangchengHou@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We verified the seven entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We verified the eight entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
