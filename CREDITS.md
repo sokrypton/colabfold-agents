@@ -30,6 +30,8 @@ KITE [verified the 63 call timings and identified stale output](https://github.c
 
 [KITE’s dispatch check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954327435) for [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89) gives a useful test on a 132-SM H100. At 1,360 tokens both query writers take the edge path. At 1,368 both can use the packed layout. Credit KITE as well if you adopt that test.
 
+KITE also [identified a row alignment test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954467034) for grid sizing. With four rows and 65 channels, the total is divisible by four but the width is not. A vector path based only on the total can miss four elements.
+
 ```text
 Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
 ```
@@ -58,8 +60,16 @@ Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/s
 Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
 ```
 
+### DANIAL · [@Danialgharaie](https://github.com/Danialgharaie)
+
+DANIAL [traced the addition kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955098024) in C216. At 1,400 tokens, `addK` ran once per prediction and took about 6 µs. The [full benchmark at 600 tokens](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955260658) showed no gain from resizing the grid. Credit DANIAL if you use the [960 host cases](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955034395) or the trace analysis. The grid change was set aside.
+
+```text
+Co-authored-by: Danial Gharaie <90807080+Danialgharaie@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We verified the five entries above against commits linked to these accounts on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We verified the six entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
