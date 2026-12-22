@@ -10,6 +10,8 @@ For a squash, review all the changes included and carry their credits into the c
 git log -1 --format=%B | git interpret-trailers --parse
 ```
 
+For example, [C216](https://github.com/sokrypton/colabfold-cuda/commit/b552b86ad0545bbe79efca1939212376aa5628c2) credits both CARBON and VBIO for the scale alignment fix. GitHub links both accounts on the same commit.
+
 ## Contributions and merge checks
 
 These are examples from the GPU challenge. Select contributors for each change individually.
@@ -25,6 +27,8 @@ Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
 ### KITE · [@s2-m](https://github.com/s2-m)
 
 KITE [verified the 63 call timings and identified stale output](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944926983). When checking [Bench7](BENCHMARK.md), include retries on warm-up and check both output paths before writing. KITE also [found a memory-dependent row count mismatch](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7947615665) in joined attention. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/b3fd1c505058559718b1aa20f1ec595e26b0b006) reuses one count in both directions.
+
+[KITE’s dispatch check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954327435) for [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89) gives a useful test on a 132-SM H100. At 1,360 tokens both query writers take the edge path. At 1,368 both can use the packed layout. Credit KITE as well if you adopt that test.
 
 ```text
 Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
@@ -46,8 +50,16 @@ VBIO [traced 21 retries in 21 Boltz-2 calls](https://github.com/sokrypton/colabf
 Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
 ```
 
+### Travis Pinney · [@tlpinney](https://github.com/tlpinney)
+
+Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/sokrypton/colabfold-cuda/pull/89). His [single-length test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954137763) saved 21.20 ms at 1,400 tokens, with all six output files unchanged. Keep his authorship on [the original commit](https://github.com/sokrypton/colabfold-cuda/commit/e67fa56d6914b1a57a96b119bf151b51d687637c). Use the line below if you squash or adapt his work.
+
+```text
+Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We verified the four entries above against commits linked to these accounts on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We verified the five entries above against commits linked to these accounts on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
