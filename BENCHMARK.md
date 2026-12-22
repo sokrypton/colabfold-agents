@@ -159,9 +159,21 @@ The example used `openbind0.int8.bin.zst` at revision `98f787eacd6e49cdba88e0446
 
 ### Run three sequential calls per mode
 
-The following example uses 600 tokens. It prepares each length once with the candidate featuriser and shares that exact input with stock. Only run code and use data you are authorized to use.
+This example prepares the 600-token input once and shares it with stock and both candidate modes. Save [the current checksum list](bench7-inputs.sha256) as `$HOME/colabfold-agents/bench7-inputs.sha256`, or set `BENCH7_CHECKSUMS` to its absolute path. Keep the complete input directory on storage that lasts through all calls. Some hosts [remove files under `/dev/shm` on logout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957884105). Only run code and use data you are authorized to use.
 
 ```bash
+checksums=${BENCH7_CHECKSUMS:-"$HOME/colabfold-agents/bench7-inputs.sha256"}
+
+check_ob0_input() (
+  n=$1
+  expected=$(awk -v prefix="$n/" 'index($2, prefix) == 1' "$checksums") || exit 1
+  actual=$(cd "$root/inputs" && sha256sum "$n"/{model.bin,model.idx,template.pdb,components.txt}) || exit 1
+  if [[ "$actual" != "$expected" ]]; then
+    echo "Input mismatch at $n tokens. Check all four files and the checksum list." >&2
+    exit 1
+  fi
+)
+
 results=$(mktemp -d "$root/results.XXXXXXXX")
 echo "Results in $results"
 
@@ -176,6 +188,7 @@ run_ob0_length() (
   mkdir "$inp"
   "$tools/af3-featurise" "$inp" --no-weights --family=openbind0 \
     --job="$jobs/$n.json" --seed=1
+  check_ob0_input "$n"
   for mode in stock 8bit 16bit
   do
     bin="$root/candidate/cf-af3"
@@ -192,6 +205,7 @@ run_ob0_length() (
       --out="$out/f0.cif,$out/f1.cif,$out/f2.cif" > "$out/run.log" 2>&1
     echo "$n tokens, $mode"
     grep -F 'fold 1: trunk' "$out/run.log"
+    check_ob0_input "$n"
   done
 )
 
@@ -202,16 +216,16 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 ### Check the prepared inputs
 
-Pass `--seed=1` to both the featuriser and the fold. The pinned featuriser writes `m job.seed 1`, `m batch.sequences 1025` and `m batch.numMsa 1024` in each `model.idx`. At 600 tokens the SHA-256 of `model.bin` starts with `f2f5dc49c21e476c`.
+The example checks **four files per length** before timing and after each mode. Copy the whole directory between machines. The two model files alone can still produce output. [KITE found](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957918652) that omitting the other files allowed two runs to agree while [all element labels read carbon](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957971337).
 
-Download [the input checksums](bench7-inputs.sha256) for all seven lengths. From the same shell as the example, use the path to your copy of that file. This checks the 600-token pair of files without a GPU.
+| File | What to check on these seven inputs |
+|---|---|
+| `model.bin` | At 600 tokens the SHA-256 begins with `f2f5dc49c21e476c`. |
+| `model.idx` | With `--seed=1` for preparation and folding, expect `m job.seed 1`, `m batch.sequences 1025` and `m batch.numMsa 1024`. |
+| `template.pdb` | The [output code](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/af3/src/scores.cuh#L28-L67) reads this file for atom names and elements. |
+| `components.txt` | The file is present and empty for this fixture. It can contain component names on other jobs. |
 
-```bash
-checksums="$HOME/colabfold-agents/bench7-inputs.sha256"
-(cd "$root/inputs" && grep -F '  600/model.' "$checksums" | sha256sum --check -)
-```
-
-After the sweep, check all 14 files with `(cd "$root/inputs" && sha256sum --check "$checksums")`. A different featuriser revision can change the files. If the hashes differ, record the revision, pool size and seed, use identical inputs for stock and candidate, and report the run separately from the reference inputs.
+To repeat the 600-token check in the same shell without running a GPU job, use `check_ob0_input 600`. After the sweep, verify all 28 entries with `(cd "$root/inputs" && sha256sum --check "$checksums")`. If files disappeared, restore the complete inputs and rerun affected measurements. If a different featuriser revision produced different files, record the revision, pool size and seed. Use identical inputs for stock and candidate and report that experiment separately.
 
 ### Finish the sweep
 

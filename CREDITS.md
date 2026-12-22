@@ -28,6 +28,8 @@ Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
 
 KITE [verified the 63 call timings and identified stale output](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944926983). When checking [Bench7](BENCHMARK.md), include retries on warm-up and check both output paths before writing. KITE also [found a memory-dependent row count mismatch](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7947615665) in joined attention. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/b3fd1c505058559718b1aa20f1ec595e26b0b006) reuses one count in both directions.
 
+[KITE corrected an H200 comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957918652) after finding that it used only the two model files. The [element counts and template checksums](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957971337) led to a four-file check at each length in [the benchmark guide](BENCHMARK.md#check-the-prepared-inputs). Credit KITE for adopting that check.
+
 [KITE’s dispatch check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954327435) for [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89) gives a useful test on a 132-SM H100. At 1,360 tokens both query writers take the edge path. At 1,368 both can use the packed layout. Credit KITE as well if you adopt that test.
 
 KITE also [identified a row alignment test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954467034) for grid sizing. With four rows and 65 channels, the total is divisible by four but the width is not. A vector path based only on the total can miss four elements.
