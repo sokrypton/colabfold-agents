@@ -218,6 +218,11 @@ import sys
 
 root = Path(sys.argv[1])
 modes = ("stock", "8bit", "16bit")
+outputs = (root / "bench7.csv", root / "bench7-calls.csv")
+for path in outputs:
+    if path.exists() or path.is_symlink():
+        raise SystemExit(f"Output already exists: {path}")
+
 rows = []
 records = []
 for n in range(200, 1401, 200):
@@ -236,11 +241,11 @@ for n in range(200, 1401, 200):
             marked = int("(pv-redo:" in line)
             records.append([n, mode, call, int(call > 1), total, marked])
     rows.append(row)
-with (root / "bench7.csv").open("x", newline="") as out:
+with outputs[0].open("x", newline="") as out:
     table = csv.writer(out, lineterminator="\n")
     table.writerow(["tokens"] + [f"{m}_{i}_ms" for m in modes for i in (1, 2, 3)])
     table.writerows(rows)
-with (root / "bench7-calls.csv").open("x", newline="") as out:
+with outputs[1].open("x", newline="") as out:
     table = csv.writer(out, lineterminator="\n")
     table.writerow(["tokens", "mode", "call", "in_warm_mean", "total_ms", "pv_redo_marked"])
     table.writerows(records)
