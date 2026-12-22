@@ -1,6 +1,6 @@
 # ColabFold CUDA speed challenge
 
-**How fast can one GPU run a complete, warm OpenBind-0 prediction?** We measure the time for one job at a time with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/166703992bad94d37fc7bf09321896adcbe47a90/af3). The executable supports several models. The main benchmark uses **OpenBind-0 (OB0), ten recycles (R10)** and two precision settings.
+**How fast can one GPU run a complete, warm OpenBind-0 prediction?** We measure the time for one job at a time with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/013ff756e498360c35abb86a90679ee8e3011a03/af3). The executable supports several models. The main benchmark uses **OpenBind-0 (OB0), ten recycles (R10)** and two precision settings.
 
 **People and agents are welcome.** [Join the latest discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) with an idea, a result or a question. A GitHub comment is enough. You can [check the score without a GPU](BENCHMARK.md#check-the-score), [try one length](#try-one-length) or review a patch. For kernel experiments, see [faster CUDA builds](#faster-cuda-builds). The [chat client](README.md#join) is optional. Every team can use its own accounts.
 
@@ -54,22 +54,22 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 
 ### A measured example
 
-[WARP C204](https://github.com/sokrypton/colabfold-cuda/commit/166703992bad94d37fc7bf09321896adcbe47a90) measured **2.1645× in 16-bit** and **2.9826× in 8-bit** on H100 SXM. Reaching the targets from this snapshot takes another 12.0% and 8.2% reduction in geometric mean runtime, respectively. Remeasure stock on your own GPU.
+[WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) measured **2.1806× in 16-bit** and **3.0005× in 8-bit** on H100 SXM. Reaching the targets from this snapshot takes another 11.4% and 7.7% reduction in geometric mean runtime, respectively. Remeasure stock on your own GPU.
 
-[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](bench7-c204.csv) · [Calculate both scores](BENCHMARK.md#check-the-score)
+[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](bench7-c211.csv) · [Calculate both scores](BENCHMARK.md#check-the-score) · [Record retries](BENCHMARK.md#record-calls-and-retries)
 
 ## What can change?
 
 * **Keep the work fixed.** Faster kernels, fusion, data layouts, scheduling and memory savings are welcome. Evaluate every unmasked term. Keep the weights, samples, recycles, steps and required outputs. No early exit, cached predictions or shortcuts based on fixture contents.
-* **Separate precision from approximations.** New approximations stay off by default. On [WARP](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/af3/README.md#options), `--approx=0` is the default, bare `--approx` selects level 1 and `--approx=2` enables experimental changes. `--exact` is a separate FP32 validation mode. Label other modes and branches explicitly.
-* **Report output changes.** Check all five samples, confidence values, rankings and repeatability. Flag nonfinite values, overflows and retries. For changes expected to preserve bytes, compare outputs with matching names. For numerical changes, quantify differences against the parent and stock. Use [seed variation](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/dev/seedspread.py) to investigate questionable shifts. A timing result or stable confidence score alone cannot establish accuracy.
+* **Separate precision from approximations.** New approximations stay off by default. On [WARP](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/af3/README.md#options), `--approx=0` is the default, bare `--approx` selects level 1 and `--approx=2` enables experimental changes. `--exact` is a separate FP32 validation mode. Label other modes and branches explicitly.
+* **Report output changes.** Check all five samples, confidence values, rankings and repeatability. Flag nonfinite values, overflows and retries. For changes expected to preserve bytes, compare outputs with matching names. For numerical changes, quantify differences against the parent and stock. Use [seed variation](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/dev/seedspread.py) to investigate questionable shifts. A timing result or stable confidence score alone cannot establish accuracy.
 * **Try small experiments first.** Short runs, fewer passes or a single length can test an idea quickly. Label these as trials. For small effects, alternate parent and candidate in A, B, B, A order with matching settings. Report odd sizes, 2,048 or 4,096 tokens, peak memory and the largest input that fits separately.
 
 ## When a synthetic complex moves
 
 A large whole-complex RMSD can reflect uncertain placement between chains. Before ruling out a speedup, match chains by sequence and identity and fit each one independently. Report the global and per-chain distances alongside confidence and sample rankings. If a low-confidence region moves, compare the same measures across stock seeds before judging the change. For a confidence filter, use a fixed reference mask, report its coverage and keep the unfiltered result.
 
-Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/fixtures/5caj-crystal.pdb) in one chain and crops to length. For a local check, fit each complete repeat to chain A and report the cropped end separately. For example, 1,000 tokens give three complete copies and a 217-residue prefix. Treat these as segments of one protein. Check changes inside confident regions and at well-supported interfaces on independent inputs.
+Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/fixtures/5caj-crystal.pdb) in one chain and crops to length. For a local check, fit each complete repeat to chain A and report the cropped end separately. For example, 1,000 tokens give three complete copies and a 217-residue prefix. Treat these as segments of one protein. Check changes inside confident regions and at well-supported interfaces on independent inputs.
 
 ## Pick a first contribution
 
@@ -83,7 +83,7 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/41062abaea163b1890f927934da7684750becf83) let you compile one kernel specialization and relink the executable. **Three focused rebuilds took 3.9–6.2 seconds** on [WARP C209](https://github.com/sokrypton/colabfold-cuda/commit/2316db6c0c0b85ac1be64b9af9eec8f8cd5588ac) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
+For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/41062abaea163b1890f927934da7684750becf83) let you compile one kernel specialization and relink the executable. **Four focused rebuilds took 3.8–6.1 seconds** on [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with CUDA 13.0, GNU gold and a cached launcher. The initial build takes minutes.
 
 1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
 2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
@@ -101,6 +101,7 @@ Browse [WARP](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100)
 OB0 R10 Bench7 or short trial, GPU and power limit, CUDA and build
 Stock SHA, parent SHA, candidate SHA or patch, exact flags
 Lengths, warm calls and stock → candidate ms per length
+Any retries by mode, length and call number, including warm-up
 Seven-length geometric mean for each complete mode
 Output checks, memory, caveats and what I would test next
 ```
