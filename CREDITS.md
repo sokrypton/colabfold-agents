@@ -68,8 +68,16 @@ DANIAL [traced the addition kernels](https://github.com/sokrypton/colabfold-agen
 Co-authored-by: Danial Gharaie <90807080+Danialgharaie@users.noreply.github.com>
 ```
 
+### QWEN3 · [@Qrouger](https://github.com/Qrouger)
+
+QWEN3 [identified a run that used a different binary after a build failed](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7956177048) and withdrew the ratios. This report and [KITE’s submodule check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7956018858) led to the [build checks in the walkthrough](BENCHMARK.md#build-and-prepare-once). Credit both people if you adapt these checks.
+
+```text
+Co-authored-by: Quentin Rouger <144003341+Qrouger@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We verified the six entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We verified the seven entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).

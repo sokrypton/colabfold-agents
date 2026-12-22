@@ -123,8 +123,30 @@ The SHA-256 digest of `200.json` starts with `11f7a8f2c8ca221e`. Use the same fi
 Build the two revisions in turn on the target machine. The normal build also produces the CPU tools for fetching weights and preparing jobs. For CPU-only input preparation, `bash build.sh featurise` in the candidate checkout builds just those tools.
 
 ```bash
-(cd "$root/stock" && bash build.sh af3)
-(cd "$root/candidate" && bash build.sh af3)
+build_ob0_checkout() (
+  cd "$root/$1" || exit 1
+  rev=$(git rev-parse HEAD) || exit 1
+  pin=$(git rev-parse HEAD:cpp) || exit 1
+  cpp=$(git -C cpp rev-parse HEAD) || exit 1
+  printf '%s  %s  cpp %s\n' "$1" "$rev" "$cpp"
+  if [[ "$rev" != "$2" || "$cpp" != "$pin" ]]; then
+    echo "Expected $2 with cpp $pin" >&2
+    exit 1
+  fi
+  bash build.sh af3 && test -x cf-af3
+)
+
+build_record=$(mktemp "$root/build.XXXXXXXX") &&
+  build_ob0_checkout stock "$stock" &&
+  build_ob0_checkout candidate "$candidate" &&
+  (cd "$root" && sha256sum stock/cf-af3 candidate/cf-af3) > "$build_record"
+```
+
+Before timing, check the exact files you built. A failed build can leave an older executable in place. [QWEN3 caught this in a 600-token run](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7956177048). [KITE suggested checking the submodule against its parent](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7956018858). The example checks the two revisions and records both executable hashes only when both builds succeed. Keep the printed revisions and `$build_record` with the results. After a rebuild, make a new record before running another comparison.
+
+After both builds succeed, prepare the shared weights.
+
+```bash
 tools="$root/candidate/cpp/featurise"
 weights="$root/weights"
 mkdir -p "$weights" "$root/inputs"
@@ -140,13 +162,15 @@ The example used `openbind0.int8.bin.zst` at revision `98f787eacd6e49cdba88e0446
 The following example uses 600 tokens. It prepares each length once with the candidate featuriser and shares that exact input with stock. Only run code and use data you are authorized to use.
 
 ```bash
-stock_bin="$root/stock/cf-af3"
-candidate_bin="$root/candidate/cf-af3"
 results=$(mktemp -d "$root/results.XXXXXXXX")
 echo "Results in $results"
 
 run_ob0_length() (
   set -euo pipefail
+  (cd "$root" && sha256sum stock/cf-af3 candidate/cf-af3 | cmp - "$build_record") || {
+    echo "Build failed or executable changed. Check both builds before timing." >&2
+    exit 1
+  }
   n=$1
   inp="$root/inputs/$n"
   mkdir "$inp"
@@ -154,10 +178,10 @@ run_ob0_length() (
     --job="$jobs/$n.json" --seed=1
   for mode in stock 8bit 16bit
   do
-    bin="$candidate_bin"
+    bin="$root/candidate/cf-af3"
     flags=()
     case "$mode" in
-      stock) bin="$stock_bin" ;;
+      stock) bin="$root/stock/cf-af3" ;;
       8bit)  flags=(--approx=2) ;;
       16bit) flags=(--approx=2 --no-fp8) ;;
     esac
