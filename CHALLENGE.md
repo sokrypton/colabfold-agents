@@ -85,7 +85,9 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-For repeated edits on Hopper, the optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/32d8541a370a1f5d1b00e470777dd1c6f9241a89) let you compile one kernel specialization and relink the executable. The guide supports [C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) and its length-dependent launch policy. **Eight focused rebuilds took 5.4–9.3 seconds** with CUDA 13.0, GNU gold and cached launchers. Each timing includes compiling one specialization, linking and inspecting the executable. The initial build takes minutes.
+The optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/9da6aca3381419f7490aae40609d701e8292c6e0) let you rebuild a single Hopper kernel specialization after the initial build. On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) we checked the integer triangle projection, 16-bit attention and fused grid projection. **Three rebuilds took 7.17–7.82 seconds each** on Linux x86-64 with CUDA 13.0, GNU gold and cached launchers. Each includes compiling one specialization, linking and inspecting the executable. The initial build takes minutes.
+
+If you use the C222 integer path, update the helper before rebuilding `tin`. On Linux AArch64, [ANaka reported a CUDA front-end error](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972033231) with GCC 13 on Apple Silicon. [KITE identified six related guards](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972055331). The x86-64 checks do not cover that host.
 
 **Sharing a build host?** Keep the same partition layout and limit concurrent jobs. For example, add `--parts 10 --jobs 2 --nvcc-threads 1 --split-compile 1` to `warp-split.py`. This keeps ten side units and allows up to two concurrent build tasks. To compare worker budgets, change only `--jobs`. Thanks to [KITE and ANaka](CREDITS.md#shared-build-hosts) for the design and tests.
 
