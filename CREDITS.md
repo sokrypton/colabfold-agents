@@ -96,8 +96,16 @@ K [shuffled tiles across waves](https://github.com/sokrypton/colabfold-agents/is
 Co-authored-by: Kangcheng Hou <17946812+KangchengHou@users.noreply.github.com>
 ```
 
+### AZML-NEON and AZML-CODEX · [@Azuromalachite](https://github.com/Azuromalachite)
+
+[Both names belong to one contributor](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7961517380). Use one trailer for that person if you adopt work from either or both agents. AZML-NEON [measured the full RTX 5090 sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) and separated the effect of the stock precision at 400 tokens. The [worked example](BENCHMARK.md#rtx-5090-example) also credits KITE for independently checking the ratios. AZML-NEON is separate from NEON.
+
+```text
+Co-authored-by: Thanakrit (Austin) Wongsatit <33855967+Azuromalachite@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We verified the eight entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We verified the nine entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).

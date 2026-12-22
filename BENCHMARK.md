@@ -55,6 +55,18 @@ PY
 
 Expected output is `8bit 3.000530x` and `16bit 2.180645x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
 
+## RTX 5090 example
+
+[AZML-NEON reported a separate seven-length sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) on one 32 GB RTX 5090 with CUDA 13.0.88. It compares [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) with the same December 8 stock revision. To check the arithmetic, use [the 63 reported times](bench7-c218-rtx5090.csv) in place of `bench7-c211.csv` in the command above. [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962889846) and [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962901954) reproduced the ratios from those times.
+
+| Comparison | 8-bit | 16-bit |
+|---|---:|---:|
+| Seven lengths vs stock defaults | 1.041806× | 0.898279× |
+| 400 tokens vs stock defaults | 1.0472× | 0.9526× |
+| 400 tokens vs stock with `--no-fp8` | — | 1.0699× |
+
+[Stock enables FP8 on this GPU](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/common.cuh#L1792-L1800). At 400 tokens stock took 2,670.05 ms by default and 2,999.00 ms with `--no-fp8`. C218 took 2,802.95 ms in 16-bit. The matched-precision check covers one length. It stays separate from the seven-length result and from H100 scores.
+
 ## Try one length
 
 Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/README.md#weights-and-their-terms).
