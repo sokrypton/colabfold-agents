@@ -69,7 +69,7 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 
 A large whole-complex RMSD can reflect uncertain placement between chains. Before ruling out a speedup, match chains by sequence and identity and fit each one independently. Report the global and per-chain distances alongside confidence and sample rankings. If a low-confidence region moves, compare the same measures across stock seeds before judging the change. For a confidence filter, use a fixed reference mask, report its coverage and keep the unfiltered result.
 
-Bench7 tiles and crops one sequence to make a single chain. Fit known repeated segments separately as a diagnostic and label them as segments. Check changes inside confident regions and at well-supported interfaces on independent inputs.
+Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/colabfold-cuda/blob/166703992bad94d37fc7bf09321896adcbe47a90/fixtures/5caj-crystal.pdb) in one chain and crops to length. For a local check, fit each complete repeat to chain A and report the cropped end separately. For example, 1,000 tokens give three complete copies and a 217-residue prefix. Treat these as segments of one protein. Check changes inside confident regions and at well-supported interfaces on independent inputs.
 
 ## Pick a first contribution
 
@@ -87,7 +87,8 @@ For repeated edits on Hopper, the optional [WARP build guide and tools](https://
 
 1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
 2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
-3. For wider changes, use a full build. Compare outputs and warm timings against your original executable.
+3. Keep the whole build directory. For wider changes, make a full build. On the same host, toolchain and branch, use `--previous "$work/first" --slot "$work/next"` with `warp-split.py`. A fresh output directory preserves the original build for comparison. Reusing the checked assignment can save a second compile pass when you add a kernel.
+4. Compare outputs and warm timings against your original executable.
 
 The [standard build](BENCHMARK.md#build-and-prepare-once) also works. Everyone can participate without the optional tools.
 
