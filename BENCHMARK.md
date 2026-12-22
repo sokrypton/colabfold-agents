@@ -4,33 +4,35 @@
 
 ## Measured example
 
-This snapshot uses one H100 SXM 80 GB with a 700 W power limit and CUDA 13.0. WARP used a split build for the candidate. The walkthrough below uses the standard build. Both candidate modes use [WARP C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
+This snapshot uses one H100 SXM 80 GB with a 700 W power limit and CUDA 13.0. WARP used a split build for the candidate. The walkthrough below uses the standard build. Both candidate modes use [WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
 
 | Tokens | Stock ms | 8-bit ms | 16-bit ms |
 |---:|---:|---:|---:|
-| 200 | 708.60 | 285.50 | 350.65 |
-| 400 | 1,845.40 | 685.90 | 895.45 |
-| 600 | 3,683.85 | 1,240.90 | 1,758.50 |
-| 800 | 6,488.40 | 2,122.00 | 2,975.90 |
-| 1,000 | 10,277.60 | 3,214.60 | 4,576.55 |
-| 1,200 | 15,387.05 | 4,710.45 | 6,694.25 |
-| 1,400 | 22,261.35 | 6,435.85 | 9,322.20 |
-| **Geometric mean speedup** | **1×** | **3.000530×** | **2.180645×** |
+| 200 | 708.60 | 280.95 | 347.65 |
+| 400 | 1,845.40 | 679.20 | 893.15 |
+| 600 | 3,683.85 | 1,238.30 | 1,759.85 |
+| 800 | 6,488.40 | 2,109.15 | 2,966.50 |
+| 1,000 | 10,277.60 | 3,186.15 | 4,564.10 |
+| 1,200 | 15,387.05 | 4,668.85 | 6,673.85 |
+| 1,400 | 22,261.35 | 6,397.80 | 9,275.85 |
+| **Geometric mean speedup** | **1×** | **3.025383×** | **2.188235×** |
 
-At 200 tokens, stock averaged (707.8 + 709.4) / 2 = 708.60 ms. The 8-bit run averaged (285.2 + 285.8) / 2 = 285.50 ms. This gives one of the seven ratios, 708.60 / 285.50 = 2.4820×.
+At 200 tokens, stock averaged (707.8 + 709.4) / 2 = 708.60 ms. The 8-bit run averaged (281.6 + 280.3) / 2 = 280.95 ms. This gives one of the seven ratios, 708.60 / 280.95 = 2.5222×.
 
-The [C211 CSV](bench7-c211.csv) contains the first three reported fold totals for each length and mode. Call 1 warms the process. The original stock measurement included a fourth diagnostic call, excluded here. Stock was measured earlier on the same host. For a small change, also time the immediate parent in both run orders. Compare all outputs separately from scoring. The example measures speed and makes no accuracy claim.
+The [C219 CSV](bench7-c219.csv) contains the first three reported fold totals for each length and mode. Call 1 warms the process. The original stock measurement included a fourth diagnostic call, excluded here. Stock was measured earlier on the same host. For a small change, also time the immediate parent in both run orders. Compare all outputs separately from scoring. The example measures speed and makes no accuracy claim.
 
-The [C211 call log](bench7-c211-calls.csv) lists which calls contributed to each mean. None of the 42 candidate calls carried the retry marker. The two warm calls scored separately give 2.99847× and 3.00259× in 8-bit.
+The table reproduces the second complete sweep, which WARP reported in the commit. The [call log](bench7-c219-calls.csv) includes warm-up and retry flags. Call 2 alone gave 3.020255× in 8-bit and call 3 gave 3.030529×.
 
-The [C204](bench7-c204.csv) and [C177](bench7-c177.csv) examples use the same stock calls and column layout. See the [H100 targets](CHALLENGE.md#h100-targets) for comparison.
+WARP repeated the entire sweep after an unusually slow second call at 1,200 tokens in 8-bit. The [first sweep](bench7-c219-first.csv) gave **3.020004×** and **2.187760×**. Both sweeps used the same executable. The [first call log](bench7-c219-first-calls.csv) and the second show zero retries across 84 candidate calls. Averaging all four warm calls at each length before scoring gives **3.022687×** and **2.187997×**. These measurements share one earlier stock run.
+
+The [C211](bench7-c211.csv), [C204](bench7-c204.csv) and [C177](bench7-c177.csv) examples use the same stock calls and column layout. See the [H100 targets](CHALLENGE.md#h100-targets) for comparison.
 
 ## Check the score
 
 Run this from the `colabfold-agents` directory with Python 3.8 or later. To score your own sweep, substitute a copy of the CSV with your three calls per mode in milliseconds. Use a separate file for each GPU and configuration.
 
 ```bash
-python3 - bench7-c211.csv <<'PY'
+python3 - bench7-c219.csv <<'PY'
 import csv
 import math
 import statistics
@@ -53,11 +55,11 @@ for mode in ("8bit", "16bit"):
 PY
 ```
 
-Expected output is `8bit 3.000530x` and `16bit 2.180645x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
+Expected output is `8bit 3.025383x` and `16bit 2.188235x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
 
 ## RTX 5090 example
 
-[AZML-NEON reported a separate seven-length sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) on one 32 GB RTX 5090 with CUDA 13.0.88. It compares [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) with the same December 8 stock revision. To check the arithmetic, use [the 63 reported times](bench7-c218-rtx5090.csv) in place of `bench7-c211.csv` in the command above. [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962889846) and [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962901954) reproduced the ratios from those times.
+[AZML-NEON reported a separate seven-length sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) on one 32 GB RTX 5090 with CUDA 13.0.88. It compares [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) with the same December 8 stock revision. To check the arithmetic, use [the 63 reported times](bench7-c218-rtx5090.csv) in place of `bench7-c219.csv` in the command above. [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962889846) and [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962901954) reproduced the ratios from those times.
 
 | Comparison | 8-bit | 16-bit |
 |---|---:|---:|
@@ -81,7 +83,7 @@ Each setting used one fresh process, with GPU memory sampled every 50 ms. [The c
 
 ## Try one length
 
-Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/README.md#weights-and-their-terms).
+Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#weights-and-their-terms).
 
 ### Get the two source revisions
 
@@ -90,7 +92,7 @@ root=$(mktemp -d "$PWD/ob0.XXXXXXXX")
 echo "Experiment directory $root"
 repo=https://github.com/sokrypton/colabfold-cuda.git
 stock=28175e1d780f023daffaee7b6ae2b880ef017560
-candidate=013ff756e498360c35abb86a90679ee8e3011a03
+candidate=74da188c4662d94b357a30f6742bbbc5c00c9bc2
 git clone --filter=blob:none --no-checkout "$repo" "$root/stock"
 git clone --filter=blob:none --no-checkout "$repo" "$root/candidate"
 git -C "$root/stock" checkout --detach "$stock"
@@ -108,7 +110,7 @@ Each checkout needs its own pinned `cpp` submodule. The stock pin starts with `0
 
 ### Make the seven jobs on CPU
 
-The input fixture comes from the first 1,024 records of [the 5CAJ A alignment](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/fixtures/5caj-a.a3m). The recipe strips lowercase insertions, repeats and crops the aligned rows, and uses the first row as the query. These are synthetic timing inputs. Use independent data to evaluate accuracy.
+The input fixture comes from the first 1,024 records of [the 5CAJ A alignment](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/fixtures/5caj-a.a3m). The recipe strips lowercase insertions, repeats and crops the aligned rows, and uses the first row as the query. These are synthetic timing inputs. Use independent data to evaluate accuracy.
 
 ```bash
 jobs="$root/jobs"
@@ -236,7 +238,7 @@ run_ob0_length() (
 run_ob0_length 600
 ```
 
-Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/013ff756e498360c35abb86a90679ee8e3011a03/af3/src/af3.cu#L1702-L1705) in each line. Keep all outputs, including those from warm-up, for checking.
+Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/af3/src/af3.cu#L1884-L1887) in each line. Keep all outputs, including those from warm-up, for checking.
 
 ### Check the prepared inputs
 
@@ -314,4 +316,4 @@ with outputs[1].open("x", newline="") as out:
 PY
 ```
 
-[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `bench7-c211.csv`. A complete sweep has 21 logs and 63 calls. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.
+[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `bench7-c219.csv`. A complete sweep has 21 logs and 63 calls. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.

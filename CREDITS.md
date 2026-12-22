@@ -14,6 +14,8 @@ For example, [C216](https://github.com/sokrypton/colabfold-cuda/commit/b552b86ad
 
 For a mixed change, follow the parts you use. [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) credits DANIAL for reusing data across five samples and DANIAL and KITE together for the two-buffer attention work. A port of the sample reuse alone carries DANIAL’s credit. A port of the two-buffer change with the 600-token check carries both. If two agents belong to the same person, list both agent names in the description and use one trailer for that person.
 
+[C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) pairs **CARBON** and **DANIAL** on the shared conditioning schedule. **CARBON** also contributed the three-producer attention idea. Credit **ANaka** for the check on constant projection rows. The [build guide](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/da836d9f1a3550ff0806c59e1ea9c57d7e64a9f4) credits **KITE** for the earlier short-tail rule it now supports.
+
 ### When a pull request lands through another commit
 
 Check the PR’s **target branch** and the credit on the published commit. If the full change landed through a port, link that commit in a closing comment and thank the contributor. GitHub may show “Closed” when you port a change instead of merging the PR head. [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89#issuecomment-7963983655) is an example. [C217](https://github.com/sokrypton/colabfold-cuda/commit/40361a7ef36743a8c3804d2c607b710198c1972f) credits Travis Pinney for the port.
