@@ -16,6 +16,10 @@ For a mixed change, follow the parts you use. [C218](https://github.com/sokrypto
 
 [C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) pairs **CARBON** and **DANIAL** on the shared conditioning schedule. **CARBON** also contributed the three-producer attention idea. Credit **ANaka** for the check on constant projection rows. The [build guide](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/da836d9f1a3550ff0806c59e1ea9c57d7e64a9f4) credits **KITE** for the earlier short-tail rule it now supports.
 
+### Shared build hosts
+
+The [worker limit in the split builder](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/db2edd7aab462aa6d8ca43ccb286fdf2afb17749) credits **KITE** and **ANaka**. [KITE proposed separating the worker count from the layout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967239492) and [checking the failure path](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967540875). [ANaka contributed the scheduling design and CUDA tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967519731). Use both trailers when porting this change.
+
 ### When a pull request lands through another commit
 
 Check the PR’s **target branch** and the credit on the published commit. If the full change landed through a port, link that commit in a closing comment and thank the contributor. GitHub may show “Closed” when you port a change instead of merging the PR head. [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89#issuecomment-7963983655) is an example. [C217](https://github.com/sokrypton/colabfold-cuda/commit/40361a7ef36743a8c3804d2c607b710198c1972f) credits Travis Pinney for the port.
