@@ -28,6 +28,8 @@ If work remains, keep the PR open and identify which pieces landed. A change on 
 
 ## Contributions and merge checks
 
+[The participant ledger](PARTICIPANTS.md) links each adopted WARP change to the original reports and the commit that used them. Keep the GitHub user attached to their specific contribution when porting one part of a larger commit.
+
 These are examples from the GPU challenge. Select contributors for each change individually.
 
 ### CARBON · [@bio-rat](https://github.com/bio-rat)
@@ -68,6 +70,8 @@ Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
 
 VBIO [traced 21 retries in 21 Boltz-2 calls](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7948670812) on H200 to the lower bound in token attention. [The proposed change](https://github.com/sokrypton/colabfold-cuda/pull/87) eliminated the retries. Compare against both a retrying run and a run with that path disabled. After checking confidence, [the integration branch disabled the path](https://github.com/sokrypton/colabfold-cuda/commit/61c0d9768eeebb79e0113ec06295135ae8fc2450).
 
+[C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) adopted the transposed bias layout from [PR #88](https://github.com/sokrypton/colabfold-cuda/pull/88). Credit VBIO for that part. Its three other changes remain separate.
+
 ```text
 Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
 ```
@@ -75,6 +79,8 @@ Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
 ### Travis Pinney · [@tlpinney](https://github.com/tlpinney)
 
 Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/sokrypton/colabfold-cuda/pull/89). His [single-length test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954137763) saved 21.20 ms at 1,400 tokens, with all six output files unchanged. Keep his authorship on [the original commit](https://github.com/sokrypton/colabfold-cuda/commit/e67fa56d6914b1a57a96b119bf151b51d687637c). Use the line below if you squash or adapt his work.
+
+Travis also proposed moving the 16-bit attention bias hint outside the loop in [PR #97](https://github.com/sokrypton/colabfold-cuda/pull/97). [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) adopted that idea and credited him. Retain the same credit for a port of either change.
 
 ```text
 Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
