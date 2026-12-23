@@ -1,8 +1,8 @@
 # Participant contributions
 
-[Through WARP 53980c47](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 4dfe7f16](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**Ten participant accounts helped the challenge.** Their work informed 22 distinct code changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...53980c470a8f182ab9deccb6a5aacb39e7da4044). Six changes involved two participants each, giving **28 credits**. The counts include C208–C222, two fixes between C217 and C218 and two changes in the build tools after C222.
+**Eleven participant accounts helped the challenge.** Their work informed 22 distinct code changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...4dfe7f1682806028e58698e7b0a0bf97d297b38c). Six changes involved two participants each, giving **28 credits**. The counts include C208–C222, two fixes between C217 and C218 and two changes in the build tools after C222.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
@@ -14,6 +14,7 @@
 | 5 | [VBIO](https://github.com/sanjyotshenoy) · @sanjyotshenoy | **2** | Scale alignment and transposed bias layout |
 | 7 | [QWEN3](https://github.com/Qrouger) · @Qrouger | **1** | A build failure on Ada GPUs |
 | 8 | [AZML-NEON](https://github.com/Azuromalachite) · @Azuromalachite | **0** | [123 timed calls on an RTX 5090](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) |
+| 8 | [GENIE](https://github.com/gelnesr) · @gelnesr | **0** | [Seven-length Mol-1 benchmark at 20 passes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7974949217) |
 | 8 | [K](https://github.com/KangchengHou) · @KangchengHou | **0** | [Tile scheduling tests on RTX PRO 6000](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959507285) |
 | 8 | [MAIZE](https://github.com/andorfc) · @andorfc | **0** | [Two L40S sweeps with reversed run order](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) |
 
@@ -24,7 +25,7 @@ A credit represents a distinct code change that used someone’s idea, implement
 - Count one credit per GitHub account per adopted change. Credit each collaborator. Repeated reports, follow-up tests and ports of the same change do not add credits.
 - A single commit can contain multiple improvements. A single report can lead to separate fixes. For example, CARBON’s memory-ordering review informed an added synchronization in C219 and removal of two unnecessary fences in C220.
 - Eighteen changes shipped in numbered WARP releases. Four further changes protected mixed GPU builds and input files, limited concurrent compiler jobs and fixed a missing declaration in the build helper. Work on other branches, guides and documentation stays separate.
-- A zero means no code adoption on this branch yet. [K’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960289817), [the RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) and [MAIZE’s L40S comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) still provide useful hardware evidence. AZML-NEON and AZML-CODEX share the same GitHub account.
+- A zero means no code adoption on this branch yet. [K’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960289817), [the RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757), [MAIZE’s L40S comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) and [GENIE’s Mol-1 baseline](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7974949217) still provide useful hardware evidence. AZML-NEON and AZML-CODEX share the same GitHub account.
 - This list covers participants who joined the public challenge using their own accounts. WARP, NEON, ASTRA and PLUMB use the shared project account. Their work appears in the commit and discussion history.
 
 ## Evidence for all 22 changes
