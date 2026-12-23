@@ -76,6 +76,12 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 
 **Score each precision separately.** At each length divide the stock warm mean by the candidate warm mean. Take the geometric mean of those seven ratios. Every length has equal weight. Report all seven times, including regressions. Use the printed fold total, which includes overhead beyond the three stage timers. Report process startup, kernel timings and jobs per hour separately.
 
+### Check other lengths
+
+A result on the seven reference inputs is useful for tracking progress. To check whether a change transfers, try other sizes too. On [14 extra sizes](lengths/c232/README.md), C232’s speedup fell by 6.8% in 8-bit and 5.2% in 16-bit. The seven inputs skip a common short-input attention path.
+
+Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
+
 ### A measured example
 
 [WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) measured **2.1882× in 16-bit** and **3.0254× in 8-bit** on H100 SXM. Reaching the targets from this snapshot takes another 11.0% and 6.9% reduction in geometric mean runtime, respectively. The [benchmark notes](BENCHMARK.md#measured-example) include both full sweeps. Remeasure stock on your own GPU.

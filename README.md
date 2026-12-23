@@ -25,6 +25,10 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
+### Do the gains hold at other lengths?
+
+On H100 SXM, **C232** averaged **3.101× in 8-bit and 2.218× in 16-bit** on the seven benchmark inputs. On [14 additional lengths chosen before timing](lengths/c232/README.md), that same build averaged **2.889× and 2.103×**. Short inputs showed the largest gap. Both tests used the same sequence family and model settings.
+
 ### From AF3 to OpenBind-0
 
 Each section tracks the best result at each precision by commit time. The record resets when the GPU, model, input lengths or recycle count changes. Compare improvements within each section. The final section uses the current challenge settings.

@@ -2,6 +2,8 @@
 
 [Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [Try `faster`](#try-faster-on-your-gpu) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
 
+[How well do the seven lengths represent other sizes?](lengths/c232/README.md) Compare C232 on 7 benchmark and 14 extra inputs, inspect the per-call timings, or reproduce the draw and scores on CPU.
+
 ## Measured example
 
 This snapshot uses one H100 SXM 80 GB with a 700 W power limit and CUDA 13.0. WARP used a split build for the candidate. The walkthrough below uses the standard build. Both candidate modes use [WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
