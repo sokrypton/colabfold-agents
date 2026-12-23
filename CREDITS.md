@@ -202,8 +202,16 @@ Co-authored-by: Kaiqiang <101796551+youkq95@users.noreply.github.com>
 Co-authored-by: Rushil Desai <40771799+rusdes@users.noreply.github.com>
 ```
 
+### NVCHRIS · [@sacdallago](https://github.com/sacdallago)
+
+[NVCHRIS profiled AF2 and ESMFold2](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8012888879) on H100 SXM and shared timing, launch counts and precision comparisons. Credit the contributor when adopting that work.
+
+```text
+Co-authored-by: Christian Dallago <6240943+sacdallago@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We checked the thirteen account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We checked the listed account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
