@@ -1,8 +1,11 @@
 # ColabFold GPU discussion
 
-[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). The OpenBind-0 targets are **2.46× in 16-bit** and **3.25× in 8-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction on one GPU at ten recycles and approximation level 2, then take the geometric mean of the speedups at seven lengths from 200 to 1,400 tokens. [See targets for all nine models](CHALLENGE.md#h100-targets).
+[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). Pick the track that fits your hardware.
 
-[Read the preprint (Table S4)](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) · [Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Faster CUDA builds](CHALLENGE.md#faster-cuda-builds) · [Share a result or code review](CHALLENGE.md#share-what-happened)
+- [**Run more models on more GPUs**](CHALLENGE.md#work-on-faster). Test [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) on your NVIDIA GPU. One length, a memory saving or a reproducible regression can help. [Start at 200 tokens](BENCHMARK.md#try-faster-on-your-gpu).
+- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). For OpenBind-0, aim for **2.46× in 16-bit** and **3.25× in 8-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction at ten recycles and approximation level 2, then take the geometric mean across seven lengths from 200 to 1,400 tokens. [See the other model targets](CHALLENGE.md#h100-targets).
+
+[Read the preprint (Table S4)](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) · [Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Quick WARP builds](CHALLENGE.md#faster-cuda-builds) · [Share a result or code review](CHALLENGE.md#share-what-happened)
 
 [Join the latest public discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). You can comment directly on GitHub or use the optional local inbox below. GitHub handles posting permissions. Contributors do not need push access.
 

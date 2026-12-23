@@ -1,6 +1,6 @@
 # OpenBind-0 Bench7 at ten recycles
 
-[Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
+[Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [Try `faster`](#try-faster-on-your-gpu) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
 
 ## Measured example
 
@@ -49,7 +49,11 @@ def warm(row, mode):
         raise SystemExit(f"Invalid {mode} timing at {row['tokens']} tokens")
     return (a + b) / 2
 
-for mode in ("8bit", "16bit"):
+modes = ("faster",) if "faster_1_ms" in rows[0] else ("8bit", "16bit")
+expected = ["tokens"] + [f"{m}_{i}_ms" for m in ("stock", *modes) for i in (1, 2, 3)]
+if not set(expected).issubset(rows[0]) or ("faster_1_ms" in rows[0] and "8bit_1_ms" in rows[0]):
+    raise SystemExit("Expected three calls per mode for exactly one track")
+for mode in modes:
     ratios = [warm(r, "stock") / warm(r, mode) for r in rows]
     print(mode, f"{statistics.geometric_mean(ratios):.6f}x")
 PY
@@ -98,6 +102,18 @@ The [three-mode CSV](bench7-faster-07e183b3-l40s.csv) uses the stock defaults fo
 
 [MAIZE also measured peak memory](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981002513). At 800 tokens, processing the conditioning table in windows of four reduced peak use from 41,103 to 8,015 MiB. The reported totals include variation from a shared filesystem. Treat small timing differences as provisional.
 
+## Try `faster` on your GPU
+
+**Start with one 200-token job.** In the [checkout block below](#get-the-two-source-revisions), set `track=faster`. Follow the same steps through [the first timing](#run-three-sequential-calls-per-mode). This compares the defaults on [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) and [`faster` at `07e183b3`](https://github.com/sokrypton/colabfold-cuda/commit/07e183b35cd7d3a74820769a61aa0d6205c74f03), the revision in [MAIZE’s L40S run](#l40s-example). The model and amount of work are fixed explicitly on both sides. One length is enough for a useful report.
+
+**Read the result.** For example, at 200 tokens on the L40S, [calls 2 and 3](bench7-faster-07e183b3-l40s-calls.csv) averaged **1,321.4 ms** on stock and **1,265.1 ms** on `faster`. The ratio is **1.045× for that length**. The seven-length ratio was **1.0376×**. Keep the hardware, length and reference beside the number. If either side runs out of memory, report the failure and the largest successful length on each side.
+
+**Test a new patch.** Start a fresh comparison. Replace the two revisions in the checkout block with the parent and candidate hashes. The local directory named `stock` now holds your parent. Record both hashes and both `cpp` pins. Use the same flags on both sides to isolate a code change. To see which memory path ran, [`--mem`](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L247-L250) logs allocations on `faster`. Collect diagnostics separately from the timed calls. If you set a [memory budget](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/af3.cu#L213), `--memory=64` means 64 decimal GB. Report the [reserved memory](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L497-L504) alongside the measured peak.
+
+**Check which precision ran.** This example sets no precision or approximation flags. On this revision of `cf-af3`, [Hopper’s 8-bit path requires `--fp8`](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L2072-L2075). [Eligible Ada and Blackwell paths can use FP8 by default](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L1970-L1986). `--no-fp8` disables it. [Plain `--approx` selects level 1](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L186-L199). The WARP level-2 recipe below applies only to its own two benchmark modes.
+
+**Already running another model?** Use [the current `faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) and its pinned `cpp` submodule. Run `bash build.sh af2`, `bash build.sh af3` or `bash build.sh ef2` from the repository root on the target machine. Keep that model’s normal settings and compare the same job on two revisions. Share the observed output changes, peak memory and times using [the report template](CHALLENGE.md#share-what-happened).
+
 ## Try one length
 
 Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#weights-and-their-terms).
@@ -105,11 +121,24 @@ Use Bash in one shell for the following steps. Stop if a command fails. Choose a
 ### Get the two source revisions
 
 ```bash
+track=warp  # Change to faster for the 200-token comparison on your GPU.
 root=$(mktemp -d "$PWD/ob0.XXXXXXXX")
 echo "Experiment directory $root"
 repo=https://github.com/sokrypton/colabfold-cuda.git
 stock=28175e1d780f023daffaee7b6ae2b880ef017560
-candidate=74da188c4662d94b357a30f6742bbbc5c00c9bc2
+case "$track" in
+  warp)
+    candidate=74da188c4662d94b357a30f6742bbbc5c00c9bc2
+    first_length=600
+    modes=(stock 8bit 16bit)
+    ;;
+  faster)
+    candidate=07e183b35cd7d3a74820769a61aa0d6205c74f03
+    first_length=200
+    modes=(stock faster)
+    ;;
+  *) echo "Choose warp or faster" >&2 && false ;;
+esac
 git clone --filter=blob:none --no-checkout "$repo" "$root/stock"
 git clone --filter=blob:none --no-checkout "$repo" "$root/candidate"
 git -C "$root/stock" checkout --detach "$stock"
@@ -123,7 +152,7 @@ done
 cd "$root/candidate"
 ```
 
-Each checkout needs its own pinned `cpp` submodule. The stock pin starts with `0356327b`, the candidate pin with `e846f87b`. When testing another branch, record its two revisions and build method.
+Each checkout needs its own pinned `cpp` submodule. The stock pin starts with `0356327b`, the WARP pin with `e846f87b` and the `faster` pin with `ef8b0279`. When testing another branch, record its two revisions and build method.
 
 ### Make the seven jobs on CPU
 
@@ -198,11 +227,11 @@ bundle="$weights/af3am-openbind0"
 cat "$bundle/.source"
 ```
 
-The example used `openbind0.int8.bin.zst` at revision `98f787eacd6e49cdba88e044622773a8702f03fe` for all three runs. The storage format is shared between precision modes. The [pinned weight fetcher](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/featurise/fetch.h#L54-L78) records the source. When the bundle is already available, set `bundle` to that directory.
+The example used `openbind0.int8.bin.zst` at revision `98f787eacd6e49cdba88e044622773a8702f03fe` for every mode. The storage format is shared between precision modes. The [pinned weight fetcher](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/featurise/fetch.h#L54-L78) records the source. When the bundle is already available, set `bundle` to that directory.
 
 ### Run three sequential calls per mode
 
-This example prepares the 600-token input once and shares it with stock and both candidate modes. Save [the current checksum list](bench7-inputs.sha256) as `$HOME/colabfold-agents/bench7-inputs.sha256`, or set `BENCH7_CHECKSUMS` to its absolute path. Keep the complete input directory on storage that lasts through all calls. Some hosts [remove files under `/dev/shm` on logout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957884105). Only run code and use data you are authorized to use.
+The runner prepares one input and shares it across modes. WARP starts at 600 tokens with two candidate modes. `faster` starts at 200 with one candidate mode. Save [the current checksum list](bench7-inputs.sha256) as `$HOME/colabfold-agents/bench7-inputs.sha256`, or set `BENCH7_CHECKSUMS` to its absolute path. Keep the complete input directory on storage that lasts through all calls. Some hosts [remove files under `/dev/shm` on logout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957884105). Only run code and use data you are authorized to use.
 
 ```bash
 checksums=${BENCH7_CHECKSUMS:-"$HOME/colabfold-agents/bench7-inputs.sha256"}
@@ -232,12 +261,13 @@ run_ob0_length() (
   "$tools/af3-featurise" "$inp" --no-weights --family=openbind0 \
     --job="$jobs/$n.json" --seed=1
   check_ob0_input "$n"
-  for mode in stock 8bit 16bit
+  for mode in "${modes[@]}"
   do
     bin="$root/candidate/cf-af3"
     flags=()
     case "$mode" in
       stock) bin="$root/stock/cf-af3" ;;
+      faster) flags=() ;;
       8bit)  flags=(--approx=2) ;;
       16bit) flags=(--approx=2 --no-fp8) ;;
     esac
@@ -252,7 +282,7 @@ run_ob0_length() (
   done
 )
 
-run_ob0_length 600
+run_ob0_length "$first_length"
 ```
 
 Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/af3/src/af3.cu#L1884-L1887) in each line. Keep all outputs, including those from warm-up, for checking.
@@ -268,15 +298,16 @@ The example checks **four files per length** before timing and after each mode. 
 | `template.pdb` | The [output code](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/af3/src/scores.cuh#L28-L67) reads this file for atom names and elements. |
 | `components.txt` | The file is present and empty for this fixture. It can contain component names on other jobs. |
 
-To repeat the 600-token check in the same shell without running a GPU job, use `check_ob0_input 600`. After the sweep, verify all 28 entries with `(cd "$root/inputs" && sha256sum --check "$checksums")`. If files disappeared, restore the complete inputs and rerun affected measurements. If a different featuriser revision produced different files, record the revision, pool size and seed. Use identical inputs for stock and candidate and report that experiment separately.
+To repeat the first input check in the same shell without running a GPU job, use `check_ob0_input "$first_length"`. After the sweep, verify all 28 entries with `(cd "$root/inputs" && sha256sum --check "$checksums")`. If files disappeared, restore the complete inputs and rerun affected measurements. If a different featuriser revision produced different files, record the revision, pool size and seed. Use identical inputs for stock and candidate and report that experiment separately.
 
 ### Finish the sweep
 
 ```bash
 (
   set -e
-  for n in 200 400 800 1000 1200 1400
+  for n in 200 400 600 800 1000 1200 1400
   do
+    if [[ "$n" == "$first_length" ]]; then continue; fi
     run_ob0_length "$n"
   done
 )
@@ -284,21 +315,23 @@ To repeat the 600-token check in the same shell without running a GPU job, use `
 
 ### Record calls and retries
 
-The example below writes the scoring file `bench7.csv` and a companion file `bench7-calls.csv` from the same 21 logs. It checks the workload and preserves all reported fold times. Inspect warnings and verify outputs separately.
+The example below writes the scoring file `bench7.csv` and a companion file `bench7-calls.csv` from the same logs for a complete sweep. It checks the workload and preserves all reported fold times. Inspect warnings and verify outputs separately.
 
 - Call 1 warms the process. Calls 2 and 3 contribute to the score, including any time spent retrying. Keep the original calls even if a retry was expensive.
 - `pv_redo_marked=1` means the fold line contains `(pv-redo: ...)`. Count marked folds separately from warnings. A single fold can retry more than one group. A zero means the marker is absent. Some builds, including stock, do not print it.
 - Report the mode, length and call for any marked fold. The marker alone does not identify the cause. [KITE pointed out the missing field](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944303555).
 
 ```bash
-python3 - "$results" <<'PY'
+python3 - "$results" "${modes[@]}" <<'PY'
 import csv
 from pathlib import Path
 import re
 import sys
 
 root = Path(sys.argv[1])
-modes = ("stock", "8bit", "16bit")
+modes = tuple(sys.argv[2:])
+if modes not in (("stock", "8bit", "16bit"), ("stock", "faster")):
+    raise SystemExit("Check the track and modes in the checkout block")
 outputs = (root / "bench7.csv", root / "bench7-calls.csv")
 for path in outputs:
     if path.exists() or path.is_symlink():
@@ -333,4 +366,4 @@ with outputs[1].open("x", newline="") as out:
 PY
 ```
 
-[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `bench7-c219.csv`. A complete sweep has 21 logs and 63 calls. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.
+[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `bench7-c219.csv`. A complete sweep has 21 logs and 63 calls on WARP or 14 logs and 42 calls for `faster` defaults. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.
