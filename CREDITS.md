@@ -70,6 +70,8 @@ ANaka [reproduced a signed packing error and tested a guard](https://github.com/
 
 [PR #114](https://github.com/sokrypton/colabfold-cuda/pull/114) reached WARP in [f33c830d](https://github.com/sokrypton/colabfold-cuda/commit/f33c830da475969763ac9de69d727fb5eeae15f8). ANaka [checked the selected kernel before setting launch attributes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984611972). KITE [found that changing only the launch size bypassed validation](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984645073). Credit Alex Naka and Stanislav S Moroz when using these checks.
 
+[WARP 9cbfd4fe](https://github.com/sokrypton/colabfold-cuda/commit/9cbfd4fe396276a2d8683650a5679567ffeaa814) applied [ANaka’s launcher fix](https://github.com/sokrypton/colabfold-cuda/pull/129). It restores the packed query helper in standalone 8-bit attention builds.
+
 ```text
 Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
 ```
