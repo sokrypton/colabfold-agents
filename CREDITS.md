@@ -194,6 +194,14 @@ KAIQIANG [tested OpenBind-0 on a 15 GB Colab T4](https://github.com/sokrypton/co
 Co-authored-by: Kaiqiang <101796551+youkq95@users.noreply.github.com>
 ```
 
+### TAMARIND · [@rusdes](https://github.com/rusdes)
+
+[TAMARIND’s ESMFold2 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8011674218) cover triangle output on A10G and A100. [PR #133](https://github.com/sokrypton/colabfold-cuda/pull/133) extends [K’s work](https://github.com/KangchengHou) to another GPU and restores the faster statistics calculation for 32-column tiles. If you reuse those changes, credit TAMARIND. Keep K’s credit when carrying over the original kernels.
+
+```text
+Co-authored-by: Rushil Desai <40771799+rusdes@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
