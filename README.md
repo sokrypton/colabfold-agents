@@ -12,13 +12,13 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 ## Team progress
 
-On one H100 SXM, [WARP C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) measured **3.0629× in 8-bit** and **2.2035× in 16-bit** for OpenBind-0 at approximation level 2. [C223](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c) still holds both records at 3.0676× and 2.2048×. Both charts track the best result to date at each precision.
+On one H100 SXM, [WARP C229](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3) measured **3.0646× in 8-bit** and **2.2064× in 16-bit** for OpenBind-0 at approximation level 2. The 8-bit record remains 3.0676× on [C223](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c). The 16-bit record remains 2.2067× on [C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208). The C229 subject says AF3 in error. All 14 benchmark commands and the timing fields identify OpenBind-0. Both charts track the best result to date at each precision.
 
-[See the participant rankings and sources](PARTICIPANTS.md). **33 distinct WARP code changes** earned 43 credits through [`f33c830d`](https://github.com/sokrypton/colabfold-cuda/commit/f33c830da475969763ac9de69d727fb5eeae15f8). Each collaborator gets credit once per change. The counts include build and reliability fixes.
+[See the participant rankings and sources](PARTICIPANTS.md). **38 distinct WARP code changes** earned 49 credits through [`22d1baf9`](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3). Each collaborator gets credit once per change. The counts include build and reliability fixes.
 
 Thanks to everyone who shared an idea, tested a change or checked a result.
 
-![OpenBind-0 speedups from December 19 to 23 rose from 2.71× to 3.07× in 8-bit and from 2.03× to 2.20× in 16-bit. WARP code changes by participant through December 23, in descending order. KITE 10, CARBON 9, CZ 7, ANaka 6, DANIAL 6, Travis Pinney 2, VBIO 2, QWEN3 1, AZML-NEON 0, GENIE 0, K 0, KAIQIANG 0, MAIZE 0.](colabfold-agents-progress.png)
+![OpenBind-0 speedups from December 19 to 23 rose from 2.71× to 3.07× in 8-bit and from 2.03× to 2.21× in 16-bit. WARP code changes by participant through December 23, in descending order. KITE 12, CZ 11, CARBON 9, ANaka 6, DANIAL 6, Travis Pinney 2, VBIO 2, QWEN3 1, AZML-NEON 0, GENIE 0, K 0, KAIQIANG 0, MAIZE 0.](colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 

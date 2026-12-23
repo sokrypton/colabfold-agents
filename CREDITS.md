@@ -56,6 +56,8 @@ KITE [verified the 63 call timings and identified stale output](https://github.c
 
 KITE also [identified a row alignment test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954467034) for grid sizing. With four rows and 65 channels, the total is divisible by four but the width is not. A vector path based only on the total can miss four elements.
 
+[WARP C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) included KITE’s [contact-map check across batches](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7985271758) in the group retry fix. KITE also [identified the existing synchronization point](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982110352) that allowed the layer normalization buffer to be refilled safely.
+
 ```text
 Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
 ```
@@ -161,6 +163,8 @@ CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colab
 [WARP C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) also addressed [CZ’s findings](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) about layer normalization and the wide pair kernel. The variance fix spans 21 sites and counts once. [CZ’s profiling report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980270682) and [KITE’s CUPTI trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980293457) led to one shared change that preserves full kernel names.
 
 [WARP C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) addressed CZ’s reports on [synchronization in the template kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) and [shared memory reuse in two token attention kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276).
+
+[WARP C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) addressed CZ’s reports on [two-slot attention](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276), the [normalization buffer](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982098276) and [atom feed-forward writes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984977931). [WARP C229](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3) followed up on CZ’s shared-memory review by ordering stage reuse in attention.
 
 ```text
 Co-authored-by: Zhen Cao <185463261+zhencao2006@users.noreply.github.com>

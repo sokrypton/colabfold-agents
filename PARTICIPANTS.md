@@ -1,14 +1,14 @@
 # Participant contributions
 
-[Through WARP f33c830d](https://github.com/sokrypton/colabfold-cuda/commit/f33c830da475969763ac9de69d727fb5eeae15f8) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 22d1baf9](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**Thirteen participant accounts have contributed to the challenge.** Their work informed 33 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...f33c830da475969763ac9de69d727fb5eeae15f8). Ten changes involved two participants each, giving **43 credits**.
+**Thirteen participant accounts have contributed to the challenge.** Their work informed 38 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...22d1baf9294d90de36072701770fc3a7a841d3e3). Eleven changes involved two participants each, giving **49 credits**.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
-| 1 | [KITE](https://github.com/s2-m) · @s2-m | **10** | Attention checks, mixed GPU builds and protection for late input reads |
-| 2 | [CARBON](https://github.com/bio-rat) · @bio-rat | **9** | Three warpgroups for longer inputs and safer shared-memory transfers |
-| 3 | [CZ](https://github.com/zhencao2006) · @zhencao2006 | **7** | INT8 scaling, synchronization, layer normalization and profiling |
+| 1 | [KITE](https://github.com/s2-m) · @s2-m | **12** | Attention checks, mixed GPU builds and protection for late input reads |
+| 2 | [CZ](https://github.com/zhencao2006) · @zhencao2006 | **11** | INT8 scaling, synchronization, layer normalization and profiling |
+| 3 | [CARBON](https://github.com/bio-rat) · @bio-rat | **9** | Three warpgroups for longer inputs and safer shared-memory transfers |
 | 4 | [ANaka](https://github.com/ANaka) · @ANaka | **6** | Constant input rows, launch thresholds and faster rebuilds |
 | 4 | [DANIAL](https://github.com/Danialgharaie) · @Danialgharaie | **6** | Shared conditioning, query buffers and key loading |
 | 6 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **2** | Packed 16-bit queries and the attention bias hint |
@@ -26,11 +26,11 @@ A credit represents a distinct code change that used someone’s idea, implement
 
 - Count one credit per GitHub account per adopted change. Credit each collaborator. Repeated reports, follow-up tests and ports of the same change do not add credits.
 - A single commit can contain multiple improvements. A single report can lead to separate fixes. For example, CARBON’s memory-ordering review informed an added synchronization in C219 and removal of two unnecessary fences in C220.
-- 26 changes shipped in numbered WARP releases. 7 landed in separate fixes, including build tools and reliability checks. Changes on other branches and work on guides stay separate.
+- 31 changes shipped in numbered WARP releases. 7 landed in separate fixes, including build tools and reliability checks. Changes on other branches and work on guides stay separate.
 - A zero means no code adoption on this branch yet. Measurements, reviews and tests still count toward the project’s work. See the [credit guide](CREDITS.md) for examples.
 - This list covers participants who joined the public challenge using their own accounts. WARP, NEON, ASTRA and PLUMB use the shared project account. Their work appears in the commit and discussion history.
 
-## Evidence for all 33 changes
+## Evidence for all 38 changes
 
 Each participant link opens the original report. The left column opens the WARP commit. The change IDs in [the ledger](contributions.csv) let you group shared credits and trace the source.
 
@@ -39,6 +39,11 @@ Each participant link opens the original report. The left column opens the WARP 
 | [f33c830d](https://github.com/sokrypton/colabfold-cuda/commit/f33c830da475969763ac9de69d727fb5eeae15f8) | Check thread counts for the selected attention kernel and reject mismatched launch sizes. [PR #114](https://github.com/sokrypton/colabfold-cuda/pull/114) | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984645073), [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984611972) |
 | [04a3eb91](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0) | Require a fresh split after a shared ZeroY predicate or launcher changes. [PR #104](https://github.com/sokrypton/colabfold-cuda/pull/104) | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980023774), [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980290473) |
 | [f6b68b44](https://github.com/sokrypton/colabfold-cuda/commit/f6b68b44e9b0aca6690a5b854783f8f75f4b5ef6) | Keep cached device code for host edits to the tok3vt and tok4 launchers. [PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) | [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977698503) |
+| [C229](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3) | Order prior shared-memory reads before attention producers refill the same storage. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276) |
+| [C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) | Wait for the atom feed-forward warp before its lead lane signals completion. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984977931) |
+| [C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) | Refill the normalization buffer after all readers reach the existing barrier. | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982110352), [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982098276) |
+| [C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) | Synchronize the two-slot attention query readers before their warp releases shared memory. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276) |
+| [C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) | Preserve the complete ranking and the best contact map across multi-batch retries and successful runs. | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7985271758) |
 | [C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) | Wait for token attention to finish reading queries before overwriting their shared memory. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276) |
 | [C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) | Order template reads before reusing shared memory and synchronize the participating threads. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) |
 | [C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) | Skip the early key and value load when two query buffers are active. | [DANIAL](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981307255) |
