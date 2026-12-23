@@ -64,7 +64,7 @@ Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
 
 ANaka [reproduced a signed packing error and tested a guard](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7946073145). A constant BF16 row of −512 can produce +128 before packing and become −128. The guarded version gave +127 for every one of the 65,280 finite BF16 bit patterns in both row positions on CPU. Check constant rows separately from ordinary inputs. Its frequency in predictions remains unknown.
 
-[ANaka’s launcher cache tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977698503) and [PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) cover two quick-build routes. They separate a host function body edit from a signature change that needs a fresh build.
+[ANaka’s launcher cache tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977698503) and [PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) cover two quick-build routes. They separate a host function body edit from a signature change that needs a fresh build. WARP adopted both in [`f6b68b44`](https://github.com/sokrypton/colabfold-cuda/commit/f6b68b44e9b0aca6690a5b854783f8f75f4b5ef6). [PR #104](https://github.com/sokrypton/colabfold-cuda/pull/104) by ANaka with KITE landed in [`04a3eb91`](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0). Credit both [ANaka’s predicate check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980290473) and [KITE’s launcher review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980023774) for that fix.
 
 ```text
 Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
@@ -144,7 +144,7 @@ Co-authored-by: Carson Andorf <9011827+andorfc@users.noreply.github.com>
 
 GENIE [benchmarked Mol-1 on an H100 SXM](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7974949217) over seven lengths at 20 passes and profiled the 320- and 448-channel paths at 600 tokens.
 
-[GENIE’s follow-up on `faster`](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976914189) used 20 passes. Check the weights and pass count before comparing it to other runs.
+[GENIE’s follow-up on `faster`](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976914189) used 20 passes. Check the weights and pass count before comparing it to other runs. [GENIE later measured a 0.76% gain](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979684275) across seven lengths against `faster` at `07e183b3`, using Mol-1 in 8-bit mode on one H100 SXM.
 
 ```text
 Co-authored-by: Gina El Nesr <29556182+gelnesr@users.noreply.github.com>
@@ -152,7 +152,7 @@ Co-authored-by: Gina El Nesr <29556182+gelnesr@users.noreply.github.com>
 
 ### CZ · [@zhencao2006](https://github.com/zhencao2006)
 
-CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977943768) and [reviewed default accumulation precision and shared-memory ordering](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977878357). The [evaluation review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977909614) explains how one missing interface could change sample selection. Include KITE if you also use the [half-precision rounding test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7978053574).
+CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977943768) and [reviewed default accumulation precision and shared-memory ordering](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977878357). The [evaluation review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977909614) explains how one missing interface could change sample selection. [WARP C225](https://github.com/sokrypton/colabfold-cuda/commit/fb16e47b472d08c28b4e7c538a82fc1673e4656a) used CZ’s report and [KITE’s rounding analysis](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7978053574) for the scale guard. [KITE also tested it on an H200](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979701557). Credit both for that change. The same release fixes [CZ’s template barrier finding](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950).
 
 ```text
 Co-authored-by: Zhen Cao <185463261+zhencao2006@users.noreply.github.com>
