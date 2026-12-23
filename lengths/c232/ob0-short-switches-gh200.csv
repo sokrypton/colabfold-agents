@@ -1,0 +1,6 @@
+tokens,bits,off_switch,recycles,samples,steps,seed,processes_per_arm,warm_calls_per_process,redos,on_diffusion_ms,off_diffusion_ms,change_ms,change_pct
+200,8,AF3_TOK_R4_200=0,0,5,200,1,4,2,0,158.93,165.30,6.37,4.008
+200,16,AF3_TOK_R4_200=0,0,5,200,1,4,2,0,203.44,211.84,8.40,4.129
+400,8,AF3_TOK_R3_400=0,0,5,200,1,4,2,0,270.40,298.21,27.81,10.285
+400,16,AF3_TOK_R3_400=0,0,5,200,1,4,2,0,359.55,376.81,17.26,4.800
+400,8,AF3_TOK_B8=0,0,5,200,1,4,2,0,269.75,270.08,0.33,0.122
