@@ -95,7 +95,7 @@ This checks that the helper recognizes the launchers in your checkout. It needs 
 
 1. Follow the [build guide](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split) to make a complete split and replay its checks. The first build takes minutes. Use `--jobs` to limit CPU and memory use while keeping `--parts` fixed.
 2. Run `python3 -B dev/opus/build/check-launchers.py --relink "$work/base"` to compile the host launchers against your split. Add `--dispatcher tt16` to check just the three-warpgroup triangle path.
-3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin`, `--focus` adds to the body edits. Use `--new-only` with `--focus` for a narrower trial.
+3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin` and `flash8`, `--focus` adds to the body edits. Use `--new-only` with `--focus` for a narrower trial.
 4. Compare outputs and warm timings. Confirm a gain on a complete build. Use a fresh split after changing the toolchain or shared dependencies. Keep generated binaries and caches outside Git.
 
 On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) the source check took 0.59 seconds. All 21 launchers also compiled and listed against the saved split. A `tt16` rebuild of three kernels took 7.73 seconds including linking and inspection on Linux x86-64 with CUDA 13.0, GNU gold, a cached launcher and cold device objects. These measurements exclude the initial build and GPU execution.
@@ -104,7 +104,30 @@ On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c39
 
 **ZeroY experiments.** [PR #104](https://github.com/sokrypton/colabfold-cuda/pull/104) by ANaka with KITE landed in [`04a3eb91`](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0). The quick builder now requests a fresh split for shared predicates or launchers. A `zy16all` device-body edit still tests only the OUT and DOWN paths. Use a fresh build to include [direct callers such as aggProjLaunch](https://github.com/sokrypton/colabfold-cuda/blob/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0/af3/src/diffusion.cuh#L2392-L2413).
 
-**Selecting kernels from a profile.** [WARP C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) preserves full kernel names. Earlier logs can cut names off at 90 characters, before the closing `>`. [CZ reproduced this](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980270682) and [KITE confirmed it with a CUPTI trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980293457). When you use `--from-profile`, check the selected kernels with `--list`. A top-N profile can still omit less expensive kernels. Use `--focus` with the full quoted specialization when needed.
+<details>
+<summary>Preview a small attention experiment with the C226 build helper</summary>
+
+For a `flash8` kernel body edit, [the helper](https://github.com/sokrypton/colabfold-cuda/blob/2154484899d07099be66e2536db412ec27315ffb/dev/opus/build/warp-quick.py#L4213-L4245) normally rebuilds the entire changed family. `--focus` adds requests. Use `--new-only` plus exact names to test a subset. New specializations are always included. Other existing variants keep their previous code, so check which ones your workload actually launches.
+
+Here is a **selection preview** using four variants seen in a C226 profile. From the source root, with `$work/base` from the build guide, run
+
+```bash
+python3 -B dev/opus/build/warp-quick.py \
+  --src "$PWD" --relink "$work/base" --cache "$work/flash8-check" \
+  --dispatcher flash8 --list --new-only \
+  --focus 'streamRows8_4x4K<48,true,24,false,true,true,false,2>' \
+  --focus 'streamRows8_4x4K<48,true,24,false,true,true,true,2>' \
+  --focus 'streamRows8_4x4K<48,true,124,false,true,true,false,2>' \
+  --focus 'streamRows8_4x4K<48,true,124,false,true,true,true,2>'
+```
+
+With a change confined to this kernel body, the preview selected 4 of 147 variants. Removing `--new-only` selected all 147. The unchanged control and the trial selected the same four with the command above. Counts depend on the revision and the edit.
+
+Use a separate cache for each arm and remove `--list` to build. Check the actual dispatch and outputs in both arms. Wider edits need a wider test. The `tt16` and `atompl` routes always rebuild their complete groups.
+
+</details>
+
+**Selecting kernels from a profile.** [WARP C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) preserves full kernel names. Earlier logs can cut names off at 90 characters, before the closing `>`. [CZ reproduced this](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980270682) and [KITE confirmed it with a CUPTI trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980293457). Use `--from-profile` for supported kernel body relinks. `--dispatcher` rejects `--from-profile`. For a selective dispatcher trial, pass the names explicitly as shown above. A top-N profile can omit less expensive kernels. Check the selection with `--list`. If a log contains a kernel that the current split cannot replace, verify the revision, inspect the available names and use explicit `--focus` selections for the intended family.
 
 **Linux Arm builds.** If `nvcc` reports an undefined `float16x4x2_t` in `arm_neon.h`, try selecting GCC 11.5 for both `gcc` and `g++` on your shell’s `PATH` and start a fresh split. [ANaka linked unmodified C222](https://gist.github.com/ANaka/85a986592d420c01c2e4e41352146ff4/e3776b6512ca83698cb086d0ea74a2afb01a5bcd) on Ubuntu 24.04 AArch64 with CUDA 13.0.88, 28 GiB of RAM and `--parts 10 --jobs 2 --nvcc-threads 1 --split-compile 2`. Replay passed. This test covered compilation and linking only. The same CUDA compiler failed the header probes with GCC 12.4 and 13.3. [KITE traced six related guards](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972055331). Include the host architecture and compiler versions in build reports.
 
