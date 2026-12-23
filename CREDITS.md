@@ -154,12 +154,22 @@ Co-authored-by: Gina El Nesr <29556182+gelnesr@users.noreply.github.com>
 
 CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977943768) and [reviewed default accumulation precision and shared-memory ordering](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977878357). The [evaluation review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977909614) explains how one missing interface could change sample selection. [WARP C225](https://github.com/sokrypton/colabfold-cuda/commit/fb16e47b472d08c28b4e7c538a82fc1673e4656a) used CZ’s report and [KITE’s rounding analysis](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7978053574) for the scale guard. [KITE also tested it on an H200](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979701557). Credit both for that change. The same release fixes [CZ’s template barrier finding](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950).
 
+[WARP C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) also addressed [CZ’s findings](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) about layer normalization and the wide pair kernel. The variance fix spans 21 sites and counts once. [CZ’s profiling report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980270682) and [KITE’s CUPTI trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980293457) led to one shared change that preserves full kernel names.
+
 ```text
 Co-authored-by: Zhen Cao <185463261+zhencao2006@users.noreply.github.com>
+```
+
+### KAIQIANG · [@youkq95](https://github.com/youkq95)
+
+KAIQIANG [tested OpenBind-0 on a 15 GB Colab T4](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982712372). At 200 tokens, limiting the conditioning table on [the same source](https://github.com/sokrypton/colabfold-cuda/commit/00459a1c96aa13322e6004b120e86f862321bcd8) reduced peak memory from 12,350 to 3,966 MiB. All 95 files matched across five lengths. Warm speed versus stock was 1.0031× over 200, 400 and 600 tokens at ten recycles. The 2,048-token memory trial used one recycle.
+
+```text
+Co-authored-by: Kaiqiang <101796551+youkq95@users.noreply.github.com>
 ```
 
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We checked the twelve account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We checked the thirteen account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).

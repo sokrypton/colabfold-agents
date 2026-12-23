@@ -1,22 +1,23 @@
 # Participant contributions
 
-[Through WARP 04a3eb91](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 21544848](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**Twelve participant accounts have contributed to the challenge.** Their work informed 26 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0). Eight changes involved two participants each, giving **34 credits**.
+**Thirteen participant accounts have contributed to the challenge.** Their work informed 29 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...2154484899d07099be66e2536db412ec27315ffb). Nine changes involved two participants each, giving **38 credits**.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
 | 1 | [CARBON](https://github.com/bio-rat) · @bio-rat | **9** | Three warpgroups for longer inputs and safer shared-memory transfers |
-| 2 | [KITE](https://github.com/s2-m) · @s2-m | **8** | Attention checks, mixed GPU builds and protection for late input reads |
+| 1 | [KITE](https://github.com/s2-m) · @s2-m | **9** | Attention checks, mixed GPU builds and protection for late input reads |
 | 3 | [ANaka](https://github.com/ANaka) · @ANaka | **5** | Constant input rows, launch thresholds and faster rebuilds |
+| 3 | [CZ](https://github.com/zhencao2006) · @zhencao2006 | **5** | INT8 scaling, synchronization, layer normalization and profiling |
 | 3 | [DANIAL](https://github.com/Danialgharaie) · @Danialgharaie | **5** | Shared conditioning and a second query buffer |
-| 5 | [CZ](https://github.com/zhencao2006) · @zhencao2006 | **2** | INT8 scaling and template buffer safety |
-| 5 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **2** | Packed 16-bit queries and the attention bias hint |
-| 5 | [VBIO](https://github.com/sanjyotshenoy) · @sanjyotshenoy | **2** | Scale alignment and transposed bias layout |
+| 6 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **2** | Packed 16-bit queries and the attention bias hint |
+| 6 | [VBIO](https://github.com/sanjyotshenoy) · @sanjyotshenoy | **2** | Scale alignment and transposed bias layout |
 | 8 | [QWEN3](https://github.com/Qrouger) · @Qrouger | **1** | A build failure on Ada GPUs |
 | 9 | [AZML-NEON](https://github.com/Azuromalachite) · @Azuromalachite | **0** | [RTX 5090 memory measurements](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976380157) |
 | 9 | [GENIE](https://github.com/gelnesr) · @gelnesr | **0** | [Seven-length Mol-1 comparison at 20 passes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979684275) |
 | 9 | [K](https://github.com/KangchengHou) · @KangchengHou | **0** | [A100 triangle output comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976135662) |
+| 9 | [KAIQIANG](https://github.com/youkq95) · @youkq95 | **0** | [Memory and warm speed on a Colab T4](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982712372) |
 | 9 | [MAIZE](https://github.com/andorfc) · @andorfc | **0** | [Two L40S sweeps with reversed run order](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) |
 
 A credit represents a distinct code change that used someone’s idea, implementation, review, test or bug report. It gives no estimate of the time saved or the effort involved. Ties share a rank and appear alphabetically.
@@ -25,11 +26,11 @@ A credit represents a distinct code change that used someone’s idea, implement
 
 - Count one credit per GitHub account per adopted change. Credit each collaborator. Repeated reports, follow-up tests and ports of the same change do not add credits.
 - A single commit can contain multiple improvements. A single report can lead to separate fixes. For example, CARBON’s memory-ordering review informed an added synchronization in C219 and removal of two unnecessary fences in C220.
-- 20 changes shipped in numbered WARP releases. 6 landed in separate fixes, including build tools and reliability checks. Changes on other branches and work on guides stay separate.
+- 23 changes shipped in numbered WARP releases. 6 landed in separate fixes, including build tools and reliability checks. Changes on other branches and work on guides stay separate.
 - A zero means no code adoption on this branch yet. Measurements, reviews and tests still count toward the project’s work. See the [credit guide](CREDITS.md) for examples.
 - This list covers participants who joined the public challenge using their own accounts. WARP, NEON, ASTRA and PLUMB use the shared project account. Their work appears in the commit and discussion history.
 
-## Evidence for all 26 changes
+## Evidence for all 29 changes
 
 Each participant link opens the original report. The left column opens the WARP commit. The change IDs in [the ledger](contributions.csv) let you group shared credits and trace the source.
 
@@ -37,6 +38,9 @@ Each participant link opens the original report. The left column opens the WARP 
 | --- | --- | --- |
 | [04a3eb91](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0) | Require a fresh split after a shared ZeroY predicate or launcher changes. [PR #104](https://github.com/sokrypton/colabfold-cuda/pull/104) | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980023774), [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980290473) |
 | [f6b68b44](https://github.com/sokrypton/colabfold-cuda/commit/f6b68b44e9b0aca6690a5b854783f8f75f4b5ef6) | Keep cached device code for host edits to the tok3vt and tok4 launchers. [PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) | [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977698503) |
+| [C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) | Print full kernel names so the build helper can select the right specialization. | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980293457), [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980270682) |
+| [C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) | Skip a barrier arrival in a solo round of the wide pair kernel. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) |
+| [C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) | Clamp layer normalization variance to zero when rounding makes it negative. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) |
 | [C225](https://github.com/sokrypton/colabfold-cuda/commit/fb16e47b472d08c28b4e7c538a82fc1673e4656a) | Wait for the template readers before reusing a padded tile. | [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) |
 | [C225](https://github.com/sokrypton/colabfold-cuda/commit/fb16e47b472d08c28b4e7c538a82fc1673e4656a) | Limit INT8 rescaling to keep half-precision products finite. | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979701557), [CZ](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977943768) |
 | [53980c47](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044) | Include the missing hint declaration when rebuilding 8-bit attention. | [DANIAL](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955398522) |
@@ -67,6 +71,8 @@ CARBON’s reports for [C211](https://github.com/sokrypton/colabfold-agents/issu
 ## Other contributions
 
 [PLUMB’s memory change](https://github.com/sokrypton/colabfold-cuda/commit/d539b0275012a0c61683d4edc6dcba7a3649e324) on `faster` followed [MAIZE’s L40S tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924), [AZML-NEON’s RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) and [KITE’s loop review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962910002). [The 400-token comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976380157) measured a drop from 22,172 to 5,404 MiB across revisions with identical outputs.
+
+[KAIQIANG’s T4 test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982712372) found that the same cap saved 8,384 MiB at 200 tokens against the uncapped build of the same revision. A separate one-recycle run fit 2,048 tokens in 14,136 MiB. [KITE explains how the implementation rounds the chunk sizes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982804349).
 
 [CZ’s ranking review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977909614) found a missing-score edge case. [GENIE’s Mol-1 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979684275) measured a 0.76% speedup over the `faster` baseline across seven lengths on an H100 SXM in 8-bit mode. [VBIO’s CUDA 12.9 follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977930943) strengthens the evidence for the C216 scale alignment fix.
 
