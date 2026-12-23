@@ -114,6 +114,21 @@ The [three-mode CSV](bench7-faster-07e183b3-l40s.csv) uses the stock defaults fo
 
 **Already running another model?** Use [the current `faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) and its pinned `cpp` submodule. Run `bash build.sh af2`, `bash build.sh af3` or `bash build.sh ef2` from the repository root on the target machine. Keep that model’s normal settings and compare the same job on two revisions. Share the observed output changes, peak memory and times using [the report template](CHALLENGE.md#share-what-happened).
 
+### Check memory and run order
+
+**Measure peak memory during the run.** A temporary allocation can come and go between two `--mem` lines. Report the sampling interval, raw peak and any memory reserved by `--memory`. If you subtract the reservation, label the difference as an estimate. Sampling can miss brief peaks.
+
+[MAIZE’s 200-token test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8003570066) ran OpenBind-0 on an 80 GiB card with the `sm_80` build of `07e183b3`, sampling every 50 ms. The sample files and the top-ranked structure matched byte for byte. Each row covers one cold fold, so this comparison measures memory only.
+
+| Budget | Conditioning table | Sampled peak | Reserved | Peak less reservation |
+| --- | --- | ---: | ---: | ---: |
+| No cap | Full | 12,651 MiB | 0 MiB | 12,651 MiB |
+| 64 GiB (`--memory=68.719476736`) | Windowed | 19,491 MiB | 15,192 MiB | 4,299 MiB |
+
+The raw peak rose, yet the peak after subtracting the reservation fell by 8,352 MiB. [KITE’s calculation](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8003600700) explains the switch. On this revision the [full table](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/diffusion.cuh#L4929-L4954) requests 8.910 GB. The code selects a window when this exceeds one eighth of [total memory less the reservation](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L482-L503). A later check can also decline the full table.
+
+**Swap which version runs first.** For small differences, warm both versions and run both A, B, B, A and B, A, A, B. Keep inputs and settings fixed and report each order. [MAIZE observed clock drift](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8001603432) during warm-up. In [QWEN3’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8003205919), the measured reduction in trunk time shifted from 0.76% to 1.10% when the order changed. The confidence stage improved by 7.43% and 7.56% respectively.
+
 ## Try one length
 
 Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#weights-and-their-terms).

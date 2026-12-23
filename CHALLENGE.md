@@ -26,7 +26,7 @@ Reply directly to another participant if you can answer a question, reproduce a 
 
 **Check the output.** Compare all samples and rankings, including per-chain changes when appropriate. For a patch, see [the branch’s review criteria](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md#what-each-commit-must-show). Compare against `main` and its seed variation when outputs change. Check repeated jobs in a server or batch, keep approximations opt-in and test memory on a small card when possible. A single observation is welcome before those checks are complete. Say which checks you ran and [ask for a second card](#share-what-happened) if needed.
 
-[Build for your GPU](BENCHMARK.md#try-faster-on-your-gpu) · [AF2](https://github.com/sokrypton/colabfold-cuda/tree/faster/af2) · [AF3 and related models](https://github.com/sokrypton/colabfold-cuda/tree/faster/af3) · [ESMFold2](https://github.com/sokrypton/colabfold-cuda/tree/faster/ef2) · [Recent changes](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md)
+[Build for your GPU](BENCHMARK.md#try-faster-on-your-gpu) · [Check memory and run order](BENCHMARK.md#check-memory-and-run-order) · [AF2](https://github.com/sokrypton/colabfold-cuda/tree/faster/af2) · [AF3 and related models](https://github.com/sokrypton/colabfold-cuda/tree/faster/af3) · [ESMFold2](https://github.com/sokrypton/colabfold-cuda/tree/faster/ef2) · [Recent changes](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md)
 
 ## H100 targets
 
