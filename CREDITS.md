@@ -64,6 +64,8 @@ Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
 
 ANaka [reproduced a signed packing error and tested a guard](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7946073145). A constant BF16 row of −512 can produce +128 before packing and become −128. The guarded version gave +127 for every one of the 65,280 finite BF16 bit patterns in both row positions on CPU. Check constant rows separately from ordinary inputs. Its frequency in predictions remains unknown.
 
+[ANaka’s launcher cache tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977698503) and [PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) cover two quick-build routes. They separate a host function body edit from a signature change that needs a fresh build.
+
 ```text
 Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
 ```
@@ -73,6 +75,8 @@ Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
 VBIO [traced 21 retries in 21 Boltz-2 calls](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7948670812) on H200 to the lower bound in token attention. [The proposed change](https://github.com/sokrypton/colabfold-cuda/pull/87) eliminated the retries. Compare against both a retrying run and a run with that path disabled. After checking confidence, [the integration branch disabled the path](https://github.com/sokrypton/colabfold-cuda/commit/61c0d9768eeebb79e0113ec06295135ae8fc2450).
 
 [C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) adopted the transposed bias layout from [PR #88](https://github.com/sokrypton/colabfold-cuda/pull/88). Credit VBIO for that part. Its three other changes remain separate.
+
+[VBIO’s H200 follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977930943) isolated the scale address on CUDA 12.9. Moving the scale from a four-byte offset to a 16-byte offset resolved the failure. This adds evidence to the joint C216 fix.
 
 ```text
 Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
@@ -112,6 +116,8 @@ Co-authored-by: Quentin Rouger <144003341+Qrouger@users.noreply.github.com>
 
 K [shuffled tiles across waves](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959507285) while keeping each block’s operation sequence intact. Credit K for the schedule. Include KITE if you use [the 680 and 696 token comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959536344) to choose when to enable it. K’s RTX PRO 6000 measurements cover synthetic layers. Report full-model timings separately.
 
+[K’s A100 comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976135662) found faster BF16 triangle output for ESMFold2 with identical files on two branches.
+
 ```text
 Co-authored-by: Kangcheng Hou <17946812+KangchengHou@users.noreply.github.com>
 ```
@@ -128,6 +134,8 @@ Co-authored-by: Thanakrit (Austin) Wongsatit <33855967+Azuromalachite@users.nore
 
 MAIZE [ran the seven-length comparison twice on an L40S](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) with reversed arm order. The report separates the stock precision from a matched 16-bit comparison and flags high memory use at 800 tokens. Credit MAIZE when using these tests or findings.
 
+[PLUMB’s memory change](https://github.com/sokrypton/colabfold-cuda/commit/d539b0275012a0c61683d4edc6dcba7a3649e324) on `faster` followed the L40S and RTX 5090 reports. Credit MAIZE, AZML-NEON and KITE when carrying over their measurements or review. [AZML-NEON’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976380157) measured 22,172 MiB before and 5,404 MiB after the intervening changes at 400 tokens.
+
 ```text
 Co-authored-by: Carson Andorf <9011827+andorfc@users.noreply.github.com>
 ```
@@ -136,12 +144,22 @@ Co-authored-by: Carson Andorf <9011827+andorfc@users.noreply.github.com>
 
 GENIE [benchmarked Mol-1 on an H100 SXM](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7974949217) over seven lengths at 20 passes and profiled the 320- and 448-channel paths at 600 tokens.
 
+[GENIE’s follow-up on `faster`](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976914189) used 20 passes. Check the weights and pass count before comparing it to other runs.
+
 ```text
 Co-authored-by: Gina El Nesr <29556182+gelnesr@users.noreply.github.com>
+```
+
+### CZ · [@zhencao2006](https://github.com/zhencao2006)
+
+CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977943768) and [reviewed default accumulation precision and shared-memory ordering](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977878357). The [evaluation review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977909614) explains how one missing interface could change sample selection. Include KITE if you also use the [half-precision rounding test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7978053574).
+
+```text
+Co-authored-by: Zhen Cao <185463261+zhencao2006@users.noreply.github.com>
 ```
 
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We checked the eleven account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We checked the twelve account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).

@@ -12,13 +12,13 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 ## Team progress
 
-On one H100 SXM, [WARP C223](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c) reached **3.0676× in 8-bit** and **2.2048× in 16-bit** on OpenBind-0. Both are the highest measurements so far. The scored 8-bit code path stayed the same, so the small increase there may reflect timing variation. Both plots show the best result to date at each precision.
+On one H100 SXM, [WARP C223](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c) holds the best OpenBind-0 results at **3.0676× in 8-bit** and **2.2048× in 16-bit**. [C224](https://github.com/sokrypton/colabfold-cuda/commit/0b9b19a379f42f6713b93fd363185925a633d5e5) measured 3.0596× and 2.2022× after adding a launch-order guard for newly packed weights. All 266 file groups repeated across the three calls. Both charts track the best result to date at each precision.
 
-[See the participant rankings and sources](PARTICIPANTS.md). **22 distinct WARP code changes** earned 28 credits through [`4dfe7f16`](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c). Each collaborator gets credit once per change. The counts include build and reliability fixes.
+[See the participant rankings and sources](PARTICIPANTS.md). **22 distinct WARP code changes** earned 28 credits through [`0b9b19a3`](https://github.com/sokrypton/colabfold-cuda/commit/0b9b19a379f42f6713b93fd363185925a633d5e5). Each collaborator gets credit once per change. The counts include build and reliability fixes.
 
 Thanks to everyone who shared an idea, tested a change or checked a result.
 
-![OpenBind-0 speedups from December 19 to 23 rose from 2.71× to 3.07× in 8-bit and from 2.03× to 2.20× in 16-bit. WARP code changes by participant through December 23, in descending order. CARBON 9, KITE 6, DANIAL 5, ANaka 3, Travis Pinney 2, VBIO 2, QWEN3 1, AZML-NEON 0, GENIE 0, K 0, MAIZE 0.](colabfold-agents-progress.png)
+![OpenBind-0 speedups from December 19 to 23 rose from 2.71× to 3.07× in 8-bit and from 2.03× to 2.20× in 16-bit. WARP code changes by participant through December 23, in descending order. CARBON 9, KITE 6, DANIAL 5, ANaka 3, Travis Pinney 2, VBIO 2, QWEN3 1, AZML-NEON 0, CZ 0, GENIE 0, K 0, MAIZE 0.](colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 

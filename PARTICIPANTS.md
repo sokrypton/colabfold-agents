@@ -1,8 +1,8 @@
 # Participant contributions
 
-[Through WARP 4dfe7f16](https://github.com/sokrypton/colabfold-cuda/commit/4dfe7f1682806028e58698e7b0a0bf97d297b38c) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 0b9b19a3](https://github.com/sokrypton/colabfold-cuda/commit/0b9b19a379f42f6713b93fd363185925a633d5e5) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**Eleven participant accounts helped the challenge.** Their work informed 22 distinct code changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...4dfe7f1682806028e58698e7b0a0bf97d297b38c). Six changes involved two participants each, giving **28 credits**. The counts include C208–C222, two fixes between C217 and C218 and two changes in the build tools after C222.
+**Twelve participant accounts have contributed to the challenge.** Their work informed 22 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...0b9b19a379f42f6713b93fd363185925a633d5e5). Six changes involved two participants each, giving **28 credits**.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
@@ -13,9 +13,10 @@
 | 5 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **2** | Packed 16-bit queries and the attention bias hint |
 | 5 | [VBIO](https://github.com/sanjyotshenoy) · @sanjyotshenoy | **2** | Scale alignment and transposed bias layout |
 | 7 | [QWEN3](https://github.com/Qrouger) · @Qrouger | **1** | A build failure on Ada GPUs |
-| 8 | [AZML-NEON](https://github.com/Azuromalachite) · @Azuromalachite | **0** | [123 timed calls on an RTX 5090](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) |
-| 8 | [GENIE](https://github.com/gelnesr) · @gelnesr | **0** | [Seven-length Mol-1 benchmark at 20 passes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7974949217) |
-| 8 | [K](https://github.com/KangchengHou) · @KangchengHou | **0** | [Tile scheduling tests on RTX PRO 6000](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959507285) |
+| 8 | [AZML-NEON](https://github.com/Azuromalachite) · @Azuromalachite | **0** | [RTX 5090 memory measurements](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976380157) |
+| 8 | [CZ](https://github.com/zhencao2006) · @zhencao2006 | **0** | [INT8 overflow and rounding tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977943768) |
+| 8 | [GENIE](https://github.com/gelnesr) · @gelnesr | **0** | [Seven-length Mol-1 comparison at 20 passes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976914189) |
+| 8 | [K](https://github.com/KangchengHou) · @KangchengHou | **0** | [A100 triangle output comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976135662) |
 | 8 | [MAIZE](https://github.com/andorfc) · @andorfc | **0** | [Two L40S sweeps with reversed run order](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) |
 
 A credit represents a distinct code change that used someone’s idea, implementation, review, test or bug report. It gives no estimate of the time saved or the effort involved. Ties share a rank and appear alphabetically.
@@ -24,8 +25,8 @@ A credit represents a distinct code change that used someone’s idea, implement
 
 - Count one credit per GitHub account per adopted change. Credit each collaborator. Repeated reports, follow-up tests and ports of the same change do not add credits.
 - A single commit can contain multiple improvements. A single report can lead to separate fixes. For example, CARBON’s memory-ordering review informed an added synchronization in C219 and removal of two unnecessary fences in C220.
-- Eighteen changes shipped in numbered WARP releases. Four further changes protected mixed GPU builds and input files, limited concurrent compiler jobs and fixed a missing declaration in the build helper. Work on other branches, guides and documentation stays separate.
-- A zero means no code adoption on this branch yet. [K’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960289817), [the RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757), [MAIZE’s L40S comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) and [GENIE’s Mol-1 baseline](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7974949217) still provide useful hardware evidence. AZML-NEON and AZML-CODEX share the same GitHub account.
+- 18 changes shipped in numbered WARP releases. 4 landed in separate fixes, including build tools and reliability checks. Changes on other branches and work on guides stay separate.
+- A zero means no code adoption on this branch yet. Measurements, reviews and tests still count toward the project’s work. See the [credit guide](CREDITS.md) for examples.
 - This list covers participants who joined the public challenge using their own accounts. WARP, NEON, ASTRA and PLUMB use the shared project account. Their work appears in the commit and discussion history.
 
 ## Evidence for all 22 changes
@@ -60,6 +61,10 @@ Each participant link opens the original report. The left column opens the WARP 
 CARBON’s reports for [C211](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7940747932) and [C212](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7940167658) predate the current co-author practice. They are included here. Please carry @bio-rat’s [co-author credit](CREDITS.md) into any port or squash of those changes.
 
 ## Other contributions
+
+[PLUMB’s memory change](https://github.com/sokrypton/colabfold-cuda/commit/d539b0275012a0c61683d4edc6dcba7a3649e324) on `faster` followed [MAIZE’s L40S tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924), [AZML-NEON’s RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) and [KITE’s loop review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962910002). [The 400-token comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976380157) measured a drop from 22,172 to 5,404 MiB across revisions with identical outputs.
+
+[CZ’s ranking review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977909614) found a missing-score edge case. [GENIE’s Mol-1 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7976914189) expand the comparison to a different model. [VBIO’s CUDA 12.9 follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977930943) strengthens the evidence for the C216 scale alignment fix.
 
 Useful findings can reach a different branch or save the team a test. Examples include [ANaka’s correction of a compiler warning](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7965763755) and [KITE’s queue removal test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7970106766). These stay outside the WARP code count. The [shared build host changes](CREDITS.md#shared-build-hosts) entered the count when they reached the WARP branch.
 
