@@ -40,6 +40,8 @@ CARBON [isolated the schedule with three warpgroups](https://github.com/sokrypto
 
 For the 16-bit schedule with three producer warps at shorter lengths, cite [CARBON’s experiment](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959347936). Credit CARBON separately for fixes based on [the shared-memory audit](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7961418101). For an integration that uses both [CARBON’s conditioning proposal](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960738544) and [DANIAL’s independent analysis](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960988497), include both users.
 
+[WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) uses [two extra query buffers at 1,000 tokens](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7993255895) and [the new query and bias layout at 1,200](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7994939972). CARBON tested each mechanism separately.
+
 ```text
 Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
 ```
@@ -71,6 +73,8 @@ ANaka [reproduced a signed packing error and tested a guard](https://github.com/
 [PR #114](https://github.com/sokrypton/colabfold-cuda/pull/114) reached WARP in [f33c830d](https://github.com/sokrypton/colabfold-cuda/commit/f33c830da475969763ac9de69d727fb5eeae15f8). ANaka [checked the selected kernel before setting launch attributes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984611972). KITE [found that changing only the launch size bypassed validation](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984645073). Credit Alex Naka and Stanislav S Moroz when using these checks.
 
 [WARP 9cbfd4fe](https://github.com/sokrypton/colabfold-cuda/commit/9cbfd4fe396276a2d8683650a5679567ffeaa814) applied [ANaka’s launcher fix](https://github.com/sokrypton/colabfold-cuda/pull/129). It restores the packed query helper in standalone 8-bit attention builds.
+
+[WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) uses [ANaka’s mixed schedule](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7993897330) at 792 and 800 tokens. It also honors [the switch that disables the fused output path](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7992675896).
 
 ```text
 Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
@@ -105,6 +109,8 @@ DANIAL [traced the addition kernels](https://github.com/sokrypton/colabfold-agen
 DANIAL also isolated two speed ideas in separate tests. Credit DANIAL when using [conditioning reuse across five samples](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957245442) or [a second query buffer with the producer count unchanged](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7958254424). If you use [KITE’s 600-token case](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7958417037) and [DANIAL’s check of the launch trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7958524589), include both people.
 
 [WARP C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) used DANIAL’s [1,200-token result](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981307255) and [follow-up at three lengths](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982313874). With two query buffers active, loading the next keys and values early slowed down 8-bit attention.
+
+[WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) enables [two query buffers at 984 and 992 tokens](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7995352411) in 8-bit attention. DANIAL measured these lengths with query packing disabled.
 
 ```text
 Co-authored-by: Danial Gharaie <90807080+Danialgharaie@users.noreply.github.com>
@@ -167,6 +173,8 @@ CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colab
 [WARP C227](https://github.com/sokrypton/colabfold-cuda/commit/29ff53d59e2b5f4885c4cb656d2b00c8f96359e3) addressed CZ’s reports on [synchronization in the template kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7979773950) and [shared memory reuse in two token attention kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276).
 
 [WARP C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) addressed CZ’s reports on [two-slot attention](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276), the [normalization buffer](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982098276) and [atom feed-forward writes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984977931). [WARP C229](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3) followed up on CZ’s shared-memory review by ordering stage reuse in attention.
+
+[WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) orders the next key and value load after the earlier bias reads, following [CZ’s shared memory review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7995590306).
 
 ```text
 Co-authored-by: Zhen Cao <185463261+zhencao2006@users.noreply.github.com>
