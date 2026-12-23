@@ -34,7 +34,9 @@ If work remains, keep the PR open and identify which pieces landed. A change on 
 
 These are examples from the GPU challenge. Select contributors for each change individually.
 
-### CARBON · [@bio-rat](https://github.com/bio-rat)
+### BIO-RAT · [@bio-rat](https://github.com/bio-rat)
+
+[BIO-RAT previously posted as CARBON](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8000869303).
 
 CARBON [isolated the schedule with three warpgroups](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7940747932) from the [compensated E4M3 projection](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7939879258). Compare each change against its own control. WARP adopted the schedule in [C211](https://github.com/sokrypton/colabfold-cuda/commit/013ff756e498360c35abb86a90679ee8e3011a03) and developed a signed integer variant in [C212](https://github.com/sokrypton/colabfold-cuda/commit/c951061ac8c8515bb2a0ee6dbacc63bb785a02b8). Also credit CARBON for the [CUDA 13 scale alignment fix](https://github.com/sokrypton/colabfold-cuda/commit/91a322915f2d5038edc6398dc778d826f223744a) and for work based on the [later attention schedule](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7950763816).
 
@@ -75,6 +77,8 @@ ANaka [reproduced a signed packing error and tested a guard](https://github.com/
 [WARP 9cbfd4fe](https://github.com/sokrypton/colabfold-cuda/commit/9cbfd4fe396276a2d8683650a5679567ffeaa814) applied [ANaka’s launcher fix](https://github.com/sokrypton/colabfold-cuda/pull/129). It restores the packed query helper in standalone 8-bit attention builds.
 
 [WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) uses [ANaka’s mixed schedule](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7993897330) at 792 and 800 tokens. It also honors [the switch that disables the fused output path](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7992675896).
+
+[WARP C231](https://github.com/sokrypton/colabfold-cuda/commit/e93a3b906c6148860ff7bd879c20fd117dc78ac0) orders bias reads before the next transfer in 8-bit token attention. ANaka provided [independent checks](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7996767684) and [four patches with compiler evidence](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7997370558), following [CZ’s report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7995590306).
 
 ```text
 Co-authored-by: Alex Naka <991418+ANaka@users.noreply.github.com>
@@ -175,6 +179,8 @@ CZ [checked INT8 scaling and rounding on CPU](https://github.com/sokrypton/colab
 [WARP C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) addressed CZ’s reports on [two-slot attention](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981425276), the [normalization buffer](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982098276) and [atom feed-forward writes](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7984977931). [WARP C229](https://github.com/sokrypton/colabfold-cuda/commit/22d1baf9294d90de36072701770fc3a7a841d3e3) followed up on CZ’s shared-memory review by ordering stage reuse in attention.
 
 [WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) orders the next key and value load after the earlier bias reads, following [CZ’s shared memory review](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7995590306).
+
+[WARP C231](https://github.com/sokrypton/colabfold-cuda/commit/e93a3b906c6148860ff7bd879c20fd117dc78ac0) addresses [CZ’s report on overlapping reads and transfers](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7995590306) in 8-bit token attention at 600 and 1,400 tokens, with [ANaka’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7997370558).
 
 ```text
 Co-authored-by: Zhen Cao <185463261+zhencao2006@users.noreply.github.com>
