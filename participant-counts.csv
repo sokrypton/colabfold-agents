@@ -1,14 +1,14 @@
 rank,participant,github_login,github_account_id,changes,in_numbered_releases,other_code_fixes,shared_changes,distinct_commits,through
-1,CARBON,bio-rat,23233483,9,9,0,2,5,21544848
-1,KITE,s2-m,218827523,9,5,4,7,8,21544848
-3,ANaka,ANaka,991418,5,2,3,3,5,21544848
-3,CZ,zhencao2006,185463261,5,5,0,2,2,21544848
-3,DANIAL,Danialgharaie,90807080,5,4,1,2,4,21544848
-6,Travis Pinney,tlpinney,152429,2,2,0,0,2,21544848
-6,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,21544848
-8,QWEN3,Qrouger,144003341,1,0,1,1,1,21544848
-9,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,21544848
-9,GENIE,gelnesr,29556182,0,0,0,0,0,21544848
-9,K,KangchengHou,17946812,0,0,0,0,0,21544848
-9,KAIQIANG,youkq95,101796551,0,0,0,0,0,21544848
-9,MAIZE,andorfc,9011827,0,0,0,0,0,21544848
+1,KITE,s2-m,218827523,10,5,5,8,9,f33c830d
+2,CARBON,bio-rat,23233483,9,9,0,2,5,f33c830d
+3,CZ,zhencao2006,185463261,7,7,0,2,3,f33c830d
+4,ANaka,ANaka,991418,6,2,4,4,6,f33c830d
+4,DANIAL,Danialgharaie,90807080,6,5,1,2,5,f33c830d
+6,Travis Pinney,tlpinney,152429,2,2,0,0,2,f33c830d
+6,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,f33c830d
+8,QWEN3,Qrouger,144003341,1,0,1,1,1,f33c830d
+9,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,f33c830d
+9,GENIE,gelnesr,29556182,0,0,0,0,0,f33c830d
+9,K,KangchengHou,17946812,0,0,0,0,0,f33c830d
+9,KAIQIANG,youkq95,101796551,0,0,0,0,0,f33c830d
+9,MAIZE,andorfc,9011827,0,0,0,0,0,f33c830d
