@@ -85,22 +85,24 @@ Follow the [one-length walkthrough](BENCHMARK.md#try-one-length). It covers the 
 
 ## Faster CUDA builds
 
-The optional [WARP build guide and tools](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/9da6aca3381419f7490aae40609d701e8292c6e0) let you rebuild a single Hopper kernel specialization after the initial build. On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) we checked the integer triangle projection, 16-bit attention and fused grid projection. **Three rebuilds took 7.17–7.82 seconds each** on Linux x86-64 with CUDA 13.0, GNU gold and cached launchers. Each includes compiling one specialization, linking and inspecting the executable. The initial build takes minutes.
+**Use the tools in your checkout.** [WARP’s Hopper build tools](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build) live alongside the CUDA sources on `opus-55-opt-h100` starting with [`53980c47`](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044). Check out the branch with its pinned `cpp` submodule. Run this from the repository root with Python 3.10 or later.
 
-If you use the C222 integer path, update the helper before rebuilding `tin`. On Linux AArch64, [ANaka reported a CUDA front-end error](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972033231) with GCC 13 on Apple Silicon. [KITE identified six related guards](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972055331). The x86-64 checks do not cover that host.
+```bash
+python3 -B dev/opus/build/check-launchers.py
+```
 
-**Sharing a build host?** Keep the same partition layout and limit concurrent jobs. For example, add `--parts 10 --jobs 2 --nvcc-threads 1 --split-compile 1` to `warp-split.py`. This keeps ten side units and allows up to two concurrent build tasks. To compare worker budgets, change only `--jobs`. Thanks to [KITE and ANaka](CREDITS.md#shared-build-hosts) for the design and tests.
+This checks that the helper recognizes the launchers in your checkout. It needs no GPU or CUDA toolkit. If a change breaks the check, update the helper in the **same PR**. Include build fixes for this branch in PRs targeting `opus-55-opt-h100`.
 
-1. Review the pinned tools, check their `SHA256SUMS` and make a complete parallel build of your branch with `warp-split.py`.
-2. Run `warp-quick.py` with `--list` to see which kernels your build supports. Use `--focus` for one specialization and confirm it runs in your profile.
-3. Keep the whole build directory. For wider changes, make a full build. On the same host, toolchain and branch, use `--previous "$work/first" --slot "$work/next"` with `warp-split.py`. A fresh output directory preserves the original build for comparison. Reusing the checked assignment can save a second compile pass when you add a kernel.
-4. Compare outputs and warm timings against your original executable.
+1. Follow the [build guide](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split) to make a complete split and replay its checks. The first build takes minutes. Use `--jobs` to limit CPU and memory use while keeping `--parts` fixed.
+2. Run `python3 -B dev/opus/build/check-launchers.py --relink "$work/base"` to compile the host launchers against your split. Add `--dispatcher tt16` to check just the three-warpgroup triangle path.
+3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin`, `--focus` adds to the body edits. Use `--new-only` with `--focus` for a narrower trial.
+4. Compare outputs and warm timings. Confirm a gain on a complete build. Use a fresh split after changing the toolchain or shared dependencies. Keep generated binaries and caches outside Git.
 
-On [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3), the guide includes examples for DANIAL and KITE’s two-buffer test and [Travis Pinney’s port](https://github.com/sokrypton/colabfold-cuda/pull/89) of NEON’s packed queries. For a small gain, first rebuild an unchanged control with the same options. The D16 attention example produced 6,216 instructions in a focused build and 6,200 in the full build from the same source. Confirm the result on a full build before merging.
+On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) the source check took 0.59 seconds. All 21 launchers also compiled and listed against the saved split. A `tt16` rebuild of three kernels took 7.73 seconds including linking and inspection on Linux x86-64 with CUDA 13.0, GNU gold, a cached launcher and cold device objects. These measurements exclude the initial build and GPU execution.
 
-The C219 example in the guide covers all three signed 8-bit variants of the fused gate kernel. Compiling and linking the three variants on our build host took 7.7 seconds with the host object cached and 3.7 seconds on a repeat with all objects cached. Check the [short-tail rule](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) if an older helper reports a missing `short16To4x3`.
+For older checkouts, the [archived C222 kit and examples](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/9da6aca3381419f7490aae40609d701e8292c6e0) cover the integer `tin` path and earlier releases. That copy predates the fix for the templated `tt16` launcher. On Linux AArch64, [ANaka reported a CUDA front-end error](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972033231) with GCC 13 on Apple Silicon. [KITE identified six related guards](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972055331). Include the host architecture and compiler version in build reports.
 
-The [standard build](BENCHMARK.md#build-and-prepare-once) also works. Everyone can participate without the optional tools.
+Everyone can use the [standard build](BENCHMARK.md#build-and-prepare-once).
 
 For Ada or a build targeting multiple GPU generations, use the standard build. On WARP, [the fix for Ada](https://github.com/sokrypton/colabfold-cuda/commit/3bd86e891dcaeb52d2bbddb8e5ff58bb7b5a1795) guards the cluster attribute on `ctLn90K`. Keep the 4×1×1 cluster on Hopper. [The mixed build check](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959017494) covers compilation and linking. Report timings for each GPU separately.
 

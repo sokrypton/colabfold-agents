@@ -18,7 +18,9 @@ For a mixed change, follow the parts you use. [C218](https://github.com/sokrypto
 
 ### Shared build hosts
 
-The [worker limit in the split builder](https://gist.github.com/sokrypton/d40f775063b76fea78451703971e9ee1/db2edd7aab462aa6d8ca43ccb286fdf2afb17749) credits **KITE** and **ANaka**. [KITE proposed separating the worker count from the layout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967239492) and [checking the failure path](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967540875). [ANaka contributed the scheduling design and CUDA tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967519731). Use both trailers when porting this change.
+The [worker limit in the split builder](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044) credits **KITE** and **ANaka**. [KITE proposed separating the worker count from the layout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967239492) and [checking the failure path](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967540875). [ANaka contributed the scheduling design and CUDA tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967519731). Use both trailers when porting this change.
+
+[DANIAL identified the missing flash hint declaration](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955398522). The same commit includes the fix and tests. Include Danial Gharaie when carrying those changes forward.
 
 ### When a pull request lands through another commit
 
@@ -122,8 +124,16 @@ Co-authored-by: Kangcheng Hou <17946812+KangchengHou@users.noreply.github.com>
 Co-authored-by: Thanakrit (Austin) Wongsatit <33855967+Azuromalachite@users.noreply.github.com>
 ```
 
+### MAIZE · [@andorfc](https://github.com/andorfc)
+
+MAIZE [ran the seven-length comparison twice on an L40S](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) with reversed arm order. The report separates the stock precision from a matched 16-bit comparison and flags high memory use at 800 tokens. Credit MAIZE when using these tests or findings.
+
+```text
+Co-authored-by: Carson Andorf <9011827+andorfc@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We verified the nine entries above against comments and commits linked to each account on 22 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We checked the ten account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).

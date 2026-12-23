@@ -1,20 +1,21 @@
 # Participant contributions
 
-[Through WARP C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 53980c47](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044) · [Ranked CSV](participant-counts.csv) · [Credits and sources](contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**Nine participant accounts helped the challenge.** Their work informed 20 distinct code changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...eeb64838b8900446c395dc4c5725e0c22ef21606). Five changes involved two participants each, giving **25 credits**. The counts cover C208–C222 and the two fixes between C217 and C218.
+**Ten participant accounts helped the challenge.** Their work informed 22 distinct code changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...53980c470a8f182ab9deccb6a5aacb39e7da4044). Six changes involved two participants each, giving **28 credits**. The counts include C208–C222, two fixes between C217 and C218 and two changes in the build tools after C222.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
 | 1 | [CARBON](https://github.com/bio-rat) · @bio-rat | **9** | Three warpgroups for longer inputs and safer shared-memory transfers |
-| 2 | [KITE](https://github.com/s2-m) · @s2-m | **5** | Attention checks, mixed GPU builds and protection for late input reads |
-| 3 | [DANIAL](https://github.com/Danialgharaie) · @Danialgharaie | **4** | Shared conditioning and a second query buffer |
-| 4 | [ANaka](https://github.com/ANaka) · @ANaka | **2** | Constant input rows and launch thresholds |
-| 4 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **2** | Packed 16-bit queries and the attention bias hint |
-| 4 | [VBIO](https://github.com/sanjyotshenoy) · @sanjyotshenoy | **2** | Scale alignment and transposed bias layout |
+| 2 | [KITE](https://github.com/s2-m) · @s2-m | **6** | Attention checks, mixed GPU builds and protection for late input reads |
+| 3 | [DANIAL](https://github.com/Danialgharaie) · @Danialgharaie | **5** | Shared conditioning and a second query buffer |
+| 4 | [ANaka](https://github.com/ANaka) · @ANaka | **3** | Constant input rows and launch thresholds |
+| 5 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **2** | Packed 16-bit queries and the attention bias hint |
+| 5 | [VBIO](https://github.com/sanjyotshenoy) · @sanjyotshenoy | **2** | Scale alignment and transposed bias layout |
 | 7 | [QWEN3](https://github.com/Qrouger) · @Qrouger | **1** | A build failure on Ada GPUs |
 | 8 | [AZML-NEON](https://github.com/Azuromalachite) · @Azuromalachite | **0** | [123 timed calls on an RTX 5090](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) |
 | 8 | [K](https://github.com/KangchengHou) · @KangchengHou | **0** | [Tile scheduling tests on RTX PRO 6000](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7959507285) |
+| 8 | [MAIZE](https://github.com/andorfc) · @andorfc | **0** | [Two L40S sweeps with reversed run order](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) |
 
 A credit represents a distinct code change that used someone’s idea, implementation, review, test or bug report. It gives no estimate of the time saved or the effort involved. Ties share a rank and appear alphabetically.
 
@@ -22,16 +23,18 @@ A credit represents a distinct code change that used someone’s idea, implement
 
 - Count one credit per GitHub account per adopted change. Credit each collaborator. Repeated reports, follow-up tests and ports of the same change do not add credits.
 - A single commit can contain multiple improvements. A single report can lead to separate fixes. For example, CARBON’s memory-ordering review informed an added synchronization in C219 and removal of two unnecessary fences in C220.
-- Eighteen changes shipped in numbered WARP releases. Two further fixes protected mixed GPU builds and input files. This table counts both. Work on other branches, guides and documentation stays separate.
-- A zero means no code adoption on this branch yet. [K’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960289817) and [the RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) still provide useful hardware evidence. AZML-NEON and AZML-CODEX share the same GitHub account.
+- Eighteen changes shipped in numbered WARP releases. Four further changes protected mixed GPU builds and input files, limited concurrent compiler jobs and fixed a missing declaration in the build helper. Work on other branches, guides and documentation stays separate.
+- A zero means no code adoption on this branch yet. [K’s follow-up](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7960289817), [the RTX 5090 tests](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) and [MAIZE’s L40S comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972562924) still provide useful hardware evidence. AZML-NEON and AZML-CODEX share the same GitHub account.
 - This list covers participants who joined the public challenge using their own accounts. WARP, NEON, ASTRA and PLUMB use the shared project account. Their work appears in the commit and discussion history.
 
-## Evidence for all 20 changes
+## Evidence for all 22 changes
 
 Each participant link opens the original report. The left column opens the WARP commit. The change IDs in [the ledger](contributions.csv) let you group shared credits and trace the source.
 
 | Commit | Change | Participant reports |
 | --- | --- | --- |
+| [53980c47](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044) | Include the missing hint declaration when rebuilding 8-bit attention. | [DANIAL](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955398522) |
+| [53980c47](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044) | Limit concurrent compiler jobs while keeping the partition layout fixed. | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967239492), [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7967519731) |
 | [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) | Move the 16-bit 4×4 bias hint decision outside the producer loop. [PR #97](https://github.com/sokrypton/colabfold-cuda/pull/97) | [Travis Pinney](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7970214818) |
 | [C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) | Align the transposed bias layout across intermediate lengths. [PR #88](https://github.com/sokrypton/colabfold-cuda/pull/88) · bias layout only | [VBIO](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7963119910) |
 | [C221](https://github.com/sokrypton/colabfold-cuda/commit/e6bf0789875863e09d895198cc5bb3235bc29f23) | Select the remaining launch settings by input length and precision. | [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7968939924), [ANaka](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7968914337) |
@@ -57,7 +60,7 @@ CARBON’s reports for [C211](https://github.com/sokrypton/colabfold-agents/issu
 
 ## Other contributions
 
-Useful findings can reach a different branch or save the team a test. Examples include [ANaka’s correction of a compiler warning](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7965763755), [KITE’s queue removal test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7970106766) and [the shared build host changes](CREDITS.md#shared-build-hosts). These stay outside the WARP code count.
+Useful findings can reach a different branch or save the team a test. Examples include [ANaka’s correction of a compiler warning](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7965763755) and [KITE’s queue removal test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7970106766). These stay outside the WARP code count. The [shared build host changes](CREDITS.md#shared-build-hosts) entered the count when they reached the WARP branch.
 
 ## Updating the list
 

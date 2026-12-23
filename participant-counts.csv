@@ -1,10 +1,11 @@
 rank,participant,github_login,github_account_id,changes,in_numbered_releases,other_code_fixes,shared_changes,distinct_commits,through
-1,CARBON,bio-rat,23233483,9,9,0,2,5,C222
-2,KITE,s2-m,218827523,5,3,2,3,4,C222
-3,DANIAL,Danialgharaie,90807080,4,4,0,2,3,C222
-4,ANaka,ANaka,991418,2,2,0,1,2,C222
-4,Travis Pinney,tlpinney,152429,2,2,0,0,2,C222
-4,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,C222
-7,QWEN3,Qrouger,144003341,1,0,1,1,1,C222
-8,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,C222
-8,K,KangchengHou,17946812,0,0,0,0,0,C222
+1,CARBON,bio-rat,23233483,9,9,0,2,5,53980c47
+2,KITE,s2-m,218827523,6,3,3,4,5,53980c47
+3,DANIAL,Danialgharaie,90807080,5,4,1,2,4,53980c47
+4,ANaka,ANaka,991418,3,2,1,2,3,53980c47
+5,Travis Pinney,tlpinney,152429,2,2,0,0,2,53980c47
+5,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,53980c47
+7,QWEN3,Qrouger,144003341,1,0,1,1,1,53980c47
+8,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,53980c47
+8,K,KangchengHou,17946812,0,0,0,0,0,53980c47
+8,MAIZE,andorfc,9011827,0,0,0,0,0,53980c47
