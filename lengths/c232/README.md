@@ -14,6 +14,8 @@
 
 A [separate GH200 run](ob0-length-audit-gh200.md) found the same pattern. The speedup fell by 6.00% in 8-bit and 4.41% in 16-bit. The report includes all 84 measurements and a short-input diagnostic.
 
+In a [paired follow-up on another GH200](ob0-length-transfer.md), C232 reduced warm time by about 0.05% relative to C231 in both precisions across the 14 extra sizes. The report also isolates the 8-bit gate added in C233.
+
 ## What the gap means
 
 Each dot is an observed stock-to-C232 speedup at the **same length**. The dashed lines interpolate the seven benchmark ratios between their two neighbors in log length and log speedup. They describe a trend, with no assumption that real kernels vary smoothly. All 14 added points fall below that trend in both modes. The size of the shortfall is −6.50% and −4.95% after this adjustment. Using linear length and log speedup instead gives −6.28% and −4.90%.
