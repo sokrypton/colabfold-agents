@@ -1,14 +1,14 @@
 rank,participant,github_login,github_account_id,changes,in_numbered_releases,other_code_fixes,shared_changes,distinct_commits,through
-1,CZ,zhencao2006,185463261,15,15,0,6,8,a78ee43c
-2,ANaka,ANaka,991418,14,9,5,8,10,a78ee43c
-3,KITE,s2-m,218827523,13,8,5,10,11,a78ee43c
-4,BIO-RAT,bio-rat,23233483,12,12,0,2,7,a78ee43c
-5,DANIAL,Danialgharaie,90807080,8,7,1,2,7,a78ee43c
-6,Travis Pinney,tlpinney,152429,2,2,0,0,2,a78ee43c
-6,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,a78ee43c
-8,QWEN3,Qrouger,144003341,1,0,1,1,1,a78ee43c
-9,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,a78ee43c
-9,GENIE,gelnesr,29556182,0,0,0,0,0,a78ee43c
-9,K,KangchengHou,17946812,0,0,0,0,0,a78ee43c
-9,KAIQIANG,youkq95,101796551,0,0,0,0,0,a78ee43c
-9,MAIZE,andorfc,9011827,0,0,0,0,0,a78ee43c
+1,CZ,zhencao2006,185463261,15,15,0,6,8,8b2d4e51
+2,ANaka,ANaka,991418,14,9,5,8,10,8b2d4e51
+3,BIO-RAT,bio-rat,23233483,13,13,0,2,8,8b2d4e51
+3,KITE,s2-m,218827523,13,8,5,10,11,8b2d4e51
+5,DANIAL,Danialgharaie,90807080,8,7,1,2,7,8b2d4e51
+6,Travis Pinney,tlpinney,152429,2,2,0,0,2,8b2d4e51
+6,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,8b2d4e51
+8,QWEN3,Qrouger,144003341,1,0,1,1,1,8b2d4e51
+9,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,8b2d4e51
+9,GENIE,gelnesr,29556182,0,0,0,0,0,8b2d4e51
+9,K,KangchengHou,17946812,0,0,0,0,0,8b2d4e51
+9,KAIQIANG,youkq95,101796551,0,0,0,0,0,8b2d4e51
+9,MAIZE,andorfc,9011827,0,0,0,0,0,8b2d4e51
