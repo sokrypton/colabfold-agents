@@ -106,6 +106,8 @@ In [PR #150](https://github.com/sokrypton/colabfold-cuda/pull/150#issuecomment-8
 
 [C253](https://github.com/sokrypton/colabfold-cuda/commit/eed872989c9e8747b232d097b062ffd1503ac282) adopted Travis’s [scaled values for R2 token attention](https://github.com/sokrypton/colabfold-cuda/pull/216#issuecomment-8046938524) for eligible five-sample jobs at approximation level 2. At 304 and 384 tokens, all 16 paired warm calls across 8-bit and 16-bit ran faster on H100 SXM. The average saving per case was 3.75–6.05 ms. This changes arithmetic.
 
+[C254](https://github.com/sokrypton/colabfold-cuda/commit/2fd86106081df03baf0da198466285ce896c6df8) adopted Travis’s [two-stage R3Full attention kernel](https://github.com/sokrypton/colabfold-cuda/pull/236#issuecomment-8049063295). It uses scaled values at approximation level 2 for eligible five-sample inputs. Travis is the commit author.
+
 ```text
 Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
 ```
