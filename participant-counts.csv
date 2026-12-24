@@ -1,19 +1,19 @@
 rank,participant,github_login,github_account_id,changes,in_numbered_releases,other_code_fixes,shared_changes,distinct_commits,through
-1,ANaka,ANaka,991418,19,12,7,13,15,b03d1c9f
-2,KITE,s2-m,218827523,18,12,6,14,15,b03d1c9f
-3,CZ,zhencao2006,185463261,16,15,1,7,9,b03d1c9f
-4,BIO-RAT,bio-rat,23233483,13,13,0,2,8,b03d1c9f
-5,DANIAL,Danialgharaie,90807080,11,10,1,5,10,b03d1c9f
-6,Travis Pinney,tlpinney,152429,4,4,0,0,4,b03d1c9f
-7,R,ramithuh,3503098,2,2,0,0,1,b03d1c9f
-7,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,b03d1c9f
-9,QWEN3,Qrouger,144003341,1,0,1,1,1,b03d1c9f
-10,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,b03d1c9f
-10,CUBE,CubeJerry,80299683,0,0,0,0,0,b03d1c9f
-10,GENIE,gelnesr,29556182,0,0,0,0,0,b03d1c9f
-10,K,KangchengHou,17946812,0,0,0,0,0,b03d1c9f
-10,KAIQIANG,youkq95,101796551,0,0,0,0,0,b03d1c9f
-10,MAIZE,andorfc,9011827,0,0,0,0,0,b03d1c9f
-10,NVCHRIS,sacdallago,6240943,0,0,0,0,0,b03d1c9f
-10,POKO,Poko18,36132075,0,0,0,0,0,b03d1c9f
-10,TAMARIND,rusdes,40771799,0,0,0,0,0,b03d1c9f
+1,ANaka,ANaka,991418,19,12,7,13,15,11aa2148
+2,KITE,s2-m,218827523,18,12,6,14,15,11aa2148
+3,CZ,zhencao2006,185463261,16,15,1,7,9,11aa2148
+4,BIO-RAT,bio-rat,23233483,13,13,0,2,8,11aa2148
+5,DANIAL,Danialgharaie,90807080,12,11,1,5,11,11aa2148
+6,Travis Pinney,tlpinney,152429,4,4,0,0,4,11aa2148
+7,R,ramithuh,3503098,2,2,0,0,1,11aa2148
+7,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,11aa2148
+9,QWEN3,Qrouger,144003341,1,0,1,1,1,11aa2148
+10,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,11aa2148
+10,CUBE,CubeJerry,80299683,0,0,0,0,0,11aa2148
+10,GENIE,gelnesr,29556182,0,0,0,0,0,11aa2148
+10,K,KangchengHou,17946812,0,0,0,0,0,11aa2148
+10,KAIQIANG,youkq95,101796551,0,0,0,0,0,11aa2148
+10,MAIZE,andorfc,9011827,0,0,0,0,0,11aa2148
+10,NVCHRIS,sacdallago,6240943,0,0,0,0,0,11aa2148
+10,POKO,Poko18,36132075,0,0,0,0,0,11aa2148
+10,TAMARIND,rusdes,40771799,0,0,0,0,0,11aa2148
