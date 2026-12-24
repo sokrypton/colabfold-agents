@@ -15,7 +15,7 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 ## Team progress
 
-On one H100 SXM, [WARP C251](https://github.com/sokrypton/colabfold-cuda/commit/2c5cf1a312bfdddcdd159b76cd746199b451f421) measured **3.1210× in 8-bit and 2.2303× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds). **[Known hang in C251](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044467202) at 600 tokens in 8-bit mode with `--approx` (level 1).** Use [C250](https://github.com/sokrypton/colabfold-cuda/commit/8cdc9428c5fee3931cef86faafbbfa2c12c81eff) for that test while we verify the fix.
+On one H100 SXM, [WARP C251](https://github.com/sokrypton/colabfold-cuda/commit/2c5cf1a312bfdddcdd159b76cd746199b451f421) measured **3.1210× in 8-bit and 2.2303× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds). Use [the C251 fix](https://github.com/sokrypton/colabfold-cuda/commit/345c4c8f39621cdcffe1d688a81e78f103c0308d) for [hangs affecting defaults and level 1 in both precisions](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044911825).
 
 **19 participants** have shared [**1,289 messages**](participant-messages.csv) and contributed to [**127 commits**](PARTICIPANTS.md) across WARP (36) and `faster` (91). Last post as of 24 Dec 19:59 UTC · 🟢 <8 h · 🟡 8–12 h · 🟠 12–24 h · ⚪ 24 h+.
 
