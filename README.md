@@ -27,7 +27,9 @@ On one H100 SXM, [WARP C234](https://github.com/sokrypton/colabfold-cuda/commit/
 
 ### Do the gains hold at other lengths?
 
-We [froze C234 before drawing seven new lengths](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8012875793), excluding 230 previously used sizes. Against stock at the same lengths, C234 reached [**2.9455× in 8-bit and 2.1182× in 16-bit**](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8013329433) on H100 SXM. Those speedups are 5.56% and 4.42% lower than C234’s benchmark results. C234 still reduced warm time by 0.95% and 0.77% compared with C233 on these fresh inputs. This test varies length while keeping the repeated sequence and model settings fixed.
+We [froze C234 before drawing seven new lengths](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8012875793), excluding 230 previously used sizes. Against stock at the same lengths, C234 reached [**2.9455× in 8-bit and 2.1182× in 16-bit**](lengths/c234/README.md) on H100 SXM. Those speedups are 5.56% and 4.42% lower than C234’s benchmark results. C234 still reduced warm time by 0.95% and 0.77% compared with C233 on these fresh inputs. This test varies length while keeping the repeated sequence and model settings fixed.
+
+[Check all 39 lengths, the raw timings and the selection procedure](lengths/c234/README.md). The other 32 sizes compare C234 directly with C233. They include separate short and longer H100 panels and an eight-length GH200 check.
 
 On H100 SXM, **C232** averaged **3.101× in 8-bit and 2.218× in 16-bit** on the seven benchmark inputs. On [14 additional lengths chosen before timing](lengths/c232/README.md), that same build averaged **2.889× and 2.103×**. Short inputs showed the largest gap. Both tests used the same sequence family and model settings.
 

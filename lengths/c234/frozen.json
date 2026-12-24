@@ -1,0 +1,1038 @@
+{
+  "base_commit": "8b2d4e517583333c35d99b76d956f2156fab75ac",
+  "excluded": {
+    "1000": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Fable y947",
+      "Fable y954",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Official seven",
+      "Previous attention tests and nearby controls"
+    ],
+    "1008": [
+      "Previous attention tests and nearby controls"
+    ],
+    "1016": [
+      "Previous attention tests and nearby controls"
+    ],
+    "1022": [
+      "Claude q849 trunk profile"
+    ],
+    "1024": [
+      "Fable y943",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Participant tests of UP #8010013866"
+    ],
+    "1025": [
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Participant tests of UP #8010013866"
+    ],
+    "1036": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "Participant tests of UP #8010013866",
+      "SXM standalone neighbor of T 5184"
+    ],
+    "1037": [
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Participant mixed UP extension #8011126267",
+      "Participant tests of UP #8010013866",
+      "SXM standalone neighbor of T 5184"
+    ],
+    "1040": [
+      "Earlier GH200 length profile"
+    ],
+    "1044": [
+      "Conservative exclusions for multiples of 261"
+    ],
+    "1050": [
+      "DANIAL height checks #8012123679"
+    ],
+    "1056": [
+      "Claude q849 trunk profile",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #823-16a2-up-standalone-microbench",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1067": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1071": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1079": [
+      "C232 length audit"
+    ],
+    "1088": [
+      "Claude q849 trunk profile",
+      "Fable y943",
+      "Gemini #820-b8g8-c234-test-planned",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini #823-16a2-up-standalone-microbench",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1100": [
+      "Earlier GH200 length profile"
+    ],
+    "1101": [
+      "DANIAL height checks #8012123679"
+    ],
+    "1118": [
+      "Claude q849 trunk profile"
+    ],
+    "1120": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1126": [
+      "Participant mixed UP extension #8011126267"
+    ],
+    "1128": [
+      "Previous attention tests and nearby controls"
+    ],
+    "1136": [
+      "Claude q847 accuracy panel only. Approximate lengths",
+      "Previous attention tests and nearby controls"
+    ],
+    "1137": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1140": [
+      "Claude q849 trunk profile"
+    ],
+    "1141": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1144": [
+      "Fable y943",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1145": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1152": [
+      "C232 length audit",
+      "Gemini #822-standalone-timing-L-equiv"
+    ],
+    "1160": [
+      "Earlier GH200 length profile"
+    ],
+    "1170": [
+      "Claude q849 trunk profile"
+    ],
+    "1183": [
+      "C232 length audit"
+    ],
+    "1200": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Official seven"
+    ],
+    "1216": [
+      "Fable y943"
+    ],
+    "1217": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1232": [
+      "Fable y944",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1233": [
+      "Claude q849 trunk profile"
+    ],
+    "1240": [
+      "Earlier GH200 length profile"
+    ],
+    "1248": [
+      "Fable y944",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1253": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1264": [
+      "Claude q849 trunk profile",
+      "Fable y944",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1270": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1273": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1280": [
+      "Claude q847 accuracy panel only. Approximate lengths",
+      "Claude q849 trunk profile",
+      "Fable y943",
+      "Fable y944",
+      "Gemini #820-b8g8-c234-test-planned",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #823-16a2-up-standalone-microbench",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1286": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1296": [
+      "Claude q847 accuracy panel only. Approximate lengths",
+      "Fable y944",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1300": [
+      "Earlier GH200 length profile"
+    ],
+    "1305": [
+      "Conservative exclusions for multiples of 261",
+      "SXM standalone neighbor of T 6528"
+    ],
+    "1306": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "SXM standalone neighbor of T 6528"
+    ],
+    "1312": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 tests y789 and y914",
+      "Fable y944",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1327": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1328": [
+      "Fable y944",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1333": [
+      "Claude q849 trunk profile"
+    ],
+    "1336": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "1343": [
+      "C232 length audit"
+    ],
+    "1344": [
+      "Earlier GH200 tests y789 and y914",
+      "Fable y943",
+      "Fable y944",
+      "Gemini #820-b8g8-c234-test-planned",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini #823-16a2-up-standalone-microbench",
+      "Gemini SXM #823 development sweep"
+    ],
+    "1360": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile"
+    ],
+    "1376": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 tests y789 and y914"
+    ],
+    "1380": [
+      "Gemini #823-16a2-up-standalone-microbench"
+    ],
+    "1382": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "SXM standalone neighbor of T 6912"
+    ],
+    "1383": [
+      "SXM standalone neighbor of T 6912"
+    ],
+    "1392": [
+      "C232 length audit",
+      "Earlier GH200 tests y789 and y914"
+    ],
+    "1400": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Fable y943",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini #823-16a2-up-standalone-microbench",
+      "Official seven"
+    ],
+    "200": [
+      "Claude q842 profile",
+      "Earlier GH200 length profile",
+      "Fable y938",
+      "Fable y947",
+      "Fable y950",
+      "Fable y952",
+      "Fable y954",
+      "Official seven"
+    ],
+    "207": [
+      "Earlier GH200 length profile"
+    ],
+    "208": [
+      "Earlier GH200 length profile",
+      "Fable y941",
+      "Fable y950",
+      "Fable y952"
+    ],
+    "209": [
+      "Fable y951",
+      "Fable y952"
+    ],
+    "210": [
+      "Earlier GH200 length profile"
+    ],
+    "211": [
+      "Claude q842 profile",
+      "Claude q843 development timing"
+    ],
+    "212": [
+      "Fable y950"
+    ],
+    "216": [
+      "Earlier GH200 length profile",
+      "Fable y952"
+    ],
+    "220": [
+      "Earlier GH200 length profile"
+    ],
+    "224": [
+      "C232 length audit"
+    ],
+    "225": [
+      "Claude q843 development timing",
+      "Claude q845 development timing",
+      "Claude q846 disclosed controls and crops",
+      "Gemini #819-c234-test-planned"
+    ],
+    "228": [
+      "Fable y941"
+    ],
+    "230": [
+      "Fable y950"
+    ],
+    "233": [
+      "Fable y952"
+    ],
+    "237": [
+      "C232 length audit"
+    ],
+    "240": [
+      "Claude q843 development timing",
+      "Earlier GH200 length profile",
+      "Fable y941",
+      "Fable y949",
+      "Fable y950",
+      "Fable y954"
+    ],
+    "248": [
+      "Fable y950"
+    ],
+    "250": [
+      "Fable y939",
+      "Fable y952"
+    ],
+    "255": [
+      "Fable y951",
+      "Fable y952"
+    ],
+    "256": [
+      "Claude q842 profile",
+      "Claude q843 development timing",
+      "Fable y941",
+      "Fable y950"
+    ],
+    "257": [
+      "Claude q845 development timing",
+      "Fable y952"
+    ],
+    "260": [
+      "Earlier GH200 length profile",
+      "Fable y950"
+    ],
+    "261": [
+      "Conservative exclusions for multiples of 261"
+    ],
+    "263": [
+      "Claude q842 profile",
+      "Claude q843 development timing"
+    ],
+    "264": [
+      "Fable y954"
+    ],
+    "266": [
+      "Claude q845 development timing"
+    ],
+    "270": [
+      "Earlier GH200 tests y789 and y914"
+    ],
+    "272": [
+      "Claude q843 development timing",
+      "Fable y941",
+      "Fable y949"
+    ],
+    "273": [
+      "Claude q845 development timing"
+    ],
+    "277": [
+      "Claude q845 development timing"
+    ],
+    "280": [
+      "Earlier GH200 length profile",
+      "Earlier GH200 tests y789 and y914",
+      "Fable y942",
+      "Fable y947",
+      "Fable y954"
+    ],
+    "281": [
+      "Claude q845 development timing",
+      "Claude q846 disclosed controls and crops",
+      "Fable y955",
+      "Gemini #819-c234-test-planned"
+    ],
+    "282": [
+      "Fable y955"
+    ],
+    "283": [
+      "Fable y947",
+      "Fable y953",
+      "Fable y954"
+    ],
+    "284": [
+      "Fable y942"
+    ],
+    "288": [
+      "Claude q845 development timing",
+      "Fable y941"
+    ],
+    "289": [
+      "Claude q845 development timing"
+    ],
+    "290": [
+      "Claude q842 profile",
+      "Claude q843 development timing",
+      "Claude q846 disclosed controls and crops",
+      "Fable y947",
+      "Fable y949",
+      "Fable y953",
+      "Fable y954"
+    ],
+    "292": [
+      "Fable y942",
+      "Fable y948"
+    ],
+    "296": [
+      "Claude q845 development timing",
+      "Fable y947",
+      "Fable y954"
+    ],
+    "300": [
+      "Claude q843 development timing",
+      "Earlier GH200 length profile",
+      "Earlier GH200 tests y789 and y914",
+      "Fable y942",
+      "Fable y948"
+    ],
+    "304": [
+      "Claude q845 development timing",
+      "Claude q848 one-seed timing",
+      "Fable y941",
+      "Gemini #819-c234-test-planned"
+    ],
+    "305": [
+      "Claude q846 disclosed controls and crops",
+      "Fable y947",
+      "Fable y953",
+      "Fable y954"
+    ],
+    "307": [
+      "Fable y942",
+      "Fable y955"
+    ],
+    "308": [
+      "Fable y942",
+      "Fable y947",
+      "Fable y954"
+    ],
+    "311": [
+      "Claude q845 development timing"
+    ],
+    "317": [
+      "Claude q845 development timing",
+      "Claude q846 disclosed controls and crops"
+    ],
+    "318": [
+      "Claude q843 development timing",
+      "Fable y949"
+    ],
+    "320": [
+      "Claude q842 profile",
+      "Claude q843 development timing",
+      "Earlier GH200 length profile",
+      "Earlier GH200 tests y789 and y914",
+      "Fable y941"
+    ],
+    "321": [
+      "Claude q845 development timing"
+    ],
+    "329": [
+      "Claude q845 development timing",
+      "Claude q846 disclosed controls and crops"
+    ],
+    "333": [
+      "C232 length audit"
+    ],
+    "336": [
+      "Claude q845 development timing",
+      "Fable y941",
+      "Gemini #819-c234-test-planned"
+    ],
+    "339": [
+      "Claude q846 disclosed controls and crops"
+    ],
+    "340": [
+      "Claude q843 development timing",
+      "Claude q846 disclosed controls and crops",
+      "Earlier GH200 length profile",
+      "Earlier GH200 tests y789 and y914",
+      "Fable y949"
+    ],
+    "345": [
+      "Claude q845 development timing"
+    ],
+    "347": [
+      "Claude q846 disclosed controls and crops"
+    ],
+    "350": [
+      "Fable y949"
+    ],
+    "351": [
+      "Claude q842 profile",
+      "Claude q843 development timing"
+    ],
+    "352": [
+      "Fable y941"
+    ],
+    "353": [
+      "Claude q845 development timing",
+      "Gemini #819-c234-test-planned"
+    ],
+    "354": [
+      "Claude q846 disclosed controls and crops"
+    ],
+    "360": [
+      "Claude q843 development timing",
+      "Earlier GH200 length profile",
+      "Earlier GH200 tests y789 and y914",
+      "Fable y947",
+      "Fable y954"
+    ],
+    "361": [
+      "Claude q845 development timing"
+    ],
+    "363": [
+      "Claude q846 disclosed controls and crops"
+    ],
+    "366": [
+      "Claude q846 disclosed controls and crops"
+    ],
+    "367": [
+      "Claude q845 development timing",
+      "Claude q848 one-seed timing"
+    ],
+    "368": [
+      "Fable y941"
+    ],
+    "372": [
+      "Claude q843 development timing"
+    ],
+    "373": [
+      "Claude q848 one-seed timing"
+    ],
+    "376": [
+      "Claude q846 disclosed controls and crops",
+      "Fable y949"
+    ],
+    "377": [
+      "Claude q845 development timing",
+      "Gemini #819-c234-test-planned"
+    ],
+    "380": [
+      "Earlier GH200 length profile"
+    ],
+    "383": [
+      "Earlier GH200 tests y789 and y914"
+    ],
+    "384": [
+      "Claude q842 profile",
+      "Claude q843 development timing",
+      "Claude q845 development timing",
+      "Earlier GH200 triangle boundary q836",
+      "Fable y941"
+    ],
+    "386": [
+      "Earlier GH200 triangle boundary q836"
+    ],
+    "393": [
+      "Earlier GH200 triangle boundary q836"
+    ],
+    "400": [
+      "Claude q842 profile",
+      "Earlier GH200 length profile",
+      "Earlier GH200 triangle boundary q836",
+      "Fable y938",
+      "Fable y941",
+      "Fable y947",
+      "Fable y954",
+      "Official seven"
+    ],
+    "401": [
+      "Earlier GH200 triangle boundary q836",
+      "Gemini #817-standalone-timing",
+      "Gemini earlier short kernel screen"
+    ],
+    "407": [
+      "Claude q842 profile"
+    ],
+    "409": [
+      "Earlier GH200 triangle boundary q836"
+    ],
+    "416": [
+      "Earlier GH200 triangle boundary q836",
+      "Fable y941",
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini #817-standalone-timing",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini earlier short kernel screen"
+    ],
+    "420": [
+      "Earlier GH200 length profile"
+    ],
+    "424": [
+      "C232 length audit"
+    ],
+    "432": [
+      "Fable y941",
+      "Fable y956"
+    ],
+    "440": [
+      "Claude q842 profile",
+      "Earlier GH200 length profile",
+      "Gemini #822-standalone-timing-L-equiv"
+    ],
+    "448": [
+      "Fable y941",
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini #817-standalone-timing",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini earlier short kernel screen"
+    ],
+    "449": [
+      "Gemini #817-standalone-timing",
+      "Gemini earlier short kernel screen"
+    ],
+    "456": [
+      "Fable y945",
+      "Fable y946",
+      "Gemini #817-c234-test-planned"
+    ],
+    "460": [
+      "Fable y946"
+    ],
+    "463": [
+      "Claude q842 profile"
+    ],
+    "464": [
+      "Fable y941",
+      "Gemini #817-standalone-timing"
+    ],
+    "470": [
+      "Fable y956"
+    ],
+    "480": [
+      "Earlier GH200 length profile",
+      "Fable y939",
+      "Fable y941",
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini #817-standalone-timing",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini earlier short kernel screen"
+    ],
+    "496": [
+      "Fable y941"
+    ],
+    "504": [
+      "C232 length audit"
+    ],
+    "512": [
+      "Claude q842 profile",
+      "Fable y941",
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini #817-standalone-timing",
+      "Gemini earlier short kernel screen"
+    ],
+    "520": [
+      "Earlier GH200 length profile",
+      "Fable y940",
+      "Fable y945",
+      "Fable y956",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini earlier short kernel screen"
+    ],
+    "522": [
+      "Conservative exclusions for multiples of 261"
+    ],
+    "528": [
+      "Fable y941"
+    ],
+    "529": [
+      "Gemini #817-standalone-timing",
+      "Gemini earlier short kernel screen"
+    ],
+    "530": [
+      "Claude q842 profile"
+    ],
+    "541": [
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini earlier short kernel screen"
+    ],
+    "544": [
+      "Fable y941",
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini #817-standalone-timing",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini earlier short kernel screen"
+    ],
+    "549": [
+      "Claude q842 profile"
+    ],
+    "556": [
+      "Fable y956"
+    ],
+    "560": [
+      "Earlier GH200 length profile",
+      "Fable y941",
+      "Gemini #817-standalone-timing",
+      "Gemini #822-standalone-timing-L-equiv"
+    ],
+    "567": [
+      "C232 length audit"
+    ],
+    "575": [
+      "Gemini earlier short kernel screen"
+    ],
+    "576": [
+      "Claude q842 profile",
+      "Fable y941",
+      "Fable y945",
+      "Gemini #817-c234-test-planned",
+      "Gemini #817-standalone-timing",
+      "Gemini earlier short kernel screen"
+    ],
+    "590": [
+      "Earlier GH200 length profile"
+    ],
+    "592": [
+      "Fable y941"
+    ],
+    "600": [
+      "Claude q842 profile",
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Official seven"
+    ],
+    "608": [
+      "Fable y941"
+    ],
+    "610": [
+      "Earlier GH200 length profile"
+    ],
+    "616": [
+      "Claude q849 trunk profile"
+    ],
+    "640": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Fable y943",
+      "Gemini #822-standalone-timing-L-equiv"
+    ],
+    "641": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "647": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "656": [
+      "Claude q849 trunk profile"
+    ],
+    "671": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "672": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "675": [
+      "Claude q849 trunk profile"
+    ],
+    "680": [
+      "Earlier GH200 length profile"
+    ],
+    "694": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "700": [
+      "Earlier GH200 length profile"
+    ],
+    "703": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "704": [
+      "Claude q849 trunk profile",
+      "Fable y943",
+      "Gemini #820-b8g8-c234-test-planned",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini SXM #823 development sweep"
+    ],
+    "710": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "720": [
+      "Earlier GH200 length profile"
+    ],
+    "724": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "728": [
+      "C232 length audit",
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "736": [
+      "Claude q849 trunk profile",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "748": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "760": [
+      "Earlier GH200 length profile"
+    ],
+    "768": [
+      "Claude q849 trunk profile",
+      "Fable y943",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini SXM #823 development sweep"
+    ],
+    "783": [
+      "Conservative exclusions for multiples of 261"
+    ],
+    "784": [
+      "Claude q849 trunk profile"
+    ],
+    "792": [
+      "Previous attention tests and nearby controls"
+    ],
+    "800": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Fable y939",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Official seven",
+      "Previous attention tests and nearby controls"
+    ],
+    "808": [
+      "Previous attention tests and nearby controls"
+    ],
+    "816": [
+      "Previous attention tests and nearby controls"
+    ],
+    "831": [
+      "Claude q849 trunk profile"
+    ],
+    "832": [
+      "Fable y943",
+      "Gemini #822-standalone-timing-L-equiv"
+    ],
+    "840": [
+      "Earlier GH200 length profile"
+    ],
+    "850": [
+      "Claude q847 accuracy panel only. Approximate lengths",
+      "Claude q849 trunk profile"
+    ],
+    "863": [
+      "C232 length audit"
+    ],
+    "864": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini SXM #823 development sweep"
+    ],
+    "877": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "880": [
+      "Claude q849 trunk profile"
+    ],
+    "896": [
+      "Fable y943",
+      "Gemini #820-b8g8-c234-test-planned",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "900": [
+      "Claude q847 accuracy panel only. Approximate lengths",
+      "Earlier GH200 length profile"
+    ],
+    "905": [
+      "Claude q849 trunk profile"
+    ],
+    "912": [
+      "C232 length audit"
+    ],
+    "921": [
+      "SXM standalone neighbor of T 4609"
+    ],
+    "922": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "SXM standalone neighbor of T 4609"
+    ],
+    "928": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "933": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "939": [
+      "Claude q847 accuracy panel only. Approximate lengths"
+    ],
+    "944": [
+      "Claude q849 trunk profile"
+    ],
+    "959": [
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini SXM #823 development sweep"
+    ],
+    "960": [
+      "Claude q849 trunk profile",
+      "Earlier GH200 length profile",
+      "Fable y943",
+      "Gemini #820-parity-and-relink-abba",
+      "Gemini #822-c234-cand-fullfold-planned",
+      "Gemini #822-standalone-timing-L-equiv",
+      "Gemini SXM #823 development sweep",
+      "Participant tests of UP #8010013866"
+    ],
+    "961": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "Participant tests of UP #8010013866"
+    ],
+    "984": [
+      "Previous attention tests and nearby controls"
+    ],
+    "992": [
+      "Previous attention tests and nearby controls"
+    ],
+    "998": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "Participant tests of UP #8010013866",
+      "SXM standalone neighbor of T 4992"
+    ],
+    "999": [
+      "Gemini #822-standalone-timing-L-equiv",
+      "Participant tests of UP #8010013866",
+      "SXM standalone neighbor of T 4992"
+    ]
+  },
+  "executable_sha256": "b0a6e03b1b2701771ba3aab4300ef38a73d6d1e3b88bc35b71ede3eb86fa4503",
+  "frozen_utc": "2026-12-23T23:24:41Z",
+  "rules": {
+    "817": "AF3_TOK_R3_FULL=1, AF3_TOK_R3 enabled. Half path, no QKV fusion or QK8 or VT8, five samples and 16 heads. After the C233 fast paths, 7 <= q <= 9, (r > 16 or q == 8), ceil(q / 3) * 80 <= 2 * SM count. New lengths 401 through 512 and 529 through 576.",
+    "819_output": "AF3_GT_NOSPLIT=1. Approximation level 2. Bypass the old split when no edge route fires and 100 times fused waves exceeds 110 times transition waves. Under the default H100 geometry the added cases in range are 225, 289, 290, 317, 318 and 353 through 367. Requires the fused path to be available.",
+    "819_stream": "AF3_STREAM_LOW=273. Approximation level 2, 273 through 384, 8-bit also requires r > 16. 8-bit 4 by 2 through 320, 4 by 4 from 337. 16-bit 4 by 2.",
+    "820": "AF3_TOK_5S3Q_GEN=1, AF3_TOK_5S3Q_B8G8=1, master 5S3Q and W4 enabled. 8-bit, 128 or more SMs, five samples, 16 heads. New W4 cases at q in 11,12,14,15. New non-W4 cases at q in 17,18,20,21 when r is outside 17 through 32. Existing q=13,16,19,22 paths remain separately selected. Optional bias and gate packing requires eligible precision, layout, and memory headroom.",
+    "822": "AF3_UP8_MIX=1, 8-bit, 132 SMs, K=768 and Hd=1536, T > 1536 with ow256 inactive, persistent packing and required alignment. 192 by 256 or mixed 192 and 256 column plans for T in 2049..2112, 3073..4224, 4609..5184 or 6337..7296. In range at n=410..422, 615..844, 922..1036 and 1268..1400.",
+    "device": "H100 SXM, 132 SM. Geometry below assumes OpenBind-0, 5 samples, 16 heads, default switches, no retry. Eligibility alone does not confirm a launch.",
+    "diff_format": "git diff --no-ext-diff --no-textconv --abbrev=8 over the five changed af3/src files with standard a/ and b/ names. 46482 bytes. The local timestamped patch is excluded from the draw.",
+    "public_rule": "https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8009895467",
+    "public_source": "https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8012350352",
+    "scope": "C234 source compared with C233. 200 through 1400 tokens. Let q = ceil(n / 64), r = n - 64(q - 1), T = 5n.",
+    "source_files_sha256": {
+      "common.cuh": "64296414b3e5d470975f8f7007f39547fe1912e6454926793e501f5cda6e7b50",
+      "flash90.cuh": "24b86115d29869e72bd07c71ffe1d6d26337871b2167402c5bfa9dc9176b5cb1",
+      "gout90.cuh": "d09834456ed775d4c6d95260ecbada80120cb74a52ebb136fc240adb2e7f3ca3",
+      "tok90.cuh": "4705f9190e1d8eed2653ffee231d96f7da86053aefd0e984347365cd5959045e",
+      "upswiglu90.cuh": "4b3c3d4eb4e6058bcb7a82fddcf44fb83bc9561deafd84af177c26df439c7bcd"
+    }
+  },
+  "source_diff_sha256": "ee66f35839b0d4e649a19cae55f95bd091102a83627473af43b2ea2c1b1f4268",
+  "spec_sha256": "86087e6f8457c9e1439d4cedbb90cd6472b9b5417c0e00fd9c26c19b481e8361",
+  "timing": {
+    "approx": 2,
+    "baseline": "C233 parent binary, default level 2 for the same precision",
+    "bits": {
+      "longer": [
+        8
+      ],
+      "range": [
+        8,
+        16
+      ],
+      "short": [
+        8,
+        16
+      ]
+    },
+    "calls_per_process": 3,
+    "flags": {
+      "16": [
+        "--no-fp8",
+        "--approx=2"
+      ],
+      "8": [
+        "--approx=2"
+      ]
+    },
+    "input": "Repeated chain A of 5CAJ, 1024 MSA entries, one chain, official recipe. Fixed length series unchanged.",
+    "model": "OpenBind-0",
+    "one_gpu": "H100 SXM. Keep any replications on another device separate.",
+    "order": "Mirrored process order where possible. Retain all calls, including redos. Only the seven range cases enter the fresh range geometric mean.",
+    "recycles": 10,
+    "reference_executable_sha256": "1dfa14f4e66d92f0459028758b69b3c8df0f6e3cfe83156644f7da89d9cd5a99",
+    "samples": 5,
+    "seed": 1,
+    "steps": 200,
+    "stock": "If available, 28175e1d with original default precision at each size, same GPU. No interpolation.",
+    "warm_calls": [
+      2,
+      3
+    ]
+  }
+}

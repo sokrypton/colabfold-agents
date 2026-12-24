@@ -1,0 +1,201 @@
+panel,tokens,mode,calls,name
+short,411,8a2,72,"void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true>"
+short,411,8a2,148,nvjet_sm90_qqtst_64x224_128x5_1x2_h_ssched_bz_coopB_algo2_TNT
+short,411,8a2,76,"void fl90::streamRows8_4x4K<32, true, 124, false, true, true, false, 1>"
+short,411,8a2,72,"void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, true, true, 2, false, true, false>"
+short,411,8a2,72,"void fl90::streamRows8_4x4K<32, true, 124, false, true, true, true, 1>"
+short,411,8a2,72,"void tout90::toutGin90K<true, true, 3, true, true, 1, false, true, 3, 0, false>"
+short,411,8a2,240,"void tk90::tok90R3FullK<true, true>"
+short,411,8a2,240,"void dgemm90::fp8ZeroY2WgK<5, 768>"
+short,411,8a2,52,void tout90::toutgTin90K8H<1>
+short,411,8a2,470,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false>"
+short,411,8a2,240,"void dgemm90::fp8ZeroYTileK<3, 256, 4, 768, true, false, false>"
+short,411,8a2,224,gout90::goutAbsMaxFinK
+short,411,8a2,2296,gout90::packE8K
+short,411,8a2,112,tin90::tinPackE8CompWK
+short,411,8a2,72,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false>"
+short,411,8a2,240,void upsw90::upSwigluE8ZeroY192x256PersistK<768>
+short,411,8a2,240,"void dgemm90::fp8ZeroY2WgK<5, 1536>"
+short,411,8a2,60,"void atomwg::atomAttentionWg90K<true, 5, true>"
+short,411,8a2,12,sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+short,411,8a2,181,tri90::absMaxHK
+short,411,8a2,68,"void singleAttnFusedK<24, true, 1, true, false, true>"
+short,411,8a2,4,opm16Fused90::opm8Fused3WgK
+short,411,8a2,20,void tout90::toutgTin90K8H<0>
+short,411,8a2,224,tout90::toutAbsMaxK
+short,411,8a2,73,dgemm90::kMajorPerm32K
+short,411,8a2,36,"void affn90::atomFfnQkv90Ln2K<true, true>"
+short,411,8a2,137,nvjet_sm90_hss_64x32_64x16_2x4_h_badd_NNT
+short,411,8a2,294,ptc::kMajorK
+short,411,8a2,52,upsw90::packUpW16K
+short,411,8a2,280,gout90::foldZeroSumRowsK
+short,411,8a2,224,tout90::foldLnK
+short,411,8a2,24,upsw90::packUpW8K
+short,411,8a2,3,void tr90::msaOutTrans64K<3>
+short,411,8a2,150,tri90::transW1e4K
+short,411,8a2,68,"void upsw90::upSwigluF16Pers1K<128, 4>"
+short,411,8a2,112,gout90::absMaxBitsK
+short,411,8a2,4,"void swigluK<float, false, -1, false>"
+short,411,8a2,21,lnh90::lnh90K
+short,411,8a2,20,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+short,411,8a2,68,nvjet_sm90_hsh_64x144_64x8_4x1_v_bz_NNT
+longer,1010,8a2,76,"void fl90::streamRows8_4x4K<64, true, 24, false, true, true, false, 1>"
+longer,1010,8a2,72,"void fl90::streamRows8_4x4K<64, true, 24, false, true, true, true, 1>"
+longer,1010,8a2,72,"void gout90::goutTrans3K<gout90::ParamsT, true, true, true, true>"
+longer,1010,8a2,144,nvjet_sm90_qqtst_128x128_128x6_1x2_h_ssched_bz_TNT
+longer,1010,8a2,72,"void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, true, true, 3, true, true, false>"
+longer,1010,8a2,52,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false>"
+longer,1010,8a2,52,void tout90::toutgTin90K8H<1>
+longer,1010,8a2,72,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false>"
+longer,1010,8a2,20,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 0, false>"
+longer,1010,8a2,240,"void tk90::tok90_5s3q_pv8tK<true, 164, true, true>"
+longer,1010,8a2,20,void tout90::toutgTin90K8H<0>
+longer,1010,8a2,240,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 768, false, false, false>"
+longer,1010,8a2,4,opm16Fused90::opm8Fused3WgK
+longer,1010,8a2,240,"void dgemm90::mixTile192PersistK<4, true>"
+longer,1010,8a2,470,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, true>"
+longer,1010,8a2,240,void upsw90::upSwigluE8Mix192K<2>
+longer,1010,8a2,1,pairmega::pairCondMegaBiasK
+longer,1010,8a2,68,"void singleAttnFusedK<24, true, 2, true, true, true>"
+longer,1010,8a2,240,"void dgemm90::fp8ZeroYTileK<2, 256, 4, 1536, false, false, false>"
+longer,1010,8a2,224,gout90::goutAbsMaxFinK
+longer,1010,8a2,2296,gout90::packE8K
+longer,1010,8a2,112,tin90::tinPackE8CompWK
+longer,1010,8a2,60,"void atomwg::atomAttentionWg90K<true, 5, true>"
+longer,1010,8a2,36,"void affn90::atomFfnQkv90Ln2K<true, true>"
+longer,1010,8a2,7,sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+longer,1010,8a2,5,void confidencePairInitK<__nv_bfloat16>
+longer,1010,8a2,181,tri90::absMaxHK
+longer,1010,8a2,224,tout90::toutAbsMaxK
+longer,1010,8a2,137,nvjet_sm90_hss_64x80_64x11_2x4_h_badd_NNT
+longer,1010,8a2,3,void tr90::msaOutTrans64K<3>
+longer,1010,8a2,11,"void layerNormK<__nv_bfloat16, __half, 128>"
+longer,1010,8a2,73,dgemm90::kMajorPerm32K
+longer,1010,8a2,68,nvjet_sm90_hsh_96x128_64x6_2x1_v_bz_NNN
+longer,1010,8a2,20,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+longer,1010,8a2,2,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+longer,1010,8a2,280,gout90::foldZeroSumRowsK
+longer,1010,8a2,10,expectationTmChain64K
+longer,1010,8a2,1,prewn8::preWn8_n256K
+longer,1010,8a2,4,nvjet_sm90_hsh_128x256_64x4_2x1_v_bz_coopA_NNN
+longer,1010,8a2,6,lnh90::lnh90K
+longer,1313,8a2,76,"void fl90::streamRows8_4x4K<48, true, 24, false, true, true, false, 2>"
+longer,1313,8a2,72,"void fl90::streamRows8_4x4K<48, true, 24, false, true, true, true, 2>"
+longer,1313,8a2,144,nvjet_sm90_qqtst_176x192_128x4_2x1_v_ssched_bz_coopB_TNN
+longer,1313,8a2,72,"void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true>"
+longer,1313,8a2,72,"void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, true, true, 3, true, true, false>"
+longer,1313,8a2,52,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false>"
+longer,1313,8a2,52,void tout90::toutgTin90K8H<1>
+longer,1313,8a2,72,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false>"
+longer,1313,8a2,20,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 0, false>"
+longer,1313,8a2,20,void tout90::toutgTin90K8H<0>
+longer,1313,8a2,240,"void tk90::tok90_5s3q_pv8tK<true, 148, false, true>"
+longer,1313,8a2,240,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 768, false, false, false>"
+longer,1313,8a2,4,opm16Fused90::opm8Fused3WgK
+longer,1313,8a2,470,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false>"
+longer,1313,8a2,240,"void dgemm90::mixTile192PersistK<4, true>"
+longer,1313,8a2,68,"void singleAttnFusedK<24, true, 2, true, true, true>"
+longer,1313,8a2,1,pairmega::pairCondMegaBiasK
+longer,1313,8a2,240,void upsw90::upSwigluE8Mix192K<3>
+longer,1313,8a2,240,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 1536, false, false, false>"
+longer,1313,8a2,2296,gout90::packE8K
+longer,1313,8a2,60,"void atomwg::atomAttentionWg90K<true, 5, true>"
+longer,1313,8a2,224,gout90::goutAbsMaxFinK
+longer,1313,8a2,112,tin90::tinPackE8CompWK
+longer,1313,8a2,36,"void affn90::atomFfnQkv90Ln2K<true, true>"
+longer,1313,8a2,5,void confidencePairInitK<__nv_bfloat16>
+longer,1313,8a2,8,sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+longer,1313,8a2,21,"void layerNormK<__nv_bfloat16, __half, 128>"
+longer,1313,8a2,15,nvjet_sm90_hss_64x512_64x2_1x2_h_bz_coopB_NNT
+longer,1313,8a2,181,tri90::absMaxHK
+longer,1313,8a2,2,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+longer,1313,8a2,4,nvjet_sm90_qqtst_96x192_128x5_2x1_v_ssched_bz_coopB_algo2_TNN
+longer,1313,8a2,3,void tr90::msaOutTrans64K<3>
+longer,1313,8a2,20,expectationTmChain64K
+longer,1313,8a2,224,tout90::toutAbsMaxK
+longer,1313,8a2,6,lnh90::lnh90K
+longer,1313,8a2,1,encodeBiasCode1K
+longer,1313,8a2,2,"void tmpl64_8b::toutGin64K8<3, 2>"
+longer,1313,8a2,3,nvjet_sm90_hsh_192x192_64x3_2x1_v_bz_coopB_NNN
+longer,1313,8a2,70,nvjet_sm90_hsh_256x120_64x4_2x1_v_bz_coopA_NNT
+longer,1313,8a2,20,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+range,1357,8a2,76,"void fl90::streamRows8_4x4K<16, true, 124, false, true, true, false, 2>"
+range,1357,8a2,72,"void fl90::streamRows8_4x4K<16, true, 124, false, true, true, true, 2>"
+range,1357,8a2,144,nvjet_sm90_qqtst_176x128_128x5_2x1_v_ssched_bz_TNN
+range,1357,8a2,72,"void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true>"
+range,1357,8a2,72,"void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, true, true, 3, true, true, false>"
+range,1357,8a2,52,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false>"
+range,1357,8a2,52,void tout90::toutgTin90K8H<1>
+range,1357,8a2,72,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false>"
+range,1357,8a2,20,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 0, false>"
+range,1357,8a2,20,void tout90::toutgTin90K8H<0>
+range,1357,8a2,240,"void tk90::tok90_5s3q_pv8tK<true, 116, false, true>"
+range,1357,8a2,4,opm16Fused90::opm8Fused3WgK
+range,1357,8a2,240,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 768, false, false, false>"
+range,1357,8a2,470,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false>"
+range,1357,8a2,240,"void dgemm90::mixTile192PersistK<4, true>"
+range,1357,8a2,68,"void singleAttnFusedK<24, true, 2, true, true, true>"
+range,1357,8a2,1,pairmega::pairCondMegaBiasK
+range,1357,8a2,240,void upsw90::upSwigluE8Mix192K<3>
+range,1357,8a2,240,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 1536, false, false, false>"
+range,1357,8a2,60,"void atomwg::atomAttentionWg90K<true, 5, true>"
+range,1357,8a2,224,gout90::goutAbsMaxFinK
+range,1357,8a2,14,sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+range,1357,8a2,2296,gout90::packE8K
+range,1357,8a2,112,tin90::tinPackE8CompWK
+range,1357,8a2,5,void confidencePairInitK<__nv_bfloat16>
+range,1357,8a2,36,"void affn90::atomFfnQkv90Ln2K<true, true>"
+range,1357,8a2,21,"void layerNormK<__nv_bfloat16, __half, 128>"
+range,1357,8a2,20,nvjet_sm90_hss_64x512_64x2_1x2_h_bz_coopB_NNT
+range,1357,8a2,4,nvjet_sm90_qqtst_128x144_128x6_1x2_h_ssched_bz_coopA_algo2_TNT
+range,1357,8a2,2,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+range,1357,8a2,181,tri90::absMaxHK
+range,1357,8a2,20,expectationTmChain64K
+range,1357,8a2,3,void tr90::msaOutTrans64K<3>
+range,1357,8a2,224,tout90::toutAbsMaxK
+range,1357,8a2,4,nvjet_sm90_hsh_256x152_64x4_2x1_v_bz_coopA_NNT
+range,1357,8a2,2,"void tmpl64_8b::toutGin64K8<3, 2>"
+range,1357,8a2,6,lnh90::lnh90K
+range,1357,8a2,1,encodeBiasCode1K
+range,1357,8a2,20,"void affn90::atomFfn90Ln2K<true, true, true, false, true>"
+range,1357,8a2,68,nvjet_sm90_hsh_128x128_64x6_2x1_v_bz_NNT
+longer,1369,8a2,76,"void fl90::streamRows8_4x4K<32, true, 124, false, true, true, false, 2>"
+longer,1369,8a2,72,"void fl90::streamRows8_4x4K<32, true, 124, false, true, true, true, 2>"
+longer,1369,8a2,144,nvjet_sm90_qqtst_176x128_128x5_2x1_v_ssched_bz_TNN
+longer,1369,8a2,72,"void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true>"
+longer,1369,8a2,72,"void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, true, true, 3, true, true, false>"
+longer,1369,8a2,52,void tout90::toutgTin90K8H<1>
+longer,1369,8a2,52,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 1, false>"
+longer,1369,8a2,72,"void tin90::tin90K<false, 2, tin90::Params, false, 3, true, true, true, true, true, false, false, true, false>"
+longer,1369,8a2,20,void tout90::toutgTin90K8H<0>
+longer,1369,8a2,20,"void tout90::toutGin90K<true, true, 3, true, true, 2, false, true, 3, 0, false>"
+longer,1369,8a2,240,"void tk90::tok90_5wg_pv8tK<true, 32, true>"
+longer,1369,8a2,4,opm16Fused90::opm8Fused3WgK
+longer,1369,8a2,470,"void gatedAddAdaLnW32K<false, 1, true, true, true, true, true, false, true, true, false, false>"
+longer,1369,8a2,68,"void singleAttnFusedK<24, true, 2, true, true, true>"
+longer,1369,8a2,240,"void dgemm90::mixTile192PersistK<4, true>"
+longer,1369,8a2,1,pairmega::pairCondMegaBiasK
+longer,1369,8a2,240,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 768, false, false, false>"
+longer,1369,8a2,240,void upsw90::upSwigluE8Mix192K<3>
+longer,1369,8a2,240,"void dgemm90::fp8ZeroYTileK<4, 192, 4, 1536, false, false, false>"
+longer,1369,8a2,60,"void atomwg::atomAttentionWg90K<true, 5, true>"
+longer,1369,8a2,14,sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas
+longer,1369,8a2,2296,gout90::packE8K
+longer,1369,8a2,224,gout90::goutAbsMaxFinK
+longer,1369,8a2,112,tin90::tinPackE8CompWK
+longer,1369,8a2,5,void confidencePairInitK<__nv_bfloat16>
+longer,1369,8a2,36,"void affn90::atomFfnQkv90Ln2K<true, true>"
+longer,1369,8a2,21,"void layerNormK<__nv_bfloat16, __half, 128>"
+longer,1369,8a2,2,"void tmpl64_8b::goutgGin64K8<true, false, 3, 2>"
+longer,1369,8a2,15,nvjet_sm90_hss_64x512_64x2_1x2_h_bz_coopB_NNT
+longer,1369,8a2,181,tri90::absMaxHK
+longer,1369,8a2,20,expectationTmChain64K
+longer,1369,8a2,4,nvjet_sm90_qqtst_128x160_128x5_1x1_h_ssched_bz_coopA_algo2_TNT
+longer,1369,8a2,3,void tr90::msaOutTrans64K<3>
+longer,1369,8a2,224,tout90::toutAbsMaxK
+longer,1369,8a2,137,nvjet_sm90_hss_64x64_64x13_1x2_h_badd_NNT
+longer,1369,8a2,6,lnh90::lnh90K
+longer,1369,8a2,2,"void tmpl64_8b::toutGin64K8<3, 2>"
+longer,1369,8a2,4,nvjet_sm90_hsh_192x176_64x4_1x2_h_bz_coopB_NNT
+longer,1369,8a2,1,encodeBiasCode1K
+longer,1369,8a2,68,nvjet_sm90_hsh_128x128_64x6_2x1_v_bz_NNT

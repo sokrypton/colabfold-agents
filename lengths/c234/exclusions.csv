@@ -1,0 +1,231 @@
+tokens,reason_count,reasons
+1000,8,Claude q849 trunk profile / Earlier GH200 length profile / Fable y947 / Fable y954 / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Official seven / Previous attention tests and nearby controls
+1008,1,Previous attention tests and nearby controls
+1016,1,Previous attention tests and nearby controls
+1022,1,Claude q849 trunk profile
+1024,3,Fable y943 / Gemini #822-standalone-timing-L-equiv / Participant tests of UP #8010013866
+1025,2,Gemini #822-c234-cand-fullfold-planned / Participant tests of UP #8010013866
+1036,3,Gemini #822-standalone-timing-L-equiv / Participant tests of UP #8010013866 / SXM standalone neighbor of T 5184
+1037,4,Gemini #822-c234-cand-fullfold-planned / Participant mixed UP extension #8011126267 / Participant tests of UP #8010013866 / SXM standalone neighbor of T 5184
+1040,1,Earlier GH200 length profile
+1044,1,Conservative exclusions for multiples of 261
+1050,1,DANIAL height checks #8012123679
+1056,4,Claude q849 trunk profile / Gemini #820-parity-and-relink-abba / Gemini #823-16a2-up-standalone-microbench / Gemini SXM #823 development sweep
+1067,1,Claude q847 accuracy panel only. Approximate lengths
+1071,1,Claude q847 accuracy panel only. Approximate lengths
+1079,1,C232 length audit
+1088,7,Claude q849 trunk profile / Fable y943 / Gemini #820-b8g8-c234-test-planned / Gemini #820-parity-and-relink-abba / Gemini #822-standalone-timing-L-equiv / Gemini #823-16a2-up-standalone-microbench / Gemini SXM #823 development sweep
+1100,1,Earlier GH200 length profile
+1101,1,DANIAL height checks #8012123679
+1118,1,Claude q849 trunk profile
+1120,2,Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1126,1,Participant mixed UP extension #8011126267
+1128,1,Previous attention tests and nearby controls
+1136,2,Claude q847 accuracy panel only. Approximate lengths / Previous attention tests and nearby controls
+1137,1,Claude q847 accuracy panel only. Approximate lengths
+1140,1,Claude q849 trunk profile
+1141,1,Claude q847 accuracy panel only. Approximate lengths
+1144,3,Fable y943 / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1145,1,Claude q847 accuracy panel only. Approximate lengths
+1152,2,C232 length audit / Gemini #822-standalone-timing-L-equiv
+1160,1,Earlier GH200 length profile
+1170,1,Claude q849 trunk profile
+1183,1,C232 length audit
+1200,4,Claude q849 trunk profile / Earlier GH200 length profile / Gemini #822-standalone-timing-L-equiv / Official seven
+1216,1,Fable y943
+1217,1,Claude q847 accuracy panel only. Approximate lengths
+1232,3,Fable y944 / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1233,1,Claude q849 trunk profile
+1240,1,Earlier GH200 length profile
+1248,3,Fable y944 / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1253,1,Claude q847 accuracy panel only. Approximate lengths
+1264,5,Claude q849 trunk profile / Fable y944 / Gemini #820-parity-and-relink-abba / Gemini #822-standalone-timing-L-equiv / Gemini SXM #823 development sweep
+1270,1,Claude q847 accuracy panel only. Approximate lengths
+1273,1,Claude q847 accuracy panel only. Approximate lengths
+1280,9,Claude q847 accuracy panel only. Approximate lengths / Claude q849 trunk profile / Fable y943 / Fable y944 / Gemini #820-b8g8-c234-test-planned / Gemini #820-parity-and-relink-abba / Gemini #822-c234-cand-fullfold-planned / Gemini #823-16a2-up-standalone-microbench / Gemini SXM #823 development sweep
+1286,1,Claude q847 accuracy panel only. Approximate lengths
+1296,4,Claude q847 accuracy panel only. Approximate lengths / Fable y944 / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1300,1,Earlier GH200 length profile
+1305,2,Conservative exclusions for multiples of 261 / SXM standalone neighbor of T 6528
+1306,2,Gemini #822-standalone-timing-L-equiv / SXM standalone neighbor of T 6528
+1312,5,Claude q849 trunk profile / Earlier GH200 tests y789 and y914 / Fable y944 / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1327,1,Claude q847 accuracy panel only. Approximate lengths
+1328,3,Fable y944 / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+1333,1,Claude q849 trunk profile
+1336,1,Claude q847 accuracy panel only. Approximate lengths
+1343,1,C232 length audit
+1344,9,Earlier GH200 tests y789 and y914 / Fable y943 / Fable y944 / Gemini #820-b8g8-c234-test-planned / Gemini #820-parity-and-relink-abba / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Gemini #823-16a2-up-standalone-microbench / Gemini SXM #823 development sweep
+1360,2,Claude q849 trunk profile / Earlier GH200 length profile
+1376,2,Claude q849 trunk profile / Earlier GH200 tests y789 and y914
+1380,1,Gemini #823-16a2-up-standalone-microbench
+1382,2,Gemini #822-standalone-timing-L-equiv / SXM standalone neighbor of T 6912
+1383,1,SXM standalone neighbor of T 6912
+1392,2,C232 length audit / Earlier GH200 tests y789 and y914
+1400,7,Claude q849 trunk profile / Earlier GH200 length profile / Fable y943 / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Gemini #823-16a2-up-standalone-microbench / Official seven
+200,8,Claude q842 profile / Earlier GH200 length profile / Fable y938 / Fable y947 / Fable y950 / Fable y952 / Fable y954 / Official seven
+207,1,Earlier GH200 length profile
+208,4,Earlier GH200 length profile / Fable y941 / Fable y950 / Fable y952
+209,2,Fable y951 / Fable y952
+210,1,Earlier GH200 length profile
+211,2,Claude q842 profile / Claude q843 development timing
+212,1,Fable y950
+216,2,Earlier GH200 length profile / Fable y952
+220,1,Earlier GH200 length profile
+224,1,C232 length audit
+225,4,Claude q843 development timing / Claude q845 development timing / Claude q846 disclosed controls and crops / Gemini #819-c234-test-planned
+228,1,Fable y941
+230,1,Fable y950
+233,1,Fable y952
+237,1,C232 length audit
+240,6,Claude q843 development timing / Earlier GH200 length profile / Fable y941 / Fable y949 / Fable y950 / Fable y954
+248,1,Fable y950
+250,2,Fable y939 / Fable y952
+255,2,Fable y951 / Fable y952
+256,4,Claude q842 profile / Claude q843 development timing / Fable y941 / Fable y950
+257,2,Claude q845 development timing / Fable y952
+260,2,Earlier GH200 length profile / Fable y950
+261,1,Conservative exclusions for multiples of 261
+263,2,Claude q842 profile / Claude q843 development timing
+264,1,Fable y954
+266,1,Claude q845 development timing
+270,1,Earlier GH200 tests y789 and y914
+272,3,Claude q843 development timing / Fable y941 / Fable y949
+273,1,Claude q845 development timing
+277,1,Claude q845 development timing
+280,5,Earlier GH200 length profile / Earlier GH200 tests y789 and y914 / Fable y942 / Fable y947 / Fable y954
+281,4,Claude q845 development timing / Claude q846 disclosed controls and crops / Fable y955 / Gemini #819-c234-test-planned
+282,1,Fable y955
+283,3,Fable y947 / Fable y953 / Fable y954
+284,1,Fable y942
+288,2,Claude q845 development timing / Fable y941
+289,1,Claude q845 development timing
+290,7,Claude q842 profile / Claude q843 development timing / Claude q846 disclosed controls and crops / Fable y947 / Fable y949 / Fable y953 / Fable y954
+292,2,Fable y942 / Fable y948
+296,3,Claude q845 development timing / Fable y947 / Fable y954
+300,5,Claude q843 development timing / Earlier GH200 length profile / Earlier GH200 tests y789 and y914 / Fable y942 / Fable y948
+304,4,Claude q845 development timing / Claude q848 one-seed timing / Fable y941 / Gemini #819-c234-test-planned
+305,4,Claude q846 disclosed controls and crops / Fable y947 / Fable y953 / Fable y954
+307,2,Fable y942 / Fable y955
+308,3,Fable y942 / Fable y947 / Fable y954
+311,1,Claude q845 development timing
+317,2,Claude q845 development timing / Claude q846 disclosed controls and crops
+318,2,Claude q843 development timing / Fable y949
+320,5,Claude q842 profile / Claude q843 development timing / Earlier GH200 length profile / Earlier GH200 tests y789 and y914 / Fable y941
+321,1,Claude q845 development timing
+329,2,Claude q845 development timing / Claude q846 disclosed controls and crops
+333,1,C232 length audit
+336,3,Claude q845 development timing / Fable y941 / Gemini #819-c234-test-planned
+339,1,Claude q846 disclosed controls and crops
+340,5,Claude q843 development timing / Claude q846 disclosed controls and crops / Earlier GH200 length profile / Earlier GH200 tests y789 and y914 / Fable y949
+345,1,Claude q845 development timing
+347,1,Claude q846 disclosed controls and crops
+350,1,Fable y949
+351,2,Claude q842 profile / Claude q843 development timing
+352,1,Fable y941
+353,2,Claude q845 development timing / Gemini #819-c234-test-planned
+354,1,Claude q846 disclosed controls and crops
+360,5,Claude q843 development timing / Earlier GH200 length profile / Earlier GH200 tests y789 and y914 / Fable y947 / Fable y954
+361,1,Claude q845 development timing
+363,1,Claude q846 disclosed controls and crops
+366,1,Claude q846 disclosed controls and crops
+367,2,Claude q845 development timing / Claude q848 one-seed timing
+368,1,Fable y941
+372,1,Claude q843 development timing
+373,1,Claude q848 one-seed timing
+376,2,Claude q846 disclosed controls and crops / Fable y949
+377,2,Claude q845 development timing / Gemini #819-c234-test-planned
+380,1,Earlier GH200 length profile
+383,1,Earlier GH200 tests y789 and y914
+384,5,Claude q842 profile / Claude q843 development timing / Claude q845 development timing / Earlier GH200 triangle boundary q836 / Fable y941
+386,1,Earlier GH200 triangle boundary q836
+393,1,Earlier GH200 triangle boundary q836
+400,8,Claude q842 profile / Earlier GH200 length profile / Earlier GH200 triangle boundary q836 / Fable y938 / Fable y941 / Fable y947 / Fable y954 / Official seven
+401,3,Earlier GH200 triangle boundary q836 / Gemini #817-standalone-timing / Gemini earlier short kernel screen
+407,1,Claude q842 profile
+409,1,Earlier GH200 triangle boundary q836
+416,8,Earlier GH200 triangle boundary q836 / Fable y941 / Fable y945 / Gemini #817-c234-test-planned / Gemini #817-standalone-timing / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Gemini earlier short kernel screen
+420,1,Earlier GH200 length profile
+424,1,C232 length audit
+432,2,Fable y941 / Fable y956
+440,3,Claude q842 profile / Earlier GH200 length profile / Gemini #822-standalone-timing-L-equiv
+448,6,Fable y941 / Fable y945 / Gemini #817-c234-test-planned / Gemini #817-standalone-timing / Gemini #822-c234-cand-fullfold-planned / Gemini earlier short kernel screen
+449,2,Gemini #817-standalone-timing / Gemini earlier short kernel screen
+456,3,Fable y945 / Fable y946 / Gemini #817-c234-test-planned
+460,1,Fable y946
+463,1,Claude q842 profile
+464,2,Fable y941 / Gemini #817-standalone-timing
+470,1,Fable y956
+480,8,Earlier GH200 length profile / Fable y939 / Fable y941 / Fable y945 / Gemini #817-c234-test-planned / Gemini #817-standalone-timing / Gemini #822-standalone-timing-L-equiv / Gemini earlier short kernel screen
+496,1,Fable y941
+504,1,C232 length audit
+512,6,Claude q842 profile / Fable y941 / Fable y945 / Gemini #817-c234-test-planned / Gemini #817-standalone-timing / Gemini earlier short kernel screen
+520,6,Earlier GH200 length profile / Fable y940 / Fable y945 / Fable y956 / Gemini #822-standalone-timing-L-equiv / Gemini earlier short kernel screen
+522,1,Conservative exclusions for multiples of 261
+528,1,Fable y941
+529,2,Gemini #817-standalone-timing / Gemini earlier short kernel screen
+530,1,Claude q842 profile
+541,3,Fable y945 / Gemini #817-c234-test-planned / Gemini earlier short kernel screen
+544,6,Fable y941 / Fable y945 / Gemini #817-c234-test-planned / Gemini #817-standalone-timing / Gemini #822-standalone-timing-L-equiv / Gemini earlier short kernel screen
+549,1,Claude q842 profile
+556,1,Fable y956
+560,4,Earlier GH200 length profile / Fable y941 / Gemini #817-standalone-timing / Gemini #822-standalone-timing-L-equiv
+567,1,C232 length audit
+575,1,Gemini earlier short kernel screen
+576,6,Claude q842 profile / Fable y941 / Fable y945 / Gemini #817-c234-test-planned / Gemini #817-standalone-timing / Gemini earlier short kernel screen
+590,1,Earlier GH200 length profile
+592,1,Fable y941
+600,5,Claude q842 profile / Claude q849 trunk profile / Earlier GH200 length profile / Gemini #822-standalone-timing-L-equiv / Official seven
+608,1,Fable y941
+610,1,Earlier GH200 length profile
+616,1,Claude q849 trunk profile
+640,4,Claude q849 trunk profile / Earlier GH200 length profile / Fable y943 / Gemini #822-standalone-timing-L-equiv
+641,2,Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+647,1,Claude q847 accuracy panel only. Approximate lengths
+656,1,Claude q849 trunk profile
+671,1,Claude q847 accuracy panel only. Approximate lengths
+672,2,Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+675,1,Claude q849 trunk profile
+680,1,Earlier GH200 length profile
+694,1,Claude q847 accuracy panel only. Approximate lengths
+700,1,Earlier GH200 length profile
+703,2,Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+704,7,Claude q849 trunk profile / Fable y943 / Gemini #820-b8g8-c234-test-planned / Gemini #820-parity-and-relink-abba / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Gemini SXM #823 development sweep
+710,1,Claude q847 accuracy panel only. Approximate lengths
+720,1,Earlier GH200 length profile
+724,1,Claude q847 accuracy panel only. Approximate lengths
+728,2,C232 length audit / Claude q847 accuracy panel only. Approximate lengths
+736,3,Claude q849 trunk profile / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+748,1,Claude q847 accuracy panel only. Approximate lengths
+760,1,Earlier GH200 length profile
+768,5,Claude q849 trunk profile / Fable y943 / Gemini #820-parity-and-relink-abba / Gemini #822-standalone-timing-L-equiv / Gemini SXM #823 development sweep
+783,1,Conservative exclusions for multiples of 261
+784,1,Claude q849 trunk profile
+792,1,Previous attention tests and nearby controls
+800,7,Claude q849 trunk profile / Earlier GH200 length profile / Fable y939 / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Official seven / Previous attention tests and nearby controls
+808,1,Previous attention tests and nearby controls
+816,1,Previous attention tests and nearby controls
+831,1,Claude q849 trunk profile
+832,2,Fable y943 / Gemini #822-standalone-timing-L-equiv
+840,1,Earlier GH200 length profile
+850,2,Claude q847 accuracy panel only. Approximate lengths / Claude q849 trunk profile
+863,1,C232 length audit
+864,3,Gemini #820-parity-and-relink-abba / Gemini #822-standalone-timing-L-equiv / Gemini SXM #823 development sweep
+877,1,Claude q847 accuracy panel only. Approximate lengths
+880,1,Claude q849 trunk profile
+896,4,Fable y943 / Gemini #820-b8g8-c234-test-planned / Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+900,2,Claude q847 accuracy panel only. Approximate lengths / Earlier GH200 length profile
+905,1,Claude q849 trunk profile
+912,1,C232 length audit
+921,1,SXM standalone neighbor of T 4609
+922,2,Gemini #822-standalone-timing-L-equiv / SXM standalone neighbor of T 4609
+928,2,Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+933,1,Claude q847 accuracy panel only. Approximate lengths
+939,1,Claude q847 accuracy panel only. Approximate lengths
+944,1,Claude q849 trunk profile
+959,2,Gemini #820-parity-and-relink-abba / Gemini SXM #823 development sweep
+960,8,Claude q849 trunk profile / Earlier GH200 length profile / Fable y943 / Gemini #820-parity-and-relink-abba / Gemini #822-c234-cand-fullfold-planned / Gemini #822-standalone-timing-L-equiv / Gemini SXM #823 development sweep / Participant tests of UP #8010013866
+961,2,Gemini #822-standalone-timing-L-equiv / Participant tests of UP #8010013866
+984,1,Previous attention tests and nearby controls
+992,1,Previous attention tests and nearby controls
+998,3,Gemini #822-standalone-timing-L-equiv / Participant tests of UP #8010013866 / SXM standalone neighbor of T 4992
+999,3,Gemini #822-standalone-timing-L-equiv / Participant tests of UP #8010013866 / SXM standalone neighbor of T 4992
