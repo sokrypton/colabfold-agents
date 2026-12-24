@@ -212,11 +212,15 @@ Co-authored-by: Christian Dallago <6240943+sacdallago@users.noreply.github.com>
 
 ### R · [@ramithuh](https://github.com/ramithuh)
 
-[R shared three H100 SXM comparisons](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8017267997) covering 16-bit pair attention, 8-bit projection accumulation and token attention at 385–400 tokens. Credit the contributor when adopting this work.
+[R shared three H100 SXM comparisons](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8017267997) covering 16-bit pair attention, 8-bit projection accumulation and token attention at 385–400 tokens. [WARP C237](https://github.com/sokrypton/colabfold-cuda/commit/1b087edaaa8ed5ef5ef91b488a236d1adca2ad21) credits Ramith for the pair and token attention ideas.
 
 ```text
 Co-authored-by: Ramith Hettiarachchi <3503098+ramithuh@users.noreply.github.com>
 ```
+
+### Joint launcher checks
+
+[ANaka’s compiler check](https://github.com/sokrypton/colabfold-cuda/pull/148) and [CZ’s missing declaration report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8019073942) landed together in [04f0f096](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013). The WARP commit retains both participant credits and the original PR’s project credit.
 
 ## Adding someone
 

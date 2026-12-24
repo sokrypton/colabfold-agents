@@ -123,6 +123,14 @@ python3 -B dev/opus/build/check-launchers.py
 
 This checks that the helper recognizes the launchers in your checkout. It needs no GPU or CUDA toolkit. If a change breaks the check, update the helper in the **same PR**. Include build fixes for this branch in PRs targeting `opus-55-opt-h100`.
 
+**Check generated CUDA before the first split.** With [`04f0f096`](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013) or newer, run the optional compiler check on a machine with `nvcc`, `g++`, `nm` and `cuobjdump` on `PATH`. It needs no GPU or prebuilt split.
+
+```bash
+python3 -B dev/opus/build/check-launchers.py --compile
+```
+
+This catches missing declarations that the Python check can miss. Add `--dispatcher tok3` to check just one route. Use `--relink` in a separate invocation once a matching split exists. The final link still checks external symbols.
+
 1. Follow the [build guide](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split) to make a complete split and replay its checks. The first build takes minutes. Use `--jobs` to limit CPU and memory use while keeping `--parts` fixed.
 2. Run `python3 -B dev/opus/build/check-launchers.py --relink "$work/base"` to compile the host launchers against your split. Add `--dispatcher tt16` to check just the three-warpgroup triangle path.
 3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin` and `flash8`, `--focus` adds to the body edits. Use `--new-only` with `--focus` for a narrower trial.
