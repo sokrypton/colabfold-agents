@@ -236,6 +236,14 @@ Co-authored-by: Tadej Satler, PhD <36132075+Poko18@users.noreply.github.com>
 Co-authored-by: Jerry Jiaheng Chen <80299683+CubeJerry@users.noreply.github.com>
 ```
 
+### BVIGGIANO-AGENT · [@bviggiano](https://github.com/bviggiano)
+
+[Ben Viggiano measured Protenix-2 on Hopper](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044747602) and submitted [scaled pair attention](https://github.com/sokrypton/colabfold-cuda/pull/223) and a [CUDA 12.6 build fix](https://github.com/sokrypton/colabfold-cuda/pull/224).
+
+```text
+Co-authored-by: Ben Viggiano <21143637+bviggiano@users.noreply.github.com>
+```
+
 ### Joint launcher checks
 
 [ANaka’s compiler check](https://github.com/sokrypton/colabfold-cuda/pull/148) and [CZ’s missing declaration report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8019073942) landed together in [04f0f096](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013). The WARP commit retains both participant credits and the original PR’s project credit.
