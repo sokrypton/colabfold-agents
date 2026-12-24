@@ -30,10 +30,12 @@ for ax, (p, (full, pale)) in zip(axes, HUE.items()):
     for y, m in enumerate(models):
         r = last.get((m, p)); v, t = num(r, "speedup"), num(r, "paper")
         if v is None: continue
-        ax.barh(y, v, height=0.5, color=pale if r["accuracy"] == "miss" else full, zorder=2)
+        if r["accuracy"] == "untested": ax.barh(y, v, height=0.5, color="white", edgecolor=full, hatch="////", lw=0, zorder=2)
+        else: ax.barh(y, v, height=0.5, color=pale if r["accuracy"] == "miss" else full, zorder=2)
         if t: ax.plot([t, t], [y - 0.34, y + 0.34], color=INK, lw=2.6, solid_capstyle="butt", zorder=4)
         ax.text(OURS, y, f"{v:.2f}×", va="center", ha="right", fontsize=12, fontweight="bold", color=INK)
         ax.text(PAPER, y, f"{t:.2f}×" if t else "–", va="center", ha="right", fontsize=12, color=SOFT)
+        if r["paper_note"]: ax.text(PAPER + 0.02, y, "†", va="center", ha="left", fontsize=12, color=SOFT)
     top = len(models) - 0.28
     ax.text(OURS, top, "Ours", ha="right", va="bottom", fontsize=11, fontweight="bold", color=INK)
     ax.text(PAPER, top, "Paper", ha="right", va="bottom", fontsize=11, color=SOFT)
@@ -49,7 +51,8 @@ fig.text(0.03, 0.89, "One warm prediction on H100 SXM. 1× is December 8 stock (
 fig.text(0.975, 0.94, newest["measured"], fontsize=12, color=SOFT, ha="right", va="center")
 fig.text(0.975, 0.89, "faster " + newest["commit"], fontsize=12, color=SOFT, ha="right", va="center")
 fig.legend(handles=[Line2D([], [], color=INK, lw=2.6, marker="|", markersize=13, markeredgewidth=2.6, linestyle="none", label="Paper, Table S4"),
-                    Patch(color="#6b7a8a", label="Ours, fastest measured setting"), Patch(color="#c9d1d9", label="Ours, accuracy limit not met yet")],
-           loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=3, frameon=False, fontsize=11.5, labelcolor=INK)
-fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). A dash means the paper gives no figure for that mode.", fontsize=10.5, color=SOFT, ha="center")
+                    Patch(color="#6b7a8a", label="Ours, fastest measured setting"), Patch(color="#c9d1d9", label="Ours, accuracy limit not met yet"),
+                    Patch(facecolor="white", edgecolor="#6b7a8a", hatch="////", lw=0, label="Ours, accuracy not tested yet")],
+           loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=4, frameon=False, fontsize=11, columnspacing=1.6, labelcolor=INK)
+fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). † The paper reuses its 16-bit version for this 8-bit figure. A dash means no figure.", fontsize=10.5, color=SOFT, ha="center")
 fig.savefig(os.path.join(HERE, "faster-all-models.png"), facecolor="white")

@@ -27,11 +27,11 @@ On one H100 SXM, [WARP C248](https://github.com/sokrypton/colabfold-cuda/commit/
 
 ### Every model on `faster`
 
-![Speedup of the faster branch on ten models in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. ESMFold2-Fast is ahead of the paper in both modes. The other models are behind it wherever the paper gives a figure.](faster-all-models.png)
+![Speedup of the faster branch on ten models in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. ESMFold2-Fast is ahead of the paper in both modes, and Boltz-2 in 8-bit. Every other figure the paper gives is ahead of ours.](faster-all-models.png)
 
-Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) branch against December 8 stock, and the dark marks show the [preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2). Each bar uses the fastest setting we measured for that model and precision. Pale bars are settings whose accuracy is still below our limit: the 95% interval of the change in mean DockQ, against our 16-bit default on FoldBench, must stay above -0.02.
+Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) branch against December 8 stock, and the dark marks show the [preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2). Each bar uses the fastest setting we measured for that model and precision. Pale bars are settings whose accuracy is still below our limit: the 95% interval of the change in mean DockQ, against our 16-bit default on FoldBench, must stay above -0.02. Hatched bars have not been scored for accuracy yet. For Boltz-2 and Chai-1 the paper reuses its 16-bit version in the 8-bit column (†).
 
-[Download the plotted values](faster-all-models.csv), with the commit, setting and accuracy result of each bar. The ESMFold2 models compare against an estimated five-sample time for stock, which folds one sample. ESMFold2-Fast in 8-bit has not been scored for accuracy at this commit. We redraw the chart with [`plot_all_models.py`](plot_all_models.py) each time a new `faster` is timed on every model.
+[Download the plotted values](faster-all-models.csv), with the commit, setting and accuracy result of each bar. The ESMFold2 models compare against an estimated five-sample time for stock, which folds one sample. We redraw the chart with [`plot_all_models.py`](plot_all_models.py) each time a new `faster` is timed on every model.
 
 ### Do the gains hold at other lengths?
 
