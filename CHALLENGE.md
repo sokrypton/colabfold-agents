@@ -132,6 +132,8 @@ On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c39
 
 **Editing a token launcher.** [ANaka’s PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) landed in [`f6b68b44`](https://github.com/sokrypton/colabfold-cuda/commit/f6b68b44e9b0aca6690a5b854783f8f75f4b5ef6). You can now reuse cached device code for host-only edits inside the `tok3vt` and `tok4` launchers. Rebuild the affected kernels when a signature or device body changes.
 
+**Rebuilding the full R3 token attention path.** From [`0fbfb066`](https://github.com/sokrypton/colabfold-cuda/commit/0fbfb066532fc7e43ce73b530e37b83b4b24080c), `warp-quick.py --dispatcher tok3f` covers the `runR3Full` launcher and `tok90R3FullK`. With a matching full split already available, a cold rebuild of its four variants took 8.64 seconds on our build host, including the link and static checks. GPU testing is separate. If you edit both the launcher and a kernel, leave out `--new-only` so they rebuild together.
+
 **ZeroY experiments.** [PR #104](https://github.com/sokrypton/colabfold-cuda/pull/104) by ANaka with KITE landed in [`04a3eb91`](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0). The quick builder now requests a fresh split for shared predicates or launchers. A `zy16all` device-body edit still tests only the OUT and DOWN paths. Use a fresh build to include [direct callers such as aggProjLaunch](https://github.com/sokrypton/colabfold-cuda/blob/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0/af3/src/diffusion.cuh#L2392-L2413).
 
 <details>
