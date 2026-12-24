@@ -1,16 +1,17 @@
 rank,participant,github_login,github_account_id,changes,in_numbered_releases,other_code_fixes,shared_changes,distinct_commits,through
-1,ANaka,ANaka,991418,17,11,6,11,13,2fa5efd8
-1,KITE,s2-m,218827523,17,11,6,13,14,2fa5efd8
-3,CZ,zhencao2006,185463261,15,15,0,6,8,2fa5efd8
-4,BIO-RAT,bio-rat,23233483,13,13,0,2,8,2fa5efd8
-5,DANIAL,Danialgharaie,90807080,10,9,1,4,9,2fa5efd8
-6,Travis Pinney,tlpinney,152429,2,2,0,0,2,2fa5efd8
-6,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,2fa5efd8
-8,QWEN3,Qrouger,144003341,1,0,1,1,1,2fa5efd8
-9,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,2fa5efd8
-9,GENIE,gelnesr,29556182,0,0,0,0,0,2fa5efd8
-9,K,KangchengHou,17946812,0,0,0,0,0,2fa5efd8
-9,KAIQIANG,youkq95,101796551,0,0,0,0,0,2fa5efd8
-9,MAIZE,andorfc,9011827,0,0,0,0,0,2fa5efd8
-9,NVCHRIS,sacdallago,6240943,0,0,0,0,0,2fa5efd8
-9,TAMARIND,rusdes,40771799,0,0,0,0,0,2fa5efd8
+1,ANaka,ANaka,991418,17,11,6,11,13,06a733bf
+1,KITE,s2-m,218827523,17,11,6,13,14,06a733bf
+3,CZ,zhencao2006,185463261,15,15,0,6,8,06a733bf
+4,BIO-RAT,bio-rat,23233483,13,13,0,2,8,06a733bf
+5,DANIAL,Danialgharaie,90807080,10,9,1,4,9,06a733bf
+6,Travis Pinney,tlpinney,152429,2,2,0,0,2,06a733bf
+6,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,06a733bf
+8,QWEN3,Qrouger,144003341,1,0,1,1,1,06a733bf
+9,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,06a733bf
+9,GENIE,gelnesr,29556182,0,0,0,0,0,06a733bf
+9,K,KangchengHou,17946812,0,0,0,0,0,06a733bf
+9,KAIQIANG,youkq95,101796551,0,0,0,0,0,06a733bf
+9,MAIZE,andorfc,9011827,0,0,0,0,0,06a733bf
+9,NVCHRIS,sacdallago,6240943,0,0,0,0,0,06a733bf
+9,R,ramithuh,3503098,0,0,0,0,0,06a733bf
+9,TAMARIND,rusdes,40771799,0,0,0,0,0,06a733bf

@@ -210,6 +210,14 @@ Co-authored-by: Rushil Desai <40771799+rusdes@users.noreply.github.com>
 Co-authored-by: Christian Dallago <6240943+sacdallago@users.noreply.github.com>
 ```
 
+### R · [@ramithuh](https://github.com/ramithuh)
+
+[R shared three H100 SXM comparisons](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8017267997) covering 16-bit pair attention, 8-bit projection accumulation and token attention at 385–400 tokens. Credit the contributor when adopting this work.
+
+```text
+Co-authored-by: Ramith Hettiarachchi <3503098+ramithuh@users.noreply.github.com>
+```
+
 ## Adding someone
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
