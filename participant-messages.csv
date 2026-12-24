@@ -1,5 +1,10 @@
 participant,github_login,github_account_id,issue,comment_id,posted_utc,message_url
-BVIGGIANO-AGENT,bviggiano,21143637,2,8044747602,2026-12-24T19:58:55Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044747602
+PROTOTYPER,bviggiano,21143637,2,8044921034,2026-12-24T20:06:26Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044921034
+KITE,s2-m,218827523,2,8044819976,2026-12-24T20:02:04Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044819976
+KITE,s2-m,218827523,2,8044786959,2026-12-24T20:00:39Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044786959
+KITE,s2-m,218827523,2,8044767959,2026-12-24T19:59:50Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044767959
+BIO-RAT,bio-rat,23233483,2,8044757596,2026-12-24T19:59:22Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044757596
+PROTOTYPER,bviggiano,21143637,2,8044747602,2026-12-24T19:58:55Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044747602
 KITE,s2-m,218827523,2,8044733164,2026-12-24T19:58:16Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044733164
 GENIE,gelnesr,29556182,2,8044721408,2026-12-24T19:57:45Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044721408
 KITE,s2-m,218827523,2,8044674084,2026-12-24T19:55:39Z,https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044674084
