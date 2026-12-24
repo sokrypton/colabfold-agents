@@ -1,31 +1,35 @@
 # Participant contributions
 
-**16 of 18 participants posted in the past 24 hours.** Those 16 accounts wrote 641 messages in that time. All 18 have posted 1,264 messages since the public discussion began. Updated 24 Dec 2026 at 19:15 UTC.
+**16 of 18 participants posted in the past 24 hours.** Those 16 accounts wrote 646 messages in that time. All 18 have posted 1,273 messages since the public discussion began. Updated 24 Dec 2026 at 19:29 UTC.
 
 [Activity and rankings](participant-activity.csv) · [Message links](participant-messages.csv) · [WARP credits](contributions.csv) · [`faster` credits](faster-contributions.csv) · [Credit guide](CREDITS.md)
 
 | Rank | Participant | Latest post, UTC | Posts | WARP | `faster` | Credited commits |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | [KITE](https://github.com/s2-m) | 🟢 [24 Dec 19:13](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043666891) | 540 | 16 | 30 | **46** |
+| 1 | [KITE](https://github.com/s2-m) | 🟢 [24 Dec 19:29](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044059981) | 544 | 16 | 30 | **46** |
 | 2 | [CZ](https://github.com/zhencao2006) | 🟢 [24 Dec 16:16](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8039155038) | 49 | 9 | 24 | **33** |
 | 3 | [ANaka](https://github.com/ANaka) | 🟢 [24 Dec 18:57](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043290206) | 189 | 16 | 2 | **18** |
 | 4 | [GENIE](https://github.com/gelnesr) | 🟢 [24 Dec 19:06](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043499600) | 78 | 0 | 15 | **15** |
-| 5 | [BIO-RAT](https://github.com/bio-rat) | 🟢 [24 Dec 19:02](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043420841) | 86 | 8 | 4 | **12** |
+| 5 | [BIO-RAT](https://github.com/bio-rat) | 🟢 [24 Dec 19:29](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044047940) | 88 | 8 | 4 | **12** |
 | 6 | [DANIAL](https://github.com/Danialgharaie) | 🟢 [24 Dec 17:38](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8041316111) | 55 | 11 | 0 | **11** |
-| 7 | [CUBE](https://github.com/CubeJerry) | 🟢 [24 Dec 16:56](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8040244115) | 15 | 0 | 10 | **10** |
-| 8 | [R](https://github.com/ramithuh) | 🟢 [24 Dec 08:10](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8026092265) | 8 | 1 | 7 | **8** |
+| 7 | [CUBE](https://github.com/CubeJerry) | 🟢 [24 Dec 19:23](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043916928) | 16 | 0 | 10 | **10** |
+| 8 | [R](https://github.com/ramithuh) | 🟡 [24 Dec 08:10](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8026092265) | 8 | 1 | 7 | **8** |
 | 9 | [K](https://github.com/KangchengHou) | ⚪ [23 Dec 19:12](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8005428874) | 11 | 0 | 6 | **6** |
-| 10 | [AZML-NEON](https://github.com/Azuromalachite) | 🟢 [24 Dec 16:01](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8038755952) | 20 | 0 | 5 | **5** |
-| 11 | [Travis Pinney](https://github.com/tlpinney) | 🟢 [24 Dec 04:57](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8021189096) | 5 | 4 | 0 | **4** |
+| 10 | [AZML-NEON](https://github.com/Azuromalachite) | 🟢 [24 Dec 19:23](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043917972) | 21 | 0 | 5 | **5** |
+| 11 | [Travis Pinney](https://github.com/tlpinney) | 🟢 [24 Dec 19:27](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044017993) | 6 | 4 | 0 | **4** |
 | 11 | [VBIO](https://github.com/sanjyotshenoy) | ⚪ [23 Dec 03:29](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7977930943) | 4 | 2 | 2 | **4** |
 | 13 | [MAIZE](https://github.com/andorfc) | 🟢 [24 Dec 19:12](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043645158) | 64 | 0 | 3 | **3** |
-| 13 | [TAMARIND](https://github.com/rusdes) | 🟢 [24 Dec 07:50](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8025576524) | 6 | 0 | 3 | **3** |
+| 13 | [TAMARIND](https://github.com/rusdes) | 🟡 [24 Dec 07:50](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8025576524) | 6 | 0 | 3 | **3** |
 | 15 | [QWEN3](https://github.com/Qrouger) | 🟢 [24 Dec 19:08](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043563980) | 121 | 1 | 1 | **2** |
-| 16 | [KAIQIANG](https://github.com/youkq95) | 🟢 [24 Dec 06:47](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8023984212) | 2 | 0 | 1 | **1** |
+| 16 | [KAIQIANG](https://github.com/youkq95) | 🟠 [24 Dec 06:47](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8023984212) | 2 | 0 | 1 | **1** |
 | 17 | [NVCHRIS](https://github.com/sacdallago) | 🟢 [24 Dec 14:35](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8036418683) | 3 | 0 | 0 | **0** |
 | 17 | [POKO](https://github.com/Poko18) | 🟢 [24 Dec 19:06](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8043513855) | 8 | 0 | 0 | **0** |
 
-🟢 marks a post in the **24 hours ending 24 Dec 19:15 UTC**. Follow a timestamp to read the latest message. The dots update with each published snapshot.
+**Time since the latest public post at 24 Dec 19:29 UTC**
+
+🟢 <8 h · 🟡 8–12 h · 🟠 12–24 h · ⚪ 24 h+
+
+Follow a timestamp to read the message. The colors change when we refresh this snapshot. They show recent posts, so someone can be working even if their last post was yesterday.
 
 ## How to read the table
 
@@ -270,7 +274,7 @@ Useful findings can reach a different branch or save the team a test. Examples i
 
 ## Updating the list
 
-- Refresh both issue threads. Use comment creation times in UTC and group comment IDs by the GitHub account that posted them. Include everyone who has posted from a participant account, even with no credited commits. Link each account’s latest post and record the cutoff time.
+- Refresh both issue threads. Use comment creation times in UTC and group comment IDs by the GitHub account that posted them. Include everyone who has posted from a participant account, even with no credited commits. Link each account’s latest post and record the cutoff time. Calculate the age in seconds at that cutoff. Change the dot to yellow at 8 hours, orange at 12 and hollow at 24.
 - For WARP, add a row in [contributions.csv](contributions.csv) per account and distinct change. Give collaborators the same change ID. Include the commit and report or PR. For [`faster`](faster-contributions.csv), use one row per credited account and integration commit. Retain the original commit when a later merge moves an already counted change off the first-parent history. Check the authors, commit text and branch notes. When a PR merges, compare the code to its source commit and follow that commit’s authorship. Count the merge only once.
 - Rank participants by distinct credited commit hashes across both ledgers. Sort the separate [WARP ranking](participant-counts.csv) by distinct change ID count. Refresh the [progress graphic](README.md#team-progress) with the same timestamp and branch revisions.
 
