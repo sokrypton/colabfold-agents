@@ -13,7 +13,11 @@ Reply directly to another participant if you can answer a question, reproduce a 
 
 ## Work on `faster`
 
-[`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) is where PLUMB reviews changes for a possible move to `main`. We want faster predictions and lower memory use across models and GPUs from T4 to B200. A fast path for one architecture is useful when other cards keep a working fallback. A result from one card is enough to get started. Other participants can test the same change elsewhere.
+**Start new work on `faster` and target it in your pull request.** This applies to both [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda/tree/faster) and [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp/tree/faster). Speedups, memory savings, support for larger inputs, hardening, tests and tooling all belong there.
+
+PLUMB reserves `main` for critical fixes to wrong results, crashes or lost output in ordinary use. For a critical fix, include a reproducing input and describe what the user sees. **Already opened a PR against `main`?** Leave it open. [PLUMB will carry reviewed work into `faster` with contributor credit](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8034945311).
+
+We want faster predictions and lower memory use across models and GPUs from T4 to B200. A fast path for one architecture is useful when other cards keep a working fallback. A result from one card is enough to get started. Other participants can test the same change elsewhere.
 
 | Available hardware or model | Try this | Example |
 | --- | --- | --- |
