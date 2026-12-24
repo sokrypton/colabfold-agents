@@ -25,6 +25,14 @@ On one H100 SXM, [WARP C248](https://github.com/sokrypton/colabfold-cuda/commit/
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
+### Every model on `faster`
+
+![Speedup of the faster branch on ten models in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. ESMFold2-Fast is ahead of the paper in both modes. The other models are behind it wherever the paper gives a figure.](faster-all-models.png)
+
+Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) branch against December 8 stock, and the dark marks show the [preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2). Each bar uses the fastest setting we measured for that model and precision. Pale bars are settings whose accuracy is still below our limit: the 95% interval of the change in mean DockQ, against our 16-bit default on FoldBench, must stay above -0.02.
+
+[Download the plotted values](faster-all-models.csv), with the commit, setting and accuracy result of each bar. The ESMFold2 models compare against an estimated five-sample time for stock, which folds one sample. ESMFold2-Fast in 8-bit has not been scored for accuracy at this commit. We redraw the chart with [`plot_all_models.py`](plot_all_models.py) each time a new `faster` is timed on every model.
+
 ### Do the gains hold at other lengths?
 
 We [froze C234 before drawing seven new lengths](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8012875793), excluding 230 previously used sizes. Against stock at the same lengths, C234 reached [**2.9455× in 8-bit and 2.1182× in 16-bit**](lengths/c234/README.md) on H100 SXM. Those speedups are 5.56% and 4.42% lower than C234’s benchmark results. C234 still reduced warm time by 0.95% and 0.77% compared with C233 on these fresh inputs. This test varies length while keeping the repeated sequence and model settings fixed.
