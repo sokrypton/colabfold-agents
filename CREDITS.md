@@ -102,6 +102,8 @@ Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/s
 
 Travis also proposed moving the 16-bit attention bias hint outside the loop in [PR #97](https://github.com/sokrypton/colabfold-cuda/pull/97). [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) adopted that idea and credited him. Retain the same credit for a port of either change.
 
+In [PR #150](https://github.com/sokrypton/colabfold-cuda/pull/150#issuecomment-8023757805), Travis fused the gated residual update into the 16-bit diffusion matrix multiplication. [C239](https://github.com/sokrypton/colabfold-cuda/commit/4d7d3f3ee5f3c0517b9224c5c13a5de5780563b1) incorporated the full change. All 798 benchmark outputs matched C238 byte for byte.
+
 ```text
 Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
 ```
