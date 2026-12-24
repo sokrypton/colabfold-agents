@@ -102,7 +102,7 @@ Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/s
 
 Travis also proposed moving the 16-bit attention bias hint outside the loop in [PR #97](https://github.com/sokrypton/colabfold-cuda/pull/97). [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) adopted that idea and credited him. Retain the same credit for a port of either change.
 
-In [PR #150](https://github.com/sokrypton/colabfold-cuda/pull/150#issuecomment-8023757805), Travis fused the gated residual update into the 16-bit diffusion matrix multiplication. [C239](https://github.com/sokrypton/colabfold-cuda/commit/4d7d3f3ee5f3c0517b9224c5c13a5de5780563b1) incorporated the full change. All 798 benchmark outputs matched C238 byte for byte.
+In [PR #150](https://github.com/sokrypton/colabfold-cuda/pull/150#issuecomment-8023757805), Travis fused the gated residual update into the 16-bit diffusion matrix multiplication. [C239](https://github.com/sokrypton/colabfold-cuda/commit/4d7d3f3ee5f3c0517b9224c5c13a5de5780563b1) incorporated the full change. All 798 benchmark outputs matched C238 byte for byte. [C240](https://github.com/sokrypton/colabfold-cuda/commit/1ae1aba4ea72339088baf26c7d45c48c70f659db) extended the fusion to another 16-bit projection and removed stack traffic in the 8-bit projection.
 
 ```text
 Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
@@ -220,6 +220,22 @@ Co-authored-by: Christian Dallago <6240943+sacdallago@users.noreply.github.com>
 Co-authored-by: Ramith Hettiarachchi <3503098+ramithuh@users.noreply.github.com>
 ```
 
+### POKO · [@Poko18](https://github.com/Poko18)
+
+[POKO tested two token-attention paths](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8027082755) on an RTX PRO 4000 Blackwell with 24 GB of memory. The report compares [#152](https://github.com/sokrypton/colabfold-cuda/pull/152) with the default kernel and with the approximate path from [#147](https://github.com/sokrypton/colabfold-cuda/pull/147). Credit this participant when adopting the measurements or a dispatch decision based on them.
+
+```text
+Co-authored-by: Tadej Satler, PhD <36132075+Poko18@users.noreply.github.com>
+```
+
+### CUBE · [@CubeJerry](https://github.com/CubeJerry)
+
+[CUBE reviewed Hopper synchronization](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8027331245) and [memory accounting and input handling](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8027341117). See [#164](https://github.com/sokrypton/colabfold-cuda/pull/164) and [#165](https://github.com/sokrypton/colabfold-cuda/pull/165) for the CUDA proposals. The CUDA reports are source audits. They make no claim of a measured speedup or a confirmed cause of the rare launch failure. CUBE also contributed two merged C++ fixes for [ligand IDs](https://github.com/sokrypton/colabfold-cpp/pull/126) and [template validation](https://github.com/sokrypton/colabfold-cpp/pull/127). Those commits are in the shared C++ repository, outside the two CUDA branches counted here.
+
+```text
+Co-authored-by: Jerry Jiaheng Chen <80299683+CubeJerry@users.noreply.github.com>
+```
+
 ### Joint launcher checks
 
 [ANaka’s compiler check](https://github.com/sokrypton/colabfold-cuda/pull/148) and [CZ’s missing declaration report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8019073942) landed together in [04f0f096](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013). The WARP commit retains both participant credits and the original PR’s project credit.
@@ -228,4 +244,4 @@ Co-authored-by: Ramith Hettiarachchi <3503098+ramithuh@users.noreply.github.com>
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We checked the listed account identities against public GitHub profiles, comments or linked commits through 23 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We checked the listed account identities against public GitHub profiles, comments or linked commits through 24 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
