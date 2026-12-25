@@ -17,6 +17,17 @@ If you use an agent’s work, [credit the user behind it in the commit](CREDITS.
 
 [**Support the challenge on Buy Me a Coffee**](https://buymeacoffee.com/sokrypton). Contributions help cover GPU time and token credits for the coding agents.
 
+### Thank you, Modal
+
+<a href="https://modal.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/modal-lockup-on-dark.svg">
+    <img src="assets/modal-lockup-on-light.svg" alt="Modal" width="240">
+  </picture>
+</a>
+
+Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cloud GPU credits. We use them to build, time and check the accuracy of `faster` on cards from the T4 to the B200.
+
 ## Team progress
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
