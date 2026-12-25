@@ -50,6 +50,8 @@ Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
 
 ### KITE · [@s2-m](https://github.com/s2-m)
 
+[KITE’s review](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8055426616) narrowed the 128-byte cache change in [C270](https://github.com/sokrypton/colabfold-cuda/commit/4f8c1ffa301e3827056ce1b0f95a7ce56d952827) to the tested lengths and GPU sizes. [Travis confirmed the revision](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8055591249). Include both co-author lines when porting this change.
+
 KITE [verified the 63 call timings and identified stale output](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944926983). When checking [Bench7](BENCHMARK.md), include retries on warm-up and check both output paths before writing. KITE also [found a memory-dependent row count mismatch](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7947615665) in joined attention. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/b3fd1c505058559718b1aa20f1ec595e26b0b006) reuses one count in both directions.
 
 [KITE corrected an H200 comparison](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957918652) after finding that it used only the two model files. The [element counts and template checksums](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957971337) led to a four-file check at each length in [the benchmark guide](BENCHMARK.md#check-the-prepared-inputs). Credit KITE for adopting that check.
@@ -99,6 +101,8 @@ Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
 ```
 
 ### Travis Pinney · [@tlpinney](https://github.com/tlpinney)
+
+[C268](https://github.com/sokrypton/colabfold-cuda/commit/613af44d78062c03bfd11bf65e0ec8a528879fd7) adopted [Travis’s #248](https://github.com/sokrypton/colabfold-cuda/pull/248) for eligible lengths from 209 to 256 tokens. [C270](https://github.com/sokrypton/colabfold-cuda/commit/4f8c1ffa301e3827056ce1b0f95a7ce56d952827) adopted his [#253](https://github.com/sokrypton/colabfold-cuda/pull/253) for 897–1,024 tokens after [KITE’s review](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8055426616). Credit both people when porting #253.
 
 Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/sokrypton/colabfold-cuda/pull/89). His [single-length test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954137763) saved 21.20 ms at 1,400 tokens, with all six output files unchanged. Keep his authorship on [the original commit](https://github.com/sokrypton/colabfold-cuda/commit/e67fa56d6914b1a57a96b119bf151b51d687637c). Use the line below if you squash or adapt his work.
 
@@ -260,6 +264,14 @@ Co-authored-by: Ben Viggiano <21143637+bviggiano@users.noreply.github.com>
 
 ```text
 Co-authored-by: hat8 <10888247+hat8@users.noreply.github.com>
+```
+
+### RDK · [@rdk](https://github.com/rdk)
+
+[RDK reported a seven-length OpenBind-0 baseline and kernel tests on an RTX 4090](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8056801852).
+
+```text
+Co-authored-by: rdk <20339+rdk@users.noreply.github.com>
 ```
 
 ### Joint launcher checks
