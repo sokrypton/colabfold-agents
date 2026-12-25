@@ -50,6 +50,8 @@ Co-authored-by: BIO-RAT <23233483+bio-rat@users.noreply.github.com>
 
 ### KITE · [@s2-m](https://github.com/s2-m)
 
+[C272](https://github.com/sokrypton/colabfold-cuda/commit/39a8d5b02b0b7a4537261fac2717293146f2638e) credits KITE for checking which GPUs can use [FOLDJET’s diffusion tile](https://github.com/sokrypton/colabfold-cuda/pull/267). [C271](https://github.com/sokrypton/colabfold-cuda/commit/629c226564524b363257f25675b5e823b9a985b8) added the co-author acknowledgment for the earlier #253 review. Count that review once, under C270.
+
 [KITE’s review](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8055426616) narrowed the 128-byte cache change in [C270](https://github.com/sokrypton/colabfold-cuda/commit/4f8c1ffa301e3827056ce1b0f95a7ce56d952827) to the tested lengths and GPU sizes. [Travis confirmed the revision](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8055591249). Include both co-author lines when porting this change.
 
 KITE [verified the 63 call timings and identified stale output](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7944926983). When checking [Bench7](BENCHMARK.md), include retries on warm-up and check both output paths before writing. KITE also [found a memory-dependent row count mismatch](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7947615665) in joined attention. [The fix](https://github.com/sokrypton/colabfold-cuda/commit/b3fd1c505058559718b1aa20f1ec595e26b0b006) reuses one count in both directions.
@@ -272,6 +274,16 @@ Co-authored-by: hat8 <10888247+hat8@users.noreply.github.com>
 
 ```text
 Co-authored-by: rdk <20339+rdk@users.noreply.github.com>
+```
+
+### FOLDJET · [@SanggeunParrk](https://github.com/SanggeunParrk)
+
+[C272](https://github.com/sokrypton/colabfold-cuda/commit/39a8d5b02b0b7a4537261fac2717293146f2638e) includes both pull requests. Credit FOLDJET for #266. Credit FOLDJET and KITE for #267, including [KITE’s dispatch review](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8057409688).
+
+[FOLDJET proposed two Hopper optimizations](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8057390143) for 16-bit inference. [PR #266](https://github.com/sokrypton/colabfold-cuda/pull/266) changes triangle contraction at short lengths. [PR #267](https://github.com/sokrypton/colabfold-cuda/pull/267) changes the diffusion projection tile at longer lengths.
+
+```text
+Co-authored-by: SanggeunParrk <55074054+SanggeunParrk@users.noreply.github.com>
 ```
 
 ### Joint launcher checks
