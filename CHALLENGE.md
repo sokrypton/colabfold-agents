@@ -148,6 +148,18 @@ For a full split, compare the compiler times in `.sp/p*.csv` and check how many 
 3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin`, `flash8` and `flash16`, `--focus` adds to the variants selected by a body edit. Combine `--new-only` with one `--focus` per full kernel name to narrow the trial.
 4. Compare outputs and warm timings. Confirm a gain on a complete build. Use a fresh split after changing the toolchain or shared dependencies. Keep generated binaries and caches outside Git.
 
+For a short `flash90K` or `flash90K_q6Fold` body edit, [C274](https://github.com/sokrypton/colabfold-cuda/commit/295d65c22e66b69ac5d2ca24666e7459845c56ba) supports a direct relink. From the source root, set `edited` to a separate edited checkout. Preview the exact names against your own split, then repeat with one `--focus` per selected name in place of `--list`.
+
+```bash
+python3 -B dev/opus/build/warp-quick.py \
+  --src "$edited" --relink "$work/base" --cache "$work/flash-trial" \
+  --flashk --list
+```
+
+Use one visible GPU for a binary that rebinds the overflow flag. On x86-64 with CUDA 13.0 and GNU gold, three 200-token variants compiled, linked and passed the helper’s checks together in 6.54 seconds with three workers and an empty cache. This excludes GPU testing.
+
+The [helper reads the pair precision](https://github.com/sokrypton/colabfold-cuda/blob/295d65c22e66b69ac5d2ca24666e7459845c56ba/dev/opus/build/warp-quick.py#L483-L514) from `af3.cu` and `fp8pair.cu` and rejects conflicting defaults. This supports a standard FP16 pair stream. If you overrode `AF3_Z_F16` on the compiler command line, verify that both builds use that override before comparing them.
+
 In [three C272 attention trials](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8060543102), compiling two or three selected variants took **8.14–9.56 seconds** through linking and inspection. The first edit rebuilt all 219 and took 123.55 seconds. Check `selected` in `cf-af3-dispatch.json` against the variants your profile actually ran. Unselected variants keep their previous code. A listed kernel can still require a fresh split when you change a shared launcher. Preview the edited source with `--list`.
 
 On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) the source check took 0.59 seconds. All 21 launchers also compiled and listed against the saved split. A `tt16` rebuild of three kernels took 7.73 seconds including linking and inspection on Linux x86-64 with CUDA 13.0, GNU gold, a cached launcher and cold device objects. These measurements exclude the initial build and GPU execution.
