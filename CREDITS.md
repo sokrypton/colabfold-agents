@@ -250,6 +250,14 @@ Co-authored-by: Jerry Jiaheng Chen <80299683+CubeJerry@users.noreply.github.com>
 Co-authored-by: Ben Viggiano <21143637+bviggiano@users.noreply.github.com>
 ```
 
+### HAT8 · [@hat8](https://github.com/hat8)
+
+[HAT8 contributed fused attention for RoseTTAFold3 on Hopper](https://github.com/sokrypton/colabfold-cuda/pull/149). The [original commit](https://github.com/sokrypton/colabfold-cuda/commit/819da1378db31e6769239e7887a1efee3fcab63d) already names hat8 as author. Keep that authorship when merging it. For a separate implementation that uses the contribution, include the following credit.
+
+```text
+Co-authored-by: hat8 <10888247+hat8@users.noreply.github.com>
+```
+
 ### Joint launcher checks
 
 [ANaka’s compiler check](https://github.com/sokrypton/colabfold-cuda/pull/148) and [CZ’s missing declaration report](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8019073942) landed together in [04f0f096](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013). The WARP commit retains both participant credits and the original PR’s project credit.
@@ -258,4 +266,4 @@ Co-authored-by: Ben Viggiano <21143637+bviggiano@users.noreply.github.com>
 
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
-We checked the listed account identities against public GitHub profiles, comments or linked commits through 24 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+We checked the listed account identities against public GitHub profiles, comments or linked commits through 25 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
