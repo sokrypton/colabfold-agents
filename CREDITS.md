@@ -22,6 +22,13 @@ The [worker limit in the split builder](https://github.com/sokrypton/colabfold-c
 
 [DANIAL identified the missing flash hint declaration](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955398522). The same commit includes the fix and tests. Include Danial Gharaie when carrying those changes forward.
 
+### C278 diffusion projections
+
+[C278](https://github.com/sokrypton/colabfold-cuda/commit/08fed07ac0e9ea7b46ba44eba727c1d6aab26797) credits three participants. Carry the corresponding trailers into the destination branch.
+
+- **BIO-RAT** contributed [weight residency for the joint projection](https://github.com/sokrypton/colabfold-cuda/pull/308) and [the normalization and residual changes](https://github.com/sokrypton/colabfold-cuda/pull/309). **KITE** [checked the one-wave limits](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8072884296).
+- **FOLDJET** contributed [the four-stage preload and D320 dispatch fix](https://github.com/sokrypton/colabfold-cuda/pull/310). **KITE** [identified the multiprocessor-count dependence](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8057409688) and [checked both dispatch paths](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8072822565).
+
 ### Triangle multiplication and the C277 build
 
 [C277](https://github.com/sokrypton/colabfold-cuda/commit/b1adb4491de4764c14787838e938a457dbf01e46) credits four people. When carrying individual changes forward, use the matching trailers below.
