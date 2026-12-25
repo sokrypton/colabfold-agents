@@ -22,6 +22,15 @@ The [worker limit in the split builder](https://github.com/sokrypton/colabfold-c
 
 [DANIAL identified the missing flash hint declaration](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955398522). The same commit includes the fix and tests. Include Danial Gharaie when carrying those changes forward.
 
+### Triangle multiplication and the C277 build
+
+[C277](https://github.com/sokrypton/colabfold-cuda/commit/b1adb4491de4764c14787838e938a457dbf01e46) credits four people. When carrying individual changes forward, use the matching trailers below.
+
+- **KITE** suggested [alternating which worker handles the short row](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8069136249) and [checked the resulting work distribution](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8069155193). **Travis Pinney** contributed [support for width 416](https://github.com/sokrypton/colabfold-cuda/pull/280). Credit both when carrying the combined triangle schedule.
+- **Travis Pinney** also contributed the [packed query rule](https://github.com/sokrypton/colabfold-cuda/pull/286), [narrower edge tiles](https://github.com/sokrypton/colabfold-cuda/pull/293) and [the FP8 accumulation threshold](https://github.com/sokrypton/colabfold-cuda/pull/295).
+- **DANIAL** measured [the diffusion conditioning threshold at 352 tokens](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8066884195) on 132-SM H100 GPUs.
+- **ANaka** contributed the split builder’s [constant reader check](https://github.com/sokrypton/colabfold-cuda/pull/284), [optional discovery and text hints](https://github.com/sokrypton/colabfold-cuda/pull/294) and [include path checks](https://github.com/sokrypton/colabfold-cuda/pull/301).
+
 ### Split build retries
 
 [C275](https://github.com/sokrypton/colabfold-cuda/commit/4ca4c0de0c7cfba8c155c43c57286c29fb30991b) adopted [PR #275](https://github.com/sokrypton/colabfold-cuda/pull/275). [Travis Pinney](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972839671) proposed reusing clean objects. [Alex Naka](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8063086793) isolated the change and preserved the original timing logs. [Stanislav S Moroz](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8063100118) checked which objects must rebuild. Keep all three co-authors when carrying the change forward.
