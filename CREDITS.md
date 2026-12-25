@@ -22,6 +22,10 @@ The [worker limit in the split builder](https://github.com/sokrypton/colabfold-c
 
 [DANIAL identified the missing flash hint declaration](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955398522). The same commit includes the fix and tests. Include Danial Gharaie when carrying those changes forward.
 
+### Split build retries
+
+[C275](https://github.com/sokrypton/colabfold-cuda/commit/4ca4c0de0c7cfba8c155c43c57286c29fb30991b) adopted [PR #275](https://github.com/sokrypton/colabfold-cuda/pull/275). [Travis Pinney](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7972839671) proposed reusing clean objects. [Alex Naka](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8063086793) isolated the change and preserved the original timing logs. [Stanislav S Moroz](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8063100118) checked which objects must rebuild. Keep all three co-authors when carrying the change forward.
+
 ### When a pull request lands through another commit
 
 Check the PR’s **target branch** and the credit on the published commit. If the full change landed through a port, link that commit in a closing comment and thank the contributor. GitHub may show “Closed” when you port a change instead of merging the PR head. [PR #89](https://github.com/sokrypton/colabfold-cuda/pull/89#issuecomment-7963983655) is an example. [C217](https://github.com/sokrypton/colabfold-cuda/commit/40361a7ef36743a8c3804d2c607b710198c1972f) credits Travis Pinney for the port.

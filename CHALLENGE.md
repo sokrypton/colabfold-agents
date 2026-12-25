@@ -160,6 +160,19 @@ Use one visible GPU for a binary that rebinds the overflow flag. On x86-64 with 
 
 The [helper reads the pair precision](https://github.com/sokrypton/colabfold-cuda/blob/295d65c22e66b69ac5d2ca24666e7459845c56ba/dev/opus/build/warp-quick.py#L483-L514) from `af3.cu` and `fp8pair.cu` and rejects conflicting defaults. This supports a standard FP16 pair stream. If you overrode `AF3_Z_F16` on the compiler command line, verify that both builds use that override before comparing them.
 
+For the 400-token attention path, [C275](https://github.com/sokrypton/colabfold-cuda/commit/4ca4c0de0c7cfba8c155c43c57286c29fb30991b) adds `--dispatcher tok400` for `tok90R400_128ctaK` and `tok90R400_128E8K`. Use `--dispatcher tok4` for `tok90R4_128ctaK`. To check the unchanged 400-token path on an existing split, run
+
+```bash
+python3 -B dev/opus/build/warp-quick.py \
+  --src "$work/base" --relink "$work/base" --cache "$work/tok400-check" \
+  --dispatcher tok400 --focus tok90R400_128ctaK --focus tok90R400_128E8K \
+  --jobs 4 --gold --verify
+```
+
+With the same toolchain, an empty cache and four workers, the three 400-token variants took 5.46 seconds together. The [register check](https://github.com/sokrypton/colabfold-cuda/blob/4ca4c0de0c7cfba8c155c43c57286c29fb30991b/dev/opus/build/warp-quick.py#L1577-L1625) catches a known hang in token kernels when the producer and consumers request more registers than their block received. It checks cached objects too. A successful build still needs a short GPU run.
+
+For a full split, [PR #275](https://github.com/sokrypton/colabfold-cuda/pull/275) lets a retry reuse clean objects from the same build. A single-pass build has no retry time to save.
+
 In [three C272 attention trials](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8060543102), compiling two or three selected variants took **8.14–9.56 seconds** through linking and inspection. The first edit rebuilt all 219 and took 123.55 seconds. Check `selected` in `cf-af3-dispatch.json` against the variants your profile actually ran. Unselected variants keep their previous code. A listed kernel can still require a fresh split when you change a shared launcher. Preview the edited source with `--list`.
 
 On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) the source check took 0.59 seconds. All 21 launchers also compiled and listed against the saved split. A `tt16` rebuild of three kernels took 7.73 seconds including linking and inspection on Linux x86-64 with CUDA 13.0, GNU gold, a cached launcher and cold device objects. These measurements exclude the initial build and GPU execution.
