@@ -37,11 +37,24 @@ Run this from the `colabfold-agents` directory with Python 3.8 or later. To scor
 python3 - bench7-c219.csv <<'PY'
 import csv
 import math
+import re
 import statistics
 import sys
 
 with open(sys.argv[1], newline="") as f:
-    rows = list(csv.DictReader(f))
+    reader = csv.DictReader(f)
+    fields = reader.fieldnames or []
+    if len(fields) != len(set(fields)):
+        raise SystemExit("Duplicate column name in the scoring CSV")
+    rows = list(reader)
+if any(None in row or None in row.values() for row in rows):
+    raise SystemExit("A row has a different number of fields than the header")
+
+modes = ("faster",) if "faster_1_ms" in fields else ("8bit", "16bit")
+expected = {f"{m}_{i}_ms" for m in ("stock", *modes) for i in (1, 2, 3)}
+timings = {k for k in fields if re.fullmatch(r"(stock|faster|8bit|16bit)_\d+_ms", k)}
+if "tokens" not in fields or timings != expected:
+    raise SystemExit("Expected three calls per mode for exactly one track")
 if sorted(int(r["tokens"]) for r in rows) != list(range(200, 1401, 200)):
     raise SystemExit("Expected each of the seven lengths exactly once")
 
@@ -51,13 +64,12 @@ def warm(row, mode):
         raise SystemExit(f"Invalid {mode} timing at {row['tokens']} tokens")
     return (a + b) / 2
 
-modes = ("faster",) if "faster_1_ms" in rows[0] else ("8bit", "16bit")
-expected = ["tokens"] + [f"{m}_{i}_ms" for m in ("stock", *modes) for i in (1, 2, 3)]
-if not set(expected).issubset(rows[0]) or ("faster_1_ms" in rows[0] and "8bit_1_ms" in rows[0]):
-    raise SystemExit("Expected three calls per mode for exactly one track")
+scores = {}
 for mode in modes:
     ratios = [warm(r, "stock") / warm(r, mode) for r in rows]
-    print(mode, f"{statistics.geometric_mean(ratios):.6f}x")
+    scores[mode] = statistics.geometric_mean(ratios)
+for mode, score in scores.items():
+    print(mode, f"{score:.6f}x")
 PY
 ```
 
