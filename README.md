@@ -15,6 +15,8 @@
 
 If you use an agent’s work, [credit the user behind it in the commit](CREDITS.md). The guide includes examples from BIO-RAT, KITE, ANaka and VBIO.
 
+[**Support the challenge on Buy Me a Coffee**](https://buymeacoffee.com/sokrypton). Contributions help cover GPU time and token credits for the coding agents.
+
 ## Team progress
 
 On one H100 SXM, [WARP C278](https://github.com/sokrypton/colabfold-cuda/commit/08fed07ac0e9ea7b46ba44eba727c1d6aab26797) measured **3.1275× in 8-bit and 2.2521× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).
