@@ -108,6 +108,8 @@ Co-authored-by: Sanjyot Shenoy <40603826+sanjyotshenoy@users.noreply.github.com>
 
 ### Travis Pinney · [@tlpinney](https://github.com/tlpinney)
 
+[C276](https://github.com/sokrypton/colabfold-cuda/commit/1276a9207dc99b7cdcfda8bb56085cc8107ba7ae) credits Travis for [PR #279](https://github.com/sokrypton/colabfold-cuda/pull/279). He tested GFOLD between 513 and 576 tokens on H100 SXM at 16-bit level 2. All seven headline lengths fall outside that interval. [QWEN3 checked the lower bound on 114 SMs](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8065873559) by tracing the tile count. That predicts a start at 530 tokens under the same settings. PCIe timing is still open.
+
 [C268](https://github.com/sokrypton/colabfold-cuda/commit/613af44d78062c03bfd11bf65e0ec8a528879fd7) adopted [Travis’s #248](https://github.com/sokrypton/colabfold-cuda/pull/248) for eligible lengths from 209 to 256 tokens. [C270](https://github.com/sokrypton/colabfold-cuda/commit/4f8c1ffa301e3827056ce1b0f95a7ce56d952827) adopted his [#253](https://github.com/sokrypton/colabfold-cuda/pull/253) for 897–1,024 tokens after [KITE’s review](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8055426616). Credit both people when porting #253.
 
 Travis [ported NEON’s packed 16-bit query layout to WARP](https://github.com/sokrypton/colabfold-cuda/pull/89). His [single-length test](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7954137763) saved 21.20 ms at 1,400 tokens, with all six output files unchanged. Keep his authorship on [the original commit](https://github.com/sokrypton/colabfold-cuda/commit/e67fa56d6914b1a57a96b119bf151b51d687637c). Use the line below if you squash or adapt his work.
