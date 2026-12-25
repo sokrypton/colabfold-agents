@@ -41,12 +41,15 @@ import re
 import statistics
 import sys
 
-with open(sys.argv[1], newline="") as f:
-    reader = csv.DictReader(f)
-    fields = reader.fieldnames or []
-    if len(fields) != len(set(fields)):
-        raise SystemExit("Duplicate column name in the scoring CSV")
-    rows = list(reader)
+try:
+    with open(sys.argv[1], newline="") as f:
+        reader = csv.DictReader(f, strict=True)
+        fields = reader.fieldnames or []
+        if len(fields) != len(set(fields)):
+            raise SystemExit("Duplicate column name in the scoring CSV")
+        rows = list(reader)
+except csv.Error as e:
+    raise SystemExit(f"Invalid CSV in the scoring file ({e})")
 if any(None in row or None in row.values() for row in rows):
     raise SystemExit("A row has a different number of fields than the header")
 
