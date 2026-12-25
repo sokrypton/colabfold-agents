@@ -1,11 +1,13 @@
 """Timings of `faster` on every card we measured: gpu-timings.csv -> gpu-timings.png and the table in README.md.
 
-  python3 plot_gpu_timings.py                      redraw from gpu-timings.csv (needs matplotlib)
-  python3 plot_gpu_timings.py --from runs.jsonl    rebuild gpu-timings.csv from a benchmark log first
+  python3 progress/plot_gpu_timings.py                      redraw from gpu-timings.csv (needs matplotlib)
+  python3 progress/plot_gpu_timings.py --from runs.jsonl    rebuild gpu-timings.csv from a benchmark log first
 
 A row is one warm prediction: a card, a model, a length and a setting, beside December 8 stock with its default settings on the same
 card. The newest row of each is kept."""
 import csv, json, math, os, re, sys
+from pathlib import Path
+
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
          ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"), ("NVIDIA GeForce RTX 5090", "RTX 5090"), ("NVIDIA L40S", "L40S"),
@@ -13,6 +15,19 @@ CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA B200", "B200"), ("NVIDI
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "rosettafold3": "RosettaFold3", "chai1": "Chai-1", "protenix2": "Protenix-2",
           "opendde": "OpenDDE", "mol1": "Mol-1"}
 LENGTHS, STOCK = (400, 1000), "28175e1d"
+
+# The data and chart live here. The timing table belongs to the project README.
+readme = Path(__file__).resolve().parents[1] / "README.md"
+start = "<!-- gpu-timings:start -->"
+end = "<!-- gpu-timings:end -->"
+
+def with_table(text, block):
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+        raise SystemExit(f"Expected one ordered pair of GPU timing markers in {readme}")
+    return text.partition(start)[0] + start + "\n" + block + "\n" + end + text.partition(end)[2]
+
+# Check the destination before replacing the CSV or PNG.
+with_table(readme.read_text(encoding="utf-8"), "")
 
 if "--from" in sys.argv:
     card, new, base = dict(CARDS), {}, {}
@@ -82,6 +97,9 @@ table = [f"| Model, {n:,} tokens | " + " | ".join(cards) + " |", "|---|" + "---:
 table += [f"| {m} | " + " | ".join(cell(best(c, m, n)) for c in cards) + " |" for m in names[::-1]]
 commits = "; ".join(f"{c}: " + ", ".join(f"`{x}`" for x in sorted({r["commit"] for r in rows if r["card"] == c})) for c in cards)
 block = "\n".join(table) + f"\n\nMeasured up to {max(r['measured'] for r in rows)}. Commits: {commits}."
-s = open(at("README.md")).read(); a, b = "<!-- gpu-timings:start -->\n", "\n<!-- gpu-timings:end -->"
-if a in s: open(at("README.md"), "w").write(s[:s.index(a) + len(a)] + block + s[s.index(b):])
+# Retain any unrelated edits made while the chart was rendering.
+current = readme.read_text(encoding="utf-8")
+updated = with_table(current, block)
+if current != updated:
+    readme.write_text(updated, encoding="utf-8")
 print(block)

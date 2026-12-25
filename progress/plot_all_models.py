@@ -1,4 +1,4 @@
-"""Draw faster-all-models.png from faster-all-models.csv: python3 plot_all_models.py (needs matplotlib).
+"""Draw faster-all-models.png from faster-all-models.csv: python3 progress/plot_all_models.py (needs matplotlib).
 Add a row per model and precision when a new `faster` is measured. The newest row of each pair is drawn."""
 import csv, os
 import matplotlib

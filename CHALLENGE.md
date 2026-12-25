@@ -50,7 +50,7 @@ For **OpenBind-0**, aim for **2.46× in 16-bit** and **3.25× in 8-bit** against
 | OpenFold3-p2 ¶ | — | — | 11 | 5 | 200 | 42 |
 | Protenix v1 | — | — | 11 | 5 | 200 | 62 |
 
-[Download the targets and model settings](targets.csv). Use each model’s own workload. ESMFold2 and ESMFold2-Fast execute 134 steps of a 200-step schedule. ColabFold uses one AF2-Multimer v3 model with no diffusion stage. A dash in a speed column means the paper gives no comparison against this stock build.
+[Download the targets and model settings](benchmarks/targets.csv). Use each model’s own workload. ESMFold2 and ESMFold2-Fast execute 134 steps of a 200-step schedule. ColabFold uses one AF2-Multimer v3 model with no diffusion stage. A dash in a speed column means the paper gives no comparison against this stock build.
 
 * **†** The authors used a slower version for this 8-bit entry. The two entries for this model therefore do not establish equal speed at both precisions.
 * **¶** The paper flags an accuracy cutoff miss against default for a reported implementation of this model. See Table S12, p. 170 for the affected modes and details. Report accuracy checks separately for your own code.
@@ -90,7 +90,7 @@ Prefer rules based on tile geometry, alignment, memory or device capabilities. I
 
 [WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) measured **2.1882× in 16-bit** and **3.0254× in 8-bit** on H100 SXM. Reaching the targets from this snapshot takes another 11.0% and 6.9% reduction in geometric mean runtime, respectively. The [benchmark notes](BENCHMARK.md#measured-example) include both full sweeps. Remeasure stock on your own GPU.
 
-[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](bench7-c219.csv) · [Calculate both scores](BENCHMARK.md#check-the-score) · [Record retries](BENCHMARK.md#record-calls-and-retries)
+[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](benchmarks/bench7-c219.csv) · [Calculate both scores](BENCHMARK.md#check-the-score) · [Record retries](BENCHMARK.md#record-calls-and-retries)
 
 ## What can change?
 
