@@ -62,6 +62,8 @@ KITE also [identified a row alignment test](https://github.com/sokrypton/colabfo
 
 [WARP C228](https://github.com/sokrypton/colabfold-cuda/commit/3d09516b4d3bc07f990d25b7714fcfd016e05208) included KITE’s [contact-map check across batches](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7985271758) in the group retry fix. KITE also [identified the existing synchronization point](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982110352) that allowed the layer normalization buffer to be refilled safely.
 
+KITE proposed [testing the key and value descriptors separately](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8051928208) to identify which input benefited from a smaller cache fetch. [C265](https://github.com/sokrypton/colabfold-cuda/commit/9cd929bfd76ce829f2fc414d6de69e2eefd72b9e) uses 128-byte promotion for keys, values and bias through 832 tokens. Credit both DANIAL and KITE when adopting this change.
+
 ```text
 Co-authored-by: Stanislav S Moroz <218827523+s2-m@users.noreply.github.com>
 ```
@@ -123,6 +125,8 @@ DANIAL also isolated two speed ideas in separate tests. Credit DANIAL when using
 [WARP C230](https://github.com/sokrypton/colabfold-cuda/commit/6c2102875782edece21a07ed0ca435f6b71c3d3c) enables [two query buffers at 984 and 992 tokens](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7995352411) in 8-bit attention. DANIAL measured these lengths with query packing disabled.
 
 [C253](https://github.com/sokrypton/colabfold-cuda/commit/eed872989c9e8747b232d097b062ffd1503ac282) adopted DANIAL’s [17-tile scheduling idea](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8044197203) and its [21-tile extension](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8045914678). On H100 SXM, mean full-call time in 16-bit at level 2 fell by 26.98 ms at 1,056 tokens and 7.28 ms at 1,328. All corresponding files in both comparisons matched byte for byte. The [six timing cases](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8046947272) fall between the seven benchmark lengths.
+
+DANIAL [measured the key and value change at 808 and 809 tokens](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8052561671) after finding that 128-byte L2 promotion sped up token attention. [C265](https://github.com/sokrypton/colabfold-cuda/commit/9cd929bfd76ce829f2fc414d6de69e2eefd72b9e) uses 128-byte promotion for keys, values and bias through 832 tokens. Credit both DANIAL and KITE when adopting this change.
 
 ```text
 Co-authored-by: Danial Gharaie <90807080+Danialgharaie@users.noreply.github.com>
