@@ -35,6 +35,30 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 [Download the plotted values](faster-all-models.csv), with the commit, setting and accuracy result of each bar. The ESMFold2 models compare against an estimated five-sample time for stock, which folds one sample. We redraw the chart with [`plot_all_models.py`](plot_all_models.py) each time a new `faster` is timed on every model.
 
+### Every card
+
+![Speedup of the faster branch over December 8 stock on each card we timed, for seven models in 16-bit and 8-bit. The table below lists the seconds.](gpu-timings.png)
+
+Seconds for one warm prediction, stock → `faster`, with the fastest setting we measured on that card:
+
+<!-- gpu-timings:start -->
+| Model, 1,000 tokens | H100 SXM | A100 | RTX PRO 6000 | L40S |
+|---|---:|---:|---:|---:|
+| OpenBind-0 | 10.3 → **3.3** (3.15×) | 19.3 → **17.2** (1.12×) | 11.1 → **8.2** (1.35×) | 22.7 → **18.2** (1.25×) |
+| Boltz-2 | 15.2 → **5.3** (2.86×) | 29.4 → **25.7** (1.14×) | 18.0 → **13.4** (1.34×) | 38.2 → **30.6** (1.25×) |
+| RosettaFold3 | 9.4 → **3.3** (2.82×) | 17.0 → **15.2** (1.11×) | 9.7 → **7.7** (1.25×) | 20.1 → **17.0** (1.18×) |
+| Chai-1 | 29.3 → **8.9** (3.28×) | 61.2 → **32.7** (1.87×) | 34.0 → **22.6** (1.51×) | 66.2 → **46.4** (1.43×) |
+| Protenix-2 | 20.3 → **8.0** (2.52×) | 40.7 → **28.8** (1.41×) | 26.8 → **19.5** (1.38×) | 52.9 → **42.4** (1.25×) |
+| OpenDDE | 36.6 → **14.6** (2.50×) | – | 47.7 → **35.4** (1.35×) | – |
+| Mol-1 | 55.2 → **17.4** (3.17×) | – | 93.6 → **43.2** (2.16×) | 171.3 → **90.6** (1.89×) |
+
+Measured up to 2026-12-25. Commits: H100 SXM: `46353ce1`, `c7600d33`; A100: `3d9050d2`; RTX PRO 6000: `3d9050d2`; L40S: `3d9050d2`.
+<!-- gpu-timings:end -->
+
+Stock runs with its default settings. On RTX 40 and 50 cards, the L40S and the RTX PRO 6000 those already used 8-bit in part of the trunk, so the gains there start from a faster baseline. This section shows speed only, and it includes settings that don't pass our accuracy limit yet: Mol-1 in both precisions and OpenBind-0 in 8-bit. The chart above has the accuracy results.
+
+[Download every timing](gpu-timings.csv), including 400 tokens and the other settings. [`plot_gpu_timings.py`](plot_gpu_timings.py) rebuilds the chart and this table from our benchmark log, and we run it whenever new timings finish.
+
 ### Do the gains hold at other lengths?
 
 We [froze C234 before drawing seven new lengths](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8012875793), excluding 230 previously used sizes. Against stock at the same lengths, C234 reached [**2.9455× in 8-bit and 2.1182× in 16-bit**](lengths/c234/README.md) on H100 SXM. Those speedups are 5.56% and 4.42% lower than C234’s benchmark results. C234 still reduced warm time by 0.95% and 0.77% compared with C233 on these fresh inputs. This test varies length while keeping the repeated sequence and model settings fixed.
