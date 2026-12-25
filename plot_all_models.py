@@ -20,7 +20,8 @@ def share(m):       # how much of the paper's speedup is reached, the mean of th
     s = [num(last.get((m, p)), "speedup") / num(last[(m, p)], "paper") for p in HUE if num(last.get((m, p)), "paper")]
     return sum(s) / len(s) if s else -1
 models = sorted({m for m, _ in last}, key=lambda m: (share(m), m))
-newest = max(last.values(), key=lambda r: r["measured"])
+day = max(r["measured"] for r in last.values()); commits = [r["commit"] for r in last.values() if r["measured"] == day]
+newest = {"measured": day, "commit": max(commits, key=commits.count)}      # (the commit most bars were measured on)
 xmax = 5.2; OURS, PAPER = xmax + 0.86, xmax + 1.68      # (the two columns of numbers, right of the bars)
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": SOFT})
@@ -55,6 +56,6 @@ fig.legend(handles=[Line2D([], [], color=INK, lw=2.6, marker="|", markersize=13,
                     Patch(facecolor="white", edgecolor="#6b7a8a", hatch="////", lw=0, label="Ours, accuracy not tested yet")],
            loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=4, frameon=False, fontsize=11, columnspacing=1.6, labelcolor=INK)
 fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). † The paper reuses its 16-bit version for this 8-bit figure. A dash means no figure.", fontsize=10.5, color=SOFT, ha="center")
-old = sorted({(r["model"], r["commit"]) for r in last.values() if r["commit"] != newest["commit"]})     # (bars an earlier commit measured)
-if old: fig.text(0.5, 0.010, "Measured on an earlier commit: " + ", ".join(f"{m} ({c})" for m, c in old) + ".", fontsize=10.5, color=SOFT, ha="center")
+old = sorted({(r["model"], r["commit"]) for r in last.values() if r["commit"] != newest["commit"]})     # (bars another commit measured)
+if old: fig.text(0.5, 0.010, "Measured on another commit: " + ", ".join(f"{m} ({c})" for m, c in old) + ".", fontsize=10.5, color=SOFT, ha="center")
 fig.savefig(os.path.join(HERE, "faster-all-models.png"), facecolor="white")
