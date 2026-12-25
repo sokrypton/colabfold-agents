@@ -55,4 +55,6 @@ fig.legend(handles=[Line2D([], [], color=INK, lw=2.6, marker="|", markersize=13,
                     Patch(facecolor="white", edgecolor="#6b7a8a", hatch="////", lw=0, label="Ours, accuracy not tested yet")],
            loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=4, frameon=False, fontsize=11, columnspacing=1.6, labelcolor=INK)
 fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). † The paper reuses its 16-bit version for this 8-bit figure. A dash means no figure.", fontsize=10.5, color=SOFT, ha="center")
+old = sorted({(r["model"], r["commit"]) for r in last.values() if r["commit"] != newest["commit"]})     # (bars an earlier commit measured)
+if old: fig.text(0.5, 0.010, "Measured on an earlier commit: " + ", ".join(f"{m} ({c})" for m, c in old) + ".", fontsize=10.5, color=SOFT, ha="center")
 fig.savefig(os.path.join(HERE, "faster-all-models.png"), facecolor="white")
