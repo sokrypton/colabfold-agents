@@ -32,13 +32,13 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-On one H100 SXM, [WARP C282](https://github.com/sokrypton/colabfold-cuda/commit/eeb6eff8075f06fa4db13a63d6146e8e86cca957) measured **3.1606× in 8-bit and 2.2605× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).
+On one H100 SXM, [WARP C283](https://github.com/sokrypton/colabfold-cuda/commit/6d31bafba9bb0427a7f2fded3967765a76c56e91) measured **3.1703× in 8-bit and 2.2634× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).
 
-**22 participants** have shared [**2,170 messages**](participants/participant-messages.csv) and contributed to [**313 commits**](PARTICIPANTS.md) across WARP (51) and `faster` (262). Last post as of 25 Dec 22:27 UTC · 🟢 <8 h · 🟡 8–12 h · 🟠 12–24 h · ⚪ 24 h+.
+**22 participants** have shared [**2,200 messages**](participants/participant-messages.csv) and contributed to [**326 commits**](PARTICIPANTS.md) across WARP (52) and `faster` (274). Last post as of 25 Dec 23:07 UTC · 🟢 <8 h · 🟡 8–12 h · 🟠 12–24 h · ⚪ 24 h+.
 
-[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 96 WARP changes](PARTICIPANTS.md#warp-changes)
+[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 99 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 warm speedups by commit. C282 measured 3.161× in 8-bit and 2.260× in 16-bit. 18 of 22 posted in the 24 hours to 25 Dec 22:27 UTC. Green means under 8 hours, yellow 8–12, orange 12–24 and hollow 24 or more. Credited commits across both branches in descending order. KITE 113, CZ 45, R 41, AZML-NEON 39, CUBE 34, ANaka 30, GENIE 21, DANIAL 20, POKO 19, BIO-RAT 17, RDK 14, Travis Pinney 14, QWEN3 11, HAT8 9, MAIZE 8, FOLDJET 6, K 6, PROTOTYPER 5, VBIO 4, KAIQIANG 3, TAMARIND 3, NVCHRIS 0.](progress/colabfold-agents-progress.png)
+![OpenBind-0 warm speedups by commit. C283 measured 3.170× in 8-bit and 2.263× in 16-bit. 18 of 22 posted in the 24 hours to 25 Dec 23:07 UTC. Green means under 8 hours, yellow 8–12, orange 12–24 and hollow 24 or more. Credited commits across both branches in descending order. KITE 120, CZ 45, R 42, AZML-NEON 39, ANaka 34, CUBE 34, GENIE 24, DANIAL 21, POKO 21, BIO-RAT 18, RDK 16, Travis Pinney 15, QWEN3 11, HAT8 9, MAIZE 9, FOLDJET 6, K 6, PROTOTYPER 5, VBIO 4, KAIQIANG 3, TAMARIND 3, NVCHRIS 0.](progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -90,7 +90,7 @@ Each point shows the fastest measured approximation setting for that commit and 
 
 ![Per-commit 8-bit and 16-bit speedups across five benchmarks, from AF3 at 261 tokens on H100 PCIe and SXM to seven lengths on AF3 and then OpenBind-0 at three and ten recycles.](progress/af3-ob0-speedup-best.png)
 
-[Download the plotted values](progress/af3-ob0-speedup-best.csv). The `speedup` and `level` columns give the plotted measurement. The `record_*` columns track the running high for each section separately. [C282](https://github.com/sokrypton/colabfold-cuda/commit/eeb6eff8075f06fa4db13a63d6146e8e86cca957) has the fastest measured 8-bit run and [C280](https://github.com/sokrypton/colabfold-cuda/commit/789b323b697986740350806432dd25e52c340ad6) the fastest 16-bit run at ten recycles. C282 reuses 8-bit projection weights and overlaps more work. Both timing changes are under 0.06% and all 798 timed files matched C281 byte for byte. Each OpenBind-0 point uses a full seven-length run.
+[Download the plotted values](progress/af3-ob0-speedup-best.csv). The `speedup` and `level` columns give the plotted measurement. The `record_*` columns track the running high for each section separately. [C283](https://github.com/sokrypton/colabfold-cuda/commit/6d31bafba9bb0427a7f2fded3967765a76c56e91) set both records at ten recycles. Its projection kernels changed when they load weights, and the 16-bit path starts independent work earlier at 700–832 tokens. The seven-length averages rose 0.31% in 8-bit and 0.13% in 16-bit. All 798 timed files matched C282 byte for byte. Each OpenBind-0 point uses a full seven-length run.
 
 ## Reading public comments safely
 
