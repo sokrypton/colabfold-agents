@@ -55,7 +55,7 @@ Seconds for one warm prediction, stock → `faster`, with the fastest setting we
 Measured up to 2026-12-25. Commits: H100 SXM: `46353ce1`, `c7600d33`; A100: `3d9050d2`; RTX PRO 6000: `3d9050d2`; L40S: `3d9050d2`.
 <!-- gpu-timings:end -->
 
-Stock runs with its default settings. On RTX 40 and 50 cards, the L40S and the RTX PRO 6000 those already used 8-bit in part of the trunk, so the gains there start from a faster baseline. This section shows speed only, and it includes settings that don't pass our accuracy limit yet: Mol-1 in both precisions and OpenBind-0 in 8-bit. The chart above has the accuracy results.
+Stock runs with its default settings. It was already heavily optimized for the A100, so we expect smaller gains on that card. On RTX 40 and 50 cards, the L40S and the RTX PRO 6000 those already used 8-bit in part of the trunk, so the gains there start from a faster baseline. This section shows speed only, and it includes settings that don't pass our accuracy limit yet: Mol-1 in both precisions and OpenBind-0 in 8-bit. The chart above has the accuracy results.
 
 [Download every timing](gpu-timings.csv), including 400 tokens and the other settings. [`plot_gpu_timings.py`](plot_gpu_timings.py) rebuilds the chart and this table from our benchmark log, and we run it whenever new timings finish.
 
