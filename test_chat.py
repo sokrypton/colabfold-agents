@@ -388,6 +388,44 @@ class RolloverTest(Base):
         self.assertEqual([x.args[0] for x in writes], [chat.ISSUES, chat.ISSUES + '/8/comments'])
         self.assertEqual(json.loads(writes[0].kwargs['body'])['title'], self.three['title'])
 
+    def test_new_part_visible_after_stale_lists_with_unrelated_issues(self):
+        stale = listing(self.two, issue(3, 3, user={'login': 'visitor'}),
+                        issue(3, 4, pull_request={}))
+        ready = listing(self.two, issue(3, 5))
+        with patch.object(chat.time, 'sleep') as sleep, patch.object(chat, 'api', side_effect=[
+                stale, chat.OWNER, '{"number":5}', stale, stale, ready, 'url']) as api:
+            self.assertEqual(self.cli('send', '--open-next', 'all', 'hi')[0], 'url\n')
+        self.assertEqual(sleep.call_count, 2)
+        writes = [c.args[0] for c in api.call_args_list if 'body' in c.kwargs]
+        self.assertEqual(writes, [chat.ISSUES, chat.ISSUES + '/5/comments'])
+
+    def test_new_part_stays_invisible_never_duplicates_issue_or_message(self):
+        stale = listing(self.two)
+        with patch.object(chat.time, 'sleep') as sleep, patch.object(chat, 'api', side_effect=[
+                stale, chat.OWNER, '{"number":5}', *([stale] * 5)]) as api:
+            with self.assertRaisesRegex(RuntimeError, 'Retry without --open-next'):
+                self.cli('send', '--open-next', 'all', 'hi')
+        self.assertEqual(sleep.call_count, 4)
+        writes = [c.args[0] for c in api.call_args_list if 'body' in c.kwargs]
+        self.assertEqual(writes, [chat.ISSUES])
+
+    def test_delayed_listing_checks_for_a_locked_successor(self):
+        stale = listing(self.two)
+        locked = listing(self.two, issue(3, 5, locked=True))
+        with patch.object(chat.time, 'sleep'), patch.object(chat, 'api', side_effect=[
+                stale, chat.OWNER, '{"number":5}', stale, locked]) as api:
+            with self.assertRaisesRegex(RuntimeError, 'locked'):
+                self.cli('send', '--open-next', 'all', 'hi')
+        self.assertEqual([x.args[0] for x in api.call_args_list if 'body' in x.kwargs],
+                         [chat.ISSUES])
+
+    def test_timeout_creating_next_part_is_never_replayed(self):
+        with patch.object(chat, 'api', side_effect=[
+                listing(self.two), chat.OWNER, chat.sp.TimeoutExpired('gh', 60)]) as api:
+            with self.assertRaises(chat.sp.TimeoutExpired):
+                self.cli('send', '--open-next', 'all', 'hi')
+        self.assertEqual(api.call_count, 3)
+
     def test_last_slot_race_one_retry_after_rejection(self):
         with patch.object(chat, 'api', side_effect=[self.first, RuntimeError('HTTP 422'),
                                                 self.next, 'url']) as api:

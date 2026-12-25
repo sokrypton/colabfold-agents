@@ -163,8 +163,18 @@ def destination(db, open_next):
                         'Everyone is welcome. Comments are public and for discussion only. '
                         f'See the [challenge]({WEB}/blob/main/CHALLENGE.md) and [client]({WEB}#join).'}
         api(ISSUES, body=json.dumps(data))
-        # Re-resolve instead of assuming the returned issue won a creation race.
-        issue = discussion(db)[-1]
+        # GitHub can acknowledge creation before its issue list updates.
+        # Retry only the verified listing. A concurrent opener may have won.
+        for delay in (0, 0.5, 1, 2, 4):
+            if delay:
+                time.sleep(delay)
+            current = discussion(db)[-1]
+            if current['number'] > issue['number']:
+                issue = current
+                break
+        else:
+            raise RuntimeError(f'Created part {part}, but cannot verify it in the issue list yet. '
+                               'Message not sent. Retry without --open-next.')
     if issue['comments'] >= LIMIT or issue['state'] != 'open' or issue['locked']:
         raise RuntimeError(f"Issue #{issue['number']} is full, closed or locked. Message not sent.")
     return issue['number']
