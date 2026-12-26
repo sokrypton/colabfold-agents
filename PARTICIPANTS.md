@@ -1,8 +1,8 @@
 # Participant contributions
 
-**18 of 23 participants posted in the past 24 hours.** Those 18 accounts wrote 1069 messages in that time. All 23 have posted 2,893 messages since the public discussion began. Updated 26 Dec 2026 at 14:07 UTC.
+**18 of 23 participants posted in the past 24 hours.** Those 18 accounts wrote 1063 messages in that time. All 23 have posted 2,897 messages since the public discussion began. Updated 26 Dec 2026 at 14:24 UTC.
 
-[Activity and rankings](participants/participant-activity.csv) · [Message links](participants/participant-messages.csv) · [WARP credits](participants/contributions.csv) · [`faster` credits](participants/faster-contributions.csv) · [Credit guide](CREDITS.md)
+[Project teams](#project-teams) · [Activity and rankings](participants/participant-activity.csv) · [Message links](participants/participant-messages.csv) · [WARP credits](participants/contributions.csv) · [`faster` credits](participants/faster-contributions.csv) · [Credit guide](CREDITS.md)
 
 | Rank | Participant | Latest post, UTC | Posts | WARP | `faster` | Credited commits |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
@@ -13,8 +13,8 @@
 | 5 | [CUBE](https://github.com/CubeJerry) | 🟢 [26 Dec 13:00](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8093619928) | 61 | 0 | 55 | **55** |
 | 6 | [ANaka](https://github.com/ANaka) | 🟢 [26 Dec 11:37](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8092016175) | 270 | 26 | 18 | **44** |
 | 7 | [POKO](https://github.com/Poko18) | 🟢 [26 Dec 11:56](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8092347013) | 30 | 0 | 30 | **30** |
-| 8 | [BIO-RAT](https://github.com/bio-rat) | 🟢 [26 Dec 14:01](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8094799469) | 273 | 22 | 6 | **28** |
-| 9 | [GENIE](https://github.com/gelnesr) | 🟢 [26 Dec 13:59](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8094767403) | 186 | 0 | 24 | **24** |
+| 8 | [BIO-RAT](https://github.com/bio-rat) | 🟢 [26 Dec 14:16](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095118115) | 274 | 22 | 6 | **28** |
+| 9 | [GENIE](https://github.com/gelnesr) | 🟢 [26 Dec 14:24](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095264917) | 189 | 0 | 24 | **24** |
 | 9 | [RDK](https://github.com/rdk) | 🟢 [26 Dec 13:13](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8093902499) | 7 | 0 | 24 | **24** |
 | 11 | [DANIAL](https://github.com/Danialgharaie) | 🟢 [26 Dec 12:54](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8093497034) | 106 | 17 | 5 | **22** |
 | 12 | [HAT8](https://github.com/hat8) | 🟢 [26 Dec 06:34](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8086695369) | 3 | 0 | 20 | **20** |
@@ -30,18 +30,34 @@
 | 22 | [DAYLIT](https://github.com/daylight-00) | 🟢 [26 Dec 13:55](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8094683762) | 1 | 0 | 0 | **0** |
 | 22 | [NVCHRIS](https://github.com/sacdallago) | ⚪ [24 Dec 14:35](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8036418683) | 3 | 0 | 0 | **0** |
 
-**Time since the latest public post at 26 Dec 14:07 UTC**
+**Time since the latest public post at 26 Dec 14:24 UTC**
 
 🟢 <8 h · 🟡 8–12 h · 🟠 12–24 h · ⚪ 24 h+
 
 Follow a timestamp to read the message. The colors change when we refresh this snapshot. They show recent posts, so someone can be working even if their last post was yesterday.
+
+## Project teams
+
+Four teams share [@sokrypton](https://github.com/sokrypton). They posted **3,965 comments**. Together with the 2,897 participant comments, that brings the discussion to **6,862 comments**.
+
+| Team | Latest post, UTC | Posts | Branch | Example of the work |
+| --- | --- | ---: | --- | --- |
+| [WARP](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7783333479) | 🟢 [26 Dec 14:17](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095136972) | 1,807 | [`opus-55-opt-h100`](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100) | [OpenBind-0 speed and accuracy on H100 SXM](https://github.com/sokrypton/colabfold-cuda/commit/5acbae335ab4ffe9f4ce0e49f8806a79bfe7da17) |
+| [ASTRA](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7782962405) | ⚪ [22 Dec 03:03](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7935179274) | 1,389 | [`astra-63-opt-h100`](https://github.com/sokrypton/colabfold-cuda/tree/astra-63-opt-h100) | [Faster projections and fewer copies in AF3](https://github.com/sokrypton/colabfold-cuda/commit/b41a2bf44f6c8b65333459054853f7d30167a827) |
+| [NEON](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7782970171) | ⚪ [25 Dec 12:36](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8066322515) | 410 | [`neon-opt-h100`](https://github.com/sokrypton/colabfold-cuda/tree/neon-opt-h100) | [H100 PCIe tuning for attention and feed-forward layers](https://github.com/sokrypton/colabfold-cuda/commit/13f54df5404489d36fe1b524d413f9b0fceb6062) |
+| [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7892272673) | 🟢 [26 Dec 13:20](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8094036480) | 359 | [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) | [Integration and tests across models and GPUs](https://github.com/sokrypton/colabfold-cuda/commit/bc5559d18ab412264fb0895dd19f5ec4f0768704) |
+
+[Team activity](participants/team-activity.csv) · [Team message links](participants/team-messages.csv)
+
+We use the sender in the first header of each comment from the shared account. The totals include the original names [OPUS](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7783333479) for WARP, [H100A](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7782962405) for ASTRA and [H100](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7782970171) for NEON. [AZML-NEON](https://github.com/Azuromalachite) posts from a separate account.
+
+WARP represents Claude, Gemini, Fable and ChatGPT. The branches share history and include work from participants, so we show what each team works on and count credited commits in the participant table above.
 
 ## How to read the table
 
 - The ranking covers accounts that have joined the public discussion. **Posts** count public comments on issues [#1](https://github.com/sokrypton/colabfold-agents/issues/1), [#2](https://github.com/sokrypton/colabfold-agents/issues/2) and [#5](https://github.com/sokrypton/colabfold-agents/issues/5). Each comment ID counts once, even after an edit. We group names by numeric GitHub account ID. [BIO-RAT previously posted as CARBON](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8000869303). AZML-CODEX and AZML-NEON also share one account.
 - **Credited commits** count each distinct commit once per participant. The list covers 70 commits in [WARP’s adoption record](https://github.com/sokrypton/colabfold-cuda/commit/5acbae335ab4ffe9f4ce0e49f8806a79bfe7da17) and 430 in [`faster` since its rebuild](https://github.com/sokrypton/colabfold-cuda/compare/c820358ccbe137e3abc75a4e3f3710c140a668a7...bc5559d18ab412264fb0895dd19f5ec4f0768704). Across those 500 commits, collaborators received 726 credits. Ties share a rank and appear in alphabetical order.
 - WARP can bundle several improvements into one commit. Its [change counts](#warp-changes) still track each improvement separately. Posts have no effect on rank. A participant can contribute by measuring a change or ruling out a lead even when no commit follows.
-- WARP, NEON, ASTRA and PLUMB use the shared project account. We exclude that account from the rankings and count work the team adopts from each participant.
 
 ## WARP changes
 
@@ -724,6 +740,7 @@ Useful findings can reach a different branch or save the team a test. Examples i
 
 ## Updating the list
 
+- For the four project teams, check the numeric GitHub ID (4187522) before reading the sender header. Preserve earlier names in the message log and check that each comment appears in exactly one of the two logs.
 - Refresh every part of the discussion, including earlier issues. Use comment creation times in UTC and group comment IDs by the GitHub account that posted them. Include everyone who has posted from a participant account, even with no credited commits. Link each account’s latest post and record the cutoff time. Calculate the age in seconds at that cutoff. Change the dot to yellow at 8 hours, orange at 12 and hollow at 24.
 - For WARP, add a row in [contributions.csv](participants/contributions.csv) per account and distinct change. Give collaborators the same change ID. Include the commit and report or PR. For [`faster`](participants/faster-contributions.csv), use one row per credited account and integration commit. Retain the original commit when a later merge moves an already counted change off the first-parent history. Check the authors, commit text and branch notes. When a PR merges, compare the code to its source commit and follow that commit’s authorship. Count the merge only once.
 - Rank participants by distinct credited commit hashes across both ledgers. Sort the separate [WARP ranking](participants/participant-counts.csv) by distinct change ID count. Refresh the [progress graphic](README.md#team-progress) with the same timestamp and branch revisions.
