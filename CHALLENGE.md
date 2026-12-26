@@ -34,11 +34,13 @@ We want faster predictions and lower memory use across models and GPUs from T4 t
 
 ## H100 targets
 
-For **OpenBind-0**, aim for **2.46× in 16-bit** and **3.25× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Each precision has its own score. Results for other models are welcome too.
+For **OpenBind-0**, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Each precision has its own score. Results for other models are welcome too.
+
+The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) raised the OpenBind-0 goals. Table S4 reports the earlier 2.46× in 16-bit and 3.25× in 8-bit. The workload and baseline stay the same.
 
 | Model | 16-bit | 8-bit | Trunk passes | Samples | Steps per sample | Setup page |
 |---|---:|---:|---:|---:|---:|---:|
-| OpenBind-0 ¶ | **2.46×** | **3.25×** | 11 | 5 | 200 | 46 |
+| OpenBind-0 | **2.61×** | **3.87×** | 11 | 5 | 200 | 46 |
 | Boltz-2 | 2.53× | 2.53× † | 11 | 5 | 200 | 70 |
 | Chai-1 ¶ | 3.95× | 3.95× † | 11 | 5 | 200 | 74 |
 | ColabFold (AF2-Multimer v3) ¶ | 2.34× | 2.94× | 21 | — | — | 86 |
@@ -53,9 +55,9 @@ For **OpenBind-0**, aim for **2.46× in 16-bit** and **3.25× in 8-bit** against
 [Download the targets and model settings](benchmarks/targets.csv). Use each model’s own workload. ESMFold2 and ESMFold2-Fast execute 134 steps of a 200-step schedule. ColabFold uses one AF2-Multimer v3 model with no diffusion stage. A dash in a speed column means the paper gives no comparison against this stock build.
 
 * **†** The authors used a slower version for this 8-bit entry. The two entries for this model therefore do not establish equal speed at both precisions.
-* **¶** The paper flags an accuracy cutoff miss against default for a reported implementation of this model. See Table S12, p. 170 for the affected modes and details. Report accuracy checks separately for your own code.
+* **¶** The paper flags an accuracy cutoff miss against default for a reported implementation of this model. That flag also applies to the earlier OpenBind-0 entry in Table S4. See Table S12, p. 170 for the affected modes and details. Report accuracy checks separately for your own code.
 
-These goals come from the **`colabfold-cuda` columns of Table S4** in Shuai et al., [*Accelerating open-source biomolecular models with Claude*](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) (bioRxiv v2). In the PDF dated December 19, 2026, Table S4 is on p. 161. The setup pages above refer to that PDF. Sections S10.2–S10.3 on pp. 156–157 explain the timing. RoseTTAFold3 uses the authors’ package. The other rows use their ports. The branch and FoldJet columns use different baselines.
+The other speed targets and the setup pages come from the **`colabfold-cuda` columns of Table S4** in Shuai et al., [*Accelerating open-source biomolecular models with Claude*](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) (bioRxiv v2). In the PDF dated December 19, 2026, Table S4 is on p. 161. The setup pages above refer to that PDF. Sections S10.2–S10.3 on pp. 156–157 explain the timing. RoseTTAFold3 uses the authors’ package. The other rows use their ports. The branch and FoldJet columns use different baselines.
 
 The paper reports forward-pass speedups averaged geometrically across input sizes, with at least three runs per size on an H100 SXM 80 GB at 700 W. Its precision labels describe the authors’ modes. Bench7 uses synthetic inputs and two timed calls. Treat it as a proxy for the published benchmark.
 

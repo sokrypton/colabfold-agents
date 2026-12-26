@@ -1,5 +1,5 @@
 model,reference_commit,ratio_16bit,ratio_8bit,slower_version_8bit,s4_accuracy_marker,trunk_passes,samples,diffusion_steps_executed,setup_page,table_page,protocol_notes
-OpenBind-0,28175e1d780f023daffaee7b6ae2b880ef017560,2.46,3.25,no,yes,11,5,200,46,161,"10 recycles, precomputed MSA. Templates enabled with none supplied."
+OpenBind-0,28175e1d780f023daffaee7b6ae2b880ef017560,2.61,3.87,no,yes,11,5,200,46,161,"10 recycles, precomputed MSA. Templates enabled with none supplied. Dec 26 targets. Table S4 reports 2.46x and 3.25x and supplies the historical accuracy marker."
 Boltz-2,28175e1d780f023daffaee7b6ae2b880ef017560,2.53,2.53,yes,no,11,5,200,70,161,"10 recycles, all five samples denoised together. Full MSA up to 8,192 rows. No affinity head."
 Chai-1,28175e1d780f023daffaee7b6ae2b880ef017560,3.95,3.95,yes,yes,11,5,200,74,161,"11 trunk passes, one trunk sample, ESM2 embeddings off."
 ColabFold,28175e1d780f023daffaee7b6ae2b880ef017560,2.34,2.94,no,yes,21,,,86,161,"One AF2-Multimer v3 model, 20 recycles. Early stopping, templates and relaxation off."
