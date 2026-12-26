@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
          ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"), ("NVIDIA GeForce RTX 5090", "RTX 5090"), ("NVIDIA L40S", "L40S"),
-         ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
+         ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA RTX 4500 Ada Generation", "RTX 4500 Ada"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "rosettafold3": "RosettaFold3", "chai1": "Chai-1", "protenix2": "Protenix-2",
           "opendde": "OpenDDE", "mol1": "Mol-1"}
 LENGTHS, STOCK = (400, 1000), "28175e1d"
@@ -65,13 +65,14 @@ from matplotlib.patches import Patch
 INK, SOFT, GRID, HUE = "#10263f", "#4a5b70", "#e3e9ef", {"16-bit": "#007085", "8-bit": "#b3224f"}
 names = list(MODELS.values())[::-1]
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
-wide = min(len(cards), 4); high = math.ceil(len(cards) / wide)
+drawn = [c for c in cards if sum(best(c, m, LENGTHS[-1]) is not None for m in names) > 1]   # (a card with one model timed is in the table only)
+wide = min(len(drawn), 4); high = math.ceil(len(drawn) / wide)
 fig, axes = plt.subplots(high, wide, figsize=(13, 1.7 + 4.6 * high), sharey=True, sharex=True, dpi=200, squeeze=False)
 H = 1.7 + 4.6 * high
 fig.subplots_adjust(left=0.115, right=0.985, top=1 - 1.45 / H, bottom=1.1 / H, wspace=0.08, hspace=0.2)
-top = max(v for c in cards for m in names for p in HUE if (v := mean(c, m, p)))
-for ax in axes.flat[len(cards):]: ax.set_visible(False)
-for ax, c in zip(axes.flat, cards):
+top = max(v for c in drawn for m in names for p in HUE if (v := mean(c, m, p)))
+for ax in axes.flat[len(drawn):]: ax.set_visible(False)
+for ax, c in zip(axes.flat, drawn):
     for y, m in enumerate(names):
         for p, dy in (("16-bit", 0.2), ("8-bit", -0.2)):
             v = mean(c, m, p)
