@@ -142,6 +142,14 @@ In [PR #150](https://github.com/sokrypton/colabfold-cuda/pull/150#issuecomment-8
 Co-authored-by: Travis Pinney <152429+tlpinney@users.noreply.github.com>
 ```
 
+### James · [@cschanhniem](https://github.com/cschanhniem)
+
+James's [review of #467](https://github.com/sokrypton/colabfold-cuda/pull/467) found that a change to RosettaFold3's symmetry matching in training would have ranked transforms by how many copies matched before their cost, where RosettaFold3 ranks by cost alone. `faster` keeps the cost ranking.
+
+```text
+Co-authored-by: James <17973311+cschanhniem@users.noreply.github.com>
+```
+
 ### DANIAL · [@Danialgharaie](https://github.com/Danialgharaie)
 
 DANIAL [traced the addition kernels](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955098024) in C216. At 1,400 tokens, `addK` ran once per prediction and took about 6 µs. The [full benchmark at 600 tokens](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955260658) showed no gain from resizing the grid. Credit DANIAL if you use the [960 host cases](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7955034395) or the trace analysis. The grid change was set aside.
