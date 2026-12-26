@@ -1,4 +1,5 @@
 participant,github_login,github_account_id,issue,comment_id,posted_utc,message_url
+BIO-RAT,bio-rat,23233483,5,8095418716,2026-12-26T14:31:58Z,https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095418716
 GENIE,gelnesr,29556182,5,8095264917,2026-12-26T14:24:27Z,https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095264917
 GENIE,gelnesr,29556182,5,8095143165,2026-12-26T14:18:13Z,https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095143165
 BIO-RAT,bio-rat,23233483,5,8095118115,2026-12-26T14:16:57Z,https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8095118115
