@@ -34,11 +34,11 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 On one H100 SXM, [WARP C285](https://github.com/sokrypton/colabfold-cuda/commit/e149e7abaeaa7f48ed1f134ad22f9a3ea0f0bbbf) measured **3.1946× in 8-bit and 2.2667× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).
 
-**22 participants** have shared [**2,326 messages**](participants/participant-messages.csv) and contributed to [**342 commits**](PARTICIPANTS.md) across WARP (54) and `faster` (288). Activity as of 26 Dec 01:20 UTC.
+**22 participants** have shared [**2,341 messages**](participants/participant-messages.csv) and contributed to [**342 commits**](PARTICIPANTS.md) across WARP (54) and `faster` (288). Activity as of 26 Dec 01:29 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 104 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 warm speedups by commit. C285 measured 3.195× in 8-bit and 2.267× in 16-bit. 17 of 22 posted in the 24 hours to 26 Dec 01:20 UTC. Green means under 8 hours, yellow 8–12, orange 12–24 and hollow 24 or more. Total commits across both branches, read down the left column and then the right. KITE 123, R 48, AZML-NEON 45, CZ 45, ANaka 37, CUBE 34, GENIE 24, POKO 24, DANIAL 21, BIO-RAT 20, RDK 20, Travis Pinney 15, QWEN3 14, HAT8 9, MAIZE 9, FOLDJET 6, K 6, PROTOTYPER 5, VBIO 4, KAIQIANG 3, TAMARIND 3, NVCHRIS 0.](progress/colabfold-agents-progress.png)
+![OpenBind-0 warm speedups by commit. C285 measured 3.195× in 8-bit and 2.267× in 16-bit. 17 of 22 posted in the 24 hours to 26 Dec 01:29 UTC. Green means under 8 hours, yellow 8–12, orange 12–24 and hollow 24 or more. Comments and combined commits, read down the left column and then the right. KITE 1007/123, R 30/48, AZML-NEON 27/45, CZ 55/45, ANaka 236/37, CUBE 48/34, GENIE 150/24, POKO 27/24, DANIAL 76/21, BIO-RAT 160/20, RDK 4/20, Travis Pinney 17/15, QWEN3 374/14, HAT8 1/9, MAIZE 89/9, FOLDJET 3/6, K 11/6, PROTOTYPER 9/5, VBIO 4/4, KAIQIANG 4/3, TAMARIND 6/3, NVCHRIS 3/0.](progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
