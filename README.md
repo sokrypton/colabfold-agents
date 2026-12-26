@@ -57,17 +57,17 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 Seconds for one warm prediction, stock → `faster`, with the fastest setting we measured on that card:
 
 <!-- gpu-timings:start -->
-| Model, 1,000 tokens | H100 SXM | A100 | RTX PRO 6000 | L40S | RTX 4500 Ada |
-|---|---:|---:|---:|---:|---:|
-| OpenBind-0 | 10.4 → **3.3** (3.13×) | 19.3 → **17.2** (1.12×) | 11.1 → **8.2** (1.35×) | 22.7 → **18.2** (1.25×) | 37.5 → **29.3** (1.28×) |
-| Boltz-2 | 15.5 → **5.3** (2.95×) | 29.4 → **25.7** (1.14×) | 18.0 → **13.4** (1.34×) | 38.2 → **30.6** (1.25×) | – |
-| RosettaFold3 | 9.6 → **3.3** (2.92×) | 17.0 → **15.2** (1.11×) | 9.7 → **7.7** (1.25×) | 20.1 → **17.0** (1.18×) | – |
-| Chai-1 | 28.8 → **8.5** (3.39×) | 61.2 → **32.7** (1.87×) | 34.0 → **22.6** (1.51×) | 66.2 → **46.4** (1.43×) | – |
-| Protenix-2 | 20.7 → **8.2** (2.53×) | 40.7 → **28.8** (1.41×) | 26.8 → **19.5** (1.38×) | 52.9 → **42.4** (1.25×) | – |
-| OpenDDE | 37.3 → **14.9** (2.51×) | 72.2 → **49.5** (1.46×) | 47.7 → **35.4** (1.35×) | 95.1 → **76.7** (1.24×) | – |
-| Mol-1 | 55.2 → **17.5** (3.15×) | 124.3 → **58.7** (2.12×) | 93.6 → **43.2** (2.16×) | 171.3 → **90.6** (1.89×) | – |
+| Model, 1,000 tokens | H100 SXM | A100 | RTX PRO 6000 | RTX 5090 | L40S | RTX 4500 Ada |
+|---|---:|---:|---:|---:|---:|---:|
+| OpenBind-0 | 10.4 → **3.3** (3.13×) | 19.3 → **17.2** (1.12×) | 11.1 → **8.2** (1.35×) | 12.9 → **9.0** (1.43×) | 22.7 → **18.2** (1.25×) | 37.5 → **29.3** (1.28×) |
+| Boltz-2 | 15.5 → **5.3** (2.95×) | 29.4 → **25.7** (1.14×) | 18.0 → **13.4** (1.34×) | 15.9 → **11.4** (1.40×) | 38.2 → **30.6** (1.25×) | – |
+| RosettaFold3 | 9.6 → **3.3** (2.92×) | 17.0 → **15.2** (1.11×) | 9.7 → **7.7** (1.25×) | 11.1 → **8.0** (1.38×) | 20.1 → **17.0** (1.18×) | – |
+| Chai-1 | 28.8 → **8.5** (3.39×) | 61.2 → **32.7** (1.87×) | 34.0 → **22.6** (1.51×) | 29.0 → **21.9** (1.33×) | 66.2 → **46.4** (1.43×) | – |
+| Protenix-2 | 20.7 → **8.2** (2.53×) | 40.7 → **28.8** (1.41×) | 26.8 → **19.5** (1.38×) | 30.7 → **20.3** (1.52×) | 52.9 → **42.4** (1.25×) | – |
+| OpenDDE | 37.3 → **14.9** (2.51×) | 72.2 → **49.5** (1.46×) | 47.7 → **35.4** (1.35×) | 63.7 → **42.1** (1.51×) | 95.1 → **76.7** (1.24×) | – |
+| Mol-1 | 55.2 → **17.5** (3.15×) | 124.3 → **58.7** (2.12×) | 93.6 → **43.2** (2.16×) | 103.0 → **39.0** (2.64×) | 171.3 → **90.6** (1.89×) | – |
 
-Measured up to 2026-12-26. Commits: H100 SXM: `e130d617`; A100: `3d9050d2`; RTX PRO 6000: `3d9050d2`; L40S: `3d9050d2`; RTX 4500 Ada: `c646fbbe`.
+Measured up to 2026-12-26. Commits: H100 SXM: `e130d617`; A100: `3d9050d2`; RTX PRO 6000: `3d9050d2`; RTX 5090: `bc5559d1`; L40S: `3d9050d2`; RTX 4500 Ada: `c646fbbe`.
 <!-- gpu-timings:end -->
 
 Stock runs with its default settings. It was already heavily optimized for the A100, so we expect smaller gains on that card. On RTX 40 and 50 cards, the L40S and the RTX PRO 6000 those already used 8-bit in part of the trunk, so the gains there start from a faster baseline. This section shows speed only, and it includes settings that don't pass our accuracy limit yet: Mol-1 in both precisions, and OpenBind-0 and Protenix-2 in 8-bit. The chart above has the accuracy results.
