@@ -148,6 +148,8 @@ The raw peak rose, yet the peak after subtracting the reservation fell by 8,352 
 
 ## Try one length
 
+**Time the normal execution path.** Leave `--stages` and `--profile` off for both stock and candidate. The runner already prints the fold total. Adding `--stages` bypasses CUDA graph replay in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/af3.cu#L646) and [denoiser](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/diffusion.cuh#L2011). Collect diagnostic timings in a separate run. Keep stock at its default precision and omit `--approx` on stock.
+
 Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#weights-and-their-terms).
 
 ### Get the two source revisions

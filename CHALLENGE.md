@@ -78,6 +78,8 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 | Candidate 8-bit | `--approx=2` | Mixed precision with FP8 allowed |
 | Candidate 16-bit | `--no-fp8 --approx=2` | Mixed precision with FP8 disabled |
 
+**Keep profiling separate.** Omit `--stages` and `--profile` on all timed calls. [`--stages` disables CUDA graph replay](BENCHMARK.md#try-one-length) even when both builds use it.
+
 **Score each precision separately.** At each length divide the stock warm mean by the candidate warm mean. Take the geometric mean of those seven ratios. Every length has equal weight. Report all seven times, including regressions. Use the printed fold total, which includes overhead beyond the three stage timers. Report process startup, kernel timings and jobs per hour separately.
 
 ### Check other lengths
