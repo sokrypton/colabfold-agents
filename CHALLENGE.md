@@ -76,7 +76,11 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 |---|---|---|
 | [Stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) | None | One shared baseline at stock precision for both scores |
 | Candidate 8-bit | `--approx=2` | Mixed precision with FP8 allowed |
-| Candidate 16-bit | `--no-fp8 --approx=2` | Mixed precision with FP8 disabled |
+| Candidate 16-bit | `--no-fp8 --approx=2` | 16-bit or wider arithmetic |
+
+**Report math and storage separately.** For [WARP’s 16-bit experiments](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8093884828), keep products, accumulation, reductions, scaling and other arithmetic in FP16, BF16 or wider. FP8 or INT8 products count as 8-bit even with an FP32 accumulator.
+
+We’re testing whether storing an intermediate in fewer bits and decoding it before arithmetic can help. Label such results **16-bit math with compressed storage**. Name the buffers, encoding and scales, and report any saturation, retries and accuracy changes. This is a working convention. The clarification doesn’t identify the storage formats used for the published results.
 
 **Keep profiling separate.** Omit `--stages` and `--profile` on all timed calls. [`--stages` disables CUDA graph replay](BENCHMARK.md#try-one-length) even when both builds use it.
 
