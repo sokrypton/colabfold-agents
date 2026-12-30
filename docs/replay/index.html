@@ -386,10 +386,10 @@ function feedFrame(clock,dt){ // like a chat room: messages come in one by one a
   $('newer').hidden=stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?' so far':' to and from '+names[focus])+(skipped&&playing?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
 }
 
-// ---- reaching a goal: fireworks on the chart only, so the graph above stays in view
+// ---- reaching a goal: a small, quiet firework on the chart only, so the graph above stays in view
 var parties=[]; const fx=$('fx'), fg=fx.getContext('2d'), OVER=2.9;
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}, clamp=v=>Math.max(0,Math.min(1,v)), soft=v=>{v=clamp(v);return v*v*(3-2*v)};
-function calmDown(){parties=[];fx.hidden=true;plot.style.transform=''}
+function calmDown(){parties=[];fx.hidden=true}
 function celebrate(clock){
   const vw=innerWidth, vh=innerHeight, r=Math.min(2,devicePixelRatio||1), c=fg; parties=parties.filter(p=>clock-p.t<=OVER*1000); if(!parties.length)return calmDown();
   fx.hidden=false; if(fx.width!==(vw*r|0)||fx.height!==(vh*r|0)){fx.width=vw*r|0;fx.height=vh*r|0}
@@ -399,21 +399,20 @@ function celebrate(clock){
 function burst(c,g,s,words,vw){
   const q=GOALS[g].q, tb=track.getBoundingClientRect(), top=$('bar').getBoundingClientRect().top+1, x0=tb.left, h=tb.height, ox=x0+px(hits[g]), oy=tb.top+py(GOALS[g].v), out=(1-soft((s-2.4)/.5))*words;
   const disc=(x,y,R,col,a)=>{if(R<=0||a<=0)return;const d=c.createRadialGradient(x,y,0,x,y,R);d.addColorStop(0,col);d.addColorStop(1,col.replace('rgb(','rgba(').replace(')',', 0)'));c.globalAlpha=a;c.fillStyle=d;c.fillRect(x-R,y-R,2*R,2*R)};
-  const quake=5*Math.exp(-7*s); plot.style.transform=quake>.2?`translate(${Math.sin(s*95)*quake}px,${Math.cos(s*78)*quake}px)`:'';
   c.save();c.beginPath();c.rect(x0-20,top,vw-x0+20,tb.bottom+8-top);c.clip();
-  // a flash where the line met the goal, running along the goal line, with rings
-  disc(ox,oy,h*(1+3*s),C.gold,Math.max(0,.75-s*1.9)); disc(ox,oy,h*.4,C.gold,(1-soft(s/1.4))*.8);
-  const run=soft(s/.45), a=x0+px(GOALAT)+7+labels[g], b=x0+PW()-R; c.strokeStyle=C.gold;c.globalAlpha=(1-soft((s-.6)/1.2))*.9;c.lineWidth=4;c.beginPath();c.moveTo(ox+(a-ox)*run,oy);c.lineTo(ox,oy);c.stroke();
-  [[0,C.gold,6],[.1,C.house,4],[.2,C.guest,4]].forEach(([w,col,t])=>{const e=s-w,f=1-e/.9;if(e<=0||f<=0)return;c.globalAlpha=f;c.strokeStyle=col;c.lineWidth=t*f+.5;c.beginPath();c.arc(ox,oy,e*h*2.2,0,7);c.stroke()});
-  // fireworks in everyone's colours: one big burst, then smaller ones along the goal line
-  const span=b-x0-px(GOALAT); [[0,ox,oy,130,1],[.35,b-span*.78,oy+h*.05,45,.6],[.55,b+R*.45,oy+h*.02,45,.6],[.8,b-span*.45,oy,45,.6],[1.05,ox,oy+h*.1,45,.6]].forEach(([w,X,Y,count,z],n)=>{ const e=s-w; if(e<=0||e>1.7)return; if(n)disc(X,Y,h*.28,C.gold,Math.max(0,.7-e*3));
-    for(let i=0;i<count;i++){ const k=i+n*977+g*4001, u=rnd(k)*6.283, v=h*z*(.4+2*Math.sqrt(rnd(k+.31))), life=.6+rnd(k+.57)*.9; if(e>life)continue;
-      const at=t=>{const g=(1-Math.exp(-2.6*t))/2.6*v;return[X+Math.cos(u)*g*(n?1.2:2),Y+Math.sin(u)*g+h*.22*t*t]}, A=at(e),B=at(Math.max(0,e-.05)), f=1-e/life;
-      c.globalAlpha=Math.min(1,f*1.6);c.strokeStyle=[C.gold,C.house,C.guest,C.gold,C.ink][i%5];c.lineWidth=(1+rnd(k+.83)*2.2)*(.4+.6*f);c.beginPath();c.moveTo(...B);c.lineTo(...A);c.stroke() } });
-  // the words slam into the empty space under the lines
-  const F='"Hanken Grotesk",system-ui,sans-serif', left=x0+px(GOALAT)+10, room=x0+PW()-left, big=`${GOALS[g].v}×`, text=` ${GOALS[g].at?'new ':''}${['8-bit','16-bit'][q]} goal reached`; let S=(py(1)-py(2))*.86;
+  // a soft glow where the line met the goal, light running along the goal line, and one thin ring
+  disc(ox,oy,h*.3,C.gold,soft(s/.2)*(1-soft((s-.3)/1.6))*(C.dark?.4:.2));
+  const run=soft(s/.9), a=x0+px(GOALAT)+7+labels[g], b=x0+PW()-R; c.strokeStyle=C.gold;c.globalAlpha=(1-soft((s-.8)/1.2))*.7;c.lineWidth=2;c.beginPath();c.moveTo(ox+(a-ox)*run,oy);c.lineTo(ox,oy);c.stroke();
+  const f=1-s/1.1; if(f>0){c.globalAlpha=f*.5;c.lineWidth=1.5;c.beginPath();c.arc(ox,oy,h*.45*(1-f*f),0,7);c.stroke()}
+  // a few fine sparks
+  for(let i=0;i<26;i++){ const k=i+g*4001, u=(i+rnd(k)*.7)/26*6.283, v=h*(.45+.55*rnd(k+.31)), life=.7+rnd(k+.57)*.6; if(s>life)continue;
+    const at=t=>{const d=(1-Math.exp(-2.6*t))/2.6*v;return[ox+Math.cos(u)*d*1.3,oy+Math.sin(u)*d+h*.1*t*t]}, A=at(s), B=at(Math.max(0,s-.06)), f=1-s/life;
+    c.globalAlpha=f*.8;c.strokeStyle=[C.gold,C.house,C.guest][i%3];c.lineWidth=1.4;c.beginPath();c.moveTo(...B);c.lineTo(...A);c.stroke() }
+  // the words fade into the empty space under the lines
+  const F='"Hanken Grotesk",system-ui,sans-serif', left=x0+px(GOALAT)+10; let mid=left+(x0+PW()-left)/2; const room=x0+PW()-left, big=`${GOALS[g].v}×`, text=` ${GOALS[g].at?'new ':''}${['8-bit','16-bit'][q]} goal reached`; let S=Math.min(30,(py(1)-py(2))*.5);
   const wide=S=>{c.font=`800 ${S}px ${F}`;const m=c.measureText(big).width;c.font=`700 ${S*.55}px ${F}`;return[m,c.measureText(text).width]}; let [m,n]=wide(S); if(m+n>room){S*=room/(m+n);[m,n]=wide(S)}
-  const zoom=1+1.1*Math.exp(-10*s)*Math.cos(13*s); c.translate(left+room/2,tb.top+(py(1)+py(2))/2+S*.04);c.scale(zoom,zoom);c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round';c.strokeStyle=C.bg;c.globalAlpha=clamp(s*9)*out;
+  if(S<20){S=20;[m,n]=wide(S);mid=tb.right-8-(m+n)/2} // on a phone: readable, and over the lines if need be
+  c.translate(mid,tb.top+py(1.66)+4*(1-soft(s/.6)));c.textAlign='left';c.textBaseline='alphabetic';c.lineJoin='round';c.strokeStyle=C.bg;c.globalAlpha=soft(s/.6)*out;
   c.font=`800 ${S}px ${F}`;c.lineWidth=S*.16;c.strokeText(big,-(m+n)/2,S*.35);c.fillStyle=C.gold;c.fillText(big,-(m+n)/2,S*.35);
   c.font=`700 ${S*.55}px ${F}`;c.strokeText(text,m-(m+n)/2,S*.35);c.fillStyle=C.ink;c.fillText(text,m-(m+n)/2,S*.35);
   c.restore();c.globalAlpha=1;
