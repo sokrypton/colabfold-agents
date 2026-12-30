@@ -445,12 +445,14 @@ function size(){
   for(const n of nodes){n.x*=w/W;n.y*=h/H;if(n.sx!==undefined){n.sx*=w/W;n.sy*=h/H}} room=0; W=w;H=h;net.width=w*r;net.height=h*r;g.setTransform(r,0,0,r,0,0);drawPlot();
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
-const who=$('who'), look=i=>{focus=i;who.value=i;feedDirty=true;feedAt=0;drawPlot()}, setFocus=i=>look(i===focus?-1:i);
+const who=$('who'), look=i=>{focus=i;who.value=i;feedDirty=true;feedAt=0;drawPlot(); // the address follows, so it can be shared: ?agent=KITE
+  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>look(i===focus?-1:i);
 for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
   const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
-who.addEventListener('change',()=>{ const i=+who.value; look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
+const visit=i=>{ look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
   const next=posts[i].find(k=>M[k][0]>now)??posts[i][0], lead=playing?PACE[pace][0]*1800:0, ended=now>=T1; // otherwise its next message, or its first if it has none left; start half a second early to see it arrive
-  if(ended&&!calm)playing=true; go(Math.max(T0,M[next][0]-lead)); if(!playing)look(i)});
+  if(ended&&!calm)playing=true; go(Math.max(T0,M[next][0]-lead)); if(!playing)look(i)};
+who.addEventListener('change',()=>visit(+who.value));
 net.addEventListener('pointermove',e=>{hot=pick(e);net.style.cursor=hot<0?'':'pointer'});
 net.addEventListener('pointerleave',()=>{hot=-1});
 net.addEventListener('click',e=>setFocus(pick(e)));
@@ -478,7 +480,7 @@ const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'
 $('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName();feedDirty=true}); modeName();
 const ro=new ResizeObserver(size);
 W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
-jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash);if(m)go(m[0])} route();
+jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
 requestAnimationFrame(frame);
 }
 </script>
