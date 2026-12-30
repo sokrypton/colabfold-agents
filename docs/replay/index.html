@@ -48,26 +48,26 @@ button:disabled{opacity:.35;cursor:default}
 #rate{display:flex;align-items:center}#rate button{width:44px;padding:0;font-size:22px;flex:none}
 #pace{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 :focus-visible{outline:3px solid var(--house);outline-offset:2px}
-figure{flex:1;margin:0}
+figure{flex:1;margin:0;min-width:0}
 #track{position:relative;height:clamp(130px,24vh,220px);cursor:ew-resize;touch-action:pan-y;user-select:none}
 #plot{position:absolute;inset:0;width:100%;height:100%}
 #seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 #track:focus-within{outline:3px solid var(--house);outline-offset:2px;border-radius:4px}
-#top select,#effort{display:none}#effort{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}#effort button{border:0;border-radius:0;min-height:34px;background:none;color:var(--soft)}#effort button+button{border-left:1px solid var(--line)}#effort [aria-pressed=true]{background:var(--ink);color:var(--bg)}#effort button:focus-visible{outline-offset:-3px}
-#top select{font:600 14px "Hanken Grotesk",system-ui,sans-serif;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 8px;cursor:pointer}@media(min-width:1101px){#effort{display:flex}}@media(max-width:1100px){#top select{display:block}}
+/* which progress the bottom part shows */
+#head{display:flex;align-items:center;gap:6px 16px;margin-bottom:8px;min-width:0}#pick{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}#pick button{border:0;border-radius:0;min-height:30px;padding:0 12px;background:none;color:var(--soft)}#pick button+button{border-left:1px solid var(--line)}#pick [aria-pressed=true]{background:var(--ink);color:var(--bg)}#pick button:focus-visible{outline-offset:-3px}
+#head p{margin:0;min-width:0;height:18px;line-height:18px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}#head p b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
 /* the tracker for `faster`: a lamp for each model on each GPU, lit once it was timed and brighter the faster it got */
-#map{--lamp:light-dark(#dba321,#ffc940);position:relative;display:none;font-size:11px;line-height:1}#map p{margin:0 0 6px;height:18px;line-height:18px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#map p b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}#news{color:var(--ink);font-weight:600;transition:opacity .5s}
+#map{--lamp:light-dark(#dba321,#ffc940);position:relative;display:none;font-size:11px;line-height:1}#news{color:var(--ink);font-weight:600;transition:opacity .5s}
 #map table{border-collapse:separate;border-spacing:2px;table-layout:fixed;width:100%}#map th{font-weight:500;color:var(--soft);padding:0;overflow:hidden;white-space:nowrap}#map tbody th{text-align:right;padding-right:6px;text-overflow:ellipsis;line-height:var(--cell);font-size:min(12px,var(--cell) + 1px)}#map thead th{font-size:clamp(10px,.8vw,11px);line-height:12px;vertical-align:bottom;padding-bottom:3px;transition:color .5s}#map thead .got{color:var(--ink)}#map thead .fresh{color:light-dark(#8f6200,#ffc940);font-weight:700}#map .corner{width:92px}
 #map td{padding:0;height:var(--cell);border-radius:2px;text-align:center;font-size:11px;line-height:var(--cell);font-variant-numeric:tabular-nums;overflow:hidden;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .8s}#map .lit{background:color-mix(in srgb,var(--lamp) var(--v),var(--panel));box-shadow:none}#map .high{color:light-dark(#131a22,#11161d);font-weight:600}
 @media(prefers-reduced-motion:no-preference){#map .flash{animation:flash 1.4s ease-out}@keyframes flash{from{box-shadow:0 0 0 3px var(--lamp),0 0 14px 3px var(--lamp)}}}
-[data-work="2"] figure{display:flex;flex-direction:column;gap:8px}[data-work="2"] #map{display:block;order:-1;--cell:clamp(11px,1.9vh,17px)}[data-work="2"] #track{height:76px}
-@media(min-width:1101px){[data-work="3"] figure{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}[data-work="3"] #map{display:block;--cell:calc((clamp(130px,24vh,220px) - 24px)/11 - 2.2px)}[data-work="3"] #map :is(thead,td i){display:none}}
-@media(max-width:1100px){[data-work="3"] #map{display:block}[data-work="3"] #map table{display:none}[data-work="3"] #map p{margin:4px 0 0}[data-work="2"] #map td i{display:none}}
+[data-show=models] #map{display:block;margin-bottom:8px;--cell:clamp(11px,1.9vh,17px)}[data-show=models] #head p{display:block}[data-show=models] #track{height:76px}
+@media(max-width:1100px){[data-show=models] #map td i{display:none}}
 #map i{font-style:normal}#lamp{position:absolute;z-index:2;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%}
 #tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%}
 @media(max-width:640px){
 body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
-#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}[data-work="2"] #track{height:62px}#map .corner{width:74px}#map table{border-spacing:1px}#map thead{display:none}#map.telling :is(#lamps,#lampsay){display:none}#map tbody th{font-size:11px}
+#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}[data-show=models] #track{height:62px}#head{flex-wrap:wrap}#pick,#head p{flex:1 0 100%}#pick button{flex:1;min-height:34px;height:34px}[data-show=models] #map{--cell:12px;margin-bottom:4px}#map .corner{width:74px}#map table{border-spacing:1px}#map thead{display:none}#head.telling :is(#lamps,#lampsay){display:none}#map tbody th{font-size:11px}
 #when{left:16px;top:10px}#top{flex-direction:column-reverse;align-items:flex-end;gap:6px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}#order{padding:0 16px;height:40px;line-height:39px}#order b{font-size:19px}
 }
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -89,7 +89,7 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <main id="stage">
   <canvas id="net" role="img" aria-label="Network of agents with messages travelling between them. The message list beside it carries the same content as text."></canvas>
   <div id="when"><h1>Agent chat replay</h1><div id="clock">Loading…</div></div>
-  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><div id="effort" role="group" aria-label="Which effort to show"><button type="button" data-w="3">Both</button><button type="button" data-w="1" title="Speed up OpenBind-0 on H100">warp-hopper</button><button type="button" data-w="2" title="More models on more GPUs">faster</button></div><select id="pickwork" aria-label="Which effort to show"><option value="3">Both efforts</option><option value="1">warp-hopper</option><option value="2">faster</option></select><button id="mode" type="button">Dark mode</button></div>
+  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><button id="mode" type="button">Dark mode</button></div>
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
@@ -101,8 +101,9 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
     <div id="rate" role="group" aria-label="Playback speed"><button id="slower" type="button" aria-label="Slower">−</button><output id="pace">1 hour/s</output><button id="faster" type="button" aria-label="Faster">+</button></div>
   </div>
   <figure id="figure">
+    <div id="head"><div id="pick" role="group" aria-label="Which progress to show"><button type="button" data-show="openbind" title="Speedup of OpenBind-0 on an H100">OpenBind-0</button><button type="button" data-show="models" title="Every model on every GPU, from the faster branch">All models</button></div><p><b id="lamps"></b> <span id="lampsay"></span> <span id="news"></span></p></div>
+    <div id="map"><table aria-label="Speedup of each model on each GPU on the faster branch"></table><div id="lamp" hidden></div></div>
     <div id="track"><canvas id="plot" aria-hidden="true"></canvas><input id="seek" type="range" step="3600" aria-label="Position in time"><div id="tip" hidden></div></div>
-    <div id="map"><p><b id="lamps"></b> <span id="lampsay"></span> <span id="news"></span></p><table aria-label="Speedup of each model on each GPU on the faster branch"></table><div id="lamp" hidden></div></div>
   </figure>
 </div>
 <dialog id="box" aria-labelledby="title">
@@ -123,14 +124,13 @@ const map=INTERNAL.names.map(n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-
 // PLUMB, NEON and CODEX share a machine. From their first local message on, PLUMB's node is a circle with the three inside,
 // and the outside talks with that circle; NEON had a node of its own before. SELF is PLUMB as one of the three.
 const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), SELF=names.push('PLUMB')-1; house.push(1);
-CHAT.messages.forEach((m,i)=>{m[9]=+(CHAT.work?.[i]??3)}); // which effort a message belongs to: 1 warp-hopper, 2 faster, 3 both or not clear
-const ALL=[...CHAT.messages,...INTERNAL.messages.map(m=>{const o=[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1];o[9]=INTERNAL.team[INTERNAL.names[m[1]]]?1:2;return o})].sort((a,b)=>a[0]-b[0]), N=4096; let M=ALL, END=M.length, work=3; // M: the messages of the effort on show; // N: only for link keys, more than there will ever be agents
-const MERGE=ALL.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>!LOCAL.includes(i)?-1:i===PAL?SELF:i), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
+const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=4096; let END=M.length, models=false; // N: only for link keys, more than there will ever be agents; models: the bottom part shows all models, not OpenBind-0
+const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>!LOCAL.includes(i)?-1:i===PAL?SELF:i), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
 const home=names.map((n,i)=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):i===SELF||i!==PAL&&LOCAL.includes(i)?PAL:-1), boss=home.map((b,i)=>MOVES.includes(i)?-1:b), mates=(a,b)=>boss[a.i]>=0&&boss[a.i]===boss[b.i]; let merged=false; // boss: whose circle an agent is in right now
 const INSIDE=names.map((_,i)=>i>=OPEN), inner=i=>INSIDE[i], SHARE=.12; // an internal message counts 12% towards size
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]); let T0=M[0][0]; const HALF=18*3600, FLY=950;
+let T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]); const T0=M[0][0], HALF=18*3600, FLY=950;
 let W=1, H=1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=0, feedAt=0, C={};
 
 // ---- agents and links. Link strength and activity halve every 18 hours of chat time; an agent shrinks away
@@ -332,7 +332,7 @@ function drawPlot(){
   const w=PW(),h=PH(),r=Math.min(2,devicePixelRatio||1); if(!w)return;
   if(plot.width!==(w*r|0)||plot.height!==(h*r|0)){plot.width=w*r|0;plot.height=h*r|0}
   const c=pg,F='"Hanken Grotesk",system-ui,sans-serif',x=px(now); c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);c.globalAlpha=1;c.setLineDash([]);
-  if(work&2)lamps(); if(work===2)return drawMerged(c,F,w,h,x);
+  if(models){lamps();return drawMerged(c,F,w,h,x)}
   c.font='500 13px '+F;c.textBaseline='middle';c.lineWidth=1;c.strokeStyle=C.line;c.fillStyle=C.soft;c.textAlign='left';
   for(const v of [1,2,3]){c.beginPath();c.moveTo(L,py(v));c.lineTo(w-R,py(v));c.stroke();c.fillText(v+'×',4,py(v))}
   c.textBaseline='alphabetic';c.textAlign='center';
@@ -373,13 +373,13 @@ const FASTER=window.FASTER??{models:[],cards:[],timings:[],merged:[]}, LAMPS=FAS
   FASTER.models.forEach((n,i)=>{const row=tag('tr'),th=tag('th',n.replace(/ \(.*/,''),'row');th.className='corner';row.append(th);cells[i]=FASTER.cards.map((_,k)=>{const e=tag('td');e.at=[i,k];e.append(document.createElement('i'));row.append(e);return e});rest.append(row)}); table.append(head,rest) }
 let lampAt=0, lampTime=-1, lampCount=0, newsAt=0, first=new Map(), carded=new Map();
 function lamps(){
-  if(now===lampTime)return; if(now<lampTime||now-lampTime>86400){lampAt=lampCount=0;first=new Map();carded=new Map();for(const row of cells)for(const e of row){e.className='';e.firstChild.textContent='';e.v=0}for(const e of heads)e.className='';news.textContent='';$('map').className='';newsAt=0}
+  if(now===lampTime)return; if(now<lampTime||now-lampTime>86400){lampAt=lampCount=0;first=new Map();carded=new Map();for(const row of cells)for(const e of row){e.className='';e.firstChild.textContent='';e.v=0}for(const e of heads)e.className='';news.textContent='';$('head').className='';newsAt=0}
   const jumped=!lampAt||now-lampTime>86400; lampTime=now;
   for(;lampAt<LAMPS.length&&LAMPS[lampAt][0]<=now;lampAt++){ const l=LAMPS[lampAt],[t,i,k,v]=l,e=cells[i][k],lively=!jumped&&!calm, fresh=!e.v;
     if(fresh){lampCount++;first.set(e,l)} e.v=v;e.last=l; const q=Math.pow(Math.max(0,Math.min(1,(v-1)/2.9)),.75); e.style.setProperty('--v',12+80*q+'%'); e.className='lit'+(q>.5?' high':'')+(fresh&&lively?' flash':''); e.firstChild.textContent=v.toFixed(1);
-    if(!carded.has(k)){ carded.set(k,l); heads[k].className='got'; if(lively){heads[k].className='got fresh';setTimeout(()=>heads[k].classList.remove('fresh'),4000);news.textContent=`${FASTER.cards[k]} joins${l[4]?', timed by '+l[4]:''}`;news.style.opacity=1;$('map').className='telling';newsAt=performance.now()} } }
-  if(newsAt&&performance.now()-newsAt>5000){news.style.opacity=0;$('map').className='';newsAt=0}
-  const n=''+lampCount, t=`of ${cells.length*heads.length} model and GPU pairs timed`+(work===3?` on faster, ${several(mergedBy(now),'pull request','pull requests')} merged.`:`, on ${several(carded.size,'GPU','GPUs')}.`+(innerWidth>1100?' Numbers are speedups over stock.':'')); if($('lamps').textContent!==n)$('lamps').textContent=n; if($('lampsay').textContent!==t)$('lampsay').textContent=t }
+    if(!carded.has(k)){ carded.set(k,l); heads[k].className='got'; if(lively){heads[k].className='got fresh';setTimeout(()=>heads[k].classList.remove('fresh'),4000);news.textContent=`${FASTER.cards[k]} joins${l[4]?', timed by '+l[4]:''}`;news.style.opacity=1;$('head').className='telling';newsAt=performance.now()} } }
+  if(newsAt&&performance.now()-newsAt>5000){news.style.opacity=0;$('head').className='';newsAt=0}
+  const n=''+lampCount, t=`of ${cells.length*heads.length} model and GPU pairs timed`+`, on ${several(carded.size,'GPU','GPUs')}.`+(innerWidth>1100?' Numbers are speedups over stock.':''); if($('lamps').textContent!==n)$('lamps').textContent=n; if($('lampsay').textContent!==t)$('lampsay').textContent=t }
 table.addEventListener('pointerover',e=>{ const c=e.target.closest('td'), o=$('lamp'); if(!c?.at){o.hidden=true;return} const [i,k]=c.at, f=first.get(c), l=c.last;
   o.textContent=`${FASTER.models[i]} on ${FASTER.cards[k]}: `+(c.v&&f?`${c.v.toFixed(2)}× stock speed${l[5]?' (stock time estimated)':''}. First timed${f[4]?' by '+f[4]:''}, ${dayName.format(f[0]*1000)}`:'not timed yet'); o.hidden=false;
   const b=$('map').getBoundingClientRect(), r=c.getBoundingClientRect(); o.style.left=0; o.style.left=Math.max(0,Math.min(b.width-o.offsetWidth,r.left-b.left+r.width/2-o.offsetWidth/2))+'px'; o.style.top=r.top-b.top-o.offsetHeight-5+'px' });
@@ -389,18 +389,14 @@ function drawMerged(c,F,w,h,x){
   const step=[1,2,3,6].find(n=>px(T0+n*3600)-px(T0)>=2)||6, wide=Math.max(1,px(T0+step*3600)-px(T0)-.6); c.globalAlpha=.38;c.beginPath();
   if(focus<0){const v=volume(step);for(const[t,k]of v.bars){if(t>now)break;const H=k/v.most*(base-10)*.45;c.rect(px(Math.max(t,T0)),base-H,wide,H)}c.fill()} c.globalAlpha=1;
   if(focus>=0){c.fillStyle=col(focus);for(const[t,k]of busy(focus)){const H=Math.min(12,3+2.4*Math.log2(1+k));c.fillRect(px(t),base-H,Math.max(1.5,px(t+3600)-px(t)-.5),H)}c.fillStyle=C.soft}
-  c.textBaseline='alphabetic';c.textAlign='center';const every=w<640?3:w<1000?2:1; for(let d=Math.ceil(T0/86400),k=0;d*86400<T1;d++,k++)if(k%every===0&&px(d*86400)>=L+14)c.fillText(dayName.format(d*864e5),px(d*86400),h-3);
+  c.textBaseline='alphabetic';c.textAlign='center';const every=[1,2,3,4,6,8].find(n=>px(T0+n*86400)-px(T0)>=62)||12; for(let d=Math.ceil(T0/86400),k=0;d*86400<T1;d++,k++)if(k%every===0&&px(d*86400)>=L+14)c.fillText(dayName.format(d*864e5),px(d*86400),h-3);
   c.strokeStyle=C.ink;c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(px(T0),base);for(let k=0;k<n;k++)c.lineTo(px(FASTER.merged[k]),y(k+1));c.lineTo(x,y(n));c.stroke();
   c.fillStyle=C.ink;c.globalAlpha=.5;c.fillRect(x-.75,2,1.5,base-2);c.globalAlpha=1;c.beginPath();c.arc(x,y(n),4,0,7);c.fill();
   c.textAlign='left';c.textBaseline='middle';c.font='700 14px '+F;c.strokeStyle=C.bg;c.lineWidth=5;const t=n.toLocaleString('en-US')+(w<640?' PRs merged':' PRs merged'),Y=Math.max(9,Math.min(base-8,y(n)));c.strokeText(t,x+10,Y);c.fillText(t,x+10,Y) }
-const FROM={1:0,2:1797791760,3:0}, NAMES={1:'warp-hopper',2:'faster'}; // faster: from when PLUMB came, Dec 20, 18:36 UTC
-function setWork(v,start){ // show one effort, or both
-  work=v; M=v===3?ALL:ALL.filter(m=>m[9]&v&&m[0]>=FROM[v]); END=M.length; T0=M[0][0]; index(); for(const k in volumes)delete volumes[k];
-  document.body.dataset.work=v; for(const b of document.querySelectorAll('#effort button'))b.setAttribute('aria-pressed',+b.dataset.w===v); $('pickwork').value=v; lampTime=-1;
-  $('figure').setAttribute('aria-label',v===2?'Models timed on each GPU, and pull requests merged into faster':'Speedup over stock ColabFold CUDA on an H100'+(v===3?', and models timed on each GPU':''));
-  for(const o of who.querySelectorAll('option'))if(+o.value>=0)o.hidden=o.disabled=!posts[+o.value]?.length; if(focus>=0&&!posts[focus].length){focus=-1;who.value=-1}
-  seek.min=T0; if(start)return; const u=new URL(location);if(v===3)u.searchParams.delete('work');else u.searchParams.set('work',NAMES[v]);if(focus<0)u.searchParams.delete('agent');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}
-  const over=now>=T1; go(Math.max(T0,Math.min(T1,now))); if(over){now=T1;drawPlot();label()} }
+function setShow(v,start){ // the bottom part: OpenBind-0, or all models
+  models=v; document.body.dataset.show=v?'models':'openbind'; for(const b of document.querySelectorAll('#pick button'))b.setAttribute('aria-pressed',(b.dataset.show==='models')===v); lampTime=-1; tip.hidden=$('lamp').hidden=true; calmDown();
+  $('figure').setAttribute('aria-label',v?'Models timed on each GPU, and pull requests merged into faster':'Speedup over stock ColabFold CUDA on an H100');
+  if(start)return; const u=new URL(location);u.searchParams.delete('work');if(v)u.searchParams.set('show','models');else u.searchParams.delete('show');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
 const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-L)/(b.width-L-R)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 // ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
@@ -433,7 +429,7 @@ function feedFrame(clock,dt){ // like a chat room: messages come in one by one a
       if(feed.children.length>KEEP){const h=feed.scrollHeight;feed.firstChild.remove();feed.firstChild.classList.remove('more');slideTo(feed.scrollTop-(h-feed.scrollHeight))} }
     const left=floor()-feed.scrollTop; if(stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left*Math.min(1,dt*8)));
   }
-  $('newer').hidden=stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?(work===3?'':work===1?' on warp-hopper':' on faster')+' so far':' to and from '+names[focus])+(skipped&&playing?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
+  $('newer').hidden=stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?' so far':' to and from '+names[focus])+(skipped&&playing?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
 }
 
 // ---- reaching a goal: a small, quiet firework on the chart only, so the graph above stays in view
@@ -469,11 +465,11 @@ function burst(c,g,s,words,vw){
 }
 
 // ---- reading a message in full: its text is loaded by the hour from text/, and documents it links to on GitHub open here too
-const HOURS={}; ALL.forEach(m=>{const k=(m[6]?'i/':'p/')+new Date(m[0]*1000).toISOString().slice(0,13);m[7]=k;m[8]=(HOURS[k]??=[]).push(m)-1});
+const HOURS={}; M.forEach(m=>{const k=(m[6]?'i/':'p/')+new Date(m[0]*1000).toISOString().slice(0,13);m[7]=k;m[8]=(HOURS[k]??=[]).push(m)-1});
 const box=$('box'), bodyEl=$('text'), texts={}, waits={}; let trail=[], held=false;
 window.FULL=(k,l)=>{texts[k]=l};
 const load=(k,i=0)=>texts[k]?.length>i?Promise.resolve(texts[k]):waits[k]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='text/'+k+'.js'+(HOURS[k]?.fresh?'?'+HOURS[k].length:'');s.onload=()=>{delete waits[k];texts[k]?ok(texts[k]):no()};s.onerror=()=>{delete waits[k];s.remove();no()};document.head.append(s)});
-const idOf=m=>m[7]?'#'+m[7].replace('/','-')+'-'+m[8]:'#c-'+m.id+'-'+m.k, byId=h=>{const c=/^#c-(\d+)-(\d+)$/.exec(h);if(c)return ALL.filter(m=>m[5].endsWith('issuecomment-'+c[1]))[+c[2]]; const q=/^#([pi])-(\d{4}-\d\d-\d\dT\d\d)-(\d+)$/.exec(h);return q&&HOURS[q[1]+'/'+q[2]]?.[+q[3]]};
+const idOf=m=>m[7]?'#'+m[7].replace('/','-')+'-'+m[8]:'#c-'+m.id+'-'+m.k, byId=h=>{const c=/^#c-(\d+)-(\d+)$/.exec(h);if(c)return M.filter(m=>m[5].endsWith('issuecomment-'+c[1]))[+c[2]]; const q=/^#([pi])-(\d{4}-\d\d-\d\dT\d\d)-(\d+)$/.exec(h);return q&&HOURS[q[1]+'/'+q[2]]?.[+q[3]]};
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const blob=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:blob|raw)\/([^?#]+)/, rawOf=u=>u.replace(blob,'https://raw.githubusercontent.com/$1/$2').replace(/[?#].*$/,'');
 const isDoc=u=>blob.test(u)&&/\.(?:md|png|jpe?g|gif|svg|webp)$/i.test(u.replace(/[?#].*$/,'')), pic=/\.(?:png|jpe?g|gif|svg|webp)$/i;
@@ -540,7 +536,7 @@ function frame(clock){
   else if(playing&&!drag){
     const rate=PACE[pace][0]*3600, from=now, to=Math.min(T1,from+dt*rate); // seconds of chat per second on screen
     while(done<END&&M[done][0]<=to){apply(M[done],!calm,clock+(M[done][0]-from)/rate*1000);done++}
-    now=to; if(work&1)hits.forEach((t,i)=>{if(t>from&&t<=to&&!calm)parties.push({i,t:clock})}); if(now>=T1){playing=false;label();goLive()}
+    now=to; if(!models)hits.forEach((t,i)=>{if(t>from&&t<=to&&!calm)parties.push({i,t:clock})}); if(now>=T1){playing=false;label();goLive()}
     $('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();
   }
   for(const n of nodes)if(n.on){const to=life(n);n.show=calm?to:n.show<to?Math.min(to,n.show+dt*2.5):Math.max(to,n.show-dt);n.glow*=Math.exp(-dt*3.2)}
@@ -573,7 +569,7 @@ const go=t=>{wish=0;if(live)playing=!calm; let a=0,b=END;while(a<b){const c=(a+b
 seek.addEventListener('input',()=>go(+seek.value));
 track.addEventListener('pointerdown',e=>{drag=true;track.setPointerCapture(e.pointerId);tip.hidden=true;go(timeAt(e))});
 track.addEventListener('pointermove',e=>{ const t=timeAt(e); if(drag)return go(t);
-  if(work===2){ tip.hidden=t>now; if(tip.hidden)return; const n=mergedBy(t), a=Math.floor(t/3600)*3600; tip.textContent=`${day.format(t*1000)} UTC: ${several(n,'pull request','pull requests')} merged so far, ${several(M.filter(m=>m[0]>=a&&m[0]<a+3600).length,'message','messages')} this hour`; tip.style.left=0; tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(t)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'; return }
+  if(models){ tip.hidden=t>now; if(tip.hidden)return; const n=mergedBy(t), a=Math.floor(t/3600)*3600; tip.textContent=`${day.format(t*1000)} UTC: ${several(n,'pull request','pull requests')} merged so far, ${several(M.filter(m=>m[0]>=a&&m[0]<a+3600).length,'message','messages')} this hour`; tip.style.left=0; tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(t)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'; return }
   const near=q=>runs[q].flat().filter(p=>p[0]<=now).reduce((a,p)=>!a||Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a,null), a=near(0); tip.hidden=!a||t>now+36e3; if(tip.hidden)return;
   const b=runs[1][a[1]].reduce((m,p)=>p[0]<=a[0]?p:m,null);
   tip.textContent=`${a[4]}, ${day.format(a[0]*1000)} UTC: 8-bit ${a[3].toFixed(2)}×`+(b?`, 16-bit ${b[3].toFixed(2)}×`:'')+(a[0]>=SPEED.split?' with sparse attention':'')+(()=>{const d=dense.map(l=>l.find(p=>p[3]===a[4]));return a[0]>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:''})()+`. ${SPEED.tests[a[1]]}`;tip.style.left=0;
@@ -588,8 +584,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme(
 // light or dark: follows the system until the button is used, then keeps that choice
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches, modeName=()=>{$('mode').textContent=isDark()?'Light mode':'Dark mode'};
 $('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName()}); modeName();
-for(const b of document.querySelectorAll('#effort button'))b.addEventListener('click',()=>setWork(+b.dataset.w)); $('pickwork').addEventListener('change',e=>setWork(+e.target.value));
-setWork({'warp-hopper':1,warp:1,faster:2}[(new URLSearchParams(location.search).get('work')||'').trim().toLowerCase()]||3,true);
+for(const b of document.querySelectorAll('#pick button'))b.addEventListener('click',()=>setShow(b.dataset.show==='models'));
+{const q=new URLSearchParams(location.search);setShow(q.get('show')==='models'||q.get('work')==='faster',true)} // ?work=faster: the link of an earlier version
 const ro=new ResizeObserver(size);
 W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
 jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
@@ -598,7 +594,7 @@ jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UT
 // one when the old is full); internal chats, pull requests and speedups come from latest.json, which is published every few minutes
 const ONLINE=false, REPO='sokrypton/colabfold-agents', API='https://api.github.com/repos/'+REPO+'/issues', EVERY=75, wall=()=>Date.now()/1000, tag=m=>/issuecomment-(\d+)$/.exec(m[5])?.[1];
 const parts=new Map(), known=new Set(); let whois={}, houses=[], inbox=[], busyNet=null, synced=-1e9, good=0, nextAsk=0, nextData=0, seenTo=0, spoke=0, lastDraw=0;
-for(const m of ALL)if(!m[6]){const q=/colabfold-agents\/issues\/(\d+)#issuecomment-(\d+)/.exec(m[5]);if(q){parts.set(+q[1],true);known.add(q[2]);seenTo=m[0]}}
+for(const m of M)if(!m[6]){const q=/colabfold-agents\/issues\/(\d+)#issuecomment-(\d+)/.exec(m[5]);if(q){parts.set(+q[1],true);known.add(q[2]);seenTo=m[0]}}
 const plain=t=>{ // the same clean-up as for the published data
   if(/\b(?:ssh|scp|sftp|mosh|sshd)\b|\brsync\b[^\n]*:|authorized_keys|known_hosts|\bid_(?:rsa|ed25519|ecdsa)\b|\.pem\b|\bprivate key\b|BEGIN [A-Z ]*PRIVATE/i.test(t))return'(text removed: connection details)';
   return t.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'[email removed]').replace(/(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?!\w|\.\d)/g,m=>{const q=m.split('.').map(Number);return Math.max(...q)>255||m==='127.0.0.1'||q[0]<14&&q[0]!==10?m:'[ip removed]'}).replace(/\b(?:gh[pousr]_\w{20,}|github_pat_\w+|sk-[A-Za-z0-9]{20,}|AKIA\w{16}|hf_\w{20,})/g,'[key removed]').replace(/\b(?:ap|fc|sb|vo|fu)-[A-Za-z0-9]{16,}\b/g,'[job id removed]') };
@@ -607,7 +603,6 @@ const indexOf=n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(+h
   const g=who.querySelectorAll('optgroup')[house[i]?0:1],o=new Option(n,i);g.insertBefore(o,[...g.children].find(x=>x.text.localeCompare(n)>0)||null)}return i};
 const row=(t,from,to,written,text,link,inside)=>{const f=indexOf(from);return[t,f,to.filter(n=>n!==from&&names.includes(n)).map(n=>names.indexOf(n)),written,text,link,inside]};
 function insert(m){ // into the history, in its place
-  m[9]??=3; if(M!==ALL){ALL.push(m);if(!(m[9]&work))return}
   let k=END; while(k&&M[k-1][0]>m[0])k--; if(k===END){M.push(m);posts[m[1]].push(k)}else{M.splice(k,0,m);index()}
   END=M.length; if(k<done||live){done++;seen++} if(m[0]>T1)T1=m[0] }
 const arrive=L=>{L.sort((a,b)=>a[0]-b[0]);if(live)inbox.push(...L);else L.forEach(insert);if(L.length)spoke=Math.max(spoke,L.at(-1)[0])};
