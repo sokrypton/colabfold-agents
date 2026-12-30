@@ -33,6 +33,7 @@ h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #ctl{display:flex;flex-direction:column;gap:10px;width:176px;flex:none;justify-content:center}
 button{font:600 16px "Hanken Grotesk",system-ui,sans-serif;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
+#who{font:600 15px "Hanken Grotesk",system-ui,sans-serif;height:44px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;cursor:pointer}
 #play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #rate{display:flex;align-items:center}#rate button{width:44px;padding:0;font-size:22px;flex:none}
 #pace{flex:1;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -45,7 +46,7 @@ figure{flex:1;margin:0}
 #tip{position:absolute;top:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;width:max-content;max-width:100%}
 @media(max-width:640px){
 body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
-#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl>*{flex:1}#track{height:140px}
+#bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}
 #when{left:16px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}
 }
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -75,6 +76,7 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <div id="bar">
   <div id="ctl">
     <button id="play" type="button">Pause</button>
+    <select id="who" aria-label="Show one agent and jump to when it is active"><option value="-1">All agents</option></select>
     <div id="rate" role="group" aria-label="Playback speed"><button id="slower" type="button" aria-label="Slower">−</button><output id="pace">1 hour/s</output><button id="faster" type="button" aria-label="Faster">+</button></div>
   </div>
   <figure aria-label="Speedup over stock ColabFold CUDA on an H100">
@@ -280,6 +282,8 @@ const hits=GOALS.map(o=>runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0]); // when each 
 const L=30, R=152, TOP=22, BASE=20, PW=()=>plot.clientWidth, PH=()=>plot.clientHeight;
 const px=t=>L+(t-T0)/(T1-T0)*(PW()-L-R), py=v=>PH()-BASE-(v-1)/RANGE*(PH()-BASE-TOP);
 const dayName=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const posts=names.map(()=>[]); M.forEach((m,i)=>posts[m[1]].push(i)); // the messages each agent wrote
+const busy=i=>{const h=new Map();for(const k of posts[i]){const t=Math.floor(M[k][0]/3600)*3600;h.set(t,(h.get(t)||0)+1)}return h};
 function drawPlot(){
   const w=PW(),h=PH(),r=Math.min(2,devicePixelRatio||1); if(!w)return;
   if(plot.width!==(w*r|0)||plot.height!==(h*r|0)){plot.width=w*r|0;plot.height=h*r|0}
@@ -287,6 +291,8 @@ function drawPlot(){
   c.font='500 13px '+F;c.textBaseline='middle';c.lineWidth=1;c.strokeStyle=C.line;c.fillStyle=C.soft;c.textAlign='left';
   for(const v of [1,2,3]){c.beginPath();c.moveTo(L,py(v));c.lineTo(w-R,py(v));c.stroke();c.fillText(v+'×',4,py(v))}
   c.textBaseline='alphabetic';c.textAlign='center';
+  if(focus>=0){ // when the chosen agent wrote: one mark per hour, taller for more messages
+    c.fillStyle=col(focus);for(const[t,n]of busy(focus)){const H=Math.min(12,3+2.4*Math.log2(1+n));c.fillRect(px(t),py(1)-H,Math.max(1.5,px(t+3600)-px(t)-.5),H)} c.fillStyle=C.soft}
   const every=w<420?8:w<640?6:w<1000?3:2; for(let d=Math.ceil(T0/86400),k=0;d*86400<T1;d++,k++)if(k%every===0)c.fillText(dayName.format(d*864e5),Math.max(L+20,px(d*86400)),h-3);
   // a break where the test changes; its name shows once the replay reaches it and there is room
   begins.forEach((b,k)=>{ if(b>now)return; const a=px(b), next=begins[k+1]??T1, room=px(next)-a;
@@ -315,7 +321,7 @@ const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.m
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 let touched=-1e9; for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // the list holds still while someone is aiming at it or has scrolled down
 function drawFeed(){
-  const out=[]; for(let i=done-1;i>=0&&out.length<30&&i>done-4000;i--){const m=M[i];if(focus<0||m[1]===focus||m[2].includes(focus))out.push(m)}
+  const out=[]; for(let i=done-1;i>=0&&out.length<30&&i>done-(focus<0?4000:END);i--){const m=M[i];if(focus<0||m[1]===focus||m[2].includes(focus))out.push(m)}
   feed.replaceChildren(...out.map(m=>{
     const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
     a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');
@@ -439,13 +445,18 @@ function size(){
   for(const n of nodes){n.x*=w/W;n.y*=h/H;if(n.sx!==undefined){n.sx*=w/W;n.sy*=h/H}} room=0; W=w;H=h;net.width=w*r;net.height=h*r;g.setTransform(r,0,0,r,0,0);drawPlot();
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
-const setFocus=i=>{focus=i===focus?-1:i;feedDirty=true;feedAt=0};
+const who=$('who'), look=i=>{focus=i;who.value=i;feedDirty=true;feedAt=0;drawPlot()}, setFocus=i=>look(i===focus?-1:i);
+for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
+  const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
+who.addEventListener('change',()=>{ const i=+who.value; look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
+  const next=posts[i].find(k=>M[k][0]>now)??posts[i][0], lead=playing?PACE[pace][0]*1800:0, ended=now>=T1; // otherwise its next message, or its first if it has none left; start half a second early to see it arrive
+  if(ended&&!calm)playing=true; go(Math.max(T0,M[next][0]-lead)); if(!playing)look(i)});
 net.addEventListener('pointermove',e=>{hot=pick(e);net.style.cursor=hot<0?'':'pointer'});
 net.addEventListener('pointerleave',()=>{hot=-1});
 net.addEventListener('click',e=>setFocus(pick(e)));
 const toggle=()=>{if(!playing&&now>=T1)jump(0);playing=!playing;label()};
 $('play').addEventListener('click',toggle);
-addEventListener('keydown',e=>{if(box.open)return;if(e.key==='Escape')setFocus(-1);if(e.key===' '&&!/BUTTON|^A$/.test(e.target.tagName)){e.preventDefault();toggle()}});
+addEventListener('keydown',e=>{if(box.open)return;if(e.key==='Escape')setFocus(-1);if(e.key===' '&&!/BUTTON|SELECT|^A$/.test(e.target.tagName)){e.preventDefault();toggle()}});
 seek.min=T0;seek.max=T1;seek.value=T0;
 const go=t=>{let a=0,b=END;while(a<b){const c=(a+b)>>1;M[c][0]<=t?a=c+1:b=c}jump(a);now=t;seek.value=t;$('clock').textContent=day.format(now*1000)+' UTC';drawPlot();label()};
 seek.addEventListener('input',()=>go(+seek.value));
@@ -459,7 +470,7 @@ for(const n of ['pointerup','pointercancel'])track.addEventListener(n,()=>{drag=
 track.addEventListener('pointerleave',()=>{tip.hidden=true});
 const setPace=i=>{pace=Math.max(0,Math.min(PACE.length-1,i));$('pace').textContent=PACE[pace][1];$('slower').disabled=!pace;$('faster').disabled=pace===PACE.length-1};
 $('slower').addEventListener('click',()=>setPace(pace-1));$('faster').addEventListener('click',()=>setPace(pace+1));
-addEventListener('keydown',e=>{if(box.open||e.metaKey||e.ctrlKey)return;if(e.key==='+'||e.key==='=')setPace(pace+1);if(e.key==='-')setPace(pace-1)});
+addEventListener('keydown',e=>{if(box.open||e.metaKey||e.ctrlKey||e.target===who)return;if(e.key==='+'||e.key==='=')setPace(pace+1);if(e.key==='-')setPace(pace-1)});
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme();modeName()});
 // light or dark: follows the system until the button is used, then keeps that choice
