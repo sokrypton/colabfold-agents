@@ -274,8 +274,8 @@ const PACE=[[1/60,'1 min/s'],[1/30,'2 min/s'],[1/12,'5 min/s'],[.25,'15 min/s'],
 const runs=[8,16].map(bits=>SPEED.tests.map((_,k)=>SPEED.points.filter(p=>p[1]===k&&p[2]===bits)));
 const begins=SPEED.tests.map((_,k)=>SPEED.points.find(p=>p[1]===k)[0]);
 const dense=[8,16].map(b=>SPEED.dense.filter(p=>p[1]===b));
-const NEW=false, RAISED=1798306966; // NEW also shows the goals set on Dec 26, 17:42 UTC (the video does)
-const GOALS=[{v:3.25,q:0},{v:2.46,q:1},...(NEW?[{v:3.87,q:0,at:RAISED},{v:2.61,q:1,at:RAISED}]:[])], RANGE=NEW?3:2.8, labels=GOALS.map(()=>0), GOALAT=begins.at(-1); // goals are for the last test only; q: 0 is 8-bit, 1 is 16-bit
+const RAISED=1798306966; // higher goals were set on Dec 26, 17:42 UTC
+const GOALS=[{v:3.25,q:0},{v:2.46,q:1},{v:3.87,q:0,at:RAISED},{v:2.61,q:1,at:RAISED}], RANGE=3, ASIDE=.3, labels=GOALS.map(()=>0), GOALAT=begins.at(-1); // goals are for the last test only; q: 0 is 8-bit, 1 is 16-bit
 const hits=GOALS.map(o=>runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0]); // when each was first reached
 const L=30, R=152, TOP=22, BASE=20, PW=()=>plot.clientWidth, PH=()=>plot.clientHeight;
 const px=t=>L+(t-T0)/(T1-T0)*(PW()-L-R), py=v=>PH()-BASE-(v-1)/RANGE*(PH()-BASE-TOP);
@@ -293,9 +293,9 @@ function drawPlot(){
     if(k){c.strokeStyle=C.soft;c.globalAlpha=.6;c.setLineDash([2,4]);c.beginPath();c.moveTo(a,4);c.lineTo(a,h-BASE);c.stroke();c.setLineDash([]);c.globalAlpha=1}
     c.textAlign='left';c.fillStyle=C.soft;const full=SPEED.tests[k],name=[full,full.replace(/, .*/,'')].find(n=>c.measureText(n).width+10<room);if(name&&(k!==0||room>90))c.fillText(name,a+6,14)});
   // the original goals: dashed, with a tick once the measured line has passed them
-  GOALS.forEach(({v,q,at},i)=>{ const seen=at?Math.max(0,Math.min(1,(now-at)/21600)):1; if(!seen)return; const y=py(v), near=NEW&&q?Math.max(0,Math.min(1,(now-RAISED)/21600))*3.5*(at?-1:1):0, a=px(GOALAT)+7, met=hits[i]<=now, show=h>150||!q, t=`${at?'new goal':'goal'} ${v}×`+(met?' ✓':''); c.font='600 13px '+F; const low=h<=150, tw=labels[i]=show&&!low?c.measureText(t).width+8:0;
-    c.strokeStyle=c.fillStyle=met?C.gold:q?C.soft:C.ink;c.globalAlpha=.75*seen;c.lineWidth=1.5;c.setLineDash([7,5]);c.beginPath();c.moveTo(a+tw,y);c.lineTo(w-R,y);c.stroke();c.setLineDash([]);
-    if(show){c.globalAlpha=seen;c.textAlign=low?'right':'left';c.textBaseline='middle';c.fillText(t,low?a-13:a,y+near)} c.globalAlpha=1;c.textBaseline='alphabetic' });
+  GOALS.forEach(({v,q,at},i)=>{ const seen=at?Math.max(0,Math.min(1,(now-at)/21600)):1; if(!seen)return; const y=py(v), near=q?Math.max(0,Math.min(1,(now-RAISED)/21600))*3.5*(at?-1:1):0, a=px(GOALAT)+7, met=hits[i]<=now, show=h>150||!q, t=`${at?'new goal':'goal'} ${v}×`+(met?' ✓':''); c.font='600 13px '+F; const low=h<=150, off=q&&!low?(w-R-a)*ASIDE:0, tw=labels[i]=show&&!low?off+c.measureText(t).width+8:0; // 16-bit labels sit further right, in the gap between the two curves
+    c.strokeStyle=c.fillStyle=met?C.gold:q?C.soft:C.ink;c.globalAlpha=.75*seen;c.lineWidth=1.5;c.setLineDash([7,5]);c.beginPath();if(off){c.moveTo(a,y);c.lineTo(a+off-8,y)}c.moveTo(a+tw,y);c.lineTo(w-R,y);c.stroke();c.setLineDash([]);
+    if(show){c.globalAlpha=seen;c.textAlign=low?'right':'left';c.textBaseline='middle';c.fillText(t,low?a-13:a+off,y+near)} c.globalAlpha=1;c.textBaseline='alphabetic' });
   const tips=[];
   runs.forEach((tests,q)=>{ c.strokeStyle=q?C.soft:C.ink;c.lineWidth=q?2:3;c.lineJoin='round';
     for(const pts of tests){let open=false;c.beginPath();for(const p of pts){if(p[0]>now)break;const X=px(p[0]),Y=py(p[3]);open?c.lineTo(X,Y):c.moveTo(X,Y);open=true;tips[q]=p}c.stroke()}});
