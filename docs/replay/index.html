@@ -395,18 +395,18 @@ function feedFrame(clock,dt){
   $('newer').hidden=fast||stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?' so far':' to and from '+names[focus])+(fast?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
 }
 // the board: a card for each active agent, the busiest of the last 24 hours first, with a recent message. To stay calm, a card keeps its message
-// for a few seconds, one card changes at a time, and cards trade places only when one is clearly busier.
+// for two seconds, cards change one after another, its dot beats when the agent writes, and cards trade places only when one is clearly busier.
 // The fewer agents are active, the bigger the cards and the more lines each one shows
-const cards=new Map(), HOLD=4000, HEAD=52, LINE=17, GAP=8; let slots=0, laid=-1e9; /* HEAD: a card without its text; slots: how many agents the layout has room for */ let ranked=-1e9, ticked=0, turned=0, aimed=-1e9, jumped=true, order=[];
-$('board').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aimed=performance.now()},{passive:true});
+const cards=new Map(), HOLD=2000, HEAD=52, LINE=17, GAP=8; let slots=0, laid=-1e9; /* HEAD: a card without its text; slots: how many agents the layout has room for */ let ranked=-1e9, ticked=0, turned=0, aimed=-1e9, aim=null, jumped=true, order=[];
+$('board').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){aimed=performance.now();aim=e.target.closest('#board>div')}},{passive:true});
 function card(i){
   const el=document.createElement('div'),b=document.createElement('button'),dot=document.createElement('i'),n=document.createElement('span'),num=document.createElement('em'),a=document.createElement('a'),to=document.createElement('small'),p=document.createElement('p');
   el.style.setProperty('--c',house[i]?'var(--house)':'var(--guest)');if(inner(i))el.className='in';b.type='button';b.title='Show only '+names[i];n.textContent=names[i];b.append(dot,n,num);a.append(to,p);el.append(b,a);b.addEventListener('click',()=>setFocus(i));
-  return {el,num,a,to,p,m:null,at:-1e9,gone:0} }
+  return {el,num,dot,a,to,p,m:null,at:-1e9,gone:0,said:null,beat:0} }
 function board(clock){
   if(clock-ticked<100)return; ticked=clock; const box=$('board'), pad=10, high=box.clientHeight-2*pad+GAP;
   const n=new Map(), last=new Map(); for(let i=done-1;i>=0&&M[i][0]>now-86400;i--){const m=M[i];if(mine(m)){n.set(m[1],(n.get(m[1])||0)+1);if(!last.has(m[1]))last.set(m[1],m)}}
-  const still=performance.now()-aimed<2500; // someone is aiming at a card
+  const still=performance.now()-aimed<2500; // someone is aiming at a card: that one keeps its message, and all keep their places
   if(jumped||!still&&clock-ranked>2500){ ranked=clock;
     order=jumped?[...n.keys()].sort((a,b)=>n.get(b)-n.get(a)):[...order.filter(i=>n.has(i)),...[...n.keys()].filter(i=>!order.includes(i))];
     for(let moved=true;moved;){moved=false;for(let k=1;k<order.length;k++)if(n.get(order[k])>n.get(order[k-1])*1.15+1){[order[k-1],order[k]]=[order[k],order[k-1]];moved=true}}
@@ -417,10 +417,11 @@ function board(clock){
     top.forEach((i,k)=>{ let o=cards.get(i); const put=()=>{o.el.style.width=(k===top.length-1&&k%cols===0?box.clientWidth-2*pad:wide)+'px';o.el.style.height=tall+'px';o.el.style.transform=`translate(${pad+k%cols*(wide+GAP)}px,${pad+Math.floor(k/cols)*(tall+GAP)}px)`};
       if(!o){cards.set(i,o=card(i));put();box.append(o.el);o.el.offsetWidth} o.gone=0;o.el.inert=false;put();o.el.style.opacity=1;o.el.classList.toggle('on',i===focus) }) }
   for(const[i,o]of cards)if(o.gone&&clock-o.gone>600){o.el.remove();cards.delete(i)}
-  const show=(o,m)=>{o.m=m;o.at=turned=clock;o.a.href=idOf(m);o.to.textContent='→ '+m[3];o.p.textContent=m[4];if(!calm&&!jumped)o.a.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'})};
+  const show=(o,m)=>{o.m=m;o.at=turned=clock;o.a.href=idOf(m);o.to.textContent=hour.format(m[0]*1000)+' → '+m[3];o.p.textContent=m[4];if(!calm&&!jumped)o.a.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'})};
   let next=null; for(const[i,o]of cards){ if(o.gone)continue; const m=last.get(i), t=(n.get(i)||0).toLocaleString('en-US')+'/day'; if(o.num.textContent!==t)o.num.textContent=t;
-    if(!m||m===o.m)continue; if(!o.m||jumped)show(o,m); else if(clock-o.at>HOLD&&(!next||o.at<next[0].at))next=[o,m] }
-  if(next&&!still&&clock-turned>350)show(...next); jumped=false }
+    if(m!==o.said){if(o.said&&!calm&&!jumped&&clock-o.beat>700){o.beat=clock;o.dot.animate([{transform:'scale(1.8)'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'})}o.said=m}
+    if(!m||m===o.m||still&&o.el===aim)continue; if(!o.m||jumped)show(o,m); else if(clock-o.at>HOLD&&(!next||o.at<next[0].at))next=[o,m] }
+  if(next&&clock-turned>150)show(...next); jumped=false }
 
 // ---- reaching a goal: fireworks on the chart only, so the graph above stays in view
 var parties=[]; const fx=$('fx'), fg=fx.getContext('2d'), OVER=2.9;
