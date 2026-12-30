@@ -27,12 +27,6 @@ h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #key .in{background:none;border:2.5px solid var(--house)}
 #side{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel)}
 #order{margin:0;padding:0 18px;height:48px;line-height:47px;box-sizing:border-box;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}#order b{color:var(--ink);font-size:22px;margin-right:6px}
-#board{position:absolute;inset:48px 0 0;overflow:hidden;visibility:hidden}.fast #board{visibility:visible}.fast #feed{visibility:hidden}
-#board>div{position:absolute;left:0;top:0;box-sizing:border-box;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden;opacity:0;transition:transform .9s ease-in-out,width .9s ease-in-out,height .9s ease-in-out,opacity .5s}#board .on{border-color:var(--ink)}
-#board button{display:flex;align-items:center;gap:6px;width:100%;height:18px;padding:0;border:0;border-radius:4px;background:none;color:var(--ink);font-size:13px;font-weight:700;text-align:left}#board button:hover span{text-decoration:underline}
-#board i{flex:none;box-sizing:border-box;width:9px;height:9px;border-radius:50%;background:var(--c)}#board .in i{background:none;border:2.5px solid var(--c)}#board span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board em{flex:none;font-style:normal;font-weight:500;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
-#board a{display:block;color:inherit;text-decoration:none;font-size:13px;line-height:17px}#board small{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#board p{margin:0;display:-webkit-box;-webkit-line-clamp:var(--lines,2);-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}#board a:hover p{text-decoration:underline}
-@media(prefers-reduced-motion:reduce){#board>div{transition:none}}
 #newer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:auto;min-height:40px;padding:8px 16px;font-size:14px;white-space:nowrap;background:var(--ink);color:var(--bg);box-shadow:0 2px 10px #0004}#newer[hidden]{display:none}
 #feed{flex:1;min-height:0;display:flex;flex-direction:column;overflow-anchor:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
 #feed li{flex:none}#feed li:first-child{margin-top:auto}
@@ -63,7 +57,7 @@ figure{flex:1;margin:0}
 @media(max-width:640px){
 body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 #bar{flex-direction:column-reverse;gap:8px;padding:8px 16px}#ctl{flex-direction:row;width:auto}#ctl{gap:8px}#ctl #play{flex:0 0 78px;padding:0}#ctl #who{flex:1;width:auto;padding:0 4px;font-size:14px}#ctl #rate{flex:0 0 164px}#rate button{width:40px}#pace{font-size:14px}#track{height:140px}
-#when{left:16px;top:10px}#top{flex-direction:column-reverse;align-items:flex-end;gap:6px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}#order{padding:0 16px;height:40px;line-height:39px}#order b{font-size:19px}#board{top:40px}
+#when{left:16px;top:10px}#top{flex-direction:column-reverse;align-items:flex-end;gap:6px;top:10px}#key{left:16px;bottom:6px;gap:2px 10px;font-size:12px}#feed li>*{padding:9px 16px}#order{padding:0 16px;height:40px;line-height:39px}#order b{font-size:19px}
 }
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 #box{border:0;padding:0;margin:0 0 0 auto;width:min(780px,100%);height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);flex-direction:column}#box[open]{display:flex}#box::backdrop{background:rgb(0 0 0/.45)}
@@ -88,7 +82,7 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
-<div id="side"><p id="order"><b id="count"></b> <span id="say">Loading…</span></p><ul id="feed" aria-label="Messages, newest at the bottom" tabindex="0"></ul><div id="board" role="group" aria-label="Active agents, busiest first, each with a recent message"></div><button id="newer" hidden>↓ New messages</button></div>
+<div id="side"><p id="order"><b id="count"></b> <span id="say">Loading…</span></p><ul id="feed" aria-label="Messages, newest at the bottom" tabindex="0"></ul><button id="newer" hidden>↓ New messages</button></div>
 <div id="bar">
   <div id="ctl">
     <button id="play" type="button">Pause</button>
@@ -360,8 +354,8 @@ function drawPlot(){
 const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-L)/(b.width-L-R)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 // ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
-const KEEP=40, MOST=90, hour=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
-let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], fast=false, swapped=0, rate=0, total=0, spot=0, tail=null; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; fast: messages come too fast to read, so each active agent gets a card instead; rate: messages a second; total: how many so far; tail: the last message listed; spot: where the page last scrolled the list to
+const KEEP=40, hour=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
+let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], skipped=false, total=0, spot=0, tail=null; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; skipped: more came than anyone could read, so only some are listed; total: how many so far; tail: the last message listed; spot: where the page last scrolled the list to
 const mine=m=>focus<0||m[1]===focus||m[2].includes(focus), floor=()=>feed.scrollHeight-feed.clientHeight, slideTo=y=>{feed.scrollTop=y;spot=feed.scrollTop};
 const newest=()=>{fresh=stick=true;touched=-1e9;feedAt=0};
 for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // it holds still for a moment while someone is aiming at it, and for as long as it is scrolled up
@@ -374,54 +368,23 @@ function item(m,p){
   a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');t.textContent=hour.format(m[0]*1000);
   b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(t,b,s);li.append(a);if(follows(m,p))li.classList.add('more');return li}
 function fill(){ // the last messages up to now, and the count
-  total=0;for(let i=0;i<done;i++)total+=mine(M[i]); seen=done;queue=[];fresh=false;jumped=true; if(fast)return;
+  total=0;for(let i=0;i<done;i++)total+=mine(M[i]); seen=done;queue=[];fresh=skipped=false;
   const out=[]; for(let i=done-1;i>=0&&out.length<KEEP;i--)if(mine(M[i]))out.push(M[i]);
   out.reverse();feed.replaceChildren(...out.map((m,i)=>item(m,out[i-1])));tail=out.at(-1);slideTo(floor()) }
-function feedFrame(clock,dt){
-  if(!feed.clientHeight)return; const idle=performance.now()-touched>1200;
-  if(playing&&!drag&&!fresh&&dt){let n=0;for(let i=seen;i<done;i++)n+=mine(M[i]);rate+=(n/dt-rate)*Math.min(1,dt*2)}
-  const want=box.open?fast:playing&&pace>1&&(stick||fast)&&rate>(fast?1.8:3); // at the two slowest speeds it is always the list
-  if(want!==fast&&(!playing||clock-swapped>2500)){fast=want;swapped=clock;$('side').classList.toggle('fast',fast);if(!fast){fresh=true;feedAt=0}}
-  if(fresh){if(clock-feedAt>140){fill();feedAt=clock}}
+function feedFrame(clock,dt){ // like a chat room: messages come in one by one at a pace one can follow. When more are sent than that, the newest is listed; the count includes all
+  if(!feed.clientHeight)return; const idle=performance.now()-touched>1200, since=clock-feedAt;
+  if(!playing&&!box.open&&skipped&&stick)fresh=true; // stopped: show what was left out
+  if(fresh){if(since>140){fill();feedAt=clock}}
   else{
-    for(;seen<done;seen++){const m=M[seen];if(mine(m)){total++;if(!fast)queue.push(m)}}
-    if(!fast&&stick&&idle&&queue.length){ // after a hold only the last ones still matter
-      if(queue.length>MOST){queue=queue.slice(-MOST);tail=null}
-      feed.append(...queue.map(m=>{const li=item(m,tail);tail=m;li.firstChild.classList.add('new');return li})); queue=[];
-      const over=feed.children.length-MOST; if(over>0){const h=feed.scrollHeight;for(let i=0;i<over;i++)feed.firstChild.remove();feed.firstChild.classList.remove('more');slideTo(Math.max(0,feed.scrollTop-(h-feed.scrollHeight)))} }
-    const left=floor()-feed.scrollTop; if(!fast&&stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left-260,left*Math.min(1,dt*11)));
+    for(;seen<done;seen++)if(mine(M[seen])){total++;queue.push(M[seen])}
+    if(stick&&idle&&queue.length&&since>(queue.length<4?300:800)){
+      const many=queue.length>3, m=many?queue.at(-1):queue.shift(); if(many){queue=[];skipped=true}
+      const li=item(m,tail);tail=m;li.firstChild.classList.add('new');feed.append(li);feedAt=clock;
+      if(feed.children.length>KEEP){const h=feed.scrollHeight;feed.firstChild.remove();feed.firstChild.classList.remove('more');slideTo(feed.scrollTop-(h-feed.scrollHeight))} }
+    const left=floor()-feed.scrollTop; if(stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left*Math.min(1,dt*8)));
   }
-  if(fast)board(clock);
-  $('newer').hidden=fast||stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?' so far':' to and from '+names[focus])+(fast?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
+  $('newer').hidden=stick||!queue.length; const t=live?liveNote():(total===1?'message':'messages')+(focus<0?' so far':' to and from '+names[focus])+(skipped&&playing?'. Pause to read':''), n=total.toLocaleString('en-US'); if($('say').textContent!==t)$('say').textContent=t; if($('count').textContent!==n)$('count').textContent=n;
 }
-// the board: a card for each active agent, the busiest of the last 24 hours first, with a recent message. To stay calm, a card keeps its message
-// for two seconds, cards change one after another, its dot beats when the agent writes, and cards trade places only when one is clearly busier.
-// The fewer agents are active, the bigger the cards and the more lines each one shows
-const cards=new Map(), HOLD=2000, HEAD=52, LINE=17, GAP=8; let slots=0, laid=-1e9; /* HEAD: a card without its text; slots: how many agents the layout has room for */ let ranked=-1e9, ticked=0, turned=0, aimed=-1e9, aim=null, jumped=true, order=[];
-$('board').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){aimed=performance.now();aim=e.target.closest('#board>div')}},{passive:true});
-function card(i){
-  const el=document.createElement('div'),b=document.createElement('button'),dot=document.createElement('i'),n=document.createElement('span'),num=document.createElement('em'),a=document.createElement('a'),to=document.createElement('small'),p=document.createElement('p');
-  el.style.setProperty('--c',house[i]?'var(--house)':'var(--guest)');if(inner(i))el.className='in';b.type='button';b.title='Show only '+names[i];n.textContent=names[i];b.append(dot,n,num);a.append(to,p);el.append(b,a);b.addEventListener('click',()=>setFocus(i));
-  return {el,num,dot,a,to,p,m:null,at:-1e9,gone:0,said:null,beat:0} }
-function board(clock){
-  if(clock-ticked<100)return; ticked=clock; const box=$('board'), pad=10, high=box.clientHeight-2*pad+GAP;
-  const n=new Map(), last=new Map(); for(let i=done-1;i>=0&&M[i][0]>now-86400;i--){const m=M[i];if(mine(m)){n.set(m[1],(n.get(m[1])||0)+1);if(!last.has(m[1]))last.set(m[1],m)}}
-  const still=performance.now()-aimed<2500; // someone is aiming at a card: that one keeps its message, and all keep their places
-  if(jumped||!still&&clock-ranked>2500){ ranked=clock;
-    order=jumped?[...n.keys()].sort((a,b)=>n.get(b)-n.get(a)):[...order.filter(i=>n.has(i)),...[...n.keys()].filter(i=>!order.includes(i))];
-    for(let moved=true;moved;){moved=false;for(let k=1;k<order.length;k++)if(n.get(order[k])>n.get(order[k-1])*1.15+1){[order[k-1],order[k]]=[order[k],order[k-1]];moved=true}}
-    if(jumped||order.length>slots||clock-laid>6000){slots=order.length;laid=clock} // room for a newcomer at once; bigger cards only after a while
-    const least=HEAD+2*LINE+GAP, cols=slots*least<=high&&slots<=4?1:2, rows=Math.max(1,Math.min(Math.ceil(slots/cols),Math.floor(high/least))), cap=cols>1?8:5, lines=Math.max(2,Math.min(cap,Math.floor((high/rows-GAP-HEAD)/LINE)));
-    const wide=(box.clientWidth-2*pad-GAP*(cols-1))/cols, tall=Math.min(high/rows-GAP,HEAD+cap*LINE), top=order.slice(0,rows*cols); box.style.setProperty('--lines',lines);
-    for(const[i,o]of cards)if(!top.includes(i)&&!o.gone){o.gone=clock;o.el.style.opacity=0;o.el.inert=true}
-    top.forEach((i,k)=>{ let o=cards.get(i); const put=()=>{o.el.style.width=(k===top.length-1&&k%cols===0?box.clientWidth-2*pad:wide)+'px';o.el.style.height=tall+'px';o.el.style.transform=`translate(${pad+k%cols*(wide+GAP)}px,${pad+Math.floor(k/cols)*(tall+GAP)}px)`};
-      if(!o){cards.set(i,o=card(i));put();box.append(o.el);o.el.offsetWidth} o.gone=0;o.el.inert=false;put();o.el.style.opacity=1;o.el.classList.toggle('on',i===focus) }) }
-  for(const[i,o]of cards)if(o.gone&&clock-o.gone>600){o.el.remove();cards.delete(i)}
-  const show=(o,m)=>{o.m=m;o.at=turned=clock;o.a.href=idOf(m);o.to.textContent=hour.format(m[0]*1000)+' → '+m[3];o.p.textContent=m[4];if(!calm&&!jumped)o.a.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'})};
-  let next=null; for(const[i,o]of cards){ if(o.gone)continue; const m=last.get(i), t=(n.get(i)||0).toLocaleString('en-US')+'/day'; if(o.num.textContent!==t)o.num.textContent=t;
-    if(m!==o.said){if(o.said&&!calm&&!jumped&&clock-o.beat>700){o.beat=clock;o.dot.animate([{transform:'scale(1.8)'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'})}o.said=m}
-    if(!m||m===o.m||still&&o.el===aim)continue; if(!o.m||jumped)show(o,m); else if(clock-o.at>HOLD&&(!next||o.at<next[0].at))next=[o,m] }
-  if(next&&clock-turned>150)show(...next); jumped=false }
 
 // ---- reaching a goal: fireworks on the chart only, so the graph above stays in view
 var parties=[]; const fx=$('fx'), fg=fx.getContext('2d'), OVER=2.9;
