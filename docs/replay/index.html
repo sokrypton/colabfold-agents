@@ -22,7 +22,9 @@ h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #key{position:absolute;left:20px;bottom:12px;color:var(--soft);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 16px;pointer-events:none}
 #key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 #key .in{background:none;border:2.5px solid var(--house)}
-#feed{background:var(--panel);overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
+#side{position:relative;min-width:0;min-height:0}
+#newer{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:auto;min-height:40px;padding:8px 16px;font-size:14px;white-space:nowrap;background:var(--ink);color:var(--bg);box-shadow:0 2px 10px #0004}#newer[hidden]{display:none}
+#feed{height:100%;box-sizing:border-box;background:var(--panel);overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
 #feed li>*{display:block;padding:11px 18px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
 #feed a:hover{background:var(--bg)}
 #feed b{display:block;font-weight:700;overflow-wrap:anywhere}
@@ -72,7 +74,7 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
-<ul id="feed" aria-label="Messages, newest first" tabindex="0"></ul>
+<div id="side"><ul id="feed" aria-label="Messages, newest first" tabindex="0"></ul><button id="newer" hidden>↑ New messages</button></div>
 <div id="bar">
   <div id="ctl">
     <button id="play" type="button">Pause</button>
@@ -145,7 +147,7 @@ function jump(i){ // rebuild the state at message i, keeping agents where they a
   for(let k=0;k<i;k++)apply(M[k],false);
   const come=nodes.filter(n=>{n.show=life(n);n.vx=n.vy=0;return n.show>0&&boss[n.i]<0&&!keep[n.i]}).sort((a,b)=>b.sent-a.sent); for(const n of come)n.show=0;
   for(const n of come){place(n,null);n.show=life(n)}
-  done=i; feedDirty=true;
+  done=i; newest();
   room=0; for(let k=0;k<260;k++)step(1,true);
   for(const n of calm?nodes:come){n.x=n.sx??n.x;n.y=n.sy??n.y} // newcomers are simply there; the others glide to their new places
   follow(0);
@@ -319,13 +321,16 @@ function drawPlot(){
 }
 const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-L)/(b.width-L-R)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
-let touched=-1e9; for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // the list holds still while someone is aiming at it or has scrolled down
+let touched=-1e9; for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // the list holds still for a moment while someone is aiming at it, and for as long as it is scrolled down; a button then leads back to the newest
+const newest=()=>{feed.scrollTop=0;touched=-1e9;feedDirty=true;feedAt=0}; $('newer').addEventListener('click',()=>{newest();feed.focus({preventScroll:true})});
 function drawFeed(){
   const out=[]; for(let i=done-1;i>=0&&out.length<30&&i>done-(focus<0?4000:END);i--){const m=M[i];if(focus<0||m[1]===focus||m[2].includes(focus))out.push(m)}
+  const at=feed.contains(document.activeElement)&&document.activeElement!==feed?document.activeElement.getAttribute('href'):''; // keep the keyboard's place
   feed.replaceChildren(...out.map(m=>{
     const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
     a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');
     b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(b,s);li.append(a);return li}));
+  if(at)(feed.querySelector(`a[href="${at}"]`)||feed).focus({preventScroll:true});
 }
 
 // ---- reaching a goal: fireworks on the chart only, so the graph above stays in view
@@ -427,6 +432,7 @@ addEventListener('hashchange',route);
 // ---- loop
 function label(){$('play').textContent=playing?'Pause':now>=T1?'Replay':'Play'}
 function frame(clock){
+  requestAnimationFrame(frame); // first, so that one bad frame can never stop the replay
   const dt=Math.min(.1,(clock-last)/1000||0); last=clock;
   if(playing&&!drag){
     const rate=PACE[pace][0]*3600, from=now, to=Math.min(T1,from+dt*rate); // seconds of chat per second on screen
@@ -437,15 +443,15 @@ function frame(clock){
   for(const n of nodes)if(n.on){const to=life(n);n.show=calm?to:n.show<to?Math.min(to,n.show+dt*2.5):Math.max(to,n.show-dt);n.glow*=Math.exp(-dt*3.2)}
   over=now>=T1&&!drag?over+dt:0; const ease=Math.max(0,1-over/.5); // the layout comes to rest when the replay ends
   if(ease&&(!calm||playing))step(Math.min(1.5,dt*60)*ease); draw(clock); if(parties.length)celebrate(clock);
-  if(feedDirty&&clock-feedAt>140&&performance.now()-touched>1200&&!(feed.scrollTop>0&&(feed.matches(':hover')||feed.contains(document.activeElement)))){drawFeed();feedDirty=false;feedAt=clock}
-  requestAnimationFrame(frame);
+  const away=feed.scrollTop>4; $('newer').hidden=!(away&&feedDirty);
+  if(feedDirty&&!away&&clock-feedAt>140&&performance.now()-touched>1200){drawFeed();feedDirty=false;feedAt=clock}
 }
 function size(){
   const w=$('stage').clientWidth,h=$('stage').clientHeight,r=Math.min(2,devicePixelRatio||1);
   for(const n of nodes){n.x*=w/W;n.y*=h/H;if(n.sx!==undefined){n.sx*=w/W;n.sy*=h/H}} room=0; W=w;H=h;net.width=w*r;net.height=h*r;g.setTransform(r,0,0,r,0,0);drawPlot();
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
-const who=$('who'), look=i=>{focus=i;who.value=i;feedDirty=true;feedAt=0;drawPlot(); // the address follows, so it can be shared: ?agent=KITE
+const who=$('who'), look=i=>{focus=i;who.value=i;newest();drawPlot(); // the address follows, so it can be shared: ?agent=KITE
   const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>look(i===focus?-1:i);
 for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
   const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
@@ -477,7 +483,7 @@ new MutationObserver(theme).observe(document.documentElement,{attributes:true,at
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme();modeName()});
 // light or dark: follows the system until the button is used, then keeps that choice
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches, modeName=()=>{$('mode').textContent=isDark()?'Light mode':'Dark mode'};
-$('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName();feedDirty=true}); modeName();
+$('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName()}); modeName();
 const ro=new ResizeObserver(size);
 W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
 jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
