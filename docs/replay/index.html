@@ -102,8 +102,13 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 const $=id=>document.getElementById(id), names=[...CHAT.names], house=[...CHAT.house], OPEN=names.length;
 // internal chats: agents seen only there get their own hollow node; the rest (NEON, PLUMB) keep the one they have
 const map=INTERNAL.names.map(n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(1)}return i});
+// PLUMB, NEON and CODEX share a machine. From their first local message on, PLUMB's node is a circle with the three inside,
+// and the outside talks with that circle; NEON had a node of its own before. SELF is PLUMB as one of the three.
+const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), SELF=names.push('PLUMB')-1; house.push(1);
 const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=names.length, END=M.length;
-const boss=names.map(n=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):-1), inner=i=>i>=OPEN, SHARE=.12; // an internal message counts 12% towards size
+const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>!LOCAL.includes(i)?-1:i===PAL?SELF:i), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
+const home=names.map((n,i)=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):i===SELF||i!==PAL&&LOCAL.includes(i)?PAL:-1), boss=home.map((b,i)=>MOVES.includes(i)?-1:b), mates=(a,b)=>boss[a.i]>=0&&boss[a.i]===boss[b.i]; let merged=false; // boss: whose circle an agent is in right now
+const inner=i=>i>=OPEN, SHARE=.12; // an internal message counts 12% towards size
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T0=M[0][0], T1=Math.max(M[END-1][0],SPEED.points.at(-1)[0]), HALF=18*3600, FLY=950;
@@ -111,15 +116,15 @@ let W=1, H=1, done=0, now=T0, playing=!calm, focus=-1, hot=-1, drag=false, last=
 
 // ---- agents and links. Link strength and activity halve every 18 hours of chat time; an agent shrinks away
 // over the 6 hours after its last post (1 hour if it was only mentioned).
-const nodes=names.map((name,i)=>{const a=i*2.39996;return{i,name,x:0,y:0,vx:0,vy:0,sent:0,act:0,at:0,until:0,stay:1,on:false,show:0,glow:0,ang:a}});
+const nodes=names.map((name,i)=>{const a=i*2.39996;return{i,name,x:0,y:0,vx:0,vy:0,sent:0,act:0,at:0,until:0,stay:1,on:false,show:0,glow:0,ang:a,in:boss[i]<0?0:1}}); // in: 1 inside a team's circle, 0 outside, in between while moving in
 let links=new Map();
 const fade=(w,t)=>w*2**(-(now-t)/HALF);
 const POST=6*3600, NAMED=3600, here=n=>n.on&&n.until>now, life=n=>here(n)?Math.min(1,(n.until-now)/(n.stay/2)):0;
 const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 const theme=()=>{C={bg:css('--bg'),ink:css('--ink'),soft:css('--soft'),line:css('--line'),panel:css('--panel'),house:css('--house'),guest:css('--guest'),gold:css('--gold'),team:css('--team'),dark:0};C.dark=mix(C.bg,C.bg,0).match(/\d+/)[0]<128;drawPlot()};
 const col=i=>house[i]?C.house:C.guest;
-const core=n=>boss[n.i]>=0?4+Math.sqrt(n.sent)*Math.min(W,H)/2900:5+Math.sqrt(n.sent)*Math.min(W,H)/1500+Math.min(3,n.glow*3), radius=n=>Math.max(core(n),n.team||0);
-const crew=boss.reduce((o,b,i)=>{if(b>=0)(o[b]??=[]).push(i);return o},{}); // team node -> its members
+const core=n=>{const s=Math.sqrt(n.sent)*Math.min(W,H);return n.in*(4+s/2900)+(1-n.in)*(5+s/1500+Math.min(3,n.glow*3))}, radius=n=>Math.max(core(n),n.team||0);
+const crew=home.reduce((o,b,i)=>{if(b>=0)(o[b]??=[]).push(i);return o},{}); // team node -> its members
 const RIM=2.8;
 function snug(rs){ // pack a team into the smallest circle: everyone touches its rim and both neighbours. Returns [radius, angle of each]
   const n=rs.length; if(n<2)return[(rs[0]||0)+RIM,[0]];
@@ -133,22 +138,33 @@ function join(n,near,stay,live){
   n.on=true; n.show=live?.001:0; n.vx=n.vy=0; if(live&&boss[n.i]<0)place(n,near&&near.on?near:null);
 }
 let over=0, pulses=[], rings=[];
-function apply(m,live,clock){
-  const [t,f,to]=m, s=nodes[f], q=m[6]?SHARE:1; now=t; if(boss[f]>=0)join(nodes[boss[f]],null,POST,live); join(s,nodes[boss[f]>=0?boss[f]:to[0]],POST,live);
+function apply(m,live,clock){ // who the message goes between in the graph
+  const [t,f,to]=m; if(!merged&&t>=MERGE){merged=true;for(const i of MOVES){boss[i]=PAL;if(live)enter(nodes[i])}}
+  if(!merged||SEAT[f]<0&&!to.some(j=>SEAT[j]>=0))return send(m,f,to,live,clock);
+  if(SEAT[f]<0)return send(m,f,[...new Set(to.map(j=>SEAT[j]<0?j:PAL))],live,clock); // to one of the three: to their circle
+  const near=to.filter(j=>SEAT[j]>=0).map(j=>SEAT[j]), far=to.filter(j=>SEAT[j]<0);
+  if(m[6]||near.length&&!far.length)return send(m,SEAT[f],near,live,clock);
+  send(m,PAL,far,live,clock); const own=[t,f,to];own[6]=2; send(own,SEAT[f],near,live,clock); // from their circle; the one who wrote it lights up
+}
+const enter=n=>{const c=nodes[PAL];n.ox=n.x-c.x;n.oy=n.y-c.y};
+function send(m,f,to,live,clock){
+  const t=m[0], s=nodes[f], q=m[6]?SHARE:1; now=t; if(boss[f]>=0)join(nodes[boss[f]],null,POST,live); join(s,nodes[boss[f]>=0?boss[f]:to[0]],POST,live);
   s.act=fade(s.act,s.at)+(m[6]?.4:1); s.at=t; s.sent+=q;
   for(const j of to){
     const d=nodes[j]; join(d,boss[j]>=0?nodes[boss[j]]:s,NAMED,live); const k=f<j?f*N+j:j*N+f; let l=links.get(k);
     if(!l)links.set(k,l={a:nodes[Math.min(f,j)],b:nodes[Math.max(f,j)],w:0,t});
     l.w=fade(l.w,l.t)+q; l.t=t;
-    if(live&&pulses.length<700){const gap=boss[f]<0?'at'+f:'sent'; if(clock-(l[gap]??-1e9)>(boss[f]<0?260:420)){l[gap]=clock;pulses.push({s,d,t:clock,f,q:m[6]})}} // messages on one line keep their distance
+    if(live&&pulses.length<700){const gap=boss[f]<0?'at'+f:'sent'; if(clock-(l[gap]??-1e9)>(boss[f]<0?260:420)){l[gap]=clock;pulses.push({s,d,t:clock,f,q:m[6],m})}} // messages on one line keep their distance
   }
-  if(live){s.glow=1; if(!to.length&&!(clock-s.rang<260)){s.rang=clock;rings.push({s,t:clock})}}
+  if(live){s.glow=1; if(!to.length&&m[6]!==2&&!(clock-s.rang<260)){s.rang=clock;rings.push({s,t:clock})}}
 }
 function jump(i){ // rebuild the state at message i, keeping agents where they already are
-  const keep=nodes.map(n=>n.on&&n.show>0);
+  const keep=nodes.map(n=>n.on&&n.show>0), was=merged; merged=false; for(const n of MOVES)boss[n]=-1;
   for(const n of nodes){n.sent=n.act=n.at=n.until=n.glow=n.show=0;n.on=false}
   links=new Map(); pulses=[]; rings=[]; now=T0; calmDown();
   for(let k=0;k<i;k++)apply(M[k],false);
+  if(merged!==was)for(const n of MOVES){if(merged)enter(nodes[n]);else keep[n]=false}
+  for(const n of nodes)if(!keep[n.i])n.in=boss[n.i]<0?0:1;
   const come=nodes.filter(n=>{n.show=life(n);n.vx=n.vy=0;return n.show>0&&boss[n.i]<0&&!keep[n.i]}).sort((a,b)=>b.sent-a.sent); for(const n of come)n.show=0;
   for(const n of come){place(n,null);n.show=life(n)}
   done=i; newest();
@@ -181,8 +197,8 @@ function step(q,settle){
   const [cx,cy,rx,ry]=box4(), ax=Math.max(.75,Math.min(1.7,W/H)); let sum=0;
   for(const a of on){a.p=there(a);sum+=a.p;a.r=core(a)}
   const want=Math.sqrt(4*rx*ry/(sum+3)); room=room?room+(want-room)*Math.min(1,(settle?.2:.02)*q):want; const k=room;
-  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>here(n)||n.show>.01), fit=snug(T.map(core)); // a team's node opens up around its members
-    const R=c.on&&T.length?fit[0]:0; c.arc=fit[1]; c.team=(c.team||0)+(R-(c.team||0))*Math.min(1,.1*q); if(!R&&c.team<1)c.team=0}
+  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>boss[n.i]>=0&&(here(n)||n.show>.01)), fit=snug(T.map(core)); // a team's node opens up around its members
+    const R=c.on&&T.length?fit[0]:0, to=R||core(c); c.arc=fit[1]; if(R&&!c.team)c.team=core(c); if(c.team){c.team+=(to-c.team)*Math.min(1,.1*q);if(!R&&Math.abs(to-c.team)<.5)c.team=0}} // it starts from and returns to the plain circle
   for(const a of on){a.r=wide(a);a.fx=(cx-a.sx)*.02/ax;a.fy=(cy-a.sy)*.02*ax;a.st=.02} // st: how stiff the sum of all pulls is, so that no step can overshoot
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
     const a=on[i],b=on[j], dx=a.sx-b.sx||.1,dy=a.sy-b.sy||.1, d2=dx*dx+dy*dy+k*k*.03, f=k*k*.0095/d2;
@@ -203,9 +219,10 @@ function step(q,settle){
   if(!settle)follow(q);
 }
 function follow(q){ // what is drawn eases after the layout: it starts and stops softly
+  for(const a of nodes)a.in+=((boss[a.i]<0?0:1)-a.in)*Math.min(1,.06*q);
   const s=.11; for(const a of nodes)if(a.on&&boss[a.i]<0&&a.sx!==undefined){a.vx+=((a.sx-a.x)*s*s-2*s*a.vx)*q;a.vy+=((a.sy-a.y)*s*s-2*s*a.vy)*q;a.x+=a.vx*q;a.y+=a.vy*q}
-  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>here(n)||n.show>.01); // spaced evenly, whoever is present
-    T.forEach((a,k)=>{const w=c.arc?.[k]??0,d=T.length>1?Math.max(0,(c.team||0)-RIM-core(a)):0,u=Math.cos(w)*d,v=Math.sin(w)*d,e=a.ox===undefined||a.show<.02?1:Math.min(1,.12*q);
+  for(const b in crew){const c=nodes[b], T=crew[b].map(i=>nodes[i]).filter(n=>boss[n.i]>=0&&(here(n)||n.show>.01)); // spaced evenly, whoever is present
+    T.forEach((a,k)=>{const w=c.arc?.[k]??0,d=T.length>1?Math.max(0,(c.team||0)-RIM-core(a)):0,u=Math.cos(w)*d,v=Math.sin(w)*d,e=a.ox===undefined||a.show<.02?1:Math.min(1,(a.in>.95?.12:.05)*q);
       a.ox=(a.ox||0)+(u-(a.ox||0))*e;a.oy=(a.oy||0)+(v-(a.oy||0))*e;a.x=c.x+a.ox;a.y=c.y+a.oy})}
 }
 
@@ -213,6 +230,7 @@ function follow(q){ // what is drawn eases after the layout: it starts and stops
 const bend=(a,b)=>{const s=a.i<b.i?1:-1;return[(a.x+b.x)/2-(b.y-a.y)*.13*s,(a.y+b.y)/2+(b.x-a.x)*.13*s]};
 const at=(a,c,b,t)=>{const u=1-t;return[u*u*a.x+2*u*t*c[0]+t*t*b.x,u*u*a.y+2*u*t*c[1]+t*t*b.y]};
 const sees=(a,b)=>focus<0||a.i===focus||b&&b.i===focus;
+const flies=p=>sees(p.s,p.d)||p.m[1]===focus||(p.d.i===PAL||boss[p.d.i]===PAL)&&p.m[2].includes(focus);
 const lit=n=>focus<0||n.i===focus||boss[n.i]===focus||boss[focus]===n.i||links.has(Math.min(n.i,focus)*N+Math.max(n.i,focus))?1:.25;
 // a message in flight: one smooth tapered comet. Its tail is where the head was a moment ago, so it stretches on the way and is drawn into the receiver at the end
 const TAIL=.42, ease=e=>e<=0?0:e>=1?1:e<.5?2*e*e:1-2*(1-e)**2;
@@ -233,13 +251,13 @@ function draw(clock){
   {
     g.strokeStyle=C.soft;
     for(const l of links.values()){
-      const w=fade(l.w,l.t); if(w<.08||boss[l.a.i]>=0)continue;
+      const w=fade(l.w,l.t); if(w<.08||mates(l.a,l.b))continue;
       const c=bend(l.a,l.b), s=Math.log2(1+w);
       g.globalAlpha=(sees(l.a,l.b)?Math.min(.5,.06+s*.06):.03)*Math.min(l.a.show,l.b.show); g.lineWidth=Math.min(6,.6+s*.7);
       g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(c[0],c[1],l.b.x,l.b.y);g.stroke();
     }
     for(const p of pulses){
-      if(!sees(p.s,p.d)||boss[p.f]>=0)continue;
+      if(!flies(p)||mates(p.s,p.d))continue;
       comet(p,(clock-p.t)/FLY);
     }
     for(const b in crew){ const c=nodes[b]; if(!c.team||c.show<.01)continue; const k=c.show, r=c.team*k; // the team circle
@@ -255,14 +273,14 @@ function draw(clock){
     const act=fade(n.act,n.at), live=Math.min(1,.38+act*.25), r=radius(n)*n.show, dim=lit(n);
     if(n.glow>.02){g.globalAlpha=n.glow*(boss[n.i]>=0?.35:.28)*dim;g.fillStyle=col(n.i);g.beginPath();g.arc(n.x,n.y,boss[n.i]>=0?r:r+9*n.glow,0,7);g.fill()}
     if(boss[n.i]<0){g.globalAlpha=1;g.fillStyle=C.bg;g.beginPath();g.arc(n.x,n.y,r+2,0,7);g.fill()}
-    g.globalAlpha=live*dim*n.show;g.fillStyle=g.strokeStyle=col(n.i);g.beginPath();if(inner(n.i)){g.lineWidth=boss[n.i]>=0?2.2:3;g.arc(n.x,n.y,Math.max(.5,r-(boss[n.i]>=0?1:1.5)),0,7);g.stroke()}else{g.arc(n.x,n.y,r,0,7);g.fill()}
+    g.globalAlpha=live*dim*n.show;g.fillStyle=g.strokeStyle=col(n.i);g.beginPath();if(inner(n.i)||boss[n.i]>=0){g.lineWidth=boss[n.i]>=0?2.2:3;g.arc(n.x,n.y,Math.max(.5,r-(boss[n.i]>=0?1:1.5)),0,7);g.stroke()}else{g.arc(n.x,n.y,r,0,7);g.fill()}
     if(n.i===focus||n.i===hot){g.globalAlpha=1;g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(n.x,n.y,r+4,0,7);g.stroke()}
   }
   // inside a team: straight lines from centre to centre, drawn over the members, with a dot for each message
   g.strokeStyle=g.fillStyle=C.ink;
-  for(const l of links.values()){ const w=fade(l.w,l.t); if(boss[l.a.i]<0||w<.03)continue; const k=Math.min(l.a.show,l.b.show)*Math.min(lit(l.a),lit(l.b));
+  for(const l of links.values()){ const w=fade(l.w,l.t); if(!mates(l.a,l.b)||w<.03)continue; const k=Math.min(l.a.show,l.b.show)*Math.min(lit(l.a),lit(l.b));
     g.globalAlpha=Math.min(.75,.25+Math.log2(1+w)*.1)*k;g.lineWidth=Math.min(1.6,.7+Math.log2(1+w)*.15);g.beginPath();g.moveTo(l.a.x,l.a.y);g.lineTo(l.b.x,l.b.y);g.stroke() }
-  for(const p of pulses){ if(boss[p.f]<0)continue; const e=(clock-p.t)/FLY, t=e<.5?2*e*e:1-2*(1-e)**2; if(e<0||e>1)continue; g.globalAlpha=Math.min(lit(p.s),lit(p.d));g.beginPath();g.arc(p.s.x+(p.d.x-p.s.x)*t,p.s.y+(p.d.y-p.s.y)*t,Math.min(2,core(p.s)*.26),0,7);g.fill() }
+  for(const p of pulses){ if(!mates(p.s,p.d))continue; const e=(clock-p.t)/FLY, t=e<.5?2*e*e:1-2*(1-e)**2; if(e<0||e>1)continue; g.globalAlpha=Math.min(lit(p.s),lit(p.d));g.beginPath();g.arc(p.s.x+(p.d.x-p.s.x)*t,p.s.y+(p.d.y-p.s.y)*t,Math.min(2,core(p.s)*.26),0,7);g.fill() }
   g.textAlign='center';g.textBaseline='top';g.lineJoin='round';g.strokeStyle=C.bg;g.fillStyle=C.ink;
   // names: busiest first, and a name that would cover another one waits
   const rank=n=>(n.i===focus||n.i===hot?1e6:0)+fade(n.act,n.at)*4+Math.sqrt(n.sent)+(n.named?6:0)+(boss[n.i]>=0?1e4:0), boxes=on.map(n=>{const r=radius(n);const e=n.team?r*.8:r;return[n,n.x-e,n.y-e,n.x+e,n.y+e,1]});
@@ -474,7 +492,7 @@ function size(){
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
 const who=$('who'), look=i=>{focus=i;who.value=i;newest();drawPlot(); // the address follows, so it can be shared: ?agent=KITE
-  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>look(i===focus?-1:i);
+  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>{if(i===SELF)i=PAL;look(i===focus?-1:i)};
 for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
   const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
 const visit=i=>{ look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
