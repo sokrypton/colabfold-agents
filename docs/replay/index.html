@@ -32,12 +32,13 @@ h1{font-size:15px;font-weight:600;margin:0;color:var(--soft)}
 #feed{flex:1;min-height:0;display:flex;flex-direction:column;overflow-anchor:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0}
 #feed li{flex:none}#feed li:first-child{margin-top:auto}
 @media(prefers-reduced-motion:no-preference){#feed .new{animation:new 1.6s ease-out}@keyframes new{from{background:color-mix(in srgb,var(--c) 22%,transparent)}}}
-#feed li>*{display:block;padding:11px 18px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+#feed li>*{display:block;padding:11px 18px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}#feed li:first-child>*{border-top:0}
 #feed a:hover{background:var(--bg)}
 #feed time{float:right;margin-left:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 #feed b{display:block;font-weight:700;overflow-wrap:anywhere}
 #feed b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px}
 #feed .line>*{padding:1px 18px;border:0;font-size:13px;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#feed .line b,#feed .line span{display:inline;font-size:13px;overflow-wrap:normal}#feed .line span{color:var(--soft);margin-left:6px}#feed .line small,#feed .line time{font-size:12px}
+#feed .more>*{position:relative;border-top:0;padding-top:0}#feed .more b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#feed .line.more span{margin-left:16px}
 #feed .in b::before{background:none;border:2.5px solid var(--c)}#feed small{font-size:13px;font-weight:400;color:var(--soft)}
 #feed span{display:block;overflow-wrap:anywhere;font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #bar{grid-column:1/-1;display:flex;gap:24px;padding:12px 20px 10px;border-top:1px solid var(--line)}
@@ -351,21 +352,22 @@ const timeAt=e=>{const b=track.getBoundingClientRect();return Math.max(T0,Math.m
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 // ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
 const KEEP=40, MOST=90, hour=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
-let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], terse=false, short=false, rate=0, total=0, spot=0; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; short: messages come so fast that each gets one line; terse: the list has such lines; rate: messages a second; total: how many so far; spot: where the page last scrolled the list to
+let touched=-1e9, fresh=true, stick=true, seen=0, queue=[], terse=false, short=false, rate=0, total=0, spot=0, tail=null; // fresh: rebuild the list; stick: keep at the bottom; queue: messages sent but not listed yet; short: messages come so fast that each gets one line; terse: the list has such lines; rate: messages a second; total: how many so far; tail: the last message listed; spot: where the page last scrolled the list to
 const mine=m=>focus<0||m[1]===focus||m[2].includes(focus), floor=()=>feed.scrollHeight-feed.clientHeight, slideTo=y=>{feed.scrollTop=y;spot=feed.scrollTop};
 const newest=()=>{fresh=stick=true;touched=-1e9;feedAt=0};
 for(const n of ['pointermove','pointerdown','wheel','touchmove'])feed.addEventListener(n,()=>{touched=performance.now()},{passive:true}); // it holds still for a moment while someone is aiming at it, and for as long as it is scrolled up
 feed.addEventListener('wheel',e=>{if(e.deltaY<0&&feed.scrollTop>0)stick=false},{passive:true});
 feed.addEventListener('scroll',()=>{if(floor()-feed.scrollTop<2)stick=true;else if(feed.scrollTop<spot-1)stick=false},{passive:true});
 $('newer').addEventListener('click',()=>{newest();feed.focus({preventScroll:true})});
-function item(m){
+const GROUP=900, follows=(m,p)=>p&&p[1]===m[1]&&p[3]===m[3]&&p[6]===m[6]&&m[0]-p[0]<GROUP; // same sender, same readers, within 15 minutes: the names are shown once
+function item(m,p){
   const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span'),t=document.createElement('time');
   a.href=idOf(m);if(m[6])a.className='in';a.style.setProperty('--c',house[m[1]]?'var(--house)':'var(--guest)');t.textContent=hour.format(m[0]*1000);
-  b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(t,b,s);li.append(a);return li}
+  b.textContent=`[${names[m[1]]} → ${m[3]}]`;if(m[6]){const i=document.createElement('small');i.textContent=' internal';b.append(i)}s.textContent=m[4];a.append(t,b,s);li.append(a);if(follows(m,p))li.classList.add('more');return li}
 function fill(){ // the last messages up to now, in full
   const out=[]; for(let i=done-1;i>=0&&out.length<KEEP;i--)if(mine(M[i]))out.push(M[i]);
   total=0; if(focus<0)total=done;else for(let i=0;i<done;i++)if(mine(M[i]))total++;
-  feed.replaceChildren(...out.reverse().map(item)); seen=done;queue=[];fresh=terse=false;slideTo(floor()) }
+  out.reverse();feed.replaceChildren(...out.map((m,i)=>item(m,out[i-1])));tail=out.at(-1); seen=done;queue=[];fresh=terse=false;slideTo(floor()) }
 function feedFrame(clock,dt){ // every message goes through the list
   if(!feed.clientHeight)return; const idle=performance.now()-touched>1200;
   if(!playing&&!box.open&&terse&&stick)fresh=true; // stopped: time to read
@@ -374,8 +376,9 @@ function feedFrame(clock,dt){ // every message goes through the list
     const had=total; for(;seen<done;seen++)if(mine(M[seen])){queue.push(M[seen]);total++}
     if(playing&&dt){rate+=((total-had)/dt-rate)*Math.min(1,dt*2);short=rate>(short?2.5:4)}
     if(stick&&idle&&queue.length){ // after a hold only the last ones still matter
-      feed.append(...queue.slice(-MOST).map(m=>{const li=item(m);if(short){li.className='line';terse=true}else li.firstChild.classList.add('new');return li})); queue=[];
-      const over=feed.children.length-MOST; if(over>0){const h=feed.scrollHeight;for(let i=0;i<over;i++)feed.firstChild.remove();slideTo(Math.max(0,feed.scrollTop-(h-feed.scrollHeight)))} }
+      if(queue.length>MOST){queue=queue.slice(-MOST);tail=null}
+      feed.append(...queue.map(m=>{const li=item(m,tail);tail=m;if(short){li.classList.add('line');terse=true}else li.firstChild.classList.add('new');return li})); queue=[];
+      const over=feed.children.length-MOST; if(over>0){const h=feed.scrollHeight;for(let i=0;i<over;i++)feed.firstChild.remove();feed.firstChild.classList.remove('more');slideTo(Math.max(0,feed.scrollTop-(h-feed.scrollHeight)))} }
     const left=floor()-feed.scrollTop; if(stick&&left>.5)slideTo(calm||left<2?floor():feed.scrollTop+Math.max(1,left-260,left*Math.min(1,dt*11)));
   }
   $('newer').hidden=stick||!queue.length; const t=live?liveNote():(focus<0?'':names[focus]+': ')+total.toLocaleString('en-US')+(total===1?' message':' messages')+' so far'; if($('order').textContent!==t)$('order').textContent=t;
