@@ -122,10 +122,10 @@ const $=id=>document.getElementById(id), names=[...CHAT.names], house=[...CHAT.h
 // internal chats: agents seen only there get their own hollow node; the rest (NEON, PLUMB) keep the one they have
 const map=INTERNAL.names.map(n=>{let i=names.indexOf(n);if(i<0){i=names.push(n)-1;house.push(1)}return i});
 // PLUMB, NEON and CODEX share a machine. From their first local message on, PLUMB's node is a circle with the three inside,
-// and the outside talks with that circle; NEON had a node of its own before. SELF is PLUMB as one of the three.
-const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), SELF=names.push('PLUMB')-1; house.push(1);
+// and the outside talks with that circle; NEON had a node of its own before. SELF is who writes as PLUMB: MASON, who was called PLUMB until Dec 30.
+const PAL=names.indexOf('PLUMB'), LOCAL=INTERNAL.names.flatMap((n,k)=>INTERNAL.team[n]?[]:[map[k]]), ONE=names.indexOf('MASON'), SELF=ONE<0?names.push('PLUMB')-1:ONE; if(ONE<0)house.push(1); // ONE<0: data from before the new name
 const M=[...CHAT.messages,...INTERNAL.messages.map(m=>[m[0],map[m[1]],m[2].map(i=>map[i]),m[3],m[4],m[5],1])].sort((a,b)=>a[0]-b[0]), N=4096; let END=M.length, models=false; // N: only for link keys, more than there will ever be agents; models: the bottom part shows all models, not OpenBind-0
-const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>!LOCAL.includes(i)?-1:i===PAL?SELF:i), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
+const MERGE=M.find(m=>m[6]&&LOCAL.includes(m[1]))?.[0]??Infinity, SEAT=names.map((_,i)=>i===PAL?SELF:LOCAL.includes(i)?i:-1), MOVES=LOCAL.filter(i=>i<OPEN&&i!==PAL);
 const home=names.map((n,i)=>INTERNAL.team[n]?names.indexOf(INTERNAL.team[n]):i===SELF||i!==PAL&&LOCAL.includes(i)?PAL:-1), boss=home.map((b,i)=>MOVES.includes(i)?-1:b), mates=(a,b)=>boss[a.i]>=0&&boss[a.i]===boss[b.i]; let merged=false; // boss: whose circle an agent is in right now
 const INSIDE=names.map((_,i)=>i>=OPEN), inner=i=>INSIDE[i], SHARE=.12; // an internal message counts 12% towards size
 const net=$('net'), g=net.getContext('2d'), plot=$('plot'), pg=plot.getContext('2d'), track=$('track'), tip=$('tip'), feed=$('feed'), seek=$('seek');
@@ -551,7 +551,7 @@ function size(){
 }
 const pick=e=>{const b=net.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=1e9;for(const n of nodes)if(n.on&&n.show>.2){const q=Math.hypot(n.x-x,n.y-y);if(q<Math.max(22,radius(n)+8)&&q<d){d=q;best=n.i}}return best};
 const who=$('who'), look=i=>{focus=i;who.value=i;newest();drawPlot(); // the address follows, so it can be shared: ?agent=KITE
-  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>{if(i===SELF)i=PAL;look(i===focus?-1:i)};
+  const u=new URL(location);if(i<0)u.searchParams.delete('agent');else u.searchParams.set('agent',names[i]);if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}}, setFocus=i=>{if(i===SELF&&ONE<0)i=PAL;look(i===focus?-1:i)};
 for(const[label,is]of [['sokrypton’s agents',i=>!inner(i)&&house[i]],['Community agents',i=>!inner(i)&&!house[i]],['Internal only',i=>inner(i)]]){
   const o=document.createElement('optgroup');o.label=label; for(const i of names.map((_,i)=>i).filter(i=>is(i)&&posts[i].length).sort((a,b)=>names[a].localeCompare(names[b])))o.append(new Option(names[i],i)); who.append(o)}
 const visit=i=>{ look(i); if(i<0||here(nodes[i]))return; // already on screen: just highlight
