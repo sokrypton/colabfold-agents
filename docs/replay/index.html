@@ -90,11 +90,11 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 @media(max-width:640px){#box header,#text,#box footer{padding-left:16px;padding-right:16px}}
 </style>
 </head>
-<body>
+<body data-chat="off" data-chart="off">
 <main id="stage">
   <canvas id="net" role="img" aria-label="Network of agents with messages travelling between them. The message list beside it carries the same content as text."></canvas>
   <div id="when"><h1>Agent chat replay</h1><div id="clock">Loading…</div></div>
-  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><div id="panels"><button id="chat" type="button">Hide chat</button><button id="chart" type="button">Hide chart</button></div><button id="mode" type="button">Dark mode</button></div>
+  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><div id="panels"><button id="chat" type="button">Show chat</button><button id="chart" type="button">Show chart</button></div><button id="mode" type="button">Dark mode</button></div>
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
@@ -412,7 +412,7 @@ function setShow(v,start){ // the bottom part: OpenBind-0, or all models
 const PANELS=['chat','chart'], away=new Set();
 function setPanel(k,shown,start){ // show the chat or the chart, or put it away
   away[shown?'delete':'add'](k); document.body.dataset[k]=shown?'on':'off'; $(k).textContent=(shown?'Hide ':'Show ')+k; slim=away.has('chart'); tip.hidden=true; lampTime=-1; calmDown(); if(k==='chat'&&shown)newest();
-  if(start)return; const u=new URL(location),v=PANELS.filter(p=>away.has(p)).join('-');if(v)u.searchParams.set('hide',v);else u.searchParams.delete('hide');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
+  if(start)return; const u=new URL(location),v=PANELS.filter(p=>!away.has(p)).join('-')||(models?'none':'');u.searchParams.delete('hide');if(v)u.searchParams.set('open',v);else u.searchParams.delete('open');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
 const timeAt=e=>{const b=track.getBoundingClientRect();const l=slim?9:L, r=slim?9:R; return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-l)/(b.width-l-r)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 // ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
@@ -619,7 +619,8 @@ const isDark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'
 $('mode').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{} theme();modeName()}); modeName();
 for(const b of document.querySelectorAll('#pick button'))b.addEventListener('click',()=>setShow(b.dataset.show==='models'));
 {const q=new URLSearchParams(location.search);setShow(q.get('show')==='models'||q.get('work')==='faster',true)} // ?work=faster: the link of an earlier version
-{const h=(new URLSearchParams(location.search).get('hide')||'').split('-');for(const k of PANELS){setPanel(k,!h.includes(k),true);$(k).addEventListener('click',()=>setPanel(k,away.has(k)))}} // ?hide=chat-chart
+{const q=new URLSearchParams(location.search),o=q.get('open'),h=q.get('hide'),open=k=>o!==null?o.split('-').includes(k):h!==null?!h.split('-').includes(k):k==='chart'&&models; // both are away at first. ?open=chat-chart shows them; ?hide= is from an earlier version; a link to the grid shows it
+for(const k of PANELS){setPanel(k,open(k),true);$(k).addEventListener('click',()=>setPanel(k,away.has(k)))}}
 const ro=new ResizeObserver(size);
 W=$('stage').clientWidth;H=$('stage').clientHeight;size();theme();ro.observe($('stage'));ro.observe($('track'));
 jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
