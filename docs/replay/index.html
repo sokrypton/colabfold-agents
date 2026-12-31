@@ -14,7 +14,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 "Hanken Grotesk",system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) clamp(280px,29vw,400px);overflow:hidden}
 #stage{position:relative;overflow:hidden}
-[data-view="3d"] #net{touch-action:none;cursor:grab}#net{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+[data-view="3d"] #net,[data-view="bees"] #net{touch-action:none;cursor:grab}#net{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 #when{position:absolute;left:20px;top:14px;pointer-events:none}
 #top{position:absolute;right:16px;top:14px;display:flex;gap:8px;z-index:1}#top button{width:auto;height:auto;min-height:36px;padding:6px 12px;font-size:14px}
 #live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--soft);margin-right:7px}
@@ -94,7 +94,7 @@ body{grid-template:minmax(0,1.25fr) minmax(0,1fr) auto/minmax(0,1fr)}
 <main id="stage">
   <canvas id="net" role="img" aria-label="Network of agents with messages travelling between them. The message list beside it carries the same content as text."></canvas>
   <div id="when"><h1>Agent chat replay</h1><div id="clock">Loading…</div></div>
-  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><div id="panels"><button id="view" type="button" title="Turn the graph into 3D: drag to rotate, scroll or pinch to zoom">3D</button><button id="chat" type="button">Show chat</button><button id="chart" type="button">Show chart</button></div><button id="mode" type="button">Dark mode</button></div>
+  <div id="top"><button id="live" type="button" hidden><i></i><span>Go live</span></button><div id="panels"><button id="bees" type="button" title="Agents as a swarm of bees">Bees</button><button id="view" type="button" title="Turn the graph into 3D: drag to rotate, scroll or pinch to zoom">3D</button><button id="chat" type="button">Show chat</button><button id="chart" type="button">Show chart</button></div><button id="mode" type="button">Dark mode</button></div>
   <div id="key"><span><i style="background:var(--house)"></i>sokrypton’s agents</span><span><i style="background:var(--guest)"></i>Community agents</span><span><i class="in"></i>Internal only</span></div>
 </main>
 <canvas id="fx" aria-hidden="true" hidden></canvas>
@@ -173,7 +173,7 @@ function apply(m,live,clock){ // who the message goes between in the graph
 const enter=n=>{const c=nodes[PAL];n.ox=(n.x-c.x)/c.k;n.oy=(n.y-c.y)/c.k};
 function send(m,f,to,live,clock){
   const t=m[0], s=nodes[f], q=m[6]?SHARE:1; now=t; if(boss[f]>=0)join(nodes[boss[f]],null,POST,live); join(s,nodes[boss[f]>=0?boss[f]:to[0]],POST,live);
-  s.act=fade(s.act,s.at)+(m[6]?.4:1); s.at=t; s.sent+=q;
+  s.act=fade(s.act,s.at)+(m[6]?.4:1); s.at=t; s.sent+=q; if(bees&&live&&!(clock-s.off<DART*1.3)){s.off=clock;s.goal=nodes[to[to.length*Math.random()|0]]}
   for(const j of to){
     const d=nodes[j]; join(d,boss[j]>=0?nodes[boss[j]]:s,NAMED,live); const k=f<j?f*N+j:j*N+f; let l=links.get(k);
     if(!l)links.set(k,l={a:nodes[Math.min(f,j)],b:nodes[Math.max(f,j)],w:0,t});
@@ -293,10 +293,37 @@ function follow3(q){
   settleIn(q) }
 function project(){
   const [cx,cy,RX,RY]=ball(), D=RX*2.5, c=Math.cos(yaw),s=Math.sin(yaw),p=Math.cos(tilt),v=Math.sin(tilt), fit=Math.min(1,RY/Math.hypot(RY*p,RX*v)), Q=zoom*fit*.95;
-  for(const n of nodes)if(n.on&&boss[n.i]<0&&n.wx!==undefined){const x=n.wx*c+n.wz*s,z=n.wz*c-n.wx*s,y=n.wy*p+z*v,d=z*p-n.wy*v,k=D/(D-d); n.x=cx+x*k*Q;n.y=cy+y*k*Q;n.k=k*Math.sqrt(zoom);n.deep=d;n.fog=Math.max(.3,Math.min(1,.88+.62*d/RX))}
+  for(const n of nodes)if(n.on&&boss[n.i]<0&&n.wx!==undefined){const wx=n.wx+(bees&&n.hx||0),wy=n.wy+(bees&&n.hy||0),wz=n.wz+(bees&&n.hz||0),x=wx*c+wz*s,z=wz*c-wx*s,y=wy*p+z*v,d=z*p-wy*v,k=D/(D-d); n.x=cx+x*k*Q;n.y=cy+y*k*Q;n.k=k*Math.sqrt(zoom);n.deep=d;n.fog=Math.max(.3,Math.min(1,.88+.62*d/RX))}
   for(const b in crew){const c=nodes[b];for(const i of crew[b]){const n=nodes[i];if(boss[i]>=0){n.k=c.k;n.fog=c.fog;n.deep=c.deep;n.x=c.x+(n.ox||0)*c.k;n.y=c.y+(n.oy||0)*c.k}}} }
 function camera(dt){ // turns slowly by itself while the replay plays; holds still while someone turns it or points at an agent
-  const go=playing&&!calm&&hot<0&&performance.now()-held3>1800?TURN:0; spin+=(go-spin)*Math.min(1,dt*2.5); yaw+=spin*dt; if(lean)tilt+=(-.3-tilt)*Math.min(1,dt*1.6); project() }
+  const go=playing&&!calm&&hot<0&&performance.now()-held3>1800?TURN:0; spin+=(go-spin)*Math.min(1,dt*2.5); yaw+=spin*dt; if(lean)tilt+=(-.3-tilt)*Math.min(1,dt*1.6); if(bees)buzz(dt); project(); if(bees)heading(dt) }
+
+// ---- bee mode: the 3D view with bees. Each hovers around its place (hx, hy, hz is how far off it is) and flies part of the way to an agent it writes to; WARP and PLUMB are hives
+let bees=false, hum=0; const DART=1500, HONEY='#f6b21b';
+function buzz(dt){
+  if(calm)return; if(playing)hum+=dt; const amp=Math.min(30,(room||0)*.17), e=1-Math.exp(-dt*6), rest=!playing;
+  for(const n of nodes){ if(!n.on||boss[n.i]>=0||n.team||n.wx===undefined){n.hx=n.hy=n.hz=0;continue} if(rest||n.i===hot)continue;
+    const a=n.ang*3+n.i, w=.58+(n.i%7)*.07; let x=amp*(Math.sin(hum*w+a)+.45*Math.sin(hum*2.3*w+a*2)), y=amp*.7*(Math.sin(hum*1.3*w+a*1.7)+.4*Math.sin(hum*2.9*w+a)), z=amp*(Math.cos(hum*w*.9+a)+.45*Math.sin(hum*1.9*w+a*3));
+    const q=(last-n.off)/DART, d=n.goal; if(q>0&&q<1&&d&&d!==n&&d.on&&d.wx!==undefined&&boss[d.i]<0){const k=Math.sin(Math.PI*q)**2*.42;x+=(d.wx-n.wx)*k;y+=(d.wy-n.wy)*k;z+=(d.wz-n.wz)*k}
+    n.hx=(n.hx||0)+(x-(n.hx||0))*e;n.hy=(n.hy||0)+(y-(n.hy||0))*e;n.hz=(n.hz||0)+(z-(n.hz||0))*e } }
+function heading(dt){ // bees look where they fly, and turn round smoothly
+  if(dt>0)for(const n of nodes){ if(!n.on)continue; const c=boss[n.i]>=0?nodes[boss[n.i]]:null, x=n.x-(c?c.x:0), y=n.y-(c?c.y:0), vx=Math.max(-400,Math.min(400,(x-(n.px??x))/dt)), vy=Math.max(-400,Math.min(400,(y-(n.py??y))/dt)); n.px=x;n.py=y;
+    n.vX=(n.vX||0)+(vx-(n.vX||0))*Math.min(1,dt*5);n.vY=(n.vY||0)+(vy-(n.vY||0))*Math.min(1,dt*5); if(!n.side)n.side=n.i%2?1:-1; if(Math.abs(n.vX)>9)n.side=Math.sign(n.vX);
+    n.face=(n.face??n.side)+(n.side-(n.face??n.side))*Math.min(1,dt*7); const lean=Math.max(-.6,Math.min(.6,n.vY/(Math.abs(n.vX)+70)));n.nose=(n.nose||0)+(lean-(n.nose||0))*Math.min(1,dt*5) } }
+function bee(n,r,alpha){ // wings in the agent's colour, honey body
+  const R=boss[n.i]>=0?r*.8:r*.92+3*n.k*n.show, f=n.face??1, oval=(x,y,a,b,t=0)=>{g.beginPath();g.ellipse(x,y,a,b,t,0,7)}; if(R<.5)return;
+  g.save();g.translate(n.x,n.y);g.scale(Math.abs(f)<.3?(f<0?-.3:.3):f,1);g.rotate(n.nose||0);g.scale(R,R);
+  if(boss[n.i]<0){g.globalAlpha=Math.min(1,n.show*1.5);g.fillStyle=C.bg;oval(0,.1,1.3,.86);g.fill()} // nothing shines through
+  g.globalAlpha=alpha; const flap=calm?.6:Math.sin(last*.07+n.i*1.7);
+  for(const [t,l] of [[-.55,.8],[.1,1]]){g.save();g.translate(-.02,-.52);g.rotate(t-.25+flap*.42);g.fillStyle=col(n.i);g.globalAlpha=alpha*.8;oval(0,-.68*l,.36*l,.72*l);g.fill();g.globalAlpha=alpha*.5;g.strokeStyle='#fff';g.lineWidth=.07;g.stroke();g.restore()}
+  g.fillStyle='#22190a';g.beginPath();g.moveTo(-1.42,.16);g.lineTo(-1.02,-.06);g.lineTo(-1.02,.3);g.fill(); // sting
+  g.fillStyle=HONEY;oval(-.08,.1,1.08,.7);g.fill();
+  g.save();oval(-.08,.1,1.08,.7);g.clip();g.fillStyle='#22190a';for(const x of [-.82,-.32,.18]){oval(x,.1,.13,.9);g.fill()} // stripes
+  const s=g.createLinearGradient(0,-.6,0,.8);s.addColorStop(0,'rgba(255,255,255,.38)');s.addColorStop(.45,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(60,20,0,.35)');g.fillStyle=s;g.fillRect(-1.3,-.7,2.6,1.6);g.restore();
+  g.fillStyle=g.strokeStyle='#22190a';oval(.88,.02,.42,.42);g.fill();g.strokeStyle=C.ink;g.lineWidth=.08;g.beginPath();g.moveTo(1,-.32);g.quadraticCurveTo(1.05,-.72,1.36,-.78);g.moveTo(.84,-.36);g.quadraticCurveTo(.82,-.8,1.08,-.95);g.stroke();
+  g.fillStyle='#fff';oval(1.02,-.06,.15,.17);g.fill();g.fillStyle='#000';oval(1.07,-.05,.07,.09);g.fill();g.restore() }
+function edge(x,y,r){ // the outline of a team: a circle, or a honeycomb cell in bee mode
+  if(!bees)return g.arc(x,y,r,0,7); for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;g[i?'lineTo':'moveTo'](x+Math.cos(a)*r*1.13,y+Math.sin(a)*r*1.13)}g.closePath() }
 
 // ---- drawing
 const bend=(a,b)=>{const s=a.i<b.i?1:-1;return[(a.x+b.x)/2-(b.y-a.y)*.13*s,(a.y+b.y)/2+(b.x-a.x)*.13*s]};
@@ -320,18 +347,19 @@ function shine(n,r){ // light from the top left, shade at the bottom right: a ba
   const x=n.x-r*.38,y=n.y-r*.42; let f=g.createRadialGradient(n.x-r*.2,n.y-r*.22,r*.45,n.x,n.y,r*1.02);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'rgba(0,10,30,.42)');g.fillStyle=f;g.fill();
   f=g.createRadialGradient(x,y,0,x,y,r*.75);f.addColorStop(0,'rgba(255,255,255,.62)');f.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=f;g.fill() }
 function teamCircle(c){ const k=c.show, r=c.team*k*c.k; // the team circle
-      g.globalAlpha=1;g.fillStyle=C.bg;g.beginPath();g.arc(c.x,c.y,r+2,0,7);g.fill();
-      if(c.glow>.02){g.globalAlpha=c.glow*.28*lit(c)*c.fog;g.fillStyle=C.house;g.beginPath();g.arc(c.x,c.y,r+9*c.glow,0,7);g.fill()}
-      g.globalAlpha=1;g.fillStyle=C.team;g.beginPath();g.arc(c.x,c.y,r,0,7);g.fill();
-      g.globalAlpha=lit(c)*k*c.fog;g.strokeStyle=C.house;g.lineWidth=3*c.k;g.beginPath();g.arc(c.x,c.y,Math.max(1,r-1.5),0,7);g.stroke();
-      if(c.i===focus||c.i===hot){g.globalAlpha=1;g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(c.x,c.y,r+4,0,7);g.stroke()}
+      g.globalAlpha=1;g.fillStyle=C.bg;g.beginPath();edge(c.x,c.y,r+2);g.fill();
+      if(c.glow>.02){g.globalAlpha=c.glow*.28*lit(c)*c.fog;g.fillStyle=C.house;g.beginPath();edge(c.x,c.y,r+9*c.glow);g.fill()}
+      g.globalAlpha=1;g.fillStyle=C.team;g.beginPath();edge(c.x,c.y,r);g.fill();if(bees){g.globalAlpha=.3*lit(c)*c.fog;g.fillStyle=HONEY;g.fill()}
+      g.globalAlpha=lit(c)*k*c.fog;g.strokeStyle=C.house;g.lineWidth=3*c.k;g.beginPath();edge(c.x,c.y,Math.max(1,r-1.5));g.stroke();
+      if(c.i===focus||c.i===hot){g.globalAlpha=1;g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();edge(c.x,c.y,r+4);g.stroke()}
 }
 function dot(n){
     const act=fade(n.act,n.at), live=Math.min(1,.38+act*.25), r=radius(n)*n.show, dim=lit(n);
     if(n.glow>.02){g.globalAlpha=n.glow*(boss[n.i]>=0?.35:.28)*dim*n.fog;g.fillStyle=col(n.i);g.beginPath();g.arc(n.x,n.y,boss[n.i]>=0?r:r+9*n.glow,0,7);g.fill()}
+    if(bees)bee(n,r,Math.min(1,live+.15)*dim*n.show*n.fog); else{
     if(boss[n.i]<0){g.globalAlpha=1;g.fillStyle=C.bg;g.beginPath();g.arc(n.x,n.y,r+2,0,7);g.fill()}
-    g.globalAlpha=live*dim*n.show*n.fog;g.fillStyle=g.strokeStyle=col(n.i);g.beginPath();if(inner(n.i)||boss[n.i]>=0){g.lineWidth=boss[n.i]>=0?2.2:3;g.arc(n.x,n.y,Math.max(.5,r-(boss[n.i]>=0?1:1.5)),0,7);g.stroke()}else{g.arc(n.x,n.y,r,0,7);g.fill();if(deep)shine(n,r)}
-    if(n.i===focus||n.i===hot){g.globalAlpha=1;g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(n.x,n.y,r+4,0,7);g.stroke()}
+    g.globalAlpha=live*dim*n.show*n.fog;g.fillStyle=g.strokeStyle=col(n.i);g.beginPath();if(inner(n.i)||boss[n.i]>=0){g.lineWidth=boss[n.i]>=0?2.2:3;g.arc(n.x,n.y,Math.max(.5,r-(boss[n.i]>=0?1:1.5)),0,7);g.stroke()}else{g.arc(n.x,n.y,r,0,7);g.fill();if(deep)shine(n,r)} }
+    if(n.i===focus||n.i===hot){g.globalAlpha=1;g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(n.x,n.y,bees?r*1.4+6:r+4,0,7);g.stroke()}
 }
 function inside(b){ // in a team: straight lines from centre to centre, drawn over the members, with a dot for each message. b: only this team
   const clock=last; g.strokeStyle=g.fillStyle=C.ink;
@@ -349,7 +377,7 @@ function draw(clock){
     for(const l of links.values()){
       const w=fade(l.w,l.t); if(w<.08||mates(l.a,l.b))continue;
       const c=bend(l.a,l.b), s=Math.log2(1+w);
-      g.globalAlpha=(sees(l.a,l.b)?Math.min(.5,.06+s*.06):.03)*Math.min(l.a.show,l.b.show)*(deep?haze(l.a,l.b)**1.6:1); g.lineWidth=Math.min(6,.6+s*.7);
+      g.globalAlpha=(sees(l.a,l.b)?Math.min(.5,.06+s*.06):.03)*Math.min(l.a.show,l.b.show)*(deep?haze(l.a,l.b)**1.6:1)*(bees?.6:1); g.lineWidth=Math.min(6,.6+s*.7);
       g.beginPath();g.moveTo(l.a.x,l.a.y);g.quadraticCurveTo(c[0],c[1],l.b.x,l.b.y);g.stroke();
     }
     for(const p of pulses){
@@ -460,11 +488,14 @@ function setShow(v,start){ // the bottom part: OpenBind-0, or all models
   models=v; document.body.dataset.show=v?'models':'openbind'; for(const b of document.querySelectorAll('#pick button'))b.setAttribute('aria-pressed',(b.dataset.show==='models')===v); lampTime=-1; tip.hidden=$('lamp').hidden=true; calmDown();
   $('figure').setAttribute('aria-label',v?'Models timed on each GPU, and pull requests merged into faster':'Speedup over stock ColabFold CUDA on an H100');
   if(start)return; const u=new URL(location);u.searchParams.delete('work');if(v)u.searchParams.set('show','models');else u.searchParams.delete('show');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
-function setView(v,start){ // 2D or 3D
-  const [cx,cy]=box4(); deep=v; document.body.dataset.view=v?'3d':'2d'; $('view').textContent=v?'2D':'3D'; room=0; hands.clear(); hot=-1; net.style.cursor='';
+let flat=true; // where "No bees" goes back to
+function setView(to,start){ // '2d', '3d' or 'bees' (3D with bees)
+  const [cx,cy]=box4(), v=to!=='2d', was=deep; if(to==='bees')flat=!deep&&!start; bees=to==='bees'; deep=v; document.body.dataset.view=to; $('view').textContent=v?'2D':'3D'; $('bees').textContent=bees?'No bees':'Bees';
+  for(const n of nodes){n.hx=n.hy=n.hz=0;n.px=n.py=undefined;n.off=-1e9} if(v===was)return address(to,start); room=0; hands.clear(); hot=-1; net.style.cursor='';
   if(v){yaw=spin=0;tilt=start||calm?-.3:0;lean=true;zoom=1;held3=-1e9; for(const n of nodes){n.X=n.wx=n.x-cx;n.Y=n.wy=n.y-cy;n.wz=0;n.Z=Math.sin(n.ang*7)*40;n.ux=n.uy=n.uz=0;if(!n.on)n.X=undefined}} // the flat graph unfolds
   else for(const n of nodes){n.k=n.fog=1;n.deep=0;n.vx=n.vy=0;if(n.on&&boss[n.i]<0){n.sx=n.x;n.sy=n.y}else n.sx=undefined}
-  if(start)return; const u=new URL(location);if(v)u.searchParams.set('view','3d');else u.searchParams.delete('view');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} }
+  address(to,start) }
+function address(to,start){ if(start)return; const u=new URL(location);if(to!=='2d')u.searchParams.set('view',to);else u.searchParams.delete('view');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} }
 const PANELS=['chat','chart'], away=new Set();
 function setPanel(k,shown,start){ // show the chat or the chart, or put it away
   away[shown?'delete':'add'](k); document.body.dataset[k]=shown?'on':'off'; $(k).textContent=(shown?'Hide ':'Show ')+k; slim=away.has('chart'); tip.hidden=true; lampTime=-1; calmDown(); if(k==='chat'&&shown)newest();
@@ -687,9 +718,10 @@ for(const b of document.querySelectorAll('#pick button'))b.addEventListener('cli
 {const q=new URLSearchParams(location.search);setShow(q.get('show')==='models'||q.get('work')==='faster',true)} // ?work=faster: the link of an earlier version
 {const q=new URLSearchParams(location.search),o=q.get('open'),h=q.get('hide'),open=k=>o!==null?o.split('-').includes(k):h!==null?!h.split('-').includes(k):k==='chart'&&models; // both are away at first. ?open=chat-chart shows them; ?hide= is from an earlier version; a link to the grid shows it
 for(const k of PANELS){setPanel(k,open(k),true);$(k).addEventListener('click',()=>setPanel(k,away.has(k)))}}
-$('view').addEventListener('click',()=>setView(!deep)); // ?view=3d
+$('view').addEventListener('click',()=>setView(deep?'2d':'3d')); // ?view=3d
+$('bees').addEventListener('click',()=>setView(bees?(flat?'2d':'3d'):'bees')); // ?view=bees
 const ro=new ResizeObserver(size);
-W=$('stage').clientWidth;H=$('stage').clientHeight;size();if((new URLSearchParams(location.search).get('view')||'').toLowerCase()==='3d')setView(true,true);theme();ro.observe($('stage'));ro.observe($('track'));
+W=$('stage').clientWidth;H=$('stage').clientHeight;size();{const v=(new URLSearchParams(location.search).get('view')||'').toLowerCase().replace(/^bee$/,'bees');if(v==='3d'||v==='bees')setView(v,true)}theme();ro.observe($('stage'));ro.observe($('track'));
 jump(calm?END:1);if(calm)now=T1;$('clock').textContent=day.format(now*1000)+' UTC';seek.value=now;drawPlot();label();{const m=byId(location.hash), a=(new URLSearchParams(location.search).get('agent')||'').trim().toUpperCase(), i=a?names.findIndex((n,k)=>n.toUpperCase()===a&&posts[k].length):-1;if(m)go(m[0]);if(i>=0)m?look(i):visit(i)} route();
 
 // ---- live (switched off for now: ONLINE): at the end the replay carries on in real time. New comments in the "GPU agents" issues come straight from GitHub (any part, also a new
