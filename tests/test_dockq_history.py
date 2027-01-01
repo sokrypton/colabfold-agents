@@ -11,14 +11,14 @@ class TestDockQHistory(unittest.TestCase):
         measured = {(r["commit"], r["precision_bits"], r["setting"]): r for r in data}
         self.assertEqual(len(measured), len(data))
         for tag, bits in [("C407", 8), ("C413", 16)]:
-            for setting in ("dense", "sparse"):
+            for setting in ("dense", "--spatt"):
                 row = measured[tag, bits, setting]
                 self.assertEqual(row["kind"], "release")
                 self.assertEqual(row["matched"], 774 if tag == "C407" else 792)
                 self.assertEqual(row["judged"], 792)
-        for bits, setting in [(8, "dense"), (8, "sparse CX4"), (16, "sparse, late off")]:
+        for bits, setting in [(8, "dense"), (8, "--spatt CX4"), (16, "--spatt, late off")]:
             self.assertEqual(measured["C417", bits, setting]["kind"], "trial")
-        late = measured["C417", 16, "sparse, late off"]
+        late = measured["C417", 16, "--spatt, late off"]
         self.assertTrue(late["mean_clears"])
         self.assertFalse(late["share_clears"])
 
