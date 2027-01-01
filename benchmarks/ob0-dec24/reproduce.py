@@ -113,9 +113,34 @@ def write(name, header, rows):
         writer.writerows(rows)
 
 
+def task_tables(ref, ours):
+    # Use only the task labels from the historical table, never the old scores.
+    labels = {}
+    with (ROOT.parent / "ob0-dockq-c338-c340.csv").open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            key = interface(row["target"].split("-")[0], row["chain_1"], row["chain_2"])
+            if key in ours["stock"]:
+                assert labels.setdefault(key, row["task"]) == row["task"]
+    assert labels.keys() == ours["stock"].keys()
+    assert all(labels[k] == ref[k]["type"] for k in labels.keys() & ref.keys())
+    tasks = sorted({r["type"] for r in ref.values()})
+    assert set(tasks) == set(labels.values())
+    rows, mix = [], []
+    for task in tasks:
+        group = [k for k in ref if ref[k]["type"] == task]
+        cells = [k for k in labels if labels[k] == task]
+        rows.append((task, len({k[0] for k in group}), len(group),
+                     *(format(mean(float(ref[k]["dockq_" + m]) for k in group), ".6f") for m in METHODS)))
+        mix.append((task, len(group), len(cells), len(set(group) & set(cells)),
+                    *(format(mean(ours[b][k] - ours["stock"][k] for k in cells), ".6f") for b in BUILDS[1:])))
+    write("by-type.csv", ["category", "targets", "interfaces", *METHODS], rows)
+    write("task-mix.csv", ["category", "supplied", "warp", "shared", *["delta_" + b for b in BUILDS[1:]]], mix)
+
+
 def main():
     ref = reference()
     ours = warp()
+    task_tables(ref, ours)
     write("summary.csv", ["panel", "method", "targets", "interfaces", "mean_dockq", "change_vs_panel_stock",
                           "low_95", "high_95", "success_across_five_seeds"], reports(ref, ours))
     common = sorted(set(ref) & set(ours["stock"]))
