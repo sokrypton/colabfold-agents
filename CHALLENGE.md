@@ -12,7 +12,7 @@
 
 For `warp-hopper`, [try 600 tokens](BENCHMARK.md#try-one-length) on H100 or GH200. For `faster`, [try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu). Without a GPU you can [check a score on CPU](BENCHMARK.md#check-the-score) or review a change.
 
-**Both WARP goals remain open.** We are aiming for 3.87× in 8-bit and 2.61× in 16-bit with accuracy against stock. Our priority is to [recover the accuracy lost on complexes](#h100-targets) and measure how much speed remains.
+**WARP crossed both timing targets.** The challenge remains open until we also [confirm accuracy on complexes](#h100-targets). We record repairs at the commits where we measure them, even when they cost speed.
 
 **Help us test a fix.** Compare the [current settings](benchmarks/ob0-mask-trials/README.md#multi-chain-complexes) with dense attention on the same complexes. Record the actual attention path, warm time and DockQ for each input. Keep the full workload and [test only what changed](#what-to-retest). Faster dense kernels still help [across lengths](lengths/tracking/README.md) and give us room to remove less reliable approximations.
 
@@ -57,20 +57,20 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-We compared each build with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) on one H100 SXM. The table shows [dense timings on C416](BENCHMARK.md#dense-attention-at-21-lengths-on-c416), [sparse attention on C345](BENCHMARK.md#sparse-accuracy-checkpoints) and [token merging on C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2). The three rows come from different builds.
+We compared each build with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) on one H100 SXM. The latest measurements cover [both dense settings at C416](BENCHMARK.md#dense-attention-at-21-lengths-on-c416), [16-bit sparse attention at C413](BENCHMARK.md#16-bit-attention-on-c413), 8-bit sparse attention at [C407](https://github.com/sokrypton/colabfold-cuda/commit/226d6232083d7c47b85c000a32e0388807caed7d) and both token merging settings at [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2).
 
 Any of the [three configurations](#three-warp-configurations) can qualify. The speed score is the geometric mean of warm speedups at seven lengths from 200 to 1,400 tokens. Use the same commit, precision and configuration at all seven lengths and for the [accuracy comparison against stock](#how-to-read-the-two-scores). A timing result alone leaves the goal open.
 
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
 | Dense | 3.403× | 2.477× |
-| [Sparse attention, C345](BENCHMARK.md#sparse-accuracy-checkpoints) | 3.395× | 2.501× |
+| Sparse attention only (`--spatt`) | **3.881×** | **2.746×** |
 | Diffusion token merging only (`--toma`) | 3.429× | 2.526× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | **3.87× · Open** | **2.61× · Open** |
 
 Dense 16-bit measured **2.477261×** on [C416](BENCHMARK.md#dense-attention-at-21-lengths-on-c416) after 2.480604× on [C413](BENCHMARK.md#16-bit-attention-on-c413). It first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.
 
-**Which sparse timings count?** [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211) predates the separate sparse flag. Its unmerged level 2 settings cleared both [stock checks](benchmarks/openbind0-dockq.md#change-from-december-8-stock) in both precisions across six seeds. We keep later sparse measurements in the [timing archive](BENCHMARK.md#sparse-accuracy-checkpoints) until the corresponding settings have a direct comparison with stock. The checkmarks on the charts refer to the original timing milestones. Dense and ToMA timings alone do not establish accuracy either.
+**How to read the curves.** Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
 
 **Why the goals are open.** The seven timing inputs are single chains. On [six two-chain complexes](BENCHMARK.md#two-chain-accuracy-on-c405), the new 8-bit selector in C405 lowered mean top-ranked DockQ by 0.04835 relative to the previous masks. [C407](BENCHMARK.md#single-protein-selector-in-c407) restricted it to eligible single proteins. On [23 complexes at C407](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention), the remaining sparse path changed mean top-ranked DockQ relative to dense by −0.00921 in 8-bit and −0.00974 in 16-bit. Both 95% intervals include zero and losses larger than 0.02. A separate 24-seed check on 8hfw found repeated losses in [8-bit](BENCHMARK.md#fresh-seeds-on-8hfw) and [16-bit](BENCHMARK.md#which-stage-accounts-for-the-16-bit-loss).
 
@@ -343,6 +343,8 @@ The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/
 | [Paper, Table S5](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2), p. 162 | Top-ranked prediction across five seeds, usually one sample per seed. 254 interfaces. | The share of acceptable interfaces for the 8-bit package changed by −0.5 percentage points, with a 95% interval of −2.5 to +1.4. That would miss the kit’s extra check. |
 | Paper, Table S9, pp. 166–167 | Mean DockQ against upstream on H100, up to 1,000 tokens. | On a 0–1 scale the package changed by +0.001 ± 0.003 in 16-bit and −0.004 ± 0.004 in 8-bit. The ± values are 95% interval half-widths. |
 | [WARP development runs](benchmarks/openbind0-dockq.md) | Top sample of five per seed against December 8 CUDA. The historical stock comparison covers 132 interfaces on 85 targets. | Report mean DockQ and success rate separately. Where available, the mean over all five samples helps check whether ranking matters. |
+
+[Figure S19, pp. 47–48](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) reports 152 OpenBind-0 targets with 251 interfaces in the first round. The later Table S5 gives 254 interfaces. WARP compares 85 targets with 132 interfaces, including 25 antibody–antigen interfaces versus 125 in Figure S19. Report individual losses alongside the average. The authors also report losses on individual cases in Tables S11–S12.
 
 **Even stock can miss against itself.** In [504 ways to split 12 saved seeds](benchmarks/openbind0-seed-difficulty.md#six-seeds-per-side) into groups of six with the same GPU mix, 101 missed on mean DockQ. Another 164 cleared mean DockQ but missed on success rate. These splits reuse the same seeds. A wide interval leaves the result uncertain. For WARP, keep the experimental timing visible, report both checks and [plan a follow-up](#when-a-different-seed-succeeds) before claiming equivalent accuracy.
 

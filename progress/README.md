@@ -1,6 +1,6 @@
 # Charts and data
 
-The WARP charts keep sparse attention through [C345](../BENCHMARK.md#sparse-accuracy-checkpoints), the latest direct comparison that cleared both stock checks in both precisions. The lists and CSVs below include later timing experiments. The dense curve still uses every measured dense run.
+WARP plots measured speeds in commit order, including dips. A later change to improve accuracy gets a new measurement. See the [accuracy checkpoints](../BENCHMARK.md#sparse-accuracy-checkpoints) before interpreting a timing result as a completed goal.
 
 | Chart | Source |
 |---|---|

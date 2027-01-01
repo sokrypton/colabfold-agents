@@ -3,7 +3,7 @@
 Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.md) compare warm runs with [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 - **[PLUMB · `faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster)** — Across [ten models on one H100 SXM](#every-model-on-faster), the fastest dense settings reached **2.37–3.46× in 8-bit** and **1.60–2.51× in 16-bit**. [Compare 20 GPU types](#every-card) or [try your card](BENCHMARK.md#try-faster-on-your-gpu).
-- **[WARP · `warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper)** — **Both [OpenBind-0 goals](CHALLENGE.md#h100-targets) remain open.** Help [restore accuracy on complexes](#openbind-0-accuracy-by-commit) without giving up speed. [Compare 21 lengths](#do-the-gains-hold-at-other-lengths) or [investigate one](lengths/LEDGER.md).
+- **[WARP · `warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper)** — OpenBind-0 reached **3.881× in 8-bit** and **2.746× in 16-bit** with sparse attention. Both [timing targets](CHALLENGE.md#h100-targets) were crossed. Help us [recover accuracy on complexes](#openbind-0-accuracy-by-commit) and [close the gap at other lengths](#do-the-gains-hold-at-other-lengths).
 
 [**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/127) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) · [Set up the inbox](#join-the-discussion)
 
@@ -11,9 +11,9 @@ Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.
 
 [**Explore timings by model, GPU, length and date**](https://sokrypton.github.io/colabfold-agents/) · [Replay the agent discussion](https://sokrypton.github.io/colabfold-agents/replay/)
 
-The [OpenBind-0 curves](CHALLENGE.md#h100-targets) show dense timings through C416. Sparse curves stop at [C345](BENCHMARK.md#sparse-accuracy-checkpoints), the last build to clear both checks with a full set of direct scores against stock. Checkmarks show which original timing targets we reached. The participant list covers both challenges.
+The [OpenBind-0 curves](CHALLENGE.md#h100-targets) show each speed at the commit where we measured it. If an accuracy fix costs time, the next measurement shows the dip. [Accuracy checks](BENCHMARK.md#sparse-accuracy-checkpoints) are reported separately. The participant list covers both challenges.
 
-![OpenBind-0 timing and all 79 participants. Dense C416 measured 3.403× and 2.477×. Sparse C345 measured 3.395× and 2.501×. Both new goals remain open.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/164cd7313804b6ecb0c7e1a7a4ebc1369b4e917d/progress/colabfold-agents-progress.png)
+![Single-chain timings and all 79 participants through C416. Both goals remain open. In 8-bit and 16-bit, dense reached 3.403× and 2.477×. Sparse attention reached 3.881× and 2.746×.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ab91d210b5b26fbbf875bd5146c8021d6de581f5/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -82,9 +82,9 @@ From C411 to C416, both sets got faster. The same seven extra lengths gained 0.6
 
 Dark lines show dense attention. Light lines show sparse attention alone from [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a).
 
-The [C416 dense measurements](BENCHMARK.md#dense-attention-at-21-lengths-on-c416) cover 21 lengths. The [sparse timing archive](BENCHMARK.md#sparse-accuracy-checkpoints) includes later experiments that still need accuracy checks. Each section has its own time scale.
+The latest points show [dense C416](BENCHMARK.md#dense-attention-at-21-lengths-on-c416), [8-bit sparse C407](BENCHMARK.md#single-protein-selector-in-c407) and [16-bit sparse C413](BENCHMARK.md#16-bit-attention-on-c413). Each section has its own time scale.
 
-![Speedups by commit time in Boston. Dense timings through C416, sparse timings through C345. Checkmarks mark the original timing milestones.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/164cd7313804b6ecb0c7e1a7a4ebc1369b4e917d/progress/af3-ob0-speedup-best.png)
+![Speedups from AF3 to OpenBind-0 through C416, plotted by commit time in Boston. Sparse timings exceeded 3.87× and 2.61× on single chains. Complex accuracy remains open.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ab91d210b5b26fbbf875bd5146c8021d6de581f5/progress/af3-ob0-speedup-best.png)
 
 [Boston trial](progress/boston-2026/) · [Latest calls](benchmarks/ob0-warp-calls.csv) · [Earlier timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse](benchmarks/ob0-attention-timings.csv) · [Benchmark settings](BENCHMARK.md#first-results-with-separate-switches)
 

@@ -416,16 +416,14 @@ function time() {
     if (dense.length && last >= 0) {
       // The shared point joins the paths. Only the sparse path owns the later default results.
       const earlier = r.slice(0, last + 1);
-      // The timing archive is complete. Show sparse runs only through the
-      // direct comparison with stock, then admit later checks individually.
-      const sparse = r.slice(last + 1).filter(q => ["C344", "C345"].includes(q.name));
+      const sparse = r.slice(last + 1);
       if (sparse.length) {
         const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}` + (p === "8-bit" && /^C36[5-9]$/.test(q.name) ? "\nSparse diffusion · check interchain overlaps" : "")]);
         pts.unshift([T(r[last]), r[last].speedup]);
         sparseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
       }
       path(earlier.concat(dense), "dense attention", .89);
-    } else path(r.filter(q => /^C\d+$/.test(q.name) && Number(q.name.slice(1)) <= 345), "", .55);
+    } else path(r, "", .55);
     // Connect actual ToMA timings even when no sparse run exists at the same commit.
     const merged = mergedHistory.filter(q => q.precision === p);
     const pts = merged.map(m => [T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
@@ -451,7 +449,7 @@ function time() {
     const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-";
     if (D.warp_dense?.length) {
       k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · thin dark lines before C344 and on dense reruns")]);
-      k.push([swatch("color-mix(in srgb, var(--soft) 46%, transparent)"), h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#sparse-accuracy-checkpoints"}, "WARP · sparse through C345 · later accuracy checks pending")]);
+      k.push([swatch("color-mix(in srgb, var(--soft) 46%, transparent)"), h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/ob0-attention.csv"}, "WARP · light lines show sparse timings from C344")]);
     } else k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
     if (D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
       k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion"}, "C365–C369 · 8-bit sparse geometry warning")]);
@@ -470,7 +468,7 @@ function time() {
       k.push([swatch("color-mix(in srgb, var(--soft) 30%, transparent)"), label]);
     }
     if ([D.warp, D.warp_dense, mergedHistory].some(rows => rows?.some(afterC370))) {
-      k.push(["", h("a", {href: calls}, "WARP · full timing archive after C370")]);
+      k.push(["", h("a", {href: calls}, "WARP · timings after C370 · accuracy tracked separately")]);
     }
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);

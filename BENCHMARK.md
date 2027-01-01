@@ -12,7 +12,7 @@
 
 ## Sparse accuracy checkpoints
 
-**The sparse curves stop at [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211).** Its level 2 settings used sparse attention where eligible, without token merging. The separate sparse switch came later. We verified both geometric means from the [42 calls, including cold starts](benchmarks/ob0-toma-calls.csv#L1934-L1975) and recomputed the [stock comparison](benchmarks/openbind0-dockq.md#reproduce-the-estimates) on 85 complexes, 132 interfaces and six seeds per precision. Both checks cleared their historical limits.
+**A direct accuracy checkpoint is [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211).** Its level 2 settings used sparse attention where eligible, without token merging. The separate sparse switch came later. We verified both geometric means from the [42 calls, including cold starts](benchmarks/ob0-toma-calls.csv#L1934-L1975) and recomputed the [stock comparison](benchmarks/openbind0-dockq.md#reproduce-the-estimates) on 85 complexes, 132 interfaces and six seeds per precision. Both checks cleared their historical limits.
 
 | C345 | Speedup | Top-ranked DockQ change vs stock, 95% interval | Change in acceptable share, percentage points |
 |---|---:|---:|---:|
@@ -21,9 +21,9 @@
 
 **What is waiting for verification?** At C352 the [8-bit timing](benchmarks/ob0-toma-calls.csv#L2522-L2542) was 3.482863×. Its [accuracy estimate](benchmarks/ob0-dockq-c352-sources.csv) passed using 264 new scores and 528 carried over from earlier settings. The 16-bit estimate missed the mean DockQ limit. Both remain off the sparse curves. The [23-complex C407 comparison](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) uses dense attention as its control and cannot fill this gap.
 
-**How to add a point.** Report the revision, flags and [seven warm timings](CHALLENGE.md#h100-targets). Score the same settings directly [against stock](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench). Include interface and seed coverage, confidence intervals, actual attention paths and warm times on the complexes. Keep the [8hfw follow-up](#fresh-seeds-on-8hfw) separate. Report fallbacks and retest any repeated losses on reliable cases. Add the verified build for that precision without filling skipped commits with estimates.
+**How to record a result.** Plot the revision’s [seven warm timings](CHALLENGE.md#h100-targets) with their actual flags. Keep earlier measurements when a fix slows a later build. Leave unmeasured configurations empty. Report [accuracy against stock](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) separately for the same build and settings. Give coverage, confidence intervals, actual attention paths and warm times on complexes. Report fallbacks and retest repeated losses on reliable cases. Keep the [8hfw follow-up](#fresh-seeds-on-8hfw) separate.
 
-The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C371 onward](benchmarks/ob0-warp-calls.csv) retain all measurements. This change to the charts leaves the CUDA code and dense timing series intact.
+The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C371 onward](benchmarks/ob0-warp-calls.csv) preserve each run. The chart shows the last measured sparse speeds of **3.881179× on C407 in 8-bit** and **2.746422× on C413 in 16-bit**. Both still need accuracy confirmation.
 
 ## Current WARP flags
 
