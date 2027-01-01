@@ -23,5 +23,5 @@ C425,lengths,1344,16a2_dense,off_vs_on,19,19,0
 C425,lengths,1600,16a2_dense,off_vs_on,19,19,0
 C425,lengths,1088,16a2_dense,off_vs_on,19,19,0
 C425,lengths,1591,16a2_dense,off_vs_on,19,19,0
-C425,lengths,1591,16a2_spatt,off_vs_on,19,19,0
+C425,lengths,1591,16a2_spatt_requested_dense_fallback,off_vs_on,19,19,0
 C425,lengths,1344,8a2_ctrl,off_vs_on,19,19,0

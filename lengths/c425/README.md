@@ -24,6 +24,8 @@ The 1,088, 1,344, 1,371 and 1,389 inputs use prefixes of the 1,400-token job and
 
 All 19 output files matched on call two in the first pair for each timing row. The [separate output checks](outputs.csv) compare C424 on and off with [C423](https://github.com/sokrypton/colabfold-cuda/commit/aa64f9d7a297867133deb5dc988141ef74a51ec2), repeat the on comparison at 1,371 across six settings, then compare C425 on and off. No overflow warning appeared. The comparison at 1,371 in 16-bit dense occurs in both the length and mode checks.
 
+**The 1,591-token check covers dense fallback.** [ORBIT flagged this distinction](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8291678272). The run that requested `--spatt` used the same single query row as the dense control. That is below the [default of 256](https://github.com/sokrypton/colabfold-cuda/blob/3ec2ea7b174d82d1a49e0ec69c4088412747efcf/af3/src/common.cuh#L231-L236). The [alignment check](https://github.com/sokrypton/colabfold-cuda/blob/3ec2ea7b174d82d1a49e0ec69c4088412747efcf/af3/src/trunk.cuh#L678-L692) [selects dense attention](https://github.com/sokrypton/colabfold-cuda/blob/3ec2ea7b174d82d1a49e0ec69c4088412747efcf/af3/src/af3.cu#L793-L797) for this input. This classification follows from the saved job and launch settings. The runner did not save a dispatch trace. Sparse C425 coverage at this length still needs a sufficiently deep alignment and confirmation that the sparse kernel ran. All 26 timing pairs used dense attention.
+
 ## Measurement record
 
 * Binary SHA-256 `db15998c94743ffddcfea539244d579846d16d8441261cfa63adcd000c517a44`
