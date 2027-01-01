@@ -12,6 +12,20 @@
 
 On 8wt6, the 8-bit A–G score moved from 0.23470 to 0.22752. The larger gap to stock was already present with the change off. On 8oja, the 16-bit winner changed from sample 1 to sample 2, gaining two acceptable interfaces. Repeat these cases across seeds before drawing a conclusion.
 
+## Six seeds at 1,838 and 1,860 tokens
+
+[Seeds 50–55](dockq-six-seeds.csv) cover 8wt6 and 8oja at 1,838 and 1,860 loaded tokens. The two targets contribute nine interfaces, giving 54 ranked observations and 270 sample observations per setting. The seed 50 rows match the first table’s underlying observations for these two complexes.
+
+| Setting | Mean ranked DockQ | Hits of 54 | Mean over all samples | Hits of 270 |
+|---|---:|---:|---:|---:|
+| December stock | 0.43799 | 31 | 0.44967 | 179 |
+| 8-bit off → on | 0.31049 → 0.31298 | 32 → 30 | 0.32982 → 0.32875 | 180 → 173 |
+| 16-bit off → on | 0.34081 → 0.35028 | 30 → 30 | 0.36236 → 0.37557 | 159 → 167 |
+
+The apparent 16-bit gain of two ranked hits at seed 50 disappears in the six-seed total for these two complexes. The 8-bit setting loses two ranked hits. Most of the gap to December stock is present with the change off. These repeated observations still represent just two complexes.
+
+For seed 50, WARP used the single-job command. Seeds 51–55 used one job per batch. On and off use the same invocation within each seed. The control caps the long token path at 1,536 via `AF3_TOK_MAXN`. At both lengths that also keeps the [long 16-bit query path](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/diffusion.cuh#L5974) off. Seed 50 additionally set `AF3_DIFF16_QG8_LONG=0` in the control. Compare the settings within a seed. Cross-seed changes can include differences between the two invocation modes.
+
 ## How to read the files
 
 * [warm.csv](warm.csv) compares off, on, on, off on one H100 SXM. The log includes two diffusion differences and the mean change in total time. Negative values mean less time. 8oja reaches the model at 1,860 tokens despite the input label of 1,840.

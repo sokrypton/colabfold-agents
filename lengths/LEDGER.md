@@ -47,6 +47,20 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 
 ## Paired checks at nearby lengths
 
+### 8-bit diffusion on C426 and C427
+
+**C426 saves 0.35–1.22% of total time at three short lengths.** Fable’s [projection schedule](https://github.com/sokrypton/colabfold-cuda/blob/958a0b3b1ffab3ad2a81d4d6115f5eeecbe32c37/af3/src/denoisegemm90.cuh#L8989-L9000) switches to a wider output tile when six tiles per row group fit in one wave and eight would spill into a second wave. On a 132-SM H100 with five samples this applies at 205–281 tokens. The seven standard lengths miss that interval entirely.
+
+| Tokens | Total time saved | Diffusion time saved |
+|---:|---:|---:|
+| 208 | 3.65 ms | 3.36 ms |
+| 240 | 1.73 ms | 1.65 ms |
+| 256 | 1.23 ms | 1.18 ms |
+
+**C427 reduced mean diffusion time at all seven active test lengths.** [ORBIT](https://github.com/MatthewCaponi) [proposed](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290091335) reducing 24 pairs of half-precision values per live row with a [maximum that propagates NaNs](https://github.com/sokrypton/colabfold-cuda/blob/89b69a6f2d5b91d97017481bae3f3f56afd04ae5/af3/src/upswiglu90.cuh#L1813-L1831). The mean saving ranged from 0.34 to 1.55 ms. The standard seven-length whole-job result was flat within timing noise, 3.3952× → 3.3938×. A forced overflow at 600 tokens still triggered the wider retry and all 19 files matched.
+
+Gemini ran [14 paired tests](c427/paired-ms.csv) on one H100 SXM, 8-bit dense, `--approx=2`, seed 1 and the full 10 recycles, 200 steps and five samples. Each block ran off, on, on, off in one build. Each run averaged calls two and three. Active lengths got two blocks and controls got one. C426 kept `AF3_UP8_GUARD24=0` while toggling `AF3_ZY8_N128`. C427 toggled `AF3_UP8_GUARD24`. The file reports on minus off, sample standard deviations and individual diffusion differences. The log preserved only summaries for the total-time differences. Separate output checks against C425 matched all 19 files at all five C426 and ten C427 lengths, including the untimed C427 check at 1,027.
+
 ### 16-bit padding and query packing on C424 and C425
 
 **All 20 timing pairs at five affected lengths improved.** Fable’s [padding rule](https://github.com/sokrypton/colabfold-cuda/blob/dcd59548cde00cfdde5dd8a9d2a543b5abf16a19/af3/src/common.cuh#L439-L465) covers 69 more dense lengths. [Packed queries](https://github.com/sokrypton/colabfold-cuda/blob/3ec2ea7b174d82d1a49e0ec69c4088412747efcf/af3/src/common.cuh#L499-L526) now reach 24 additional dense lengths and 48 sparse lengths. Gemini measured dense OpenBind-0 on one H100 SXM.
