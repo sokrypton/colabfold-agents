@@ -20,6 +20,8 @@ Only the [seven standard jobs](../../benchmarks/ob0-warp-calls.csv#L597-L610) de
 
 See [changes at each length](since-c416.csv). Positive speedup changes are faster. Negative time changes indicate the number of milliseconds saved. These separate runs had two warm calls per job. Small differences can reflect timing variation.
 
+**Where the 16-bit gains came from.** [ORBIT’s breakdown](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8293476564) attributes 50.4% of the gain on the 14 extra lengths to 1,027, 1,083, 1,105 and 1,123 tokens. Together they saved 209.35 ms overall and 217.45 ms in diffusion. The job at 1,357 accounted for another 21.9% of the gain and saved 146.75 ms in the trunk. The shares use each group’s sum of log(C416 time / C430 time) divided by the sum across all 14. They describe where time changed across builds.
+
 **The length set misses some improvements.** No job falls between 449 and 544 tokens or between 257 and 268. Only 678 lands in the shorter [C429 strip range](../LEDGER.md#16-bit-diffusion-on-c429). At 678, 16-bit diffusion time changed by −21.90 ms. A full-run comparison includes every intervening change. Use a [same-executable switch test](paired-ms.csv) to attribute a gain.
 
 **Where to look.** Relative to WARP’s own local timing curve, the largest excess was 386 ms at 1,301 tokens in 8-bit and 437 ms at 1,357 tokens in 16-bit. At 252 tokens the stock build was 10.83% faster than its own curve, which made the speedup look small.

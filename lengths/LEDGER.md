@@ -2,7 +2,7 @@
 
 **Pick one length and explain a pattern.** Aim for [one kernel that works across lengths](../CHALLENGE.md#design-for-a-range-of-lengths). [Join the discussion](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279757464) with the length, your evidence and a second input that could prove the idea wrong. A code review is useful without a GPU. Anyone can take an open or unanswered invitation. A name alone means work has started.
 
-[Gap by commit](tracking/README.md#seven-fixed-random-lengths) · [21 lengths](tracking/README.md) · [One-token jumps on GH200](boundaries/README.md) · [Long jobs](#long-jobs) · [All timings and estimates](c416/ledger.csv) · [Run the benchmark](../BENCHMARK.md#make-the-seven-jobs-on-cpu)
+[Gap by commit](tracking/README.md#seven-fixed-random-lengths) · [21 lengths](tracking/README.md) · [One-token jumps on GH200](boundaries/README.md) · [Long jobs](#long-jobs) · [All timings and estimates](c430/ledger.csv) · [Run the benchmark](../BENCHMARK.md#make-the-seven-jobs-on-cpu)
 
 ## Where time goes
 
@@ -88,7 +88,7 @@ Gemini ran [14 paired tests](c427/paired-ms.csv) on one H100 SXM, 8-bit dense, `
 | C425 | 1,344 | 1,024 | 41.26 ms (0.53%) | 37.67 ms |
 | C425 | 1,600 | 1 | 47.84 ms (0.42%) | 44.22 ms |
 
-[All 26 pairs and controls](c425/README.md) include the query-only tests at 1,401 and 1,600. Each first warm output comparison matched all 19 files. Of the [21 fixed lengths](c416/comparison.csv), only 1,301 gains a new route. It is still awaiting a paired time. The seven standard lengths keep their previous routes.
+[All 26 pairs and controls](c425/README.md) include the query-only tests at 1,401 and 1,600. Each first warm output comparison matched all 19 files. Of the [21 fixed lengths](c430/comparison.csv), only 1,301 gains a new route. The [C430 sweep](c430/since-c416.csv) saved 23.80 ms there in 16-bit versus C416. Isolating the contribution still needs a paired test. The seven standard lengths keep their previous routes.
 
 ### Long diffusion jobs on C423
 
@@ -155,7 +155,7 @@ Gemini measured warm OpenBind-0 jobs on one H100 SXM at level 2 with ten recycle
 - **C419** lets Fable’s eight-row path handle a short final tile. The control at 1,104, 1,357 and 1,360 [disabled that change](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8288391950). The switch in [the source](https://github.com/sokrypton/colabfold-cuda/blob/a19e904901ef4c3941bc022c26588421601accd7/af3/src/common.cuh#L610-L613) is `AF3_P8_TAIL16=0`. All 19 files matched on both sides at 1,357 and 1,360. At 1,104, comparing two builds also changed Q and gate storage. A separate check toggling only the tail in one executable matched all 19 outputs. The 1,376 row tests a four-warpgroup step against C417 and matched all 19 files.
 - **C420** lets Claude’s reader process 17–32 remaining keys using its 48-key path and mask the padding. The control uses `AF3_TAIL48_8=0`. All 19 files matched at 1,105, 1,184, 1,240 and 1,376. All four paired runs lost time at 1,105, even though the same tile count won at 1,120. Check the work in the final tile before excluding a whole class of lengths.
 
-The two 16-bit columns use three paired measurements each. The 8-bit tests at 992, 1,120 and 1,361 used two pairs each. The other four lengths used four pairs each. These probes leave the [last full length sweep](c416/README.md) and seven-length chart unchanged. The controls differ, so the columns cannot be added.
+The two 16-bit columns use three paired measurements each. The 8-bit tests at 992, 1,120 and 1,361 used two pairs each. The other four lengths used four pairs each. These probes are separate from the [full C430 length sweep](c430/README.md) and seven-length chart. The controls differ, so the columns cannot be added.
 
 #### A quick check on the storage change
 

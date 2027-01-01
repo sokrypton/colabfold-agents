@@ -106,7 +106,7 @@ Keep the fast development loop. Collect these supplementary checks at milestones
 
 1. Append a full set of seven standard jobs and the same seven extra jobs to [calls.csv](calls.csv) for each precision measured. Include all three calls, the warm stage means and hashes. Use one executable per checkpoint. Keep failed or partial panels in the trial log.
 2. Save the other seven measurements for each precision in [second-draw.csv](../c430/second-draw.csv) under the new checkpoint directory. In [BUILDS](checkpoint.py), record the source commit, executable SHA-256 and the precisions measured. Use `BITS` for both or `(8,)` or `(16,)` for a single precision. The overview shows the most recent 21-length run for each precision and labels both commits when they differ. Never copy earlier timings into a new checkpoint.
-3. From this directory, run the checks below and commit the calls, [summary](summary.csv), [per-length history](by-length.csv) and plots together. The checks use standard Python. Rendering needs Matplotlib.
+3. From this directory, run the checks below and commit the calls, [summary](summary.csv), [per-length history](by-length.csv) and plots together. The checks use standard Python. Rendering needs Matplotlib. After publishing the plots, point the main README’s two length images at the commit containing the new PNGs. Verify both images and the current ledger link on GitHub.
 
 ```bash
 python3 track.py
