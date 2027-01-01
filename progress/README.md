@@ -13,6 +13,7 @@ WARP plots measured speeds in commit order, including dips. A later change to im
 | [DockQ against dense attention](../benchmarks/ob0-dockq-vs-dense.png) | [23-complex comparison](../benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Scores and intervals](../benchmarks/ob0-dockq-vs-dense.csv) |
 | [OpenBind-0 DockQ](ob0-dockq-history.png) | [Compared with stock through C352](../benchmarks/ob0-dockq-history.csv) · [Sparse vs dense through C407](../benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [C374 sparse schedule](../benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) · [C373 sparse repair](../benchmarks/openbind0-dockq.md#c373-sparse-attention-in-16-bit) · [C370 compared with dense attention](../benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) |
 | [Speedups by model](faster-all-models.png) | [Model comparisons](faster-all-models.csv) |
+| [ESMFold2 clean builds in Batch 76](#batch-76) | [Both orders](cold-builds-76.csv) · [Chart](cold-builds-76.svg) |
 | [Three H100 programs in Batch 75](#batch-75) | [Both orders](cold-builds-75.csv) · [Chart](cold-builds-75.svg) |
 | [Cold builds for T4 and H100](#cold-builds) | [Both orders](cold-builds-74.csv) · [Chart](cold-builds-74.svg) |
 | [Interactive page of every timing](https://sokrypton.github.io/colabfold-agents/) | [Page data](../docs/data.json), made by [build_site.py](build_site.py) |
@@ -94,6 +95,29 @@ Each bar shows the percentage of time saved at one length. The numbers on the ri
 Use `python3 progress/plot_warp_prs.py` with Matplotlib to regenerate this figure from the [measurements](../benchmarks/ob0-pr-timings.csv). The switch values describe the test build used for each comparison. Later commits can change their meaning.
 
 ## Cold builds
+
+### Batch 76
+
+![On 16 CPUs the H100 release build of cf-ef2 fell from 92.5 to 72.5 seconds. Isolating the kernel change also saved time for H100, A100 and T4 in both build orders.](cold-builds-76.svg)
+
+The H100 target built **20 seconds sooner in each order**. The release
+comparison uses fresh source bundles `n846` and `n848` from
+[Batch 75](https://github.com/sokrypton/colabfold-cuda/commit/d6c092af1cbd06aa787d52f6c8fa37083293dcd5)
+and [Batch 76](https://github.com/sokrypton/colabfold-cuda/blob/0e30b7d307198b31790fbe389cc7d63b9c5f65b7/FASTER.md#batch-76).
+Compiler CPU time fell **36.4%**. The other two H100 release builds measured,
+`cf-af2` and `cf-af3`, showed no consistent improvement across orders.
+
+NEON also measured the [kernel change](https://github.com/sokrypton/colabfold-cuda/commit/23a9cbf68ed8eb094392c441a020f3dcb2a49a2e)
+in isolation on [6cd56ba3a](https://github.com/sokrypton/colabfold-cuda/commit/6cd56ba3add53002f266db5d93e859c02915762c).
+That build omitted 750 kernels for H100 and 669 each for A100 and T4.
+All retained kernels matched in the instruction comparison. These builds
+used CUDA 12.8, 16 jobs and clean objects before each arm. The two H100
+comparisons have different sources and build environments.
+
+The [16 measurements](cold-builds-76.csv) keep the runs in execution order.
+A denotes the baseline, B the changed build. Percentages compare the two
+means before rounding. Run [`python3 progress/plot_cold_builds_76.py`](plot_cold_builds_76.py)
+to regenerate the chart.
 
 ### Batch 75
 

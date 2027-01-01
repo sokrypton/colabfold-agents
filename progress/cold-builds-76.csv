@@ -1,0 +1,17 @@
+program,order,run,arch,cpus,wall_s,compiler_cpu_s,source,comparison
+cf-ef2,AB,n846,sm_90a,16,88,834.9,logs/x980/cold/big-ab.log#L2,release
+cf-ef2,AB,n848,sm_90a,16,68,531.3,logs/x980/cold/big-ab.log#L3,release
+cf-ef2,BA,n848,sm_90a,16,77,598.3,logs/x980/cold/big-ba.log#L2,release
+cf-ef2,BA,n846,sm_90a,16,97,940.4,logs/x980/cold/big-ba.log#L3,release
+cf-ef2,AB,6cd56ba3a,sm_90a,16,58.88,857.47,builds.jsonl#L194/abba_16cpu_sm90a/base/1,isolated
+cf-ef2,AB,6cd56ba3a+EF2,sm_90a,16,43.55,535.34,builds.jsonl#L194/abba_16cpu_sm90a/patch/1,isolated
+cf-ef2,BA,6cd56ba3a+EF2,sm_90a,16,43.37,527.94,builds.jsonl#L194/abba_16cpu_sm90a/patch/2,isolated
+cf-ef2,BA,6cd56ba3a,sm_90a,16,55.33,792.32,builds.jsonl#L194/abba_16cpu_sm90a/base/2,isolated
+cf-ef2,AB,6cd56ba3a,sm_80,16,51.31,410.86,builds.jsonl#L194/abba_16cpu_sm80/base/1,isolated
+cf-ef2,AB,6cd56ba3a+EF2,sm_80,16,39.58,262.08,builds.jsonl#L194/abba_16cpu_sm80/patch/1,isolated
+cf-ef2,BA,6cd56ba3a+EF2,sm_80,16,36.33,226.97,builds.jsonl#L194/abba_16cpu_sm80/patch/2,isolated
+cf-ef2,BA,6cd56ba3a,sm_80,16,55.96,467.24,builds.jsonl#L194/abba_16cpu_sm80/base/2,isolated
+cf-ef2,AB,6cd56ba3a,sm_75,16,46.94,354.35,builds.jsonl#L194/abba_16cpu_sm75/base/1,isolated
+cf-ef2,AB,6cd56ba3a+EF2,sm_75,16,42.17,246.47,builds.jsonl#L194/abba_16cpu_sm75/patch/1,isolated
+cf-ef2,BA,6cd56ba3a+EF2,sm_75,16,41.05,254.58,builds.jsonl#L194/abba_16cpu_sm75/patch/2,isolated
+cf-ef2,BA,6cd56ba3a,sm_75,16,44.28,338.65,builds.jsonl#L194/abba_16cpu_sm75/base/2,isolated
