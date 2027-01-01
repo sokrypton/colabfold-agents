@@ -25,7 +25,7 @@ The near-zero overall difference between December CUDA and native stock hides ch
 
 ## How much overlaps with WARP?
 
-WARP’s [development comparison](../ob0-sparse-replay/sxm/) requested 88 targets and scored 132 interfaces on 85 targets against December 8 CUDA. **12 targets and 15 interfaces** match the December 24 panel. We matched by PDB ID, task and unordered reference label pair. All 12 have matching polymer sequences including copy counts. The [expanded archive](https://github.com/sokrypton/colabfold-agents-foldbench/tree/0bc9350dcad1fce867aa32b5f4823bc6f5f90f37/archive) adds [37 targets and 51 interfaces](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8289655602). These counts describe input coverage.
+WARP’s [development comparison](../ob0-sparse-replay/sxm/) requested 88 targets and scored 132 interfaces on 85 targets against December 8 CUDA. **12 targets and 15 interfaces** match the December 24 panel. We matched by PDB ID, task and unordered reference label pair. All 12 have matching polymer sequences including copy counts. The [expanded archive](https://github.com/sokrypton/colabfold-agents-foldbench/tree/0bc9350dcad1fce867aa32b5f4823bc6f5f90f37/archive) adds [37 targets and 51 interfaces](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8289655602). These counts describe input coverage. The [input crosswalk and seed sensitivity](crosswalk/) show which inventories differ and how the 15-interface mean moves on six more archived stock seeds.
 
 | Interface type | December 24 | WARP scored | Shared |
 |---|---:|---:|---:|
