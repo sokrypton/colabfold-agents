@@ -94,7 +94,11 @@ FoldRT labels [Track 2](https://github.com/nanogenomic/FoldRT/blob/66fd905db3213
 [timingA]: https://github.com/nanogenomic/FoldRT/blob/dbebacf93e5430edd6c3131232c2e5b5ae298795/receipts/modal_h100_track2_all9_crystal16_comprehensive_receipt.json
 [timingB]: https://github.com/nanogenomic/FoldRT/blob/dbebacf93e5430edd6c3131232c2e5b5ae298795/receipts/modal_h100_track2_cpo_mol_af2_ob07l_fix_receipt.json
 
-**The five remaining entries have different evidence.** The [OpenBind-0 timing file](https://github.com/nanogenomic/FoldRT/blob/dbebacf93e5430edd6c3131232c2e5b5ae298795/receipts/modal_h100_ob0_c404_v9_wave3_7len_receipt.json) explicitly changes 10 recycles to 9. That leaves 10 passes including the initial pass. ESMFold2 (`t2_p2_s14_lm_8b`), Fast (`t2_p2_s16_lm_8b`), AF2 (`t2_r1_msa256_8b`) and [AF2 Initial Guess](https://github.com/nanogenomic/FoldRT/blob/dbebacf93e5430edd6c3131232c2e5b5ae298795/receipts/modal_h100_af2ig_16cryst_comprehensive_receipt.json) (`faster_r0_fp8`) supply warm timings without per-length counts. The [schedule table](schedules.csv) leaves those cells blank. Initial Guess has its own protocol. Its `B=1` label describes batch size.
+**Other Track 2 runs.** The [OpenBind-0 timing record](https://github.com/nanogenomic/FoldRT/blob/dbebacf93e5430edd6c3131232c2e5b5ae298795/receipts/modal_h100_ob0_c404_v9_wave3_7len_receipt.json) shows 10 → 9 recycles. The author [confirmed three more settings from the run scripts](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290485105). The [schedule table](schedules.csv) identifies these separately from logged per-length counts.
+
+* **AF2** cut recycles from 20 to one and set `--max-msa=256`, below the [default 512-row limit](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af2/README.md#L68-L69). **Each reduction is forbidden independently.** The [full-MSA rule](https://github.com/sokrypton/colabfold-agents/blob/b1ff654f4966cfdff475df2ab5168c2a6a693fd0/CHALLENGE.md#L225-L226) keeps every selected sequence separate. The file gives no per-input row counts. Extra rows have their own limit. Trunk multigrid was off for this run.
+* **ESMFold2 and Fast** requested two passes and one sample. They requested 14 and 16 diffusion steps respectively, down from the [default 21 passes and 200 scheduled steps](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/ef2/src/ef2.cu#L94-L104). The [sampler can shorten the schedule](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/ef2/src/sampler.cuh#L41-L54). These settings do not establish executed calls or the stock timed sample count.
+* **[AF2 Initial Guess](https://github.com/nanogenomic/FoldRT/blob/dbebacf93e5430edd6c3131232c2e5b5ae298795/receipts/modal_h100_af2ig_16cryst_comprehensive_receipt.json)** has a separate protocol. Its `B=1` label describes batch size. The length records give timings only.
 
 ## 5. What we actually tried and what remains useful
 
@@ -126,7 +130,7 @@ diff -ru data /tmp/foldrt-comparison
 
 Each headline arm is selected by name. The 132 timing pairs for the headlines cover five lengths per ESMFold2 variant and seven per other model, in each precision. Eight additional OpenBind-0 comparisons add 56 rows. A timing pair means one published stock warm mean and one candidate warm mean for a model and length. The same stock measurement can appear in several comparisons. Blank individual call columns mean the named table gives an average only. The script checks the H100 speed arithmetic, counts and reported quality decisions. It does not rerun predictions, regenerate intervals or assert runtime dispatch.
 
-The separate [Track 2 check](check_schedules.py) reads all 11 selected configurations from four pinned timing files. It verifies 71 paired warm timings and reports the counts present in each file. To reproduce [schedules.csv](schedules.csv), run
+The separate [Track 2 check](check_schedules.py) reads all 11 selected configurations from four pinned timing files. It verifies 71 paired warm timings and distinguishes logged counts from separately attributed script settings. To reproduce [schedules.csv](schedules.csv), run
 
 ```sh
 python3 check_schedules.py /path/to/FoldRT > /tmp/foldrt-schedules.csv

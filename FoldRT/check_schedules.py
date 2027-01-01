@@ -1,8 +1,9 @@
-"""Read the 11 named Track 2 timings and report only logged workload counts.
+"""Read the 11 named Track 2 timings and distinguish logged and requested counts.
 
 Usage: python3 check_schedules.py /path/to/FoldRT > schedules.csv
 No inference runs. The two OpenBind-0 pass counts follow from the reported
-recycle settings. For other models, never infer counts from a configuration name.
+recycle settings. The EF2 and AF2 script settings are author annotations.
+No counts are inferred from a configuration name.
 """
 
 import csv
@@ -34,6 +35,15 @@ ROWS = [
     (IG, "af2_initial_guess", "faster_r0_fp8", 5, None, None),
 ]
 FIELDS = ("passes", "steps", "samples")
+SCRIPT_SOURCE = "https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290485105"
+# Reported options, not measurements. EF2 --defaults sets 21 passes and a
+# 200-step schedule at 28175e1d. Its sampler can filter the schedule by sigma.
+# The AF2 flag caps the main alignment independently of extra rows.
+SCRIPTS = {
+    ("esmfold2", "t2_p2_s14_lm_8b"): ((21, 200, None), (2, 14, 1), None),
+    ("esmfold2_fast", "t2_p2_s16_lm_8b"): ((21, 200, None), (2, 16, 1), None),
+    ("colabfold_af2", "t2_r1_msa256_8b"): ((21, None, None), (2, None, None), 256),
+}
 
 
 def read(repo, filename):
@@ -70,6 +80,7 @@ def checked_rows(repo):
         reported = run[f"geomean_{count}len_vs_stock_x"]
         if not math.isclose(speed, reported, abs_tol=0.000051):
             raise ValueError(f"Speed mismatch for {model} {name}")
+        max_msa = source = None
         if src == OB0:
             if (stock["recycles"], run["recycles"]) != (10, 9):
                 raise ValueError("Unexpected OpenBind-0 recycles")
@@ -79,10 +90,14 @@ def checked_rows(repo):
         elif expected_a is not None:
             a, b = expected_a, expected_b
             evidence = "counts at every length"
+        elif (model, name) in SCRIPTS:
+            a, b, max_msa = SCRIPTS[model, name]
+            evidence = "author script settings, not executed counts"
+            source = SCRIPT_SOURCE
         else:
             a = b = (None, None, None)
             evidence = "timing only"
-        yield [model, name, count, *a, *b, evidence, f"{speed:.4f}", filename]
+        yield [model, name, count, *a, *b, evidence, f"{speed:.4f}", filename, max_msa, source]
 
 
 def main():
@@ -99,6 +114,8 @@ def main():
             "evidence",
             "vs_stock_x",
             "receipt",
+            "candidate_max_msa_setting",
+            "script_source",
         ]
     )
     out.writerows(rows)
