@@ -2,7 +2,7 @@
 
 **The biggest gap is below 500 tokens.** On [C416](https://github.com/sokrypton/colabfold-cuda/commit/30c8faec958fd4e83b3119cd12a33fdbf60e2367), dense speedups at 252, 279, 314 and 371 tokens averaged **8.5% lower in 8-bit** and **6.4% lower in 16-bit** than at 200 and 400. From 500 to 1,400 tokens the gaps were 2.0% and 2.8%.
 
-[Pick a length](../LEDGER.md) · [Stock and WARP times](#which-time-changed) · [Gap by commit](#seven-fixed-random-lengths) · [2K and 4K](#long-jobs) · [One-token jumps on GH200](../boundaries/README.md) · [Decoder coverage](#why-the-seven-lengths-missed-a-crash)
+[Pick a length](../LEDGER.md) · [C418–C420 measurements](../LEDGER.md#dense-jobs-on-c418-to-c420) · [Stock and WARP times](#which-time-changed) · [Gap by commit](#seven-fixed-random-lengths) · [2K and 4K](#long-jobs) · [One-token jumps on GH200](../boundaries/README.md) · [Decoder coverage](#why-the-seven-lengths-missed-a-crash)
 
 ![Speedup at all 21 lengths on C416. The two extra draws combined trail the benchmark by 3.9% in 8-bit and 3.9% in 16-bit.](ob0-transfer.png)
 

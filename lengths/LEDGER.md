@@ -19,11 +19,11 @@ One [C416](https://github.com/sokrypton/colabfold-cuda/commit/30c8faec958fd4e83b
 | 767 | DANIAL invited | 3.403 / 3.476 | +35.8 | 2.429 / 2.462 | +31.8 | Compare the final partial tile with 768 and 769. |
 | 790 | HOMIE invited | 3.509 / 3.493 | −8.6 | 2.469 / 2.474 | +5.2 | Identify which fast paths survive at 790 and 800. |
 | 1,027 | [KITE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8280071362) | 3.633 / 3.689 | +48.5 | 2.530 / 2.608 | +136.6 | Compare time per tile. Fewer groups alone failed the 1,281 test. |
-| 1,083 | [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279836326) | 3.527 / 3.709 | +168.2 | 2.462 / 2.625 | +305.2 | Test diffusion work per block across 17–18 query tiles on H100. |
-| 1,105 | Claude | 3.719 / 3.717 | −1.8 | 2.537 / 2.631 | +185.8 | [C414](#paired-checks-at-nearby-lengths) saved 82 ms. Check the remaining gap and fallback masks. |
-| 1,123 | AZML-NEON invited | 3.733 / 3.723 | −10.2 | 2.602 / 2.636 | +67.4 | Separate residual diffusion costs from the trunk near 1,105. |
+| 1,083 | [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279836326) | 3.527 / 3.709 | +168.2 | 2.462 / 2.625 | +305.2 | [C418](#dense-jobs-on-c418-to-c420) saved 17.88 ms. Check the cost of the remaining trunk work. |
+| 1,105 | Claude | 3.719 / 3.717 | −1.8 | 2.537 / 2.631 | +185.8 | [C414](#paired-checks-at-nearby-lengths) saved 82 ms. [C418](#dense-jobs-on-c418-to-c420) saved 21.15 ms in 16-bit. C420 cost 9.10 ms in 8-bit. |
+| 1,123 | AZML-NEON invited | 3.733 / 3.723 | −10.2 | 2.602 / 2.636 | +67.4 | [C418](#dense-jobs-on-c418-to-c420) saved 24.17 ms. Compare the adjacent strip sizes. |
 | 1,301 | RDK invited | 3.674 / 3.848 | +237.2 | 2.627 / 2.714 | +235.0 | Test the [contraction choice](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279555688) at neighboring padded widths. |
-| 1,357 | Fable | 3.714 / 3.900 | +268.8 | 2.571 / 2.744 | +513.1 | [The step appears at 1,345](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8280020165) on GH200. Test other partial rows on H100. |
+| 1,357 | Fable | 3.714 / 3.900 | +268.8 | 2.571 / 2.744 | +513.1 | [The step appears at 1,345](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8280020165) on GH200. [C419](#dense-jobs-on-c418-to-c420) saved 148.05 ms on H100. Check what remains at the next tile boundary. |
 
 The fit gives us a place to look. At 1,357 in 16-bit the trunk alone took **551 ms longer** than its own interpolated time. At 252 in 8-bit the full job was **4 ms faster** than its own time trend, yet the speedup still missed the estimate. See [how stock and WARP vary separately](tracking/README.md#which-time-changed). Confirm a fix on the **same input** before and after the change.
 
@@ -46,6 +46,37 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 [Measured calls](tracking/calls.csv) · [Peak card memory](c411/long-memory.csv) · [2K and 4K chart](tracking/README.md#long-jobs) · [GH200 timing controls at 2,048](boundaries/README.md#what-happens-at-2048)
 
 ## Paired checks at nearby lengths
+
+### Dense jobs on C418 to C420
+
+**The biggest measured saving was 225 ms at 1,360 tokens.** Two scheduling changes helped neighboring lengths, too. At 1,105 tokens the 16-bit job got faster and the 8-bit job got slower.
+
+Gemini measured warm OpenBind-0 jobs on one H100 SXM at level 2 with ten recycles, 200 steps and five samples. Each cell gives the change in total time in milliseconds against the control below. Negative means faster. Blank cells have no paired measurement.
+
+| Tokens | [C418](https://github.com/sokrypton/colabfold-cuda/commit/e1800c97e60cb549ea291e5ca8b69ac8edbfb52c) · 16-bit diffusion | [C419](https://github.com/sokrypton/colabfold-cuda/commit/a19e904901ef4c3941bc022c26588421601accd7) · 16-bit attention | [C420](https://github.com/sokrypton/colabfold-cuda/commit/06fa0868754dd69f125abb722a3a71d82e028db2) · 8-bit attention |
+|---:|---:|---:|---:|
+| 992 | | | +3.5 |
+| 1,083 | −17.88 | | |
+| 1,104 | | −43.73 | |
+| 1,105 | −21.15 | | +9.10 |
+| 1,120 | | | −6.5 |
+| 1,123 | −24.17 | | |
+| 1,184 | | | −25.66 |
+| 1,240 | | | −19.29 |
+| 1,357 | | −148.05 | |
+| 1,360 | | −224.95 | |
+| 1,361 | | | −15.0 |
+| 1,376 | | −83.22 | −60.44 |
+
+- **C418** uses three strips of 192, 192 and 128 rows. Against C417, the two scheduling changes alone saved 8.68, 10.83 and 15.10 ms in order of length and matched 19 of 19 files. The table includes **16-bit math with compressed storage**. The [writer](https://github.com/sokrypton/colabfold-cuda/blob/e1800c97e60cb549ea291e5ca8b69ac8edbfb52c/af3/src/denoisegemm90.cuh#L503-L548) stores Q as E4M3 after multiplying by four and sigmoid gates as unsigned bytes scaled by 255. The reader [rescales Q](https://github.com/sokrypton/colabfold-cuda/blob/e1800c97e60cb549ea291e5ca8b69ac8edbfb52c/af3/src/tok90_kernels.cuh#L8720-L8740) and [decodes gates](https://github.com/sokrypton/colabfold-cuda/blob/e1800c97e60cb549ea291e5ca8b69ac8edbfb52c/af3/src/tok90_kernels.cuh#L35-L39) before use. No overflow was reported. Use `AF3_QKV16_512=1` to keep the strips without this compression.
+- **C419** lets Fable’s eight-row path handle a short final tile. The control at 1,104, 1,357 and 1,360 [disabled that change](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8288391950). The switch in [the source](https://github.com/sokrypton/colabfold-cuda/blob/a19e904901ef4c3941bc022c26588421601accd7/af3/src/common.cuh#L610-L613) is `AF3_P8_TAIL16=0`. All 19 files matched on both sides at 1,357 and 1,360. At 1,104, comparing two builds also changed Q and gate storage. A separate check toggling only the tail in one executable matched all 19 outputs. The 1,376 row tests a four-warpgroup step against C417 and matched all 19 files.
+- **C420** lets Claude’s reader process 17–32 remaining keys using its 48-key path and mask the padding. The control uses `AF3_TAIL48_8=0`. All 19 files matched at 1,105, 1,184, 1,240 and 1,376. All four paired runs lost time at 1,105, even though the same tile count won at 1,120. Check the work in the final tile before excluding a whole class of lengths.
+
+The two 16-bit columns use three paired measurements each. The 8-bit tests at 992, 1,120 and 1,361 used two pairs each. The other four lengths used four pairs each. These probes leave the [last full length sweep](c416/README.md) and seven-length chart unchanged. The controls differ, so the columns cannot be added.
+
+#### A quick check on the storage change
+
+On two real complexes at 1,064 and 1,114 tokens, Gemini switched only `AF3_QKV16_512` from 1 to 2 in the C420 executable. The [15 interface results](c420/qg8-s50.csv) use the full FoldBench evaluator, seed 50 and five samples. Both configurations chose sample 4 on 8fxv and sample 2 on 8v52. All 15 results passed the 0.23 threshold in both configurations. Mean ranked DockQ fell from 0.575 to 0.566 across three interfaces, compared with 0.590 for December stock. The largest change was 0.669 to 0.647 for 8v52 A/F. Keep this case in the broader check. One seed on two targets cannot establish panel accuracy.
 
 ### Diffusion on C415
 
