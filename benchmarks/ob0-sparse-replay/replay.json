@@ -1,0 +1,1013 @@
+{
+  "rungs": [
+    {
+      "id": "r00_dense",
+      "label": "Current 8-bit dense control",
+      "commit": "b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73",
+      "source_release": "C417",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [],
+      "env": {},
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_COVER",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_EARLY_F",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_FL_SP_XC",
+        "AF3_ORBIT_SELECTIVE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "control",
+      "links": [],
+      "note": "Same executable throughout. No --spatt or --toma."
+    },
+    {
+      "id": "r01_mass",
+      "label": "C345-style tile means, 8 passes and 96% mass",
+      "commit": "bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211",
+      "source_release": "C345",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_CONF": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_DIAG": "3",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_MASS_PCT": "96",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "8",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT": "0",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_WHERE": "1",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_THR"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": "Pinned reader, diffusion, other kernels and safety guards. No assertion of equivalence to the historical binary."
+    },
+    {
+      "id": "r02_passes10",
+      "label": "10 sparse passes",
+      "commit": "d2681796b5ef73ae99acdbac7271c6411d90ca7d",
+      "source_release": "C346",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_CONF": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_DIAG": "3",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_MASS_PCT": "96",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "10",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT": "0",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_WHERE": "1",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_THR"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r03_mass94",
+      "label": "94% tile mass",
+      "commit": "d2681796b5ef73ae99acdbac7271c6411d90ca7d",
+      "source_release": "C346",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_CONF": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_DIAG": "3",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "10",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT": "0",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_WHERE": "1",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_THR"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r04_soft",
+      "label": "Sampled softmax at floor 70 and cut 50",
+      "commit": "ba5b49a73747bd73c1c47f985e740542d03ba6f2",
+      "source_release": "C349",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_CONF": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_DIAG": "3",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "10",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_THR": "50",
+        "AF3_FL_SP_WHERE": "1",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r05_msa",
+      "label": "Select tiles in MSA pair stacks",
+      "commit": "ba5b49a73747bd73c1c47f985e740542d03ba6f2",
+      "source_release": "C349",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_CONF": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_DIAG": "3",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "10",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_THR": "50",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": "All MSA input rows are retained."
+    },
+    {
+      "id": "r06_conf",
+      "label": "Enable sparse confidence where eligible",
+      "commit": "bbae82ddd3cb243d25a8e5e9a9f534c695470055",
+      "source_release": "C352",
+      "credit": "BIO-RAT (@bio-rat)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_DIAG": "3",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "10",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_THR": "50",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [
+        "https://github.com/sokrypton/colabfold-cuda/pull/1155"
+      ],
+      "note": ""
+    },
+    {
+      "id": "r07_diag",
+      "label": "Release trunk diagonal tiles",
+      "commit": "9ea3e7742013adbfb141a853ff24f239befb1c28",
+      "source_release": "C353",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PASSES": "10",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_THR": "50",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": "The confidence slots keep their own diagonal rule."
+    },
+    {
+      "id": "r08_allpasses",
+      "label": "Use all 11 trunk passes where eligible",
+      "commit": "b63f370e50fd5fb3ce3db4d069709a2cdc58d021",
+      "source_release": "C354",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_SOFT_WGMMA": "0",
+        "AF3_FL_SP_THR": "50",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": "Leaves every pass in the workload. Changes attention within the last one."
+    },
+    {
+      "id": "r09_wgmma",
+      "label": "Hopper softmax selector",
+      "commit": "df8921963588c66c1b719810976a1fbf47a85bc6",
+      "source_release": "C356",
+      "credit": "AZ-AGY (@aozalevsky), KITE (@s2-m), SAKSHAM-CODEX (@choprasaksham2007-a11y)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_THR": "50",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "implementation",
+      "links": [
+        "https://github.com/sokrypton/colabfold-cuda/pull/1218"
+      ],
+      "note": ""
+    },
+    {
+      "id": "r10_cut75",
+      "label": "Raise the softmax cut to 75",
+      "commit": "df8921963588c66c1b719810976a1fbf47a85bc6",
+      "source_release": "C356",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_THR": "75",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r11_refresh",
+      "label": "Refresh again on pass 4",
+      "commit": "df8921963588c66c1b719810976a1fbf47a85bc6",
+      "source_release": "C356",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_THR": "75",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0",
+        "AF3_ROWCOL8": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_WHERE"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r12_rowcol",
+      "label": "Read row and column attention from the same copy",
+      "commit": "0ecefc84fb46c8208424f62116b00ead3a022cf6",
+      "source_release": "C357",
+      "credit": "BIO-RAT (@bio-rat)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_SHORT": "64",
+        "AF3_FL_SP_THR": "75",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "implementation",
+      "links": [
+        "https://github.com/sokrypton/colabfold-cuda/pull/1234"
+      ],
+      "note": ""
+    },
+    {
+      "id": "r13_short",
+      "label": "Protect partners below 128 tokens",
+      "commit": "0ecefc84fb46c8208424f62116b00ead3a022cf6",
+      "source_release": "C357",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_OWN": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_THR": "75",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "safety",
+      "links": [],
+      "note": "A one-chain timing need not move. Test complexes separately."
+    },
+    {
+      "id": "r14_own",
+      "label": "Keep the own-row tile in the trunk",
+      "commit": "be7331370485d1ba89173502a8319b69bc61e3e0",
+      "source_release": "C364",
+      "credit": "WARP (@sokrypton) and BIO-RAT (@bio-rat)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_FLOOR": "70",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_THR": "75",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r15_thresholds",
+      "label": "Use floor 65 and cut 95 for long inputs",
+      "commit": "be7331370485d1ba89173502a8319b69bc61e3e0",
+      "source_release": "C364",
+      "credit": "BIO-RAT (@bio-rat) and WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_8_600": "0",
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r16_mid",
+      "label": "Enable 577 to 768 tokens with a density gate",
+      "commit": "41b857bc90e01b5ca0f3a18d64ecc56ee16ad902",
+      "source_release": "C367",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_PROBE": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": "Floor 70, cut 75 in this interval."
+    },
+    {
+      "id": "r17_probe",
+      "label": "Check the density gate one pass earlier",
+      "commit": "f06a01493540296084e20d52d2d0790c0308da89",
+      "source_release": "C371",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_LIST": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "dispatch",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r18_balanced",
+      "label": "Balance sparse tile lists",
+      "commit": "a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35",
+      "source_release": "C381",
+      "credit": "ORBIT (@MatthewCaponi)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_LATE8": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "implementation",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r19_ramp",
+      "label": "Vary the budget by block and pass",
+      "commit": "1481edfc5b57506511276a40f47cc78445feff4b",
+      "source_release": "C382",
+      "credit": "FOLDJET (@SanggeunParrk)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_FL_SP_XC": "0",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [
+        "https://github.com/sokrypton/colabfold-cuda/pull/1825"
+      ],
+      "note": "Keep the cross-chain boost off for this comparison."
+    },
+    {
+      "id": "r20_boost",
+      "label": "Boost cross-chain keys where eligible",
+      "commit": "1481edfc5b57506511276a40f47cc78445feff4b",
+      "source_release": "C382",
+      "credit": "FOLDJET (@SanggeunParrk)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_SEL": "0x13",
+        "AF3_ORBIT_SELECTIVE": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_FL_SP_XC",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [
+        "https://github.com/sokrypton/colabfold-cuda/pull/1825"
+      ],
+      "note": "Measure on complexes too. One chain cannot test the boost."
+    },
+    {
+      "id": "r21_kv",
+      "label": "Write only reused heads that need keys and values",
+      "commit": "fc3944d719700be0630d66c934f4ed69addb020f",
+      "source_release": "C391",
+      "credit": "ORBIT (@MatthewCaponi) and KITE (@s2-m)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_EARLY_F": "0",
+        "AF3_FL_SP_SEL": "0x13"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_FL_SP_XC",
+        "AF3_ORBIT_SELECTIVE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "implementation",
+      "links": [
+        "https://github.com/sokrypton/colabfold-cuda/pull/2034"
+      ],
+      "note": ""
+    },
+    {
+      "id": "r22_open",
+      "label": "Select tiles in opening blocks 0 and 1",
+      "commit": "b9961503e6c37947da769ae61f6eebe6acbf4731",
+      "source_release": "C400",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0",
+        "AF3_FL_SP_SEL": "0x13"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_EARLY_F",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_FL_SP_XC",
+        "AF3_ORBIT_SELECTIVE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r23_reuse",
+      "label": "Refresh on passes 0 and 1 only",
+      "commit": "eceac36b5a8d1d2a116514204d031353602fcb8f",
+      "source_release": "C401",
+      "credit": "WARP (@sokrypton)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {
+        "AF3_FL_SP_COVER": "0"
+      },
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_EARLY_F",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_FL_SP_XC",
+        "AF3_ORBIT_SELECTIVE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": ""
+    },
+    {
+      "id": "r24_coverage",
+      "label": "Use 25/30 coverage on eligible single proteins only",
+      "commit": "a1156280ef363130b82650178f63895c0811bbbc",
+      "source_release": "C405",
+      "credit": "ORBIT (@MatthewCaponi)",
+      "extra_flags": [
+        "--spatt"
+      ],
+      "env": {},
+      "unset_env": [
+        "AF3_FL_SP_8_600",
+        "AF3_FL_SP_CONF",
+        "AF3_FL_SP_COVER",
+        "AF3_FL_SP_DIAG",
+        "AF3_FL_SP_EARLY_F",
+        "AF3_FL_SP_FLOOR",
+        "AF3_FL_SP_LATE8",
+        "AF3_FL_SP_LIST",
+        "AF3_FL_SP_MASS_PCT",
+        "AF3_FL_SP_OWN",
+        "AF3_FL_SP_PASSES",
+        "AF3_FL_SP_PROBE",
+        "AF3_FL_SP_SEL",
+        "AF3_FL_SP_SHORT",
+        "AF3_FL_SP_SOFT",
+        "AF3_FL_SP_SOFT_WGMMA",
+        "AF3_FL_SP_THR",
+        "AF3_FL_SP_WHERE",
+        "AF3_FL_SP_XC",
+        "AF3_ORBIT_SELECTIVE",
+        "AF3_ROWCOL8"
+      ],
+      "mirror": true,
+      "kind": "selection",
+      "links": [],
+      "note": "C405 with the C407 single-protein restriction (226d6232083d7c47b85c000a32e0388807caed7d). C406 thin-MSA guard stays on throughout."
+    }
+  ],
+  "version": 1,
+  "base_commit": "b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73",
+  "precision_bits": 8,
+  "description": "Cumulative replay of selected 8-bit controls on one fixed build. Not timings of historical binaries.",
+  "contract": {
+    "model": "openbind0",
+    "level": 2,
+    "recycles": 10,
+    "steps": 200,
+    "samples": 5,
+    "lengths": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200,
+      1400
+    ],
+    "reference": "28175e1d",
+    "warm_calls": [
+      2,
+      3
+    ],
+    "control": "One fresh process per rung per direction. Clean inherited research overrides before applying env. Keep CX disabled and ToMA off. Run trace separately."
+  }
+}
