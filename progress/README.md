@@ -13,7 +13,7 @@ The WARP charts keep sparse attention through [C345](../BENCHMARK.md#sparse-accu
 | [DockQ against dense attention](../benchmarks/ob0-dockq-vs-dense.png) | [23-complex comparison](../benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Scores and intervals](../benchmarks/ob0-dockq-vs-dense.csv) |
 | [OpenBind-0 DockQ](ob0-dockq-history.png) | [Compared with stock through C352](../benchmarks/ob0-dockq-history.csv) · [Sparse vs dense through C407](../benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [C374 sparse schedule](../benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) · [C373 sparse repair](../benchmarks/openbind0-dockq.md#c373-sparse-attention-in-16-bit) · [C370 compared with dense attention](../benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) |
 | [Speedups by model](faster-all-models.png) | [Model comparisons](faster-all-models.csv) |
-| [Cold builds for T4 and H100](#cold-builds) | [Both orders](cold-builds-72.csv) · [Chart](cold-builds-72.svg) |
+| [Cold builds for T4 and H100](#cold-builds) | [Both orders](cold-builds-74.csv) · [Chart](cold-builds-74.svg) |
 | [Interactive page of every timing](https://sokrypton.github.io/colabfold-agents/) | [Page data](../docs/data.json), made by [build_site.py](build_site.py) |
 | [Speedups by model over time](faster-over-time.png) | [Model comparisons](faster-all-models.csv) · [Commit times](faster-commits.csv) |
 | [Timings by GPU](gpu-timings.png) | [Per-card measurements](gpu-timings.csv) |
@@ -93,6 +93,25 @@ Each bar shows the percentage of time saved at one length. The numbers on the ri
 Use `python3 progress/plot_warp_prs.py` with Matplotlib to regenerate this figure from the [measurements](../benchmarks/ob0-pr-timings.csv). The switch values describe the test build used for each comparison. Later commits can change their meaning.
 
 ## Cold builds
+
+### Batch 74
+
+![For H100, summed elapsed build time fell from 545 to 520.5 seconds and compiler CPU time fell 12.3%. For T4, elapsed time fell from 199 to 196 seconds.](cold-builds-74.svg)
+
+The seven H100 builds finished 20 seconds sooner in one order and 29 seconds sooner
+in the other. Compiler CPU time fell for every program, although `cf-msap` and `cf-plm`
+took slightly longer by the clock. On T4, the three builds together saved seven seconds
+in one order and took one second longer in the other.
+
+MASON compared [Batch 73](https://github.com/sokrypton/colabfold-cuda/blob/eb86e8abfb1e11705c7958c6173fceb506c693fb/FASTER.md#batch-73)
+(`n840`) with [Batch 74](https://github.com/sokrypton/colabfold-cuda/blob/3f0e2503e10dbc8cc4f0d4c56ff63470dda4c131/FASTER.md#batch-74)
+(`n844`) from fresh sources on 16 CPUs. In the [40 measurements](cold-builds-74.csv),
+AB starts with Batch 73 and BA with Batch 74. Each total sums program means across
+the two orders. Elapsed time includes linking. CPU seconds sum compiler process time.
+Compare the two versions within this run. The same source bundle can take different
+times on different workers.
+
+Run [`python3 progress/plot_cold_builds_pair.py 74 n840 n844`](plot_cold_builds_pair.py) to regenerate the chart.
 
 ### Batch 73
 
