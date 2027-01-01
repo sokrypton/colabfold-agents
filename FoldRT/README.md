@@ -11,7 +11,7 @@
 | Reduced samples from five to one on six models | **Yes** | All requested samples must be computed. |
 | [Skipped AF2’s structure module](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290246463) on coarse passes | **Yes** | It kept old coordinates instead of computing the required update. |
 | [Reduced the AF2 MSA limit to 256](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290485105) | **Yes** | Keep the full MSA. Never drop, pool or replace scheduled rows. |
-| Grouped residue tokens in the trunk (multigrid) | **Yes, on standard charts** | Our token merging series covers diffusion only. |
+| [Grouped residue tokens in the trunk (multigrid)](https://github.com/sokrypton/colabfold-cuda/pull/893#issuecomment-8153289733) | **No, under `--toma`** | Validate grouping against stock. Keep every MSA row and scheduled update. |
 | Used sparse attention | **No, in the sparse series** | The selected interactions are recomputed on current inputs. |
 | Fused operations or removed proven redundant work | **No** | The required computations and outputs are preserved. |
 
