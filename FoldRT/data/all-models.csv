@@ -1,0 +1,21 @@
+model,precision_bits,arm,mechanism,speed_vs_stock,speed_vs_8b_faster_in_record,n_lengths,individual_warm_calls_in_table,metric,n_targets,quality_delta,quality_lo,quality_hi,reported_pass,per_target_in_named_record,source,readme_line,readme_speed,share_delta_pp,share_lo_pp,share_hi_pp
+mol1,8,mg417_t3_e16_l24_8b,multigrid + step reuse,8.370433,2.58285,7,False,crystal lDDT as reported,16,-0.007,-0.0184,0.001,True,0,modal_h100_faster_v6_all6_merged,53,8.37,,,
+mol1,16,mg41025_t3_e16_l24_16b,multigrid + step reuse,5.026282,,7,False,crystal lDDT as reported,16,-0.0058,-0.016,0.0007,True,0,modal_h100_faster_v6_all6_merged,53,5.03,,,
+esmfold2,8,mg_4_19_a005_lm_8b,"multigrid, coarser token grid",6.481098,,5,False,crystal lDDT as reported,16,-0.0023,-0.0091,0.0042,True,0,modal_h100_ef2_419_damped_mog,54,6.48,,,
+esmfold2,16,mg_4_20_a005_lm_16b,"multigrid, coarser token grid",4.870165,,5,False,crystal lDDT as reported,16,-0.0017,-0.0093,0.0054,True,0,modal_h100_ef2_419_damped_mog,54,4.87,,,
+af2,8,tmg_4_16_a003_8b,"multigrid, check structure-module setting",5.92775,2.53067,7,False,crystal lDDT as reported,16,-0.0082,-0.0192,0.0,True,16,modal_h100_af2_v3_alpha_pass,55,5.93,,,
+af2,16,tmg_4_17_a005_16b,"multigrid, check structure-module setting",5.654954,,7,False,crystal lDDT as reported,16,-0.0096,-0.0174,-0.0029,True,16,modal_h100_af2_v3_alpha_pass,55,5.66,,,
+chai1,8,mg49_t3_e16_l24_8b,multigrid + step reuse,5.874171,2.46823,7,False,crystal lDDT as reported,16,0.0045,-0.0032,0.0137,True,0,modal_h100_faster_v6_all6_merged,56,5.87,,,
+chai1,16,mg49_t3_e16_l24_16b,multigrid + step reuse,4.699737,,7,False,crystal lDDT as reported,16,0.0054,-0.0022,0.0143,True,0,modal_h100_faster_v6_all6_merged,56,4.70,,,
+boltz2,8,mg48_t3_e16_l24_8b,multigrid + step reuse,5.794814,2.09989,7,False,crystal lDDT as reported,16,-0.006,-0.0127,0.0003,True,0,modal_h100_faster_v6_all6_merged,57,5.79,,,
+boltz2,16,mg48_t3_e16_l24_16b,multigrid + step reuse,4.639525,,7,False,crystal lDDT as reported,16,-0.0045,-0.0106,0.0012,True,0,modal_h100_faster_v6_all6_merged,57,4.64,,,
+esmfold2_fast,8,mg_4_19_a010_lm_8b,"multigrid, coarser token grid",5.562967,,5,False,crystal lDDT as reported,16,-0.0047,-0.0157,0.0036,True,0,modal_h100_ef2_419_damped_mog,58,5.56,,,
+esmfold2_fast,16,mg_4_20_a005_lm_16b,"multigrid, coarser token grid",4.264191,,5,False,crystal lDDT as reported,16,-0.0037,-0.0114,0.003,True,0,modal_h100_ef2_419_damped_mog,58,4.26,,,
+rosettafold3,8,mg48_t3_e6_l8_8b,multigrid + step reuse,5.356183,1.84872,7,False,crystal lDDT as reported,16,-0.0056,-0.0161,0.001,True,0,modal_h100_faster_v6_all6_merged,59,5.36,,,
+rosettafold3,16,mg48_t3_e6_l8_16b,multigrid + step reuse,4.40415,,7,False,crystal lDDT as reported,16,-0.0055,-0.0183,0.004,True,0,modal_h100_faster_v6_all6_merged,59,4.40,,,
+protenix2,8,mg46_t3_e16_l24_8b,multigrid + step reuse,4.470408,1.73866,7,False,crystal lDDT as reported,16,-0.0018,-0.0091,0.0062,True,0,modal_h100_faster_v6_all6_merged,60,4.47,,,
+protenix2,16,mg46_t3_e16_l24_16b,multigrid + step reuse,3.227884,,7,False,crystal lDDT as reported,16,-0.0021,-0.0117,0.0065,True,0,modal_h100_faster_v6_all6_merged,60,3.23,,,
+openbind0,8,c404_dp_b12_40_geo1_s10s2_8b,block replay + step reuse,4.835724,,7,True,"ranked DockQ, plus share at 0.23",88,-0.0075,-0.0193,0.0033,True,,foldbench_official_88tgt_6seed_ob0_c404_v9_wave2,61,4.84,0.76,-1.46,3.21
+openbind0,16,c373_spatt_16b_late0_s4_s2_m110,sparse + step reuse,3.148509,,7,True,"ranked DockQ, plus share at 0.23",88,0.0029,-0.007,0.0127,True,,foldbench_official_88tgt_6seed_ob0_c375_v8_2stage,61,3.15,0.13,-1.54,1.93
+opendde,8,mg4421_t3_e16_l24_8b,multigrid + step reuse,3.837464,1.54705,7,False,crystal lDDT as reported,16,-0.0038,-0.0087,0.0015,True,0,modal_h100_faster_v6_all6_merged,62,3.84,,,
+opendde,16,mg4522_t3_e16_l24_16b,multigrid + step reuse,3.008105,,7,False,crystal lDDT as reported,16,-0.0075,-0.0153,-0.0011,True,0,modal_h100_faster_v6_all6_merged,62,3.01,,,

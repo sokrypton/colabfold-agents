@@ -1,0 +1,71 @@
+arm,schedule,first_step,last_inclusive,span_steps,stride,remainder,fresh,carried
+c404_geo1_s10s2_rho075_l24_8b,eager,1,8,8,1,0,8,0
+c404_geo1_s10s2_rho075_l24_8b,eager,9,129,121,10,1,13,108
+c404_geo1_s10s2_rho075_l24_8b,eager,130,176,47,2,1,24,23
+c404_geo1_s10s2_rho075_l24_8b,eager,177,200,24,1,0,24,0
+c404_geo1_s10s2_rho075_l24_8b,graph minimum without extra cuts,1,8,8,1,0,8,0
+c404_geo1_s10s2_rho075_l24_8b,graph minimum without extra cuts,9,129,121,10,1,13,108
+c404_geo1_s10s2_rho075_l24_8b,graph minimum without extra cuts,130,176,47,2,1,24,23
+c404_geo1_s10s2_rho075_l24_8b,graph minimum without extra cuts,177,200,24,1,0,24,0
+c404_geo1_s10s2_rho075_l24_8b,"graph example, cuts at 93 and 161",1,8,8,1,0,8,0
+c404_geo1_s10s2_rho075_l24_8b,"graph example, cuts at 93 and 161",9,92,84,10,4,12,72
+c404_geo1_s10s2_rho075_l24_8b,"graph example, cuts at 93 and 161",93,129,37,10,7,10,27
+c404_geo1_s10s2_rho075_l24_8b,"graph example, cuts at 93 and 161",130,160,31,2,1,16,15
+c404_geo1_s10s2_rho075_l24_8b,"graph example, cuts at 93 and 161",161,176,16,2,0,8,8
+c404_geo1_s10s2_rho075_l24_8b,"graph example, cuts at 93 and 161",177,200,24,1,0,24,0
+c404_dp_b12_40_geo1_s10s2_8b,eager,1,8,8,1,0,8,0
+c404_dp_b12_40_geo1_s10s2_8b,eager,9,129,121,10,1,13,108
+c404_dp_b12_40_geo1_s10s2_8b,eager,130,176,47,2,1,24,23
+c404_dp_b12_40_geo1_s10s2_8b,eager,177,200,24,1,0,24,0
+c404_dp_b12_40_geo1_s10s2_8b,graph minimum without extra cuts,1,8,8,1,0,8,0
+c404_dp_b12_40_geo1_s10s2_8b,graph minimum without extra cuts,9,129,121,10,1,13,108
+c404_dp_b12_40_geo1_s10s2_8b,graph minimum without extra cuts,130,176,47,2,1,24,23
+c404_dp_b12_40_geo1_s10s2_8b,graph minimum without extra cuts,177,200,24,1,0,24,0
+c404_dp_b12_40_geo1_s10s2_8b,"graph example, cuts at 93 and 161",1,8,8,1,0,8,0
+c404_dp_b12_40_geo1_s10s2_8b,"graph example, cuts at 93 and 161",9,92,84,10,4,12,72
+c404_dp_b12_40_geo1_s10s2_8b,"graph example, cuts at 93 and 161",93,129,37,10,7,10,27
+c404_dp_b12_40_geo1_s10s2_8b,"graph example, cuts at 93 and 161",130,160,31,2,1,16,15
+c404_dp_b12_40_geo1_s10s2_8b,"graph example, cuts at 93 and 161",161,176,16,2,0,8,8
+c404_dp_b12_40_geo1_s10s2_8b,"graph example, cuts at 93 and 161",177,200,24,1,0,24,0
+c404_dp_b12_40_r9_geo1_s10s2_8b,eager,1,8,8,1,0,8,0
+c404_dp_b12_40_r9_geo1_s10s2_8b,eager,9,129,121,10,1,13,108
+c404_dp_b12_40_r9_geo1_s10s2_8b,eager,130,176,47,2,1,24,23
+c404_dp_b12_40_r9_geo1_s10s2_8b,eager,177,200,24,1,0,24,0
+c404_dp_b12_40_r9_geo1_s10s2_8b,graph minimum without extra cuts,1,8,8,1,0,8,0
+c404_dp_b12_40_r9_geo1_s10s2_8b,graph minimum without extra cuts,9,129,121,10,1,13,108
+c404_dp_b12_40_r9_geo1_s10s2_8b,graph minimum without extra cuts,130,176,47,2,1,24,23
+c404_dp_b12_40_r9_geo1_s10s2_8b,graph minimum without extra cuts,177,200,24,1,0,24,0
+c404_dp_b12_40_r9_geo1_s10s2_8b,"graph example, cuts at 93 and 161",1,8,8,1,0,8,0
+c404_dp_b12_40_r9_geo1_s10s2_8b,"graph example, cuts at 93 and 161",9,92,84,10,4,12,72
+c404_dp_b12_40_r9_geo1_s10s2_8b,"graph example, cuts at 93 and 161",93,129,37,10,7,10,27
+c404_dp_b12_40_r9_geo1_s10s2_8b,"graph example, cuts at 93 and 161",130,160,31,2,1,16,15
+c404_dp_b12_40_r9_geo1_s10s2_8b,"graph example, cuts at 93 and 161",161,176,16,2,0,8,8
+c404_dp_b12_40_r9_geo1_s10s2_8b,"graph example, cuts at 93 and 161",177,200,24,1,0,24,0
+c404_dp_b12_40_geo1_s10s2_16b,eager,1,8,8,1,0,8,0
+c404_dp_b12_40_geo1_s10s2_16b,eager,9,129,121,10,1,13,108
+c404_dp_b12_40_geo1_s10s2_16b,eager,130,176,47,2,1,24,23
+c404_dp_b12_40_geo1_s10s2_16b,eager,177,200,24,1,0,24,0
+c404_dp_b12_40_geo1_s10s2_16b,graph minimum without extra cuts,1,8,8,1,0,8,0
+c404_dp_b12_40_geo1_s10s2_16b,graph minimum without extra cuts,9,129,121,10,1,13,108
+c404_dp_b12_40_geo1_s10s2_16b,graph minimum without extra cuts,130,176,47,2,1,24,23
+c404_dp_b12_40_geo1_s10s2_16b,graph minimum without extra cuts,177,200,24,1,0,24,0
+c404_dp_b12_40_geo1_s10s2_16b,"graph example, cuts at 93 and 161",1,8,8,1,0,8,0
+c404_dp_b12_40_geo1_s10s2_16b,"graph example, cuts at 93 and 161",9,92,84,10,4,12,72
+c404_dp_b12_40_geo1_s10s2_16b,"graph example, cuts at 93 and 161",93,129,37,10,7,10,27
+c404_dp_b12_40_geo1_s10s2_16b,"graph example, cuts at 93 and 161",130,160,31,2,1,16,15
+c404_dp_b12_40_geo1_s10s2_16b,"graph example, cuts at 93 and 161",161,176,16,2,0,8,8
+c404_dp_b12_40_geo1_s10s2_16b,"graph example, cuts at 93 and 161",177,200,24,1,0,24,0
+c373_spatt_16b_late0_s4_s2_m110,eager,1,14,14,1,0,14,0
+c373_spatt_16b_late0_s4_s2_m110,eager,15,109,95,4,3,24,71
+c373_spatt_16b_late0_s4_s2_m110,eager,110,174,65,2,1,33,32
+c373_spatt_16b_late0_s4_s2_m110,eager,175,200,26,1,0,26,0
+c373_spatt_16b_late0_s4_s2_m110,graph minimum without extra cuts,1,14,14,1,0,14,0
+c373_spatt_16b_late0_s4_s2_m110,graph minimum without extra cuts,15,109,95,4,3,26,69
+c373_spatt_16b_late0_s4_s2_m110,graph minimum without extra cuts,110,174,65,2,1,33,32
+c373_spatt_16b_late0_s4_s2_m110,graph minimum without extra cuts,175,200,26,1,0,26,0
+c373_spatt_16b_late0_s4_s2_m110,"graph example, cuts at 93 and 161",1,14,14,1,0,14,0
+c373_spatt_16b_late0_s4_s2_m110,"graph example, cuts at 93 and 161",15,92,78,4,2,21,57
+c373_spatt_16b_late0_s4_s2_m110,"graph example, cuts at 93 and 161",93,109,17,4,1,5,12
+c373_spatt_16b_late0_s4_s2_m110,"graph example, cuts at 93 and 161",110,160,51,2,1,26,25
+c373_spatt_16b_late0_s4_s2_m110,"graph example, cuts at 93 and 161",161,174,14,2,0,7,7
+c373_spatt_16b_late0_s4_s2_m110,"graph example, cuts at 93 and 161",175,200,26,1,0,26,0
