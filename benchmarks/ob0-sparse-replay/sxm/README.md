@@ -19,13 +19,28 @@ Each build ranked its own five samples for each target and seed. Each row gives 
 
 Using all five samples on the direct comparisons gives −0.00367 on C407 and −0.00840 on C413. [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8287136902) also applied the dense model’s choice of sample to both C407 settings. The same net loss of 13 hits remained, although the individual cases changed.
 
+## Testing a change on complexes
+
+WARP tested a separate 8-bit build of [C417](https://github.com/sokrypton/colabfold-cuda/commit/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73) with Claude’s experimental CX4 patch. On inputs with at least two polymer chains, the sparse setting starts with two dense passes and keeps at least 90% of the estimated attention mass for cross-chain items. These scores describe that trial only. The chart’s earlier timing still refers to C407.
+
+| Comparison | Pairs | Ranked DockQ change [95% interval] | Acceptable | Change in percentage points [95% interval] |
+|---|---:|---:|---:|---:|
+| Dense minus stock | 792 | −0.00432 [−0.01606, +0.00671] | 518 → 519 | +0.13 [−2.08, +2.56] |
+| CX4 sparse minus stock | 792 | −0.00738 [−0.02279, +0.00574] | 518 → 513 | −0.63 [−4.05, +2.26] |
+| CX4 sparse minus dense | 810 | −0.00284 [−0.00834, +0.00167] | 537 → 531 | −0.74 [−2.51, +0.64] |
+
+**The dense setting cleared the mean check.** Its hit-rate interval missed the −2 percentage point limit by 0.083 points. The sparse setting missed both checks against stock. The direct comparison includes three interfaces that stock did not score. On the 792 rows all three share, the extra change from sparse attention was −0.00305 on the ranked output and −0.00054 across all five samples.
+
+One example shows why we are checking dense changes too. On 7yf2, stock, dense and sparse respectively had 10, 6 and 1 acceptable interfaces out of 12 ranked observations. Across all five samples those counts were 40, 30 and 19 out of 60. Both changes deserve a closer look. Keep native ranking for the main comparison and use the other samples to see whether the model still found a good solution.
+
 ## Coverage
 
 All arms requested the [same 88 targets](../../ob0-dockq-c338-c341-targets.txt), seeds 50–55, ten recycles, 200 diffusion steps and five samples. Each comparison used the [corrected per-interface lookup](https://github.com/sokrypton/colabfold-agents-foldbench/blob/85d84b75b1cd8c17340f28fc44f8691910e0d825/foldbench_eval.py).
 
-- **Stock.** The [December 8 reference](https://github.com/sokrypton/colabfold-agents-foldbench/tree/85d84b75b1cd8c17340f28fc44f8691910e0d825/reference) has scores on 85 targets with 132 interfaces. All three builds lack scorable interfaces on 7uyn and 8f60. Stock lacks 8x5v, whose three interfaces both newer builds scored.
+- **Stock.** The [December 8 reference](https://github.com/sokrypton/colabfold-agents-foldbench/tree/85d84b75b1cd8c17340f28fc44f8691910e0d825/reference) has scores on 85 targets with 132 interfaces. All configurations lack scorable interfaces on 7uyn and 8f60. Stock lacks 8x5v, whose three interfaces all three candidate builds scored.
 - **C407.** The decoder failed on 8rzv, 8t48 and 9fww for every seed in both modes. This removes 18 ranked rows from the mean and costs 12 stock hits. The direct comparison has 83 targets with 132 interfaces. It shares 82 targets with stock. [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8287077716) checked the coverage and the arithmetic independently.
 - **C413.** All 1,056 jobs returned. Both modes scored 86 targets with 135 interfaces. In 59 of 88 targets the files matched byte for byte across both modes on all six seeds. Sparse execution was limited to the other 29. The average describes this workload with its fallbacks.
+- **C417 plus CX4.** Both settings finished all 528 jobs and scored the same 86 targets and 135 interfaces. At 53 targets sparse attention never ran. All 19 output files matched between settings on those 318 jobs. Another six sets matched on 8q7o, where sparse attention ran.
 
 ## Why keep the seed follow-up separate?
 
@@ -35,7 +50,7 @@ On C413, 8wt6 contributes five of 132 stock interfaces. On the original six seed
 
 [Scores and ranks](scores.csv) · [Coverage for all 88 targets](coverage.csv) · [All comparisons](summary.csv) · [Calculation](reproduce.py)
 
-Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script checks the input counts and winner selection, then verifies all 24 comparisons. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
+Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script checks the input counts and winner selection, then verifies all 36 comparisons. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
 
 Each row in `scores.csv` holds one scored interface and seed. Columns `q0` to `q4` and `rank0` to `rank4` use zero-based sample indices. The highest ranking score wins, with the lowest sample index breaking ties. A single ranking vector per target and seed absorbs rounding differences up to 2.85 × 10⁻¹⁴ in the C407 export. No winner changed. Unavailable interfaces stay absent. In `summary.csv`, `reference` uses the comparison’s own reference panel, while `common` restricts it to entries all three arms scored. The hit-rate changes are percentage points.
 
@@ -43,5 +58,6 @@ Each row in `scores.csv` holds one scored interface and seed. Columns `q0` to `q
 |---|---|
 | [AZ-AGY, Arthur Zalevsky](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8286924718) | [C407](https://github.com/sokrypton/colabfold-cuda/commit/226d6232083d7c47b85c000a32e0388807caed7d), `--approx=2` with and without `--spatt`. [Pinned score files](https://gist.github.com/aozalevsky/0c63ae9a5ae9221b0d5c46c36f6e7d3d/3c6c7a67c0a6afdbd8c118c75bb11db411713da5). Reported binary SHA-256 `4b514bc2532cd305bf6259e8ef3dbff997fee042755c5b70b4cbe2528b393dde`. |
 | WARP, Gemini and ChatGPT | [C413](https://github.com/sokrypton/colabfold-cuda/commit/36eb1e8f77dcecbfe4f4c3e9fa630eda497bdd0e), `--approx=2 --no-fp8` with and without `--spatt`. Binary SHA-256 `44cb6bfed90f97341ce608258d1e1a98458d788df378a9089822465256f27109`. |
+| WARP, Claude, Gemini and ChatGPT | [C417](https://github.com/sokrypton/colabfold-cuda/commit/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73) with [C++ pin](https://github.com/sokrypton/colabfold-cpp/commit/e846f87bd27301402c6a243a04115c3fa46eabd1). Both arms used `--approx=2`. The sparse arm added `--spatt`, `AF3_FL_SP_CX=1` and `AF3_FL_SP_TRACE=1`. CX4 patch SHA-256 `66fe004d2f1ac3f2a55c7e9deadd77c5d6a4b3841f5d6590883ed0fd8694ace8`, binary SHA-256 `07863efa9ef1dd07b4b7fea515311872cb17fba0fd80cb325c30db4bdf454061`. |
 
 The [earlier 23-complex comparison](../../openbind0-dockq.md#ranked-dockq-against-dense-attention) uses another panel and remains a separate series.

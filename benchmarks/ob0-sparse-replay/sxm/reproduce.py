@@ -10,6 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 SEEDS = set(range(50, 56))
 CUTOFF = 0.23
+BUILDS = ("c407", "c413", "cx4")
 
 
 def rows(name):
@@ -35,13 +36,13 @@ def observations():
 
     coverage = rows("coverage.csv")
     assert len(coverage) == len({r["target"] for r in coverage}) == 88
-    assert set(data) == {"stock", "c407_dense", "c407_sparse", "c413_dense", "c413_sparse"}
+    assert set(data) == {"stock"} | {f"{build}_{mode}" for build in BUILDS for mode in ("dense", "sparse")}
     for arm, cells in data.items():
         column = arm.split("_")[0]
         assert {k[0] for k in cells} == {r["target"] for r in coverage if r[column] == "scored"}
-        assert len(cells) == {"stock": 792, "c407": 792, "c413": 810}[column]
+        assert len(cells) == {"stock": 792, "c407": 792, "c413": 810, "cx4": 810}[column]
         assert len(cells) == len({k[:3] for k in cells}) * len(SEEDS)
-    for build in ["c407", "c413"]:
+    for build in BUILDS:
         assert data[build + "_dense"].keys() == data[build + "_sparse"].keys()
     return data
 
@@ -76,10 +77,10 @@ def compare(ref, test, keys, all_samples):
 
 
 def comparisons(data):
-    for build in ("c407", "c413"):
+    for build in BUILDS:
         stock, dense, sparse = data["stock"], data[build + "_dense"], data[build + "_sparse"]
         common = stock.keys() & dense.keys() & sparse.keys()
-        assert len(common) == {"c407": 774, "c413": 792}[build]
+        assert len(common) == {"c407": 774, "c413": 792, "cx4": 792}[build]
         for each in (False, True):
             mode = "all_five" if each else "ranked"
             for subset in ("reference", "common"):
