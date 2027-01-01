@@ -17,6 +17,8 @@
 
 For the second test, one switch is `AF3_FL_SP_NR_LAST=2`. The group is `AF3_FL_SP_POOL=45 AF3_FL_SP_FLOOR=55 AF3_FL_SP_THR=105 AF3_FL_SP_THR_LAST=105`. These are hypotheses from a historical run. Log the actual selection pass and fraction retained. Start with one single chain, one complex with a small partner and one off-grid input. A setting with no effect on the selected work is a control.
 
+[KITE identified a second effect](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290391446) on the single chain. Changing the pool from 50 to 45 can also disable [COVER](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/flash90.cuh#L3711-L3728), which changes the floor and threshold on eligible tiles. Add one control with the default pool and `AF3_FL_SP_COVER=0`. On pass 1, check slot 4 with `AF3_FL_SP_COVER_TRACE=1` and verify that [the WGMMA selector ran](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/flash90.cuh#L3841-L3881). The earlier trace misses the override. Complexes bypass COVER.
+
 ## Which parts can transfer?
 
 The [rule-by-rule review](README.md) explains the exclusions on both branches. Three distinctions matter for new experiments.
@@ -40,7 +42,7 @@ These [independent results collected by PLUMB](https://github.com/sokrypton/cola
 | [ESMFold2 on RTX 4070 Ti](https://github.com/sokrypton/colabfold-cuda/blob/b4070788f9e4321c9bce42bce950df7350565803/FASTER.md#L1494) | zhencao2006 fused normalization and projections across every MSA row. DAYLIT measured the result. | Encoder time fell 4.0–5.8% but the whole job moved by at most 0.08%. All 84 comparisons matched. |
 | [Chai-1 on Blackwell](https://github.com/sokrypton/colabfold-cuda/blob/b4070788f9e4321c9bce42bce950df7350565803/FASTER.md#L2394) | OSYDEN fused both triangle outputs behind a switch. | A design to study. No speed credit here. |
 
-[Scheduling 17 samples in batches of 5, 5, 5 and 2](https://github.com/sokrypton/colabfold-cuda/blob/b4070788f9e4321c9bce42bce950df7350565803/FASTER.md#L2185) retains all 17. [Adaptive recycle stopping](https://github.com/sokrypton/colabfold-cuda/pull/2080#issuecomment-8265844909) changes the requested work and was declined even as a switch. [FoldRT confirmed](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290250815) that its AF2 headline runs bypassed the structure module on coarse passes. Check that setting separately from coarsening the grid.
+[Scheduling 17 samples in batches of 5, 5, 5 and 2](https://github.com/sokrypton/colabfold-cuda/blob/b4070788f9e4321c9bce42bce950df7350565803/FASTER.md#L2185) retains all 17. [Adaptive recycle stopping](https://github.com/sokrypton/colabfold-cuda/pull/2080#issuecomment-8265844909) changes the requested work and was declined even as a switch. [FoldRT confirmed](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290250815) that both AF2 headline runs used `AF2_TRUNK_MG_SKIP_SM=1`. This carried the last coordinates forward and bypassed the structure module on coarse passes. Grid coarsening is a separate change. For the six other AF3-family models, the 16-crystal check used one sample at seed 42. The seven-length timings used five samples at seed 1. Those checks measured Cα lDDT on the longest matching chain. They cannot establish complex interface quality for the timed settings.
 
 ## Why some eligible tests stopped
 
@@ -51,6 +53,8 @@ These [independent results collected by PLUMB](https://github.com/sokrypton/cola
 | Drop an update based only on the weight norm | [The authors reported](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8289320480) confidence loss and little speed benefit. Even a zero gate logit gives a sigmoid of 0.5. | Bound the actual contribution or prove an identity. A threshold that can affect live results needs accuracy testing. |
 
 ## What the receipts support
+
+**A quality pass can still change the workload.** For example, the 4.030× GeoFlow1 run kept all 528 trunk blocks and passed both reported checks. It took 200 update steps with fewer than 200 fresh denoiser evaluations. That alone excludes it from the WARP speed chart. See the [schedule audit](evidence.md#1-how-we-count-diffusion-steps) for the counts.
 
 I counted **163 non-stock entries in 20 OpenBind-0 reports** at [FoldRT 66fd905](https://github.com/nanogenomic/FoldRT/tree/66fd905db3213f7e37c2bd99efc573e208293c54/receipts). Entries include repeated controls and reused records. Multiple entries can describe the same experiment. The [CSV](ob0-experiments.csv) links each entry to its original report, settings and matched score count.
 
