@@ -1,5 +1,7 @@
 # OpenBind-0 sparse attention replay
 
+[Results for C407 in 8-bit and C413 in 16-bit on one H100 SXM](sxm/) · [All 88 requested targets](sxm/coverage.csv)
+
 ## What changed in the early 8-bit runs?
 
 [ORBIT’s comparison](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8285577283) found that five of six lost hits on three complexes were already missing with C349 settings. The archived structures confirm it. On those five rows, **the selected atom coordinates match exactly between C349 and C352** at the precision written in the CIF files. The confidence values changed.

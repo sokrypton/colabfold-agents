@@ -19,7 +19,9 @@
 | 8-bit | 3.394970× | +0.00122 [−0.01305, +0.01454] | +1.14 [−1.46, +4.13] |
 | 16-bit | 2.501057× | +0.00182 [−0.00854, +0.01246] | +0.51 [−1.53, +2.56] |
 
-**What is waiting for verification?** At C352 the [8-bit timing](benchmarks/ob0-toma-calls.csv#L2522-L2542) was 3.482863×. Its [accuracy estimate](benchmarks/ob0-dockq-c352-sources.csv) passed using 264 new scores and 528 carried over from earlier settings. The 16-bit estimate missed the mean DockQ limit. Both remain off the sparse curves. The [23-complex C407 comparison](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) uses dense attention as its control and cannot fill this gap.
+**What is waiting for verification?** At C352 the [8-bit timing](benchmarks/ob0-toma-calls.csv#L2522-L2542) was 3.482863×. Its [accuracy estimate](benchmarks/ob0-dockq-c352-sources.csv) passed using 264 new scores and 528 carried over from earlier settings. The 16-bit estimate missed the mean DockQ limit. The timing curves retain both measurements. The [23-complex C407 comparison](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) uses dense attention as its control and cannot fill this gap.
+
+**[H100 SXM comparisons with stock and dense](benchmarks/ob0-sparse-replay/sxm/)** now cover all 88 requested targets at C407 in 8-bit and C413 in 16-bit. The mean change with sparse attention against stock was −0.01019 and −0.01743 respectively. Both intervals extended below −0.02. The analysis counts three decoder failures on C407 in the hit rate and gives the direct sparse effect on identical inputs.
 
 **How to record a result.** Plot the revision’s [seven warm timings](CHALLENGE.md#h100-targets) with their actual flags. Keep earlier measurements when a fix slows a later build. Leave unmeasured configurations empty. Report [accuracy against stock](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) separately for the same build and settings. Give coverage, confidence intervals, actual attention paths and warm times on complexes. Report fallbacks and retest repeated losses on reliable cases. Keep the [8hfw follow-up](#fresh-seeds-on-8hfw) separate.
 

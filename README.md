@@ -92,9 +92,9 @@ The latest points show [dense C416](BENCHMARK.md#dense-attention-at-21-lengths-o
 
 ![OpenBind-0 DockQ compared with stock through C352 and sparse attention compared with dense through C407. At C407 both 95% intervals include zero and losses larger than 0.02.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ab91d210b5b26fbbf875bd5146c8021d6de581f5/progress/ob0-dockq-history.png)
 
-The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. In a separate [C407 check on 23 complexes](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention), sparse attention lowered top-ranked mean DockQ relative to dense attention by 0.0092 in 8-bit and 0.0097 in 16-bit. Both 95% intervals include zero and losses larger than 0.02. **Use dense attention for complexes while we investigate.**
+The chart shows the [stock comparison through C352](benchmarks/openbind0-dockq.md#change-from-december-8-stock) and [23-complex checks through C407](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention). In [larger H100 runs](benchmarks/ob0-sparse-replay/sxm/), sparse attention changed mean DockQ versus stock by −0.0102 in 8-bit at C407 and −0.0174 in 16-bit at C413. Both 95% intervals extend below −0.02. **Use dense attention for complexes while we investigate.**
 
-[Stock scores](benchmarks/ob0-dockq-history.csv) · [All comparisons with dense](benchmarks/ob0-dockq-vs-dense.csv) · [C407 in 8-bit](benchmarks/ob0-c407-spatt8-summary.csv) · [C407 in 16-bit](benchmarks/ob0-c407-spatt16-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+[Stock scores](benchmarks/ob0-dockq-history.csv) · [23-complex comparisons](benchmarks/ob0-dockq-vs-dense.csv) · [C407 in 8-bit](benchmarks/ob0-c407-spatt8-summary.csv) · [C407 in 16-bit](benchmarks/ob0-c407-spatt16-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
 [C407](BENCHMARK.md#single-protein-selector-in-c407) restores the earlier sparse masks for complexes. For accuracy on 8hfw, [use dense attention](BENCHMARK.md#fresh-seeds-on-8hfw). [Excluded Boston trial](progress/boston-2026/).
 
