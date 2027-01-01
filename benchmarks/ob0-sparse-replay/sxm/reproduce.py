@@ -99,11 +99,32 @@ def comparisons(data):
                     assert math.isclose(changes[0] + changes[2], changes[1], abs_tol=1e-12)
 
 
+def cross_seed_check(stock, trial):
+    # Scores stay fixed. The checks below ask whether the same interface
+    # appears among other samples, keeping its target and chains together.
+    assert stock.keys() <= trial.keys()
+
+    def hits(cells):
+        return {k for k in stock if cells[k][0] >= CUTOFF}
+
+    before, after = hits(stock), hits(trial)
+    lost, gained = before - after, after - before
+    absent = {k for k in lost if max(trial[k][1]) < CUTOFF}
+    assert (len(lost), len(gained), len(absent)) == (22, 20, 9)
+    assert len({k[:3] for k in absent}) == 6
+    assert sum(any((*k[:3], s) in after for s in SEEDS) for k in absent) == 8
+    assert all(any(max(trial[(*k[:3], s)][1]) >= CUTOFF for s in SEEDS) for k in absent)
+    left, right = ({k[:3] for k in group} for group in (before, after))
+    assert (len(left), len(right), len(left & right)) == (96, 96, 94)
+    print("Ranked hits lost and gained", len(lost), len(gained))
+
+
 def late_comparisons(data):
     late = load_scores("late16.csv")
     assert set(late) == {"late16"}
     default, trial = data["c413_sparse"], late["late16"]
     assert trial.keys() == default.keys()
+    cross_seed_check(data["stock"], trial)
     runs = rows("late16-routes.csv")
     by_target = {r["target"]: r for r in runs}
     assert len(by_target) == len(runs) == 88

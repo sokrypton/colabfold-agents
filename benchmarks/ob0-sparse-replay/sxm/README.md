@@ -2,6 +2,10 @@
 
 **Turning off the late 16-bit sparsity schedule cleared the mean DockQ check and missed the acceptable-share check.** The [six-seed follow-up](#relaxing-the-late-16-bit-schedule) used a different build from the seven-length timing record. The 8-bit and 16-bit sparse releases timed on single chains still have open [accuracy checks](../../../CHALLENGE.md#how-to-read-the-two-scores) on complexes.
 
+![Changes in mean DockQ and acceptable share against December stock. No single setting clears both lower bounds.](intervals.png)
+
+Bold lower bounds clear the corresponding check. C407 has 774 matched observations for the mean and 792 for acceptable share. The other settings have 792 for both. All comparisons use the same 85 stock targets to define the reference.
+
 ## How much comes from sparse attention?
 
 Each build ranked its own five samples for each target and seed. Each row gives change in mean DockQ on scored pairs, a 95% interval resampling whole targets, and the number of acceptable interfaces at DockQ ≥ 0.23. Missing candidates count as misses in the last column. A score here represents an interface in one seed.
@@ -48,6 +52,8 @@ The ranked comparison covers 85 targets. **Mean DockQ cleared, share missed.** T
 * **Where sparse attention ran.** Of 88 targets, 29 had a sparse trunk trace and 27 of those matched stock. Their 300 ranked observations changed by −0.01329 [−0.03728, +0.00655], with 133 → 129 hits. The other 58 matched targets gained two hits. The full panel can hide larger local changes.
 * **What remains unknown.** At the 28 traced targets scored by both WARP builds, the trial gained 0.03397 in ranked mean over C413 sparse and recovered six hits. The builds differ elsewhere. Even among 59 targets without a sparse trunk trace, 28 had output differences from C413 dense on every seed. A comparison on one binary with the switch on and off is needed to isolate its effect. This run has no seven-length speed claim.
 
+**Does a different seed recover the interface?** [ORBIT counted](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290852679) 22 ranked losses and 20 gains at the 0.23 cutoff. Of those 22 losses, 13 had an acceptable sample among the other four on the same seed. The remaining nine observations span six interfaces. All nine had an acceptable sample on another seed, eight among the top picks. Across the panel, both stock and the trial had a ranked hit at least once on 96 of 132 interfaces, with 94 in common. Success rates still matter. On 8wt6 A–E, stock scored 28 hits in 30 samples and the trial scored seven. We kept the model’s own selections for every comparison.
+
 [All scores and ranks](late16.csv) · [Per-seed call counts by target](late16-routes.csv) · [Full and sensitivity comparisons](late16-summary.csv)
 
 ## Coverage
@@ -68,6 +74,8 @@ On C413, 8wt6 contributes five of 132 stock interfaces. On the original six seed
 [Scores and ranks](scores.csv) · [Coverage for all 88 targets](coverage.csv) · [All comparisons](summary.csv) · [Calculation](reproduce.py)
 
 Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script checks the input counts and winner selection, then verifies 36 original comparisons and 16 for the late schedule. The trial matched C413’s coverage of 86 scored targets and 135 interfaces. In `late16-routes.csv` each target had the same trace counts on all six seeds. The retry and file difference columns count jobs across all six. A job differs if at least one of 19 outputs changed from C413 dense, with the same input and seed. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
+
+Run [intervals.py](intervals.py) with Python and Matplotlib to redraw the figure from the two summary files.
 
 Each row in `scores.csv` or `late16.csv` holds one scored interface and seed. Columns `q0` to `q4` and `rank0` to `rank4` use zero-based sample indices. The highest ranking score wins, with the lowest sample index breaking ties. A single ranking vector per target and seed absorbs rounding differences up to 2.85 × 10⁻¹⁴ in the C407 export. No winner changed. Unavailable interfaces stay absent. In `summary.csv`, `reference` uses the comparison’s own reference panel, while `common` restricts it to entries all three arms scored. The hit-rate changes are percentage points.
 
