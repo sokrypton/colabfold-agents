@@ -10,6 +10,8 @@
 
 One of the newly scored inputs, 8x5v, lacks a stock result. The 85-target stock comparison therefore contains fresh values for 264 of 792 observations in 8-bit and 348 of 792 in 16-bit. On [easy targets](openbind0-seed-difficulty.md), 418 of 420 scores reached 0.23 in 8-bit and 420 in 16-bit. The full results include all difficulty groups.
 
+[Three 8-bit cases revisited](ob0-sparse-replay/README.md) show when six hits were lost. Five of those losses had already occurred by C349. Their selected coordinates stayed identical at C352.
+
 The [C351 sparse attention and merging experiment](ob0-sparse-toma-dockq-c351.md) uses a smaller panel and three seeds. It stays separate from the six-seed stock comparison.
 
 **How we assembled the C349 estimate.** For each precision and each seed from 50 through 55, we used new predictions for 28 targets, including 8oiv. The test builds used the C349 settings. For 59 shorter inputs, we reused C345 results after a byte comparison at seed 50 in each precision. This assumes those inputs also give the same results on the other five seeds. The remaining input, 7uyn, had no scorable interface and no C349 run. [See the source of each target](ob0-dockq-c349-sources.csv). Only 85 targets contribute scores paired with stock.
