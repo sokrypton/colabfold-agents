@@ -25,13 +25,24 @@
 
 **How to record a result.** Plot the revision’s [seven warm timings](CHALLENGE.md#h100-targets) with their actual flags. Keep earlier measurements when a fix slows a later build. Leave unmeasured configurations empty. Report [accuracy against stock](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) separately for the same build and settings. Give coverage, confidence intervals, actual attention paths and warm times on complexes. Report fallbacks and retest repeated losses on reliable cases. Keep the [8hfw follow-up](#fresh-seeds-on-8hfw) separate.
 
-The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C371 onward](benchmarks/ob0-warp-calls.csv) preserve each run. The chart shows the last measured sparse speeds of **3.881179× on C407 in 8-bit** and **2.746422× on C413 in 16-bit**. Both still need accuracy confirmation.
+The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C371 onward](benchmarks/ob0-warp-calls.csv) preserve each run. The chart shows the last measured sparse speeds of **3.875190× on C428 in 8-bit** and **2.746422× on C413 in 16-bit**. Both still need accuracy confirmation.
 
 ## Current WARP flags
 
 **Any one of the three series can meet the speed goal for its precision.** We [track three configurations](CHALLENGE.md#three-warp-configurations) on `warp-hopper`. From [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343) use `--approx=2` for dense, `--approx=2 --spatt` for sparse and `--approx=2 --toma` with the [diffusion settings](#diffusion-token-merging) for merging alone. Add `--no-fp8` to any of these for 16-bit. Keep all MSA rows, ten recycles, five samples and 200 diffusion steps. Record the revision and effective mode because older builds selected sparse attention automatically.
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
+
+### 8-bit attention on C428
+
+[Gemini’s H100 SXM rerun](https://github.com/sokrypton/colabfold-cuda/commit/390e2ee85963280feb849e72536b47f7b76ae194) used one executable and the full ten recycles, five samples and 200 steps. The two warm calls matched on [all 266 file pairs](benchmarks/ob0-sparse-replay/sxm/cx8/official-output-hashes.csv). The curves retain both small declines. These single-chain jobs do not exercise the new multi-chain rule.
+
+| Setting | Seven-length speedup | Call two alone | Call three alone | Previous measurement |
+|---|---:|---:|---:|---:|
+| [8-bit dense](benchmarks/ob0-warp-calls.csv#L583-L589) | **3.394523×** | 3.396353× | 3.392774× | C416 · 3.403419× |
+| [8-bit sparse](benchmarks/ob0-warp-calls.csv#L590-L596) | **3.875190×** | 3.872969× | 3.877496× | C407 · 3.881179× |
+
+On [five eligible complexes](benchmarks/ob0-sparse-replay/sxm/cx8/), `--spatt` ran the first two passes dense and then used sparse masks. The five warm times summed to 15.065 s, down 2.49% from dense and up 2.34% from the earlier sparse setting. All five skipped key tiles and none retried. The [ranked DockQ interval for the preceding trial](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) still allows a loss greater than 0.02 against stock. Check the published timing and hash tables with `python3 benchmarks/ob0-sparse-replay/sxm/cx8/check.py`.
 
 ### Dense attention at 21 lengths on C416
 
@@ -93,7 +104,7 @@ This is a fresh baseline on [C408](https://github.com/sokrypton/colabfold-cuda/c
 
 ### Single-protein selector in C407
 
-For complexes, update to [C407](https://github.com/sokrypton/colabfold-cuda/commit/226d6232083d7c47b85c000a32e0388807caed7d). The 8-bit `--spatt` coverage rule now runs only on eligible single protein chains. The check for [shallow alignments](#alignment-depth-and-sparse-attention) comes first. Other complexes use the earlier sparse masks.
+Before [the C428 change](#8-bit-attention-on-c428), [C407](https://github.com/sokrypton/colabfold-cuda/commit/226d6232083d7c47b85c000a32e0388807caed7d) restricted the new 8-bit `--spatt` coverage rule to eligible single protein chains. The check for [shallow alignments](#alignment-depth-and-sparse-attention) comes first. Other complexes use the earlier sparse masks.
 
 On one H100 SXM the [seven speed inputs](benchmarks/ob0-warp-calls.csv#L513-L519) reached **3.881179×**. The two warm passes scored 3.88016× and 3.88231× separately. All 399 saved files matched C405. The other configurations retain their earlier timings.
 
