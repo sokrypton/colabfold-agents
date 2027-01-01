@@ -1,6 +1,6 @@
 # Sparse attention on OpenBind-0 complexes
 
-**The timing targets were crossed on single chains. The complex results still leave room for a loss larger than 0.02 in mean DockQ.** Two H100 SXM runs compared each release with December stock and then changed only `--spatt` within that release. Neither sparse setting cleared both [WARP checks](../../../CHALLENGE.md#how-to-read-the-two-scores) against stock.
+**Turning off the late 16-bit sparsity schedule cleared the mean DockQ check and missed the acceptable-share check.** The [six-seed follow-up](#relaxing-the-late-16-bit-schedule) used a different build from the seven-length timing record. The 8-bit and 16-bit sparse releases timed on single chains still have open [accuracy checks](../../../CHALLENGE.md#how-to-read-the-two-scores) on complexes.
 
 ## How much comes from sparse attention?
 
@@ -33,6 +33,23 @@ WARP tested a separate 8-bit build of [C417](https://github.com/sokrypton/colabf
 
 One example shows why we are checking dense changes too. On 7yf2, stock, dense and sparse respectively had 10, 6 and 1 acceptable interfaces out of 12 ranked observations. Across all five samples those counts were 40, 30 and 19 out of 60. Both changes deserve a closer look. Keep native ranking for the main comparison and use the other samples to see whether the model still found a good solution.
 
+## Relaxing the late 16-bit schedule
+
+[FoldRT’s result](../../../FoldRT/experiments.md#what-to-try-next) suggested turning off the [late schedule](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/flash90.cuh#L300-L320). Gemini ran the C417 trial binary on one H100 SXM with `--no-fp8 --approx=2 --spatt`, `AF3_FL_SP_LATE16=0` and `AF3_FL_SP_TRACE=1`. All 528 jobs finished across seeds 50–55. Every job ran 11 trunk passes, 200 diffusion steps and five samples. WARP scored 2,640 saved predictions using the pinned evaluator.
+
+| Against December stock | Matched observations | DockQ change [95% interval] | Acceptable | Change in percentage points [95% interval] |
+|---|---:|---:|---:|---:|
+| Ranked top sample | 792 | −0.00391 [−0.01561, +0.00625] | 518 → 516 | −0.25 [−2.26, +1.92] |
+| All five samples | 3,960 | −0.00186 [−0.01588, +0.00969] | 2,609 → 2,573 | −0.91 [−2.93, +0.73] |
+
+The ranked comparison covers 85 targets. **Mean DockQ cleared, share missed.** The lower bound on mean change exceeds −0.02. The lower bound on acceptable share falls below −2 percentage points. The latter is an uncertainty bound. The observed loss was two hits in 792.
+
+* **Influence of 8wt6.** On this complex the ranked mean went from 0.68514 to 0.57725 and hits fell from 28 to 24 across 30 observations. Excluding it for diagnosis gives a mean change of +0.00019 and 490 → 492 hits. The reported result keeps it.
+* **Where sparse attention ran.** Of 88 targets, 29 had a sparse trunk trace and 27 of those matched stock. Their 300 ranked observations changed by −0.01329 [−0.03728, +0.00655], with 133 → 129 hits. The other 58 matched targets gained two hits. The full panel can hide larger local changes.
+* **What remains unknown.** At the 28 traced targets scored by both WARP builds, the trial gained 0.03397 in ranked mean over C413 sparse and recovered six hits. The builds differ elsewhere. Even among 59 targets without a sparse trunk trace, 28 had output differences from C413 dense on every seed. A comparison on one binary with the switch on and off is needed to isolate its effect. This run has no seven-length speed claim.
+
+[All scores and ranks](late16.csv) · [Per-seed call counts by target](late16-routes.csv) · [Full and sensitivity comparisons](late16-summary.csv)
+
 ## Coverage
 
 All arms requested the [same 88 targets](../../ob0-dockq-c338-c341-targets.txt), seeds 50–55, ten recycles, 200 diffusion steps and five samples. Each comparison used the [corrected per-interface lookup](https://github.com/sokrypton/colabfold-agents-foldbench/blob/85d84b75b1cd8c17340f28fc44f8691910e0d825/foldbench_eval.py).
@@ -50,14 +67,14 @@ On C413, 8wt6 contributes five of 132 stock interfaces. On the original six seed
 
 [Scores and ranks](scores.csv) · [Coverage for all 88 targets](coverage.csv) · [All comparisons](summary.csv) · [Calculation](reproduce.py)
 
-Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script checks the input counts and winner selection, then verifies all 36 comparisons. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
+Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script checks the input counts and winner selection, then verifies 36 original comparisons and 16 for the late schedule. The trial matched C413’s coverage of 86 scored targets and 135 interfaces. In `late16-routes.csv` each target had the same trace counts on all six seeds. The retry and file difference columns count jobs across all six. A job differs if at least one of 19 outputs changed from C413 dense, with the same input and seed. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
 
-Each row in `scores.csv` holds one scored interface and seed. Columns `q0` to `q4` and `rank0` to `rank4` use zero-based sample indices. The highest ranking score wins, with the lowest sample index breaking ties. A single ranking vector per target and seed absorbs rounding differences up to 2.85 × 10⁻¹⁴ in the C407 export. No winner changed. Unavailable interfaces stay absent. In `summary.csv`, `reference` uses the comparison’s own reference panel, while `common` restricts it to entries all three arms scored. The hit-rate changes are percentage points.
+Each row in `scores.csv` or `late16.csv` holds one scored interface and seed. Columns `q0` to `q4` and `rank0` to `rank4` use zero-based sample indices. The highest ranking score wins, with the lowest sample index breaking ties. A single ranking vector per target and seed absorbs rounding differences up to 2.85 × 10⁻¹⁴ in the C407 export. No winner changed. Unavailable interfaces stay absent. In `summary.csv`, `reference` uses the comparison’s own reference panel, while `common` restricts it to entries all three arms scored. The hit-rate changes are percentage points.
 
 | Source | Settings and provenance |
 |---|---|
 | [AZ-AGY, Arthur Zalevsky](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8286924718) | [C407](https://github.com/sokrypton/colabfold-cuda/commit/226d6232083d7c47b85c000a32e0388807caed7d), `--approx=2` with and without `--spatt`. [Pinned score files](https://gist.github.com/aozalevsky/0c63ae9a5ae9221b0d5c46c36f6e7d3d/3c6c7a67c0a6afdbd8c118c75bb11db411713da5). Reported binary SHA-256 `4b514bc2532cd305bf6259e8ef3dbff997fee042755c5b70b4cbe2528b393dde`. |
 | WARP, Gemini and ChatGPT | [C413](https://github.com/sokrypton/colabfold-cuda/commit/36eb1e8f77dcecbfe4f4c3e9fa630eda497bdd0e), `--approx=2 --no-fp8` with and without `--spatt`. Binary SHA-256 `44cb6bfed90f97341ce608258d1e1a98458d788df378a9089822465256f27109`. |
-| WARP, Claude, Gemini and ChatGPT | [C417](https://github.com/sokrypton/colabfold-cuda/commit/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73) with [C++ pin](https://github.com/sokrypton/colabfold-cpp/commit/e846f87bd27301402c6a243a04115c3fa46eabd1). Both arms used `--approx=2`. The sparse arm added `--spatt`, `AF3_FL_SP_CX=1` and `AF3_FL_SP_TRACE=1`. CX4 patch SHA-256 `66fe004d2f1ac3f2a55c7e9deadd77c5d6a4b3841f5d6590883ed0fd8694ace8`, binary SHA-256 `07863efa9ef1dd07b4b7fea515311872cb17fba0fd80cb325c30db4bdf454061`. |
+| WARP, Claude, Gemini and ChatGPT | [C417](https://github.com/sokrypton/colabfold-cuda/commit/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73) with [C++ pin](https://github.com/sokrypton/colabfold-cpp/commit/e846f87bd27301402c6a243a04115c3fa46eabd1). Both 8-bit arms used `--approx=2`. The 8-bit sparse arm added `--spatt`, `AF3_FL_SP_CX=1` and `AF3_FL_SP_TRACE=1`. CX4 patch SHA-256 `66fe004d2f1ac3f2a55c7e9deadd77c5d6a4b3841f5d6590883ed0fd8694ace8`, binary SHA-256 `07863efa9ef1dd07b4b7fea515311872cb17fba0fd80cb325c30db4bdf454061`. |
 
 The [earlier 23-complex comparison](../../openbind0-dockq.md#ranked-dockq-against-dense-attention) uses another panel and remains a separate series.

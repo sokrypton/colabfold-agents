@@ -1,0 +1,89 @@
+target,loaded_tokens,trunk_calls,confidence_calls,route,jobs,redos,jobs_different_from_c413_dense
+7txy-assembly1,1234,400,16,both,6,0,6
+7ua2-assembly1,712,0,0,thin,6,0,0
+7uyn-assembly1,972,400,12,both,6,0,6
+7ydw-assembly1,664,400,0,trunk,6,0,6
+7yew-assembly1,169,0,0,no trace,6,0,0
+7yex-assembly1,170,0,0,no trace,6,0,0
+7yf2-assembly1,628,0,0,no trace,6,0,0
+7ygl-assembly1,396,0,0,thin,6,0,0
+7yul-assembly1,240,0,0,no trace,6,0,0
+7yzt-assembly1,1074,400,16,both,6,0,6
+7z2m-assembly1,1134,400,16,both,6,0,6
+8aan-assembly1,304,0,0,no trace,6,0,6
+8ad9-assembly1,260,0,0,no trace,6,0,6
+8are-assembly1,535,0,0,no trace,6,0,6
+8av2-assembly1,405,0,0,no trace,6,0,6
+8be2-assembly1,659,400,0,trunk,6,0,6
+8be3-assembly1,341,0,0,no trace,6,0,6
+8bf4-assembly1,838,400,12,both,6,0,6
+8bvf-assembly1,900,400,12,both,6,0,6
+8d9z-assembly1,592,400,0,trunk,6,0,6
+8dwe-assembly1,449,0,0,no trace,6,2,6
+8eku-assembly1,138,0,0,no trace,6,0,0
+8ey4-assembly1,159,0,0,no trace,6,0,0
+8ey6-assembly1,120,0,0,no trace,6,0,0
+8ey7-assembly1,105,0,0,no trace,6,0,0
+8f60-assembly1,630,0,0,no trace,6,0,0
+8fg6-assembly1,160,0,0,no trace,6,0,0
+8fsq-assembly1,628,0,0,no trace,6,0,0
+8fxv-assembly1,1064,392,12,both,6,0,6
+8fym-assembly1,474,0,0,no trace,6,0,6
+8g86-assembly1,1348,392,12,both,6,0,6
+8g8h-assembly1,484,0,0,no trace,6,0,6
+8gad-assembly1,219,0,0,no trace,6,0,0
+8gn4-assembly1,91,0,0,no trace,6,0,0
+8gxb-assembly1,776,394,12,both,6,0,6
+8h63-assembly1,616,400,0,trunk,6,0,6
+8hdj-assembly1,175,0,0,no trace,6,0,0
+8i89-assembly1,624,400,0,trunk,6,0,6
+8ifo-assembly1,263,0,0,no trace,6,0,6
+8iqa-assembly1,976,400,12,both,6,0,6
+8ivx-assembly1,1033,392,12,both,6,0,6
+8j0l-assembly1,450,0,0,no trace,6,0,6
+8jdh-assembly1,332,0,0,thin,6,0,6
+8jgg-assembly1,1384,400,16,both,6,0,6
+8kce-assembly1,630,0,0,no trace,6,0,0
+8kck-assembly1,428,0,0,thin,6,0,6
+8oij-assembly1,439,0,0,no trace,6,0,6
+8oiv-assembly1,775,0,0,thin,6,0,0
+8oja-assembly1,1860,0,0,thin,6,0,0
+8osw-assembly1,700,0,0,no trace,6,0,0
+8p9r-assembly1,187,0,0,no trace,6,0,0
+8phb-assembly1,812,400,12,both,6,0,6
+8pr6-assembly1,170,0,0,no trace,6,0,0
+8psz-assembly1,1591,0,0,thin,6,0,0
+8q1k-assembly1,1170,400,16,both,6,0,6
+8q1w-assembly1,401,0,0,no trace,6,0,6
+8q5o-assembly1,444,0,0,no trace,6,0,6
+8q7o-assembly1,580,400,0,trunk,6,0,6
+8qab-assembly1,240,0,0,no trace,6,0,0
+8qlm-assembly1,637,0,0,no trace,6,0,0
+8rzv-assembly1,210,0,0,no trace,6,0,0
+8sao-assembly1,873,400,12,both,6,0,6
+8slb-assembly1,746,400,0,trunk,6,0,6
+8sln-assembly1,642,400,0,trunk,6,0,6
+8t48-assembly1,246,0,0,no trace,6,0,0
+8t66-assembly1,338,0,0,thin,6,0,6
+8tn8-assembly1,524,0,0,thin,6,0,6
+8up2-assembly1,706,400,0,trunk,6,0,6
+8v52-assembly1,1114,400,16,both,6,0,6
+8v7b-assembly1,504,0,0,no trace,6,0,6
+8vdh-assembly1,166,0,0,no trace,6,0,0
+8vm9-assembly1,533,0,0,no trace,6,0,6
+8vmv-assembly1,403,0,0,no trace,6,0,6
+8vyl-assembly1,1033,392,12,both,6,0,6
+8w90-assembly1,312,0,0,no trace,6,0,6
+8wt6-assembly1,1838,392,12,both,6,0,6
+8x5v-assembly1,1209,400,16,both,6,0,6
+8yxw-assembly1,308,0,0,no trace,6,0,6
+8z9q-assembly1,2199,0,0,no trace,6,0,0
+8zmw-assembly1,220,0,0,no trace,6,0,0
+9biy-assembly1,363,0,0,no trace,6,0,6
+9bt4-assembly1,1017,400,16,both,6,0,6
+9c68-assembly1,376,0,0,no trace,6,0,6
+9c69-assembly1,336,0,0,no trace,6,0,6
+9dn4-assembly1,540,0,0,no trace,6,0,6
+9fww-assembly1,284,0,0,no trace,6,0,6
+9g2g-assembly1,536,0,0,no trace,6,0,6
+9j23-assembly1,216,0,0,no trace,6,0,0

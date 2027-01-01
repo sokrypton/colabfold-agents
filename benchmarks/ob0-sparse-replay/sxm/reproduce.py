@@ -18,10 +18,10 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
-def observations():
+def load_scores(filename):
     data = defaultdict(dict)
     ranks = {}
-    for row in rows("scores.csv"):
+    for row in rows(filename):
         arm, target, seed = row["build"], row["target"], int(row["seed"])
         key = target, row["chain1"], row["chain2"], seed
         scores = tuple(float(row[f"q{i}"]) for i in range(5))
@@ -34,6 +34,11 @@ def observations():
         assert seed in SEEDS and key not in data[arm]
         data[arm][key] = (scores[winner], scores)
 
+    return dict(data)
+
+
+def observations():
+    data = load_scores("scores.csv")
     coverage = rows("coverage.csv")
     assert len(coverage) == len({r["target"] for r in coverage}) == 88
     assert set(data) == {"stock"} | {f"{build}_{mode}" for build in BUILDS for mode in ("dense", "sparse")}
@@ -94,6 +99,31 @@ def comparisons(data):
                     assert math.isclose(changes[0] + changes[2], changes[1], abs_tol=1e-12)
 
 
+def late_comparisons(data):
+    late = load_scores("late16.csv")
+    assert set(late) == {"late16"}
+    default, trial = data["c413_sparse"], late["late16"]
+    assert trial.keys() == default.keys()
+    runs = rows("late16-routes.csv")
+    by_target = {r["target"]: r for r in runs}
+    assert len(by_target) == len(runs) == 88
+    assert set(by_target) == {r["target"] for r in rows("coverage.csv")}
+    active = {t for t, r in by_target.items() if int(r["trunk_calls"]) > 0}
+    assert len(active) == 29
+    for comparison, ref in (("stock", data["stock"]), ("c413_sparse", default)):
+        subsets = {
+            "all": set(ref),
+            "traced": {k for k in ref if k[0] in active},
+            "no_trunk_trace": {k for k in ref if k[0] not in active},
+            "without_8wt6": {k for k in ref if k[0] != "8wt6-assembly1"},
+        }
+        for subset, keys in subsets.items():
+            for each in (False, True):
+                mode = "all_five" if each else "ranked"
+                yield dict(reference=comparison, scope=subset, mode=mode,
+                           **compare(ref, trial, keys, each))
+
+
 def followup():
     values = defaultdict(dict)
     ranks = defaultdict(dict)
@@ -122,19 +152,24 @@ def followup():
         print("8wt6 seeds 101–116", arm, f"{np.mean(selected):.5f}")
 
 
-def main():
-    reference = rows("summary.csv")
-    for row, expected in zip(comparisons(observations()), reference, strict=True):
+def verify(actual, filename):
+    for row, expected in zip(actual, rows(filename), strict=True):
         assert row.keys() == expected.keys()
         for k, v in row.items():
             if isinstance(v, str):
                 assert v == expected[k]
             else:
                 assert math.isclose(v, float(expected[k]), abs_tol=1e-8)
-        if row["scope"] == "reference" and row["mode"] == "ranked":
-            print(row["build"], row["comparison"], f"{row['mean']:+.5f}",
-                  f"[{row['mean_low']:+.5f}, {row['mean_high']:+.5f}]",
+        if row["scope"] in ("reference", "all") and row["mode"] == "ranked":
+            label = (row["build"], row["comparison"]) if "build" in row else ("late16", row["reference"])
+            print(*label, f"{row['mean']:+.5f}", f"[{row['mean_low']:+.5f}, {row['mean_high']:+.5f}]",
                   f"{row['hits_before']} -> {row['hits_after']} of {row['judged']}")
+
+
+def main():
+    data = observations()
+    verify(comparisons(data), "summary.csv")
+    verify(late_comparisons(data), "late16-summary.csv")
     followup()
     print("All comparisons verified.")
 
