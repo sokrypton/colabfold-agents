@@ -45,6 +45,13 @@ def export(fig, name):
     plt.close(fig)
 
 
+def checkpoint_ticks(tags):
+    """Show every measurement when it fits, then sample evenly including both ends."""
+    if len(tags) <= 6:
+        return list(range(len(tags)))
+    return [round(i * (len(tags) - 1) / 5) for i in range(6)]
+
+
 def gap_plot():
     """Compare the same two panels within each build, keeping absolute speeds visible."""
     with (HERE / "summary.csv").open(newline="") as f:
@@ -68,7 +75,7 @@ def gap_plot():
     label(fig, .955, .909, "Goal   0% gap", 17, INK, True, "right")
     for bits, left in ((8, .043), (16, .527)):
         tags = [t for t in all_tags if (t, bits) in cells]
-        idx = sorted({round(i * (len(tags) - 1) / 4) for i in range(5)})
+        idx = checkpoint_ticks(tags)
         color = COLORS[bits]
         label(fig, left, .718, f"{bits}-bit", 17, color, True)
         gap = [float(cells[t,bits]["random_vs_standard_pct"]) for t in tags]
@@ -138,7 +145,7 @@ def random_plot(data):
         pad = max((high-low)*.14, .04)
         ax.set_ylim(low - pad, high + pad)
         ax.set_xlim((-.04, len(tags)-.96) if len(tags)>1 else (-.5,.5))
-        idx = sorted(set(range(0, len(tags), max(1, math.ceil((len(tags)-1)/4)))) | {len(tags)-1})
+        idx = checkpoint_ticks(tags)
         ax.set_xticks(idx, [tags[i] for i in idx])
         a, b = vals["random"][-1], vals["standard"][-1]
         gap = (high - low + 2 * pad) * .145

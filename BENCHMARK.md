@@ -33,6 +33,19 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention at 21 lengths on C430
+
+Gemini timed the seven standard jobs and 14 additional lengths in both precisions on one H100 SXM using [the same C430 build](https://github.com/sokrypton/colabfold-cuda/commit/56f8cd360a71b1d46bb3edd585bf43890bcb51ac). Each job ran three full calls in a new process. We divide stock time by the mean of the two warm times at each length and report the geometric mean of those ratios. The next two columns use each warm call separately.
+
+| Original seven | C430 | First warm call | Second warm call | Previous sweep |
+|---|---:|---:|---:|---:|
+| [8-bit dense](benchmarks/ob0-warp-calls.csv#L597-L603) | **3.404407×** | 3.409336× | 3.399565× | C428 · 3.394523× |
+| [16-bit dense](benchmarks/ob0-warp-calls.csv#L604-L610) | **2.473984×** | 2.469663× | 2.478326× | C416 · 2.477261× |
+
+At the [14 extra lengths](lengths/c430/README.md), the 8-bit speedup held near 3.271× and the 16-bit speedup rose from 2.381× on C416 to 2.396×. The gap to the standard seven narrowed from 3.87% to 3.17% in 16-bit. The [gap history](lengths/tracking/README.md#seven-fixed-random-lengths) uses the seven extra lengths available since C233.
+
+All 42 jobs repeated all 19 files across the three calls without retries. The [top-ranked files](lengths/c430/since-c416.csv) matched C416 in every 8-bit job and in 17 of 21 jobs in 16-bit. These timing inputs do not measure DockQ. The previous sparse timings and [long jobs](lengths/tracking/README.md#long-jobs) remain on their own builds.
+
 ### 8-bit attention on C428
 
 [Gemini’s H100 SXM rerun](https://github.com/sokrypton/colabfold-cuda/commit/390e2ee85963280feb849e72536b47f7b76ae194) used one executable and the full ten recycles, five samples and 200 steps. The two warm calls matched on [all 266 file pairs](benchmarks/ob0-sparse-replay/sxm/cx8/official-output-hashes.csv). The curves retain both small declines. These single-chain jobs do not exercise the new multi-chain rule.
