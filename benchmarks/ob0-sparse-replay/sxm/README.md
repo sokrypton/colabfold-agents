@@ -25,7 +25,7 @@ Using all five samples on the direct comparisons gives −0.00367 on C407 and �
 
 ## Testing a change on complexes
 
-WARP tested a separate 8-bit build of [C417](https://github.com/sokrypton/colabfold-cuda/commit/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73) with Claude’s experimental CX4 patch. On inputs with at least two polymer chains, the sparse setting starts with two dense passes and keeps at least 90% of the estimated attention mass for cross-chain items. These scores describe that trial only. The chart’s earlier timing still refers to C407.
+WARP tested a separate 8-bit build of [C417](https://github.com/sokrypton/colabfold-cuda/commit/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73) with Claude’s experimental CX4 patch. On inputs with at least two polymer chains, the sparse setting starts with two dense passes and keeps at least 90% of the estimated attention mass for cross-chain items. These scores describe that trial only. The [C428 timing](cx8/) uses a later build that needs its own accuracy run.
 
 | Comparison | Pairs | Ranked DockQ change [95% interval] | Acceptable | Change in percentage points [95% interval] |
 |---|---:|---:|---:|---:|

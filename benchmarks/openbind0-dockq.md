@@ -6,6 +6,10 @@
 
 [The 88-input H100 runs](ob0-sparse-replay/sxm/) compare sparse attention on **C407 in 8-bit** and **C413 in 16-bit** with both December stock and the same build in dense mode. See the [sample-level scores](ob0-sparse-replay/sxm/scores.csv), [coverage](ob0-sparse-replay/sxm/coverage.csv) and [intervals](ob0-sparse-replay/sxm/summary.csv). These comparisons use a wider set than the 23-complex series below.
 
+**The C417 trials used a separate executable.** The [8-bit cross-chain change](ob0-sparse-replay/sxm/#testing-a-change-on-complexes) showed a smaller loss than C407, with a mean difference of −0.00738 from stock. The [16-bit test without the late schedule](ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) gave −0.00391. Only the latter cleared the mean check. Both missed the acceptable-share check. These trials do not establish accuracy for a later release.
+
+## Earlier builds
+
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
 **C352 combines new and reused predictions.** We scored six seeds with the [C352 settings](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055) on 22 inputs in 8-bit and 32 in 16-bit. The 8-bit runs used sparse confidence attention and its FP8 contraction on eligible inputs. The 16-bit runs also used sparse confidence attention and extended sparse trunk attention to 577–768 tokens when the last 64-token tile holds at most 48 tokens. The rest use C349 scores, assuming unchanged predictions on unaffected inputs. We excluded early candidate outputs where the final guards disable these paths. The [source table](ob0-dockq-c352-sources.csv) identifies each choice.
@@ -32,13 +36,15 @@ At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit
 
 ## Change from December 8 stock
 
-![Upper panel compares top-ranked DockQ against December 8 stock through C352. Lower panel compares sparse and dense attention on 23 complexes through C407.](../progress/ob0-dockq-history.png)
+![Change in mean DockQ and share of acceptable predictions for six seeds on 85 complexes. The C417 trial settings are separate from the released C407 and C413 builds.](../progress/ob0-dockq-history.png)
 
-[Download the stock comparison](ob0-dockq-history.csv) · [Sparse and dense scores](ob0-dockq-vs-dense.csv) · [Earlier all-sample and attention checks](https://github.com/sokrypton/colabfold-agents/blob/64e7e5737c7f4fd3164f2a3a346306f9a02b2eda/progress/ob0-dockq-history.png)
+[All stock comparisons](ob0-dockq-stock.csv) · [Early settings and controls](ob0-dockq-history.csv) · [Sparse and dense scores](ob0-dockq-vs-dense.csv) · [Earlier all-sample and attention checks](https://github.com/sokrypton/colabfold-agents/blob/64e7e5737c7f4fd3164f2a3a346306f9a02b2eda/progress/ob0-dockq-history.png)
 
-The top panel shows the unmerged settings through C352. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
+The top panel compares the latest measured settings against the **same 792 stock scores** as the earlier builds. The mean uses paired scores. C407 has 774 pairs, with the missing 18 still counting as misses for acceptable share. The other settings have 792 pairs. The [H100 results](ob0-sparse-replay/sxm/) give the per-sample scores, coverage and settings. A trial stays attached to its own build.
 
-The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets. All rows use seeds 50–55.
+The lower panel shows the settings without token merging through C352. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
+
+The early intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets. All rows use seeds 50–55.
 
 | Setting without merging | Mean DockQ change | 95% interval | Acceptable share change | 95% interval, points |
 |---|---:|---:|---:|---:|
@@ -73,7 +79,11 @@ These checks isolate the effects of the options on 45 interfaces. The [compariso
 
 [Download the eight estimates and intervals](ob0-dockq-vs-dense.csv) · [Recompute from the sample scores](plot_dockq_checks.py)
 
-From the repository root, run `python3 benchmarks/plot_dockq_checks.py --check` to verify the table using only the standard library. Omit `--check` to regenerate the table and both figures with Matplotlib. The upper panel of the history figure reads the [stock estimates](ob0-dockq-history.csv).
+From the repository root, run `python3 benchmarks/plot_dockq_checks.py --check` to verify both tables with the standard library. Omit `--check` to regenerate the tables and both figures with Matplotlib. Use `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` with NumPy to recompute the H100 intervals from individual scores.
+
+### Updating the accuracy chart
+
+Run the 88 inputs on the same binary and settings as the speed result. Keep all five predictions at seeds 50–55. Record the binary hash, overrides, route counts, missing outputs and retries. Compare each run’s top-ranked prediction with stock. Add the result to [the plot inputs](dockq_history.py) and refresh the chart when all six seeds finish. Keep early checks and smaller panels separate. A scheduling change with identical test files can cite that check without adding an unmeasured score to the plot.
 
 ### Could selecting a different sample recover the lost hits?
 
