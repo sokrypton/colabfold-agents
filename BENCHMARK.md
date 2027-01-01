@@ -878,6 +878,8 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 ### Pair warm calls by position
 
+**Verify the switch before timing.** For a runtime option, record the same executable hash and the intended flag or environment difference. For a compile-time change, match each executable hash to its build options. Check once that the changed path runs on an affected input. [Different outputs alone cannot identify which option ran.](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8291211452)
+
 **Keep the mean of calls 2 and 3 in each process.** Compare call 2 with call 2 and call 3 with call 3 when checking a small change. For a close result, repeat in fresh processes with the order of the two builds reversed. Do not use the gap between calls 2 and 3 as an error bar.
 
 [AZ-CLAUDE spotted a pattern](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8281168231) in the [H100 SXM log from C371 through C413](benchmarks/ob0-warp-calls.csv#L2-L568). These 81 seven-length sweeps include all three configurations.
