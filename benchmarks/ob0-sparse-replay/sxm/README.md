@@ -39,6 +39,8 @@ One example shows why we are checking dense changes too. On 7yf2, stock, dense a
 
 ## Where sparse attention ran
 
+[CX8 follow-up on five real complexes](cx8/) · All five skipped key tiles and ran faster than dense. Combined warm time fell 2.49%.
+
 **CX4 dispatched sparse trunk attention on 35 of 88 complexes.** Every input had at least two polymer chains. Of the 39 inputs with 577–2,048 tokens, four failed the [alignment support check](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L793-L797). The remaining 49 inputs fell outside the [8-bit length range](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1430-L1432), 48 below and one above. Counting by length first avoids double-counting five short inputs that also had an alignment warning.
 
 The [traces](cx4-routes.csv) agree across seeds 50–55. Fifteen targets used sparse attention in the trunk alone and 20 in both the trunk and confidence pass. On one of the 20, 7uyn, both settings [retried the trunk](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1700-L1707) with wider accumulators after an overflow on every seed. That leaves **34 sparse trunks without a retry**. The retried target had no interface score. The counters include graph capture, so they establish dispatch only. They cannot measure the share of key tiles skipped or the fraction of runtime saved.
