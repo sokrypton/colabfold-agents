@@ -90,18 +90,18 @@ The latest points show [both dense settings at C430](BENCHMARK.md#dense-attentio
 
 ### OpenBind-0 accuracy by commit
 
-![OpenBind-0 DockQ compared with stock through C352 and sparse attention compared with dense through C407. At C407 both 95% intervals include zero and losses larger than 0.02.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ab91d210b5b26fbbf875bd5146c8021d6de581f5/progress/ob0-dockq-history.png)
+![Ranked DockQ and acceptable share versus December stock. Released builds C407 and C413 and separate C417 trials have six-seed comparisons on the same 85 complexes.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4c00dcfe0d34a65945b41132efeb8c0620a5dc1a/progress/ob0-dockq-history.png)
 
-The chart shows the [stock comparison through C352](benchmarks/openbind0-dockq.md#change-from-december-8-stock) and [23-complex checks through C407](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention). In [larger H100 runs](benchmarks/ob0-sparse-replay/sxm/), sparse attention changed mean DockQ versus stock by −0.0102 in 8-bit at C407 and −0.0174 in 16-bit at C413. Both 95% intervals extend below −0.02. **Use dense attention for complexes while we investigate.**
+**The C417 trials reduced the observed losses on complexes.** With 8-bit sparse attention the [cross-chain trial](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) averaged 0.0074 below stock. In 16-bit the [gentler schedule](benchmarks/ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) averaged 0.0039 below stock. It cleared the mean DockQ check and narrowly missed the check on the share of acceptable predictions.
 
-[Stock scores](benchmarks/ob0-dockq-history.csv) · [23-complex comparisons](benchmarks/ob0-dockq-vs-dense.csv) · [C407 in 8-bit](benchmarks/ob0-c407-spatt8-summary.csv) · [C407 in 16-bit](benchmarks/ob0-c407-spatt16-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+[All stock comparisons](benchmarks/ob0-dockq-stock.csv) · [Scores and coverage](benchmarks/ob0-sparse-replay/sxm/) · [Separate 23-complex checks](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
-[C428 on five complexes](benchmarks/ob0-sparse-replay/sxm/cx8/) kept 8-bit sparse attention active and reduced total warm time by **2.49%** versus dense. The [earlier trial’s ranked DockQ interval](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) still allows a loss greater than 0.02. [Boston trial](progress/boston-2026/).
+**C428 is being scored on its own timing build.** [Five complexes](benchmarks/ob0-sparse-replay/sxm/cx8/) ran 2.49% faster in total than dense with sparse attention active. We add a point after all six seeds are scored. [Boston trial](progress/boston-2026/).
 
 <details>
 <summary>What the accuracy and geometry checks cover</summary>
 
-**The stock series in this chart runs through C352.** In the [six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 at 8-bit and −0.00519 at 16-bit. The 8-bit result cleared both historical checks. The 16-bit interval extends to −0.02470, below the −0.02 limit. A [separate chart](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) compares sparse attention and token merging with dense attention on 23 complexes.
+**Earlier builds.** In the [C352 six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 at 8-bit and −0.00519 at 16-bit. The 8-bit result cleared both historical checks. The 16-bit interval extends to −0.02470, below the −0.02 limit. A [separate chart](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) compares sparse attention and token merging with dense attention on 23 complexes.
 
 **C370 keeps all diffusion keys by default.** In a [23-complex check](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion), the C369 sparse setting produced close contacts between chains in 139 of 690 samples. Keeping all diffusion keys reduced that to 52. The light line still uses sparse triangle attention.
 
