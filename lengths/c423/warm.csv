@@ -1,0 +1,5 @@
+input,log_tokens,loaded_tokens,precision,control_total_ms,control_diffusion_ms,total_delta_ms,total_delta_pct,diffusion_delta_ms,diffusion_delta_pct,diffusion_diff_1_ms,diffusion_diff_2_ms
+8psz,1591,1591,8-bit,8650.1,1432.8,-271.15,-3.13,-273.88,-19.12,-274.3,-273.5
+8oja,1840,1860,8-bit,13851.2,1811.7,-344.85,-2.49,-340.92,-18.82,-341.1,-340.7
+8psz,1591,1591,16-bit,11744.8,1687.6,-92.95,-0.79,-81.73,-4.84,-78.9,-84.6
+8oja,1840,1860,16-bit,17377.1,2200.8,-81.15,-0.47,-77.88,-3.54,-76.3,-79.4

@@ -47,6 +47,19 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 
 ## Paired checks at nearby lengths
 
+### Long diffusion jobs on C423
+
+[Gemini’s C423](https://github.com/sokrypton/colabfold-cuda/commit/aa64f9d7a297867133deb5dc988141ef74a51ec2) cut total 8-bit time by **3.13% at 1,591 tokens** and **2.49% at 1,860**. It extends [diffusion attention](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/tok90.cuh#L84-L88) and [bias encoding](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/diffusion.cuh#L4828-L4836) to 2,560 tokens at approximation level 2. The [16-bit path](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/diffusion.cuh#L5968-L5977) also extends compact storage for query and gate values. The speed check covers two lengths. The upper bound comes from the code.
+
+| Loaded tokens | Input | 8-bit total | 8-bit diffusion | 16-bit total | 16-bit diffusion |
+|---:|---|---:|---:|---:|---:|
+| 1,591 | 8psz | −271.15 ms | −273.88 ms | −92.95 ms | −81.73 ms |
+| 1,860 | 8oja | −344.85 ms | −340.92 ms | −81.15 ms | −77.88 ms |
+
+[Warm timings](c423/warm.csv) compare the same H100 SXM binary with the new settings off and on, in that order and in reverse. Each measurement averages calls two and three. The control sets `AF3_TOK_MAXN=1536 AF3_DIFF16_QG8_LONG=0`. Both run dense OpenBind-0 with ten recycles, 200 steps and five samples. At 1,400 all 19 C423 files matched C422 in each precision. The separate rollback check on 8oja used zero recycles. The seven-length and 2K/4K charts still use their last complete measurements.
+
+[One seed on four complexes](c423/README.md) gave a ranked DockQ change of −0.00132 in 8-bit and +0.05916 in 16-bit. One interface fell just below 0.23 in 8-bit. The [scores](c423/dockq.csv) include all five samples.
+
 ### Long diffusion jobs on C422
 
 [Gemini’s C422](https://github.com/sokrypton/colabfold-cuda/commit/3a8bc319ea89b363dcafd3946e00b79241a199a2) saved **31.9 ms at 1,750 tokens** and **14.1 ms on 8oja**. The [QKV projection](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/denoisegemm90.cuh#L3268-L3299) and [transition](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/upswiglu90.cuh#L4943-L4958) split the rows across 11 groups of 12 SMs. They use the fewest rounds of 192 rows that cover a group, then switch as many rounds as possible to 128 rows while keeping every row covered. The rule leaves less than 64 padded rows per group before clipping the last group.
