@@ -340,8 +340,9 @@ The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/
 
 | Source | OpenBind-0 comparison | What it tells us |
 | --- | --- | --- |
+| [December 24 reference scores and sequences](benchmarks/ob0-dec24/) | All-sample mean on 254 interfaces from 154 targets, 10 recycles and 200 steps. Success uses the highest-ranked prediction across five seeds. | OpenFold3 stock averages 0.3911 and December CUDA 0.3923. The WARP panel shares 12 targets and 15 interfaces. |
 | [Paper, Table S5](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2), p. 162 | Top-ranked prediction across five seeds, usually one sample per seed. 254 interfaces. | The share of acceptable interfaces for the 8-bit package changed by −0.5 percentage points, with a 95% interval of −2.5 to +1.4. That would miss the kit’s extra check. |
-| Paper, Table S9, pp. 166–167 | Mean DockQ against upstream on H100, up to 1,000 tokens. | On a 0–1 scale the package changed by +0.001 ± 0.003 in 16-bit and −0.004 ± 0.004 in 8-bit. The ± values are 95% interval half-widths. |
+| Paper, Table S9, pp. 166–167 | Separate three-recycle run up to 1,000 tokens. Stock mean DockQ is 0.343. | On a 0–1 scale the package changed by +0.001 ± 0.003 in 16-bit and −0.004 ± 0.004 in 8-bit. The ± values are 95% interval half-widths. |
 | [WARP development runs](benchmarks/openbind0-dockq.md) | Top sample of five per seed against December 8 CUDA. The historical stock comparison covers 132 interfaces on 85 targets. | Report mean DockQ and success rate separately. Where available, the mean over all five samples helps check whether ranking matters. |
 
 [Figure S19, pp. 47–48](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) reports 152 OpenBind-0 targets with 251 interfaces in the first round. The later Table S5 gives 254 interfaces. WARP compares 85 targets with 132 interfaces, including 25 antibody–antigen interfaces versus 125 in Figure S19. Report individual losses alongside the average. The authors also report losses on individual cases in Tables S11–S12.

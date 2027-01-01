@@ -1,5 +1,7 @@
 # Benchmark data
 
+[OpenBind-0 reference scores, input sequences and comparison with WARP](ob0-dec24/)
+
 [Reproduce a score](../BENCHMARK.md#check-the-score) · [See the challenge](../CHALLENGE.md) · [Download all model targets](targets.csv) · [Find AF3 kernels and compare build times](af3-build-split/)
 
 The [input checksums](bench7-inputs.sha256) cover four files per length for the seven OpenBind-0 inputs. From a current checkout, use `benchmarks/bench7-inputs.sha256`. Set `BENCH7_CHECKSUMS` to an absolute path if you store it elsewhere.

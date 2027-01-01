@@ -1,0 +1,6 @@
+category,supplied,warp,shared,delta_c413_dense,delta_c413_sparse,delta_cx4_dense,delta_cx4_sparse
+antibody_antigen,127,25,7,-0.007953,-0.007801,-0.002849,-0.007765
+protein_dna,27,41,0,-0.012067,-0.031393,-0.001308,0.004215
+protein_peptide,19,11,1,0.013627,0.012321,-0.021170,-0.035091
+protein_protein,56,36,4,-0.006083,-0.005144,-0.012785,-0.014146
+protein_rna,25,19,3,0.000610,-0.016013,0.000008,0.001415
