@@ -1,6 +1,7 @@
 {
   "n_length_rows": 188,
   "note": "Warm arithmetic only. Counts inferred from configuration and control flow, no trace or independent run.",
+  "protocol_and_af2_switch_source": "https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290246463",
   "reported_headlines": {
     "16": {
       "geomean": 4.206086,
@@ -13,5 +14,6 @@
       "reported_passes": 10
     }
   },
+  "reported_pass_scope": "Reported quality only. See workload_verdict and workload_reason.",
   "source": "dbebacf93e5430edd6c3131232c2e5b5ae298795"
 }

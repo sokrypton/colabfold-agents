@@ -145,7 +145,21 @@ def timing(model, n, run, stock, ref, group):
     return speed
 
 
+# The published pass flags are quality decisions only. Workload verdicts below
+# apply the ColabFold rules to these named configurations, not arbitrary runs.
+# The author confirmed both AF2 switch states and the C-alpha scoring protocol
+# at https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290246463.
+AUTHOR = "https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290246463"
+
+
 def append(model, arm, prec, timer, rating, source, classification):
+    if model == "af2":
+        verdict, reason = "fail", "skipped required structure-module updates"
+    elif model in ("esmfold2", "esmfold2_fast"):
+        verdict, reason = "separate", "coarser trunk token grid"
+    else:
+        require(model in J["models"], model)
+        verdict, reason = "fail", "skipped fresh denoiser evaluations"
     row = rating[arm]
     ci = row["ci"]
     require(row["n"] == ci["n"] == 16 and row["n_bad"] == 0, model + " panel")
@@ -165,11 +179,13 @@ def append(model, arm, prec, timer, rating, source, classification):
             "precision_bits": prec,
             "arm": arm,
             "mechanism": classification,
+            "workload_verdict": verdict,
+            "workload_reason": reason,
             "speed_vs_stock": round(s, 6),
             "speed_vs_8b_faster_in_record": round(rel, 5) if rel else None,
             "n_lengths": len(timer[arm]["by_L"]),
             "individual_warm_calls_in_table": False,
-            "metric": "crystal lDDT as reported",
+            "metric": "C-alpha crystal lDDT as reported",
             "n_targets": row["n"],
             "quality_delta": ci["mean_delta"],
             "quality_lo": ci["ci95_lo"],
@@ -201,7 +217,7 @@ for model, arms in ARM.items():
             P["af2_7len"],
             P["af2_crystal_16"],
             NAMES[2],
-            "multigrid, check structure-module setting",
+            "multigrid + structure-module bypass (author confirmed)",
         )
     for prec, n in zip((8, 16), arms):
         append(model, n, prec, tr, sc, src, why)
@@ -223,7 +239,7 @@ armsets = {
         (ARM["openbind0"][0], "block replay + step reuse"),
     ],
     "c404_v9_wave3": [
-        ("c404_dp_b12_40_r9_geo1_s10s2_8b", "also reduces recycles"),
+        ("c404_dp_b12_40_r9_geo1_s10s2_8b", "block replay + step reuse + fewer recycles"),
         ("c404_dp_b12_40_geo1_s10s2_16b", "block replay + step reuse"),
     ],
     "c375_v8_2stage": [
@@ -331,11 +347,20 @@ for prefix, queries in armsets.items():
             c["both_pass"] == ((c["ci_lo"] > -0.02) and (c["share_ci_lo"] > -2)), arm + " check"
         )
         counts = count(q["env"], recycles, arm)
+        violations = []
+        if counts["eager_fresh"] < 200:
+            violations.append("skipped fresh denoiser evaluations")
+        if counts["scheduled_fresh_blocks_if_eligible"] < counts["block_total"]:
+            violations.append("replayed live block updates")
+        if recycles != 10:
+            violations.append("changed recycle count")
         row = {
             "model": "openbind0",
             "arm": arm,
             "precision_bits": 16 if "--no-fp8" in q["flags"] else 8,
             "mechanism": mechanism,
+            "workload_verdict": "fail" if violations else "full counts",
+            "workload_reason": ", ".join(violations) or "no scheduled work removed",
             "speed_vs_stock": round(spd, 6),
             "n_lengths": 7,
             "individual_warm_calls_in_table": True,
@@ -382,6 +407,13 @@ require(
     len(times) == 188 and sum(v["series"] == "headline" for v in times) == 132, "timing coverage"
 )
 roll.sort(key=lambda r: (r["readme_line"], r["precision_bits"]))
+require(sum(r["workload_verdict"] == "fail" for r in roll) == 16, "headline exclusions")
+require(sum(r["workload_verdict"] == "separate" for r in roll) == 4, "coarse-grid entries")
+require(sum(r["workload_verdict"] == "fail" for r in work) == 6, "OpenBind-0 exclusions")
+require(
+    sum(r["workload_verdict"] == "full counts" and r["reported_pass"] for r in work) == 2,
+    "OpenBind-0 controls",
+)
 writecsv("all-models.csv", roll)
 writecsv("work-by-length.csv", times)
 writecsv("ob0-rules.csv", work)
@@ -403,6 +435,8 @@ writejson(
     {
         "source": RT,
         "reported_headlines": values,
+        "protocol_and_af2_switch_source": AUTHOR,
+        "reported_pass_scope": "Reported quality only. See workload_verdict and workload_reason.",
         "n_length_rows": len(times),
         "note": "Warm arithmetic only. Counts inferred from configuration and control flow, no trace or independent run.",
     },

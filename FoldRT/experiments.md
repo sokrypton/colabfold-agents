@@ -4,7 +4,7 @@
 
 **Four of the 32 OpenBind-0 entries that passed both reported accuracy checks preserved the scheduled work on paper.** Two were dense 8-bit controls, one was a 16-bit level 1 control and one used 16-bit sparse attention. The [other 28](#what-the-receipts-support) changed the computation by reusing earlier results or shortening the schedule.
 
-[Rule-by-rule decisions](README.md#1-which-changes-do-our-rules-forbid) · [Other models](README.md#4-which-other-models-changed-the-work) · [All OpenBind-0 entries](ob0-experiments.csv) · [Challenge rules](../CHALLENGE.md#workload-and-precision) · [How to reproduce the list](#reproduce-the-list)
+[Rule-by-rule decisions](README.md) · [Other models](evidence.md#4-which-other-models-changed-the-work) · [All OpenBind-0 entries](ob0-experiments.csv) · [Challenge rules](../CHALLENGE.md#workload-and-precision) · [How to reproduce the list](#reproduce-the-list)
 
 ## What to try next
 
@@ -19,7 +19,7 @@ For the second test, one switch is `AF3_FL_SP_NR_LAST=2`. The group is `AF3_FL_S
 
 ## Which parts can transfer?
 
-The [rule-by-rule review](README.md#1-which-changes-do-our-rules-forbid) explains the exclusions on both branches. Three distinctions matter for new experiments.
+The [rule-by-rule review](README.md) explains the exclusions on both branches. Three distinctions matter for new experiments.
 
 * **Tile selection versus layer replay.** WARP’s `--spatt` can [reuse a list of tiles](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/flash90.cuh#L3730-L3737) while evaluating the selected interactions on the current state. [DiffPair](https://github.com/nanogenomic/FoldRT/blob/66fd905db3213f7e37c2bd99efc573e208293c54/patches/foldrt_warp_c404_v9_geoflow_kaf_diffpair.patch#L1249-L1257) substitutes earlier block updates. The 4.836× configuration bypasses 140 of 528 evaluations. Neither branch counts that run.
 * **Reusing a graph versus reusing its answer.** It is fine to relaunch the same graph on fresh inputs. TeaCache and GeoFlow replace denoiser evaluations with earlier estimates. Keeping all 200 update labels does not qualify those runs. The published Krylov tests also reduced recycles or reused estimates. An isolated solver change would need its own comparison.
@@ -84,6 +84,6 @@ python3 experiments.py /path/to/FoldRT /tmp/ob0-experiments.csv
 cmp ob0-experiments.csv /tmp/ob0-experiments.csv
 ```
 
-[The reader](experiments.py) uses only the folding JSON reports. It compares each entry directly to December 8 CUDA stock when that comparison exists. It reads the earlier method names where settings are absent. It classifies the reported settings. The records do not provide a GPU dispatch trace. The [separate timing audit](README.md#reproduce-the-comparison) checks individual warm calls and illustrates the graph schedules.
+[The reader](experiments.py) uses only the folding JSON reports. It compares each entry directly to December 8 CUDA stock when that comparison exists. It reads the earlier method names where settings are absent. It classifies the reported settings. The records do not provide a GPU dispatch trace. The [separate timing audit](evidence.md#reproduce-the-comparison) checks individual warm calls and illustrates the graph schedules.
 
 Credit **Ligandal / Andre Watson / FoldRT** ([@nanogenomic](https://github.com/nanogenomic)) for the experiments. [Their scope note](https://github.com/nanogenomic/FoldRT/blob/66fd905db3213f7e37c2bd99efc573e208293c54/LICENSING_NOTES.md#L25-L34) offers fixed-work findings, probes and specified fixes upstream with attribution. It retains separate terms for the v6, v8 and v9 implementations. This inventory contains measurements and an independent reader.
