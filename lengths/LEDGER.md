@@ -47,6 +47,20 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 
 ## Paired checks at nearby lengths
 
+### 16-bit padding and query packing on C424 and C425
+
+**All 20 timing pairs at five affected lengths improved.** Fable’s [padding rule](https://github.com/sokrypton/colabfold-cuda/blob/dcd59548cde00cfdde5dd8a9d2a543b5abf16a19/af3/src/common.cuh#L439-L465) covers 69 more dense lengths. [Packed queries](https://github.com/sokrypton/colabfold-cuda/blob/3ec2ea7b174d82d1a49e0ec69c4088412747efcf/af3/src/common.cuh#L499-L526) now reach 24 additional dense lengths and 48 sparse lengths. Gemini measured dense OpenBind-0 on one H100 SXM.
+
+| Change | Tokens | Input alignment entries | Total time saved | Trunk time saved |
+|---|---:|---:|---:|---:|
+| C424 | 1,371 | 1,024 | 109.90 ms (1.36%) | 108.99 ms |
+| C424 | 1,389 | 1,024 | 93.61 ms (1.15%) | 93.01 ms |
+| C424 | 1,401 | 1 | 146.70 ms (1.83%) | 143.73 ms |
+| C425 | 1,344 | 1,024 | 41.26 ms (0.53%) | 37.67 ms |
+| C425 | 1,600 | 1 | 47.84 ms (0.42%) | 44.22 ms |
+
+[All 26 pairs and controls](c425/README.md) include the query-only tests at 1,401 and 1,600. Each first warm output comparison matched all 19 files. Of the [21 fixed lengths](c416/comparison.csv), only 1,301 gains a new route. It is still awaiting a paired time. The seven standard lengths keep their previous routes.
+
 ### Long diffusion jobs on C423
 
 [Gemini’s C423](https://github.com/sokrypton/colabfold-cuda/commit/aa64f9d7a297867133deb5dc988141ef74a51ec2) cut total 8-bit time by **3.13% at 1,591 tokens** and **2.49% at 1,860**. It extends [diffusion attention](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/tok90.cuh#L84-L88) and [bias encoding](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/diffusion.cuh#L4828-L4836) to 2,560 tokens at approximation level 2. The [16-bit path](https://github.com/sokrypton/colabfold-cuda/blob/aa64f9d7a297867133deb5dc988141ef74a51ec2/af3/src/diffusion.cuh#L5968-L5977) also extends compact storage for query and gate values. The speed check covers two lengths. The upper bound comes from the code.
