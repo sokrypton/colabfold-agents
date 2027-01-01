@@ -138,7 +138,7 @@ Claude used the same GH200 build and [seed protocol](#c407-sparse-attention-in-8
 
 ## C374 sparse attention in 16-bit
 
-**The top-ranked DockQ mean was close to dense attention, but the share of acceptable interfaces fell by 1.77 percentage points.** The interval for that share allows a loss of 5.66 points. These results compare [C374](https://github.com/sokrypton/colabfold-cuda/commit/15d4b0942a6960c94b72476fabf3a9ac0301e808) with two development controls. [Challenge validation](../CHALLENGE.md#how-to-read-the-two-scores) uses the top-ranked prediction per seed against December 8 stock. The most recent stock comparison here remains [C352](#change-from-december-8-stock).
+**The top-ranked DockQ mean was close to dense attention, but the share of acceptable interfaces fell by 1.77 percentage points.** The interval for that share allows a loss of 5.66 points. These results compare [C374](https://github.com/sokrypton/colabfold-cuda/commit/15d4b0942a6960c94b72476fabf3a9ac0301e808) with two development controls. [Challenge validation](../CHALLENGE.md#how-to-read-the-two-scores) uses the top-ranked prediction per seed against December 8 stock. [C352](#change-from-december-8-stock) was the most recent stock comparison at the time.
 
 ### Same 23 complexes and 12 seeds per setting
 
@@ -185,7 +185,7 @@ Run `python3 benchmarks/audit_c374.py` from the repository root. [BIO-RAT’s in
 | Dense | 0.3351 → 0.3325 | −0.0026 [−0.0205, +0.0136] | +0.0035 [−0.0166, +0.0216] | 111 → 128 |
 | Earlier sparse | 0.3342 → 0.3325 | −0.0017 [−0.0126, +0.0076] | +0.0020 [−0.0112, +0.0136] | 130 → 128 |
 
-Each interval includes zero. The all-sample comparison with dense also allows a loss slightly larger than 0.02. The latest comparison with [December 8 stock](#change-from-december-8-stock) still covers C352.
+Each interval includes zero. The all-sample comparison with dense also allows a loss slightly larger than 0.02. [C352](#change-from-december-8-stock) was the most recent stock comparison at the time.
 
 **Measurement.** Claude ran the [C373](https://github.com/sokrypton/colabfold-cuda/commit/2bfe987395cef1e788cf14f4042a1f519daeee02) setting on GH200 test build k251, based on [c96894ef](https://github.com/sokrypton/colabfold-cuda/commit/c96894ef0f046a83b38fddc512b65c3425a79f89) with [the experimental schedule](https://github.com/sokrypton/colabfold-cuda/pull/1607) disabled. The repair used `AF3_FL_SP_TRACE=1 AF3_FL_SP_OWN=3` with `--model=openbind0 --no-fp8 --approx=2 --spatt --recycles=10 --samples=5 --steps=200`. The [H100 timing](../BENCHMARK.md#first-results-with-separate-switches) used C373 itself.
 
@@ -195,7 +195,7 @@ We reused the C370 dense and sparse controls below, with 23 complexes, 45 interf
 
 ## C370 options against dense attention
 
-We tested sparse attention and diffusion token merging **separately** on 23 protein complexes with at least 705 tokens. Both comparisons use dense attention with merging off at the same precision. The latest [comparison with December 8 stock](#change-from-december-8-stock) still covers C352.
+We tested sparse attention and diffusion token merging **separately** on 23 protein complexes with at least 705 tokens. Both comparisons use dense attention with merging off at the same precision. [C352](#change-from-december-8-stock) was the most recent stock comparison at the time.
 
 | Option | Seeds | Mean DockQ, dense → option | Change, all five samples [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, dense → option |
 | --- | ---: | ---: | ---: | ---: | ---: |

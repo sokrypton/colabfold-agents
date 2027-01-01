@@ -1017,7 +1017,7 @@ All 14 cases matched across the two warm repeats for all five predictions, their
 | 1,200 | 3,788.55 | 45.45 | 5,277.40 | 131.90 |
 | 1,400 | 5,032.65 | 49.90 | 7,062.50 | 189.70 |
 
-Each cell averages calls 2 and 3 in one process. All 14 cases had identical repeated predictions, confidence files and rankings, with no reported retries. The five cases outside the new ranges also matched C352 byte for byte. These are single-sweep timing differences. Small changes can reflect timing noise. The [six-seed accuracy panel](benchmarks/openbind0-dockq.md) currently ends at C352.
+Each cell averages calls 2 and 3 in one process. All 14 cases had identical repeated predictions, confidence files and rankings, with no reported retries. The five cases outside the new ranges also matched C352 byte for byte. These are single-sweep timing differences. Small changes can reflect timing noise. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C354](https://github.com/sokrypton/colabfold-cuda/commit/b63f370e50fd5fb3ce3db4d069709a2cdc58d021) reached **3.528047× in 8-bit and 2.598204× in 16-bit**. The [8-bit selector now covers the final pass](https://github.com/sokrypton/colabfold-cuda/blob/b63f370e50fd5fb3ce3db4d069709a2cdc58d021/af3/src/af3.cu#L1317-L1329) for eligible inputs. The 16-bit algorithm is unchanged. This sweep gives a timing comparison at the same seven lengths.
 
@@ -1031,7 +1031,7 @@ Each cell averages calls 2 and 3 in one process. All 14 cases had identical repe
 | 1,200 | 3,743.85 | 44.70 | 5,279.40 | −2.00 |
 | 1,400 | 4,949.05 | 83.60 | 7,089.60 | −27.10 |
 
-Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. The seven 16-bit cases and three smaller 8-bit cases also matched C353 byte for byte. Differences on those inputs illustrate timing variability. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. The seven 16-bit cases and three smaller 8-bit cases also matched C353 byte for byte. Differences on those inputs illustrate timing variability. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C355](https://github.com/sokrypton/colabfold-cuda/commit/b622648d71bf8fdeaaed00bfbee5836bda4f28df) reached **3.532059× in 8-bit and 2.605025× in 16-bit**. The denoiser uses FP16 accumulation for one FP8 projection from [PR #1113](https://github.com/sokrypton/colabfold-cuda/pull/1113). Both modes skip [unused log-sum-exp calculations](https://github.com/sokrypton/colabfold-cuda/pull/1206) and avoid [an unused copy](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8189826019) when the diffusion loop has precomputed the products. The 16-bit path extends sparse attention to eligible final blocks while preserving the wider numerical range used there.
 
@@ -1045,7 +1045,7 @@ Each timing averages calls 2 and 3. Positive differences mean faster runs. All t
 | 1,200 | 3,742.00 | 1.85 | 5,271.45 | 7.95 |
 | 1,400 | 4,951.50 | −2.45 | 7,038.95 | 50.65 |
 
-Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) reached **3.584439× in 8-bit and 2.614000× in 16-bit**. The [sparse attention selector](https://github.com/sokrypton/colabfold-cuda/pull/1218) now uses Hopper matrix instructions in both modes. In 8-bit mode the cutoff rose from 50% to 75% of a uniform tile’s probability. The selector refreshes on the first, second and fifth sparse passes. The probability floor stays at 70%. All examples ran with token merging off and approximation level 2.
 
@@ -1061,7 +1061,7 @@ Each timing averages calls 2 and 3. Positive differences mean faster runs. All t
 
 The two warm calls scored 2.61002× and 2.61800× separately in 16-bit. The combined result cleared 2.61× by 0.15%, a margin small enough to warrant another independent measurement. The [binary fingerprint](benchmarks/ob0-toma-sweeps.csv) starts with `cc65fa94c8ce`. The seven stock times match the recorded warm calls for [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
-Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C357](https://github.com/sokrypton/colabfold-cuda/commit/0ecefc84fb46c8208424f62116b00ead3a022cf6) reached **3.617217× in 8-bit and 2.612251× in 16-bit**. In [BIO-RAT’s 8-bit change](https://github.com/sokrypton/colabfold-cuda/pull/1234), column attention reads the same starting state as row attention. Previously it could see the row update. FP32 sums in normalization avoid a retry seen on 7ygl. Both modes now keep attention tiles for chains shorter than 128 tokens, up from 64. The short-chain change has no effect on these seven single-chain tests. All examples ran with token merging off and approximation level 2.
 
@@ -1075,7 +1075,7 @@ Each timing averages calls 2 and 3. Positive differences mean faster runs. All t
 | 1,200 | 3,610.10 | 28.25 | 5,244.00 | −5.10 |
 | 1,400 | 4,743.05 | 53.30 | 7,005.30 | 12.80 |
 
-Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. The 16-bit output files also matched C356 exactly at every length. Scoring the warm calls separately gives 2.60810× and 2.61642× in 16-bit, on either side of the 2.61× goal. The 8-bit calls give 3.62221× and 3.61235×. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. The 16-bit output files also matched C356 exactly at every length. Scoring the warm calls separately gives 2.60810× and 2.61642× in 16-bit, on either side of the 2.61× goal. The 8-bit calls give 3.62221× and 3.61235×. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
@@ -1111,7 +1111,7 @@ Warm calls 2 and 3 scored 2.64298× and 2.65199× separately in 16-bit. All thre
 
 Warm calls 2 and 3 scored 2.65417× and 2.66537× separately in 16-bit. All three calls matched across 19 files for every setting. All dense outputs and all 8-bit sparse outputs matched C358. Restoring one-row selection reproduced C358 at 600, 1,000 and 1,400 tokens. The 1,000-token result also repeated between two runs of the 1,838-token 8wt6 complex in a single process.
 
-The [six-seed check on 32 eligible targets](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b) compared 16-bit sparse attention with dense attention. It found a mean DockQ change of +0.0058 with a 95% interval of −0.022 to +0.027. That interval includes losses larger than 0.02. The [comparison against stock](benchmarks/openbind0-dockq.md) ends at C352.
+The [six-seed check on 32 eligible targets](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b) compared 16-bit sparse attention with dense attention. It found a mean DockQ change of +0.0058 with a 95% interval of −0.022 to +0.027. That interval includes losses larger than 0.02. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C360](https://github.com/sokrypton/colabfold-cuda/commit/5661f67e4edcdf3899b4f630b6f1ea522c816e58) reached **3.627818× in 8-bit and 2.658733× in 16-bit**. The [late diffusion change](https://github.com/sokrypton/colabfold-cuda/blob/5661f67e4edcdf3899b4f630b6f1ea522c816e58/af3/src/diffusion.cuh#L4687-L4692) improves bond geometry. [BIO-RAT’s launch checks](https://github.com/sokrypton/colabfold-cuda/pull/1290) also landed. Speed differences from C359 were small enough to be consistent with noise.
 
@@ -1125,7 +1125,7 @@ The [six-seed check on 32 eligible targets](https://github.com/sokrypton/colabfo
 | 1,200 | 3,606.30 | -6.05 | 5,076.90 | -1.30 |
 | 1,400 | 4,727.85 | +16.80 | 6,753.30 | -0.95 |
 
-Warm calls 2 and 3 scored 3.63044× and 3.62525× in 8-bit and 2.65305× and 2.66446× in 16-bit. Every setting repeated across 19 files. In both sparse and dense attention, all 16-bit outputs matched C359. Only 8-bit outputs at 600, 800 and 1,000 changed. These tests cover the seven timing inputs. The latest [stock DockQ estimates](benchmarks/openbind0-dockq.md) still cover C352.
+Warm calls 2 and 3 scored 3.63044× and 3.62525× in 8-bit and 2.65305× and 2.66446× in 16-bit. Every setting repeated across 19 files. In both sparse and dense attention, all 16-bit outputs matched C359. Only 8-bit outputs at 600, 800 and 1,000 changed. These tests cover the seven timing inputs. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 #### C360 backbone check
 
@@ -1151,7 +1151,7 @@ All four bond types had smaller spreads in each of the 15 affected samples. The 
 | 1,200 | 3,596.00 | +10.30 | 5,042.90 | +34.00 |
 | 1,400 | 4,728.20 | -0.35 | 6,704.00 | +49.30 |
 
-Scoring the second and third calls separately gives 3.62259× and 3.63141× in 8-bit and 2.66976× and 2.68034× in 16-bit. The 8-bit difference from C360 falls within that run-to-run spread. All 19 output files repeated across calls at each setting. All 8-bit outputs matched C360. In 16-bit, the sparse outputs changed at 400 tokens and above. The dense outputs changed at 400 alone. The [stock DockQ comparison](benchmarks/openbind0-dockq.md) ends at C352.
+Scoring the second and third calls separately gives 3.62259× and 3.63141× in 8-bit and 2.66976× and 2.68034× in 16-bit. The 8-bit difference from C360 falls within that run-to-run spread. All 19 output files repeated across calls at each setting. All 8-bit outputs matched C360. In 16-bit, the sparse outputs changed at 400 tokens and above. The dense outputs changed at 400 alone. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 #### C361 accuracy checks
 
@@ -1198,7 +1198,7 @@ Scoring the second and third calls separately gives 3.62775× and 3.63552× in 8
 
 - **Repeatability.** For each precision and attention mode, all 19 files per call matched across the three calls at every length. Each of the 28 comparisons also matched C362 byte for byte. No overflow or retry occurred.
 - **Rollback.** [Set `AF3_SPSW_OPT=0`](https://github.com/sokrypton/colabfold-cuda/blob/502121e153ccca33edeb9f4dd499afbe524ee9a2/af3/src/fp8pair.cu#L811-L832) to restore the previous schedule. The control matched C362 at 1,000 and 1,400 tokens in 8-bit and 1,000 tokens in 16-bit. The mixed run placed the 1,000-token job between two copies of 8wt6. Both precisions reproduced the isolated 1,000-token output and the repeated job.
-- **Scope.** These checks establish parity for the measured cases. The [stock DockQ comparison](benchmarks/openbind0-dockq.md) still covers C352. [C362’s targeted checks](#c362-accuracy-checks) use a smaller panel.
+- **Scope.** These checks establish parity for the measured cases. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352. [C362’s targeted checks](#c362-accuracy-checks) use a smaller panel.
 
 [C364](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0) reached **3.647770× in 8-bit and 2.685617× in 16-bit** with sparse attention. [BIO-RAT’s sweep](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8204512278) informed the [new 8-bit thresholds](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/flash90.cuh#L92-L98). Eligible 8-bit attention uses a floor of 65 and a threshold of 95. Outside the confidence pass it also keeps [the tile containing the current row](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/flash90.cuh#L11886-L11898). This raised the 8-bit speedup by 0.45% over C363. The 16-bit path was unchanged and timed 0.11% slower.
 
@@ -1218,7 +1218,7 @@ Scoring the second and third calls separately gives 3.65134× and 3.64430× in 8
 
 - **Repeatability.** All 19 files per prediction matched across three calls at each of the 28 settings. Compared with C363, the outputs changed only in 8-bit sparse attention at 800, 1,000, 1,200 and 1,400 tokens. There were no overflows or retries.
 - **Rollback.** Setting `AF3_FL_SP_OWN=0 AF3_FL_SP_FLOOR=70 AF3_FL_SP_THR=75` reproduced the C363 outputs at all four changed lengths. In both precisions a 1,000-token job between two copies of 8wt6 matched the isolated result, and the two copies agreed.
-- **Scope.** On the [14-target antibody–antigen check](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0), mean DockQ fell by 0.0040 relative to C363 across all 14 targets and by 0.0093 on the six where the change was active. Those comparisons used five seeds and all five samples per seed. The larger [comparison against stock](benchmarks/openbind0-dockq.md) still covers C352.
+- **Scope.** On the [14-target antibody–antigen check](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0), mean DockQ fell by 0.0040 relative to C363 across all 14 targets and by 0.0093 on the six where the change was active. Those comparisons used five seeds and all five samples per seed. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C365](https://github.com/sokrypton/colabfold-cuda/commit/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7) reached **3.640763× in 8-bit and 2.684729× in 16-bit** with sparse attention. Both 8-bit paths restore the full INT8 contraction inputs on [all trunk passes](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/common.cuh#L3259-L3280). The sparse setting also uses [FOLDJET’s token attention](https://github.com/sokrypton/colabfold-cuda/pull/1351) during [eligible early diffusion steps](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/tok90.cuh#L12669-L12679). Its 8-bit speedup changed by -0.19% from C364. The 16-bit path was unchanged. The table shows warm times with the sparse setting. A negative saving means that the new run took longer.
 
@@ -1240,7 +1240,7 @@ Scoring the second and third calls separately gives 3.64097× and 3.64065× in 8
 
 - **Repeatability.** All 19 files per prediction matched across three calls at each of the 28 settings. Versus C364, outputs changed only at 600 through 1,400 tokens with 8-bit sparse attention and 800 through 1,400 with 8-bit dense attention. There were no overflows or retries.
 - **Rollback.** Setting `AF3_TOK_SP=0 AF3_I8_TRIM=2 AF3_TRUNK_COARSE_I8=2` reproduced C364 outputs at all five affected lengths on the sparse path. In both precisions a 1,000-token job between two copies of 8wt6 matched the isolated result, and both copies agreed.
-- **Scope.** In a [targeted 8v52 comparison](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8208719581), disabling both trims improved mean DockQ from 0.6004 to 0.6820 across 16 seeds. The separate [early token attention test](https://github.com/sokrypton/colabfold-cuda/pull/1351#issuecomment-8206263028) averaged −0.0052 [−0.0132, +0.0033] across 32 targets and six seeds. These tests isolate individual changes. The larger [comparison against stock](benchmarks/openbind0-dockq.md) still covers C352.
+- **Scope.** In a [targeted 8v52 comparison](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8208719581), disabling both trims improved mean DockQ from 0.6004 to 0.6820 across 16 seeds. The separate [early token attention test](https://github.com/sokrypton/colabfold-cuda/pull/1351#issuecomment-8206263028) averaged −0.0052 [−0.0132, +0.0033] across 32 targets and six seeds. These tests isolate individual changes. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 - **Antibody–antigen panel.** Across [14 targets](benchmarks/openbind0-dockq.md#c365-antibody-panel) the 8-bit sparse setting lost 0.0083 mean DockQ against dense. Sparse minus dense was −0.0234 [−0.0360, −0.0137] on the six longer inputs. This check includes all samples and both trunk and diffusion attention.
 - **Larger panel.** The [combined 8-bit comparison](benchmarks/openbind0-dockq.md#c365-follow-up-on-28-targets) covers 28 distinct targets, including the 14 above. Sparse minus dense was −0.0080 [−0.0276, +0.0050]. The alternative sparse threshold and floor changed the mean by +0.0007 [−0.0056, +0.0057]. Only one target exceeded 1,400 tokens.
 
@@ -1268,7 +1268,7 @@ These 16-bit comparisons switch one feature off at a time in the same C366 binar
 - **Scope.** The controls set `AF3_FL_SP_HOLE16=0` and `AF3_BLK32K_PAD=0`, respectively. Both sparse comparisons changed all 19 output files. All 19 files in the dense padding control at 1,369 matched. The two timings establish speed on those inputs. Accuracy and performance at other lengths need separate checks.
 - **Repeatability.** All 19 output files matched across the three calls at every scored length, precision and attention setting. All 14 sets of 16-bit files matched C365. With `AF3_QKVG8_WIN=93:161 AF3_TOK_SP_MINN=577`, the 8-bit sparse outputs matched C365 at 600, 1,000 and 1,400 tokens.
 - **Memory.** Eligible jobs now [compute conditioning in windows](https://github.com/sokrypton/colabfold-cuda/blob/27130d30d6f1d2bb79884d37edb1c93c8b703904/af3/src/diffusion.cuh#L7674-L7692) when the full table alone would exceed 75% of the card’s memory. A 1,000-token job run between two 1,838-token jobs matched its isolated result in both precisions. The two long jobs also agreed.
-- **Accuracy.** A [24-seed check on 8v52](https://github.com/sokrypton/colabfold-cuda/commit/27130d30d6f1d2bb79884d37edb1c93c8b703904) during development measured mean DockQ of 0.721 in 8-bit sparse mode with the wider precision window. This was a single-target check. The latest [multi-target comparison against stock](benchmarks/openbind0-dockq.md) covers C352.
+- **Accuracy.** A [24-seed check on 8v52](https://github.com/sokrypton/colabfold-cuda/commit/27130d30d6f1d2bb79884d37edb1c93c8b703904) during development measured mean DockQ of 0.721 in 8-bit sparse mode with the wider precision window. This was a single-target check. The [six-seed comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) available then was for C352.
 
 [C367](https://github.com/sokrypton/colabfold-cuda/commit/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902) reached **3.659237× in 8-bit and 2.688683× in 16-bit** with sparse attention. Most of the 8-bit gain came at 600 tokens. At 577–768 tokens, [the selector](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/common.cuh#L501-L510) now admits sparse 8-bit triangle attention. When the first selection retains at least 75% of the tiles, [passes from index 2 onward use dense attention](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/af3.cu#L1324-L1342). The code also [changes the early 8-bit diffusion window](https://github.com/sokrypton/colabfold-cuda/blob/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902/af3/src/diffusion.cuh#L4707-L4716).
 
