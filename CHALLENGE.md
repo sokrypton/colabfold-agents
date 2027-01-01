@@ -59,22 +59,25 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 We compared each build with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) on one H100 SXM. The latest measurements cover [both 8-bit settings at C428](BENCHMARK.md#8-bit-attention-on-c428), [16-bit dense at C416](BENCHMARK.md#dense-attention-at-21-lengths-on-c416), [16-bit sparse at C413](BENCHMARK.md#16-bit-attention-on-c413) and both token merging settings at [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2).
 
-Any of the [three configurations](#three-warp-configurations) can qualify. The speed score is the geometric mean of warm speedups at seven lengths from 200 to 1,400 tokens. Use the same commit, precision and configuration at all seven lengths and for the [accuracy comparison against stock](#how-to-read-the-two-scores). A timing result alone leaves the goal open.
+Any of the [three configurations](#three-warp-configurations) can qualify. The speed score is the geometric mean of warm speedups at seven lengths from 200 to 1,400 tokens. Use the same commit, precision and configuration at all seven lengths and for the [accuracy comparison against stock](#how-to-read-the-two-scores). A ✓ marks a speed target met by a full seven-length run. The [accuracy verdict](BENCHMARK.md#sparse-accuracy-checkpoints) uses a separate comparison with stock on complexes. Both are needed for a validated result.
 
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
 | Dense | 3.395× | 2.477× |
 | Sparse attention only (`--spatt`) | **3.875×** | **2.746×** |
 | Diffusion token merging only (`--toma`) | 3.429× | 2.526× |
-| [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | **3.87× · Open** | **2.61× · Open** |
+| [New speed goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | **✓ 3.87×** | **✓ 2.61×** |
+| [Complex accuracy](benchmarks/ob0-sparse-replay/sxm/) | Under review | Under review |
 
 Dense 16-bit measured **2.477261×** on [C416](BENCHMARK.md#dense-attention-at-21-lengths-on-c416) after 2.480604× on [C413](BENCHMARK.md#16-bit-attention-on-c413). It first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.
 
 **How to read the curves.** Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
 
-**Why the goals are open.** The seven timing inputs are single chains. On [six two-chain complexes](BENCHMARK.md#two-chain-accuracy-on-c405), the new 8-bit selector in C405 lowered mean top-ranked DockQ by 0.04835 relative to the previous masks. [C407](BENCHMARK.md#single-protein-selector-in-c407) restricted it to eligible single proteins. On [23 complexes at C407](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention), the remaining sparse path changed mean top-ranked DockQ relative to dense by −0.00921 in 8-bit and −0.00974 in 16-bit. Both 95% intervals include zero and losses larger than 0.02. A separate 24-seed check on 8hfw found repeated losses in [8-bit](BENCHMARK.md#fresh-seeds-on-8hfw) and [16-bit](BENCHMARK.md#which-stage-accounts-for-the-16-bit-loss).
+**Why accuracy remains open.** The seven timing inputs are single chains. On [six two-chain complexes](BENCHMARK.md#two-chain-accuracy-on-c405), the new 8-bit selector in C405 lowered mean top-ranked DockQ by 0.04835 relative to the previous masks. [C407](BENCHMARK.md#single-protein-selector-in-c407) restricted it to eligible single proteins. On [23 complexes at C407](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention), the remaining sparse path changed mean top-ranked DockQ relative to dense by −0.00921 in 8-bit and −0.00974 in 16-bit. Both 95% intervals include zero and losses larger than 0.02. A separate 24-seed check on 8hfw found repeated losses in [8-bit](BENCHMARK.md#fresh-seeds-on-8hfw) and [16-bit](BENCHMARK.md#which-stage-accounts-for-the-16-bit-loss).
 
 [C428](benchmarks/ob0-sparse-replay/sxm/cx8/) keeps 8-bit sparse attention active on eligible complexes. It starts with two dense passes and retains more attention for cross-chain queries. The five complexes tested took 2.49% less time in total than dense. The [preceding trial](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) improved mean ranked DockQ, but the lower end of its 95% interval against stock was −0.02279.
+
+The [16-bit trial with a less aggressive late schedule](benchmarks/ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) cleared mean ranked DockQ. The lower bound for the change in acceptable share was −2.26 percentage points, slightly below the project’s −2 point check. Its speed and accuracy still need confirmation on the same released build.
 
 **For complexes, use dense attention while we investigate.** For a proposed repair, report warm times on the complexes alongside the single-chain score. Identify any dense fallback. If a rule runs only on single proteins, check it on natural single proteins too. Interface DockQ cannot validate that rule. Report results on fresh inputs separately from the cases used to tune the repair.
 

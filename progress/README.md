@@ -1,6 +1,6 @@
 # Charts and data
 
-WARP plots measured speeds in commit order, including dips. A later change to improve accuracy gets a new measurement. See the [accuracy checkpoints](../BENCHMARK.md#sparse-accuracy-checkpoints) before interpreting a timing result as a completed goal.
+WARP plots measured speeds in commit order, including dips. A later change to improve accuracy gets a new measurement. A ✓ marks a [speed target](../CHALLENGE.md#h100-targets) when a displayed configuration’s latest full seven-length speedup reaches the threshold before rounding. [Complex accuracy](../BENCHMARK.md#sparse-accuracy-checkpoints) is reported separately.
 
 | Chart | Source |
 |---|---|
