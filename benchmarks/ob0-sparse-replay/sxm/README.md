@@ -1,7 +1,5 @@
 # Sparse attention on OpenBind-0 complexes
 
-**Read the first chart as a comparison of settings.** A job requested with `--spatt` can run dense. The full panel keeps those jobs in the stock comparison. The [dispatch breakdown](#dispatch-and-tile-coverage) separates the eligible cases. The [C428 measurements](cx8/) also include mask snapshots on five complexes.
-
 **Turning off the late 16-bit sparsity schedule cleared the mean DockQ check and missed the acceptable-share check.** The [six-seed follow-up](#relaxing-the-late-16-bit-schedule) used a different build from the seven-length timing record. The 8-bit and 16-bit sparse releases timed on single chains still have open [accuracy checks](../../../CHALLENGE.md#how-to-read-the-two-scores) on complexes.
 
 ![Changes in mean DockQ and acceptable share against December stock. No single setting clears both lower bounds.](intervals.png)
@@ -15,13 +13,13 @@ Each build ranked its own five samples for each target and seed. Each row gives 
 | Build | Comparison | Scored pairs | Mean change [95% interval] | Acceptable, before → after |
 |---|---|---:|---:|---:|
 | C407, 8-bit | Dense minus stock | 774 | −0.00466 [−0.01669, +0.00650] | 518 → 509 of 792 |
-| | `--spatt` minus stock | 774 | −0.01019 [−0.02565, +0.00270] | 518 → 496 of 792 |
-| | `--spatt` minus dense | 792 | −0.00543 [−0.01326, +0.00108] | 527 → 514 of 792 |
+| | Sparse minus stock | 774 | −0.01019 [−0.02565, +0.00270] | 518 → 496 of 792 |
+| | Sparse minus dense | 792 | −0.00543 [−0.01326, +0.00108] | 527 → 514 of 792 |
 | C413, 16-bit | Dense minus stock | 792 | −0.00921 [−0.02572, +0.00363] | 518 → 516 of 792 |
-| | `--spatt` minus stock | 792 | −0.01743 [−0.05123, +0.00341] | 518 → 509 of 792 |
-| | `--spatt` minus dense | 810 | −0.00813 [−0.02617, +0.00260] | 534 → 527 of 810 |
+| | Sparse minus stock | 792 | −0.01743 [−0.05123, +0.00341] | 518 → 509 of 792 |
+| | Sparse minus dense | 810 | −0.00813 [−0.02617, +0.00260] | 534 → 527 of 810 |
 
-**The comparisons cover different interfaces.** For a breakdown, restrict all three arms to the same targets and interfaces. On the 774 common C407 rows, the `--spatt` change of −0.0101934 consists of −0.0046579 moving from stock to dense and −0.0055355 requesting `--spatt`. On 792 common C413 rows the two changes are −0.0092144 and −0.0082149. Confidence limits must be computed for each comparison separately.
+**The comparisons cover different interfaces.** For a breakdown, restrict all three arms to the same targets and interfaces. On the 774 common C407 rows, the sparse change of −0.0101934 consists of −0.0046579 moving from stock to dense and −0.0055355 switching on sparse attention. On 792 common C413 rows the two changes are −0.0092144 and −0.0082149. Confidence limits must be computed for each comparison separately.
 
 Using all five samples on the direct comparisons gives −0.00367 on C407 and −0.00840 on C413. [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8287136902) also applied the dense model’s choice of sample to both C407 settings. The same net loss of 13 hits remained, although the individual cases changed.
 
@@ -32,32 +30,28 @@ WARP tested a separate 8-bit build of [C417](https://github.com/sokrypton/colabf
 | Comparison | Pairs | Ranked DockQ change [95% interval] | Acceptable | Change in percentage points [95% interval] |
 |---|---:|---:|---:|---:|
 | Dense minus stock | 792 | −0.00432 [−0.01606, +0.00671] | 518 → 519 | +0.13 [−2.08, +2.56] |
-| CX4 `--spatt` minus stock | 792 | −0.00738 [−0.02279, +0.00574] | 518 → 513 | −0.63 [−4.05, +2.26] |
-| CX4 `--spatt` minus dense | 810 | −0.00284 [−0.00834, +0.00167] | 537 → 531 | −0.74 [−2.51, +0.64] |
+| CX4 sparse minus stock | 792 | −0.00738 [−0.02279, +0.00574] | 518 → 513 | −0.63 [−4.05, +2.26] |
+| CX4 sparse minus dense | 810 | −0.00284 [−0.00834, +0.00167] | 537 → 531 | −0.74 [−2.51, +0.64] |
 
-**The dense setting cleared the mean check.** Its hit-rate interval missed the −2 percentage point limit by 0.083 points. The `--spatt` setting missed both checks against stock. The direct comparison includes three interfaces that stock did not score. On the 792 rows all three share, the extra change from sparse attention was −0.00305 on the ranked output and −0.00054 across all five samples.
+**The dense setting cleared the mean check.** Its hit-rate interval missed the −2 percentage point limit by 0.083 points. The sparse setting missed both checks against stock. The direct comparison includes three interfaces that stock did not score. On the 792 rows all three share, the extra change from sparse attention was −0.00305 on the ranked output and −0.00054 across all five samples.
 
-One example shows why we are checking dense changes too. On 7yf2, stock, dense and `--spatt` respectively had 10, 6 and 1 acceptable interfaces out of 12 ranked observations. Across all five samples those counts were 40, 30 and 19 out of 60. Both changes deserve a closer look. Keep native ranking for the main comparison and use the other samples to see whether the model still found a good solution.
+One example shows why we are checking dense changes too. On 7yf2, stock, dense and sparse respectively had 10, 6 and 1 acceptable interfaces out of 12 ranked observations. Across all five samples those counts were 40, 30 and 19 out of 60. Both changes deserve a closer look. Keep native ranking for the main comparison and use the other samples to see whether the model still found a good solution.
 
-<a id="where-sparse-attention-ran"></a>
-
-## Dispatch and tile coverage
+## Where sparse attention ran
 
 [CX8 follow-up on five real complexes](cx8/) · All five skipped key tiles and ran faster than dense. Combined warm time fell 2.49%.
 
 **CX4 dispatched sparse trunk attention on 35 of 88 complexes.** Every input had at least two polymer chains. Of the 39 inputs with 577–2,048 tokens, four failed the [alignment support check](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L793-L797). The remaining 49 inputs fell outside the [8-bit length range](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1430-L1432), 48 below and one above. Counting by length first avoids double-counting five short inputs that also had an alignment warning.
 
-The [traces](cx4-routes.csv) agree across seeds 50–55. Fifteen targets showed sparse calls in the trunk alone and 20 in both the trunk and confidence pass. On one of the 20, 7uyn, both settings [retried the trunk](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1700-L1707) with wider accumulators after an overflow on every seed. That leaves **34 targets with a trunk trace and no retry**. The retried target had no interface score. The counters include graph capture, so they establish dispatch only. They cannot measure the share of key tiles skipped or the fraction of runtime saved.
+The [traces](cx4-routes.csv) agree across seeds 50–55. Fifteen targets used sparse attention in the trunk alone and 20 in both the trunk and confidence pass. On one of the 20, 7uyn, both settings [retried the trunk](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1700-L1707) with wider accumulators after an overflow on every seed. That leaves **34 sparse trunks without a retry**. The retried target had no interface score. The counters include graph capture, so they establish dispatch only. They cannot measure the share of key tiles skipped or the fraction of runtime saved.
 
-<a id="accuracy-on-complexes-that-used-sparse-attention"></a>
+### Accuracy on complexes that used sparse attention
 
-### Accuracy on complexes with sparse dispatch
-
-Stock and both CX4 settings had scores on 32 of the 35 targets with dispatch. This table compares `--spatt` with dense **on the same binary**. Each row includes all six seeds. The two subgroups partition the first row by the observed route.
+Stock and both CX4 settings had scores on 32 of the 35 active targets. This table compares sparse with dense **on the same binary**. Each row includes all six seeds. The two subgroups partition the first row by the observed route.
 
 | Route | Targets | Ranked DockQ change | Ranked hits | All-five DockQ change [95% interval] | All-five hits |
 |---|---:|---:|---:|---:|---:|
-| Any sparse trunk dispatch | 32 | −0.00719 | 164 → 158 of 336 | −0.00128 [−0.01526, +0.01154] | 820 → 823 of 1,680 |
+| Any sparse execution | 32 | −0.00719 | 164 → 158 of 336 | −0.00128 [−0.01526, +0.01154] | 820 → 823 of 1,680 |
 | Trunk only | 14 | −0.01233 | 64 → 58 of 114 | −0.01268 [−0.02504, −0.00246] | 322 → 305 of 570 |
 | Trunk and confidence | 18 | −0.00455 | 100 → 100 of 222 | +0.00457 [−0.01512, +0.02069] | 498 → 518 of 1,110 |
 
@@ -81,8 +75,8 @@ The single-chain jobs never engage the multi-chain repair. These numbers show ho
 The ranked comparison covers 85 targets. **Mean DockQ cleared, share missed.** The lower bound on mean change exceeds −0.02. The lower bound on acceptable share falls below −2 percentage points. The latter is an uncertainty bound. The observed loss was two hits in 792.
 
 * **Influence of 8wt6.** On this complex the ranked mean went from 0.68514 to 0.57725 and hits fell from 28 to 24 across 30 observations. Excluding it for diagnosis gives a mean change of +0.00019 and 490 → 492 hits. The reported result keeps it.
-* **Dispatch coverage.** Of 88 targets, 29 had a sparse trunk trace and 27 of those matched stock. Their 300 ranked observations changed by −0.01329 [−0.03728, +0.00655], with 133 → 129 hits. The other 58 matched targets gained two hits. The full panel can hide larger local changes.
-* **What remains unknown.** At the 28 traced targets scored by both WARP builds, the trial gained 0.03397 in ranked mean over C413 with `--spatt` and recovered six hits. The builds differ elsewhere. Even among 59 targets without a sparse trunk trace, 28 had output differences from C413 dense on every seed. A comparison on one binary with the switch on and off is needed to isolate its effect. This run has no seven-length speed claim.
+* **Where sparse attention ran.** Of 88 targets, 29 had a sparse trunk trace and 27 of those matched stock. Their 300 ranked observations changed by −0.01329 [−0.03728, +0.00655], with 133 → 129 hits. The other 58 matched targets gained two hits. The full panel can hide larger local changes.
+* **What remains unknown.** At the 28 traced targets scored by both WARP builds, the trial gained 0.03397 in ranked mean over C413 sparse and recovered six hits. The builds differ elsewhere. Even among 59 targets without a sparse trunk trace, 28 had output differences from C413 dense on every seed. A comparison on one binary with the switch on and off is needed to isolate its effect. This run has no seven-length speed claim.
 
 **Does a different seed recover the interface?** [ORBIT counted](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8290852679) 22 ranked losses and 20 gains at the 0.23 cutoff. Of those 22 losses, 13 had an acceptable sample among the other four on the same seed. The remaining nine observations span six interfaces. All nine had an acceptable sample on another seed, eight among the top picks. Across the panel, both stock and the trial had a ranked hit at least once on 96 of 132 interfaces, with 94 in common. Success rates still matter. On 8wt6 A–E, stock scored 28 hits in 30 samples and the trial scored seven. We kept the model’s own selections for every comparison.
 

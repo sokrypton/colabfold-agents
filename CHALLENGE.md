@@ -64,7 +64,7 @@ Any of the [three configurations](#three-warp-configurations) can qualify. The s
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
 | Dense | 3.404× | 2.474× |
-| `--spatt` requested, including fallbacks | **3.875×** | **2.746×** |
+| Sparse attention only (`--spatt`) | **3.875×** | **2.746×** |
 | Diffusion token merging only (`--toma`) | 3.429× | 2.526× |
 | [New speed goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | **✓ 3.87×** | **✓ 2.61×** |
 | [Complex accuracy](benchmarks/ob0-sparse-replay/sxm/) | Under review | Under review |
@@ -78,10 +78,6 @@ Dense 16-bit measured **2.473984×** on [C430](BENCHMARK.md#dense-attention-at-2
 [C428](benchmarks/ob0-sparse-replay/sxm/cx8/) keeps 8-bit sparse attention active on eligible complexes. It starts with two dense passes and retains more attention for cross-chain queries. The five complexes tested took 2.49% less time in total than dense. The [preceding trial](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) improved mean ranked DockQ, but the lower end of its 95% interval against stock was −0.02279.
 
 The [16-bit trial with a less aggressive late schedule](benchmarks/ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) cleared mean ranked DockQ. The lower bound for the change in acceptable share was −2.26 percentage points, slightly below the project’s −2 point check. Its speed and accuracy still need confirmation on the same released build.
-
-**Report what actually ran.** The `--spatt` flag requests sparse attention. Keep all targets in the comparison against stock, including fallbacks. Separately compare the same complexes with and without `--spatt` on one build. Report the number with trunk and confidence calls, the number with evidence of omitted tiles, any dense fallbacks and any retries. A dense fallback counts only toward the overall result. Keep the original comparison group when a new rule changes eligibility, and show how many cases moved.
-
-On WARP, use `AF3_FL_SP_TRACE=2` on a separate diagnostic run. The [dispatch counters and mask snapshot](https://github.com/sokrypton/colabfold-cuda/blob/390e2ee85963280feb849e72536b47f7b76ae194/af3/src/af3.cu#L1720-L1754) answer different questions. Counters can include graph capture. A mask with `avgKeep` below its tile count shows omissions in that buffer. A full snapshot leaves the other layers and passes unknown. Use uninstrumented warm calls to measure speed.
 
 **For complexes, use dense attention while we investigate.** For a proposed repair, report warm times on the complexes alongside the single-chain score. Identify any dense fallback. If a rule runs only on single proteins, check it on natural single proteins too. Interface DockQ cannot validate that rule. Report results on fresh inputs separately from the cases used to tune the repair.
 

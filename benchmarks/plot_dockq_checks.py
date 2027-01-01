@@ -161,7 +161,7 @@ def draw(rows):
         y = ordinate(i)
         label(.04, y, r["release"], 12, ink, True)
         label(.098, y, f'{r["precision_bits"]}-bit', 12, c, True)
-        label(.169, y, "--spatt" if r["option"] == "spatt" else "ToMA", 12, ink)
+        label(.169, y, "Sparse" if r["option"] == "spatt" else "ToMA", 12, ink)
         label(.277, y, str(r["seeds"]), 12, sub, False, "center")
         if i and r["precision_bits"] != rows[i-1]["precision_bits"]:
             line((y + ordinate(i-1)) / 2)

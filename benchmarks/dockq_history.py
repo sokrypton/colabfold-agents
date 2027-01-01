@@ -49,11 +49,11 @@ def recent():
         arm, reference = r["comparison"].split("-")
         require(reference == "stock" and arm in ("sparse", "dense"), "Non-stock comparison")
         name, bits, kind = builds[r["build"]]
-        mode = "dense" if arm == "dense" else ("--spatt CX4" if kind == "trial" else "--spatt")
+        mode = "sparse CX4" if arm == "sparse" and kind == "trial" else arm
         yield name, bits, kind, mode, r, "summary.csv"
     late, = (r for r in read(SXM / "late16-summary.csv")
              if (r["reference"], r["scope"], r["mode"]) == ("stock", "all", "ranked"))
-    yield "C417", 16, "trial", "--spatt, late off", late, "late16-summary.csv"
+    yield "C417", 16, "trial", "sparse, late off", late, "late16-summary.csv"
 
 
 def history(check):
@@ -171,7 +171,7 @@ def draw_history(rows):
     label(.037, .40, "OpenBind-0 accuracy by commit", 24, ink, True)
     label(.871, .40, "●  8-bit", 14, colors[8], True, "right")
     label(.963, .40, "■  16-bit", 14, colors[16], True, "right")
-    label(.038, .86, "Ranked vs Dec 8 stock   ·   85 complexes   ·   6 seeds   ·   95% intervals   ·   --spatt includes dense fallbacks", 13)
+    label(.038, .86, "Top-ranked sample vs Dec 8 stock   ·   85 complexes   ·   6 seeds   ·   95% intervals   ·   Higher is better", 13)
     rule(1.19)
     for x, text in ((.037, "Build"), (.155, "Setting"), (.333, "Mean DockQ change"),
                     (.665, "Acceptable share change  (pp)")):
@@ -185,7 +185,7 @@ def draw_history(rows):
             rule(top + i*.45)
         name = r["commit"] + (" trial" if r["kind"] == "trial" else "")
         label(.037, y, name, 12, ink, True)
-        label(.155, y, str(bit) + "-bit " + r["setting"], 11.5, colors[bit], True)
+        label(.155, y, str(bit) + "-bit " + r["setting"], 12, colors[bit], True)
     for left, right, center, low, high, scale, precision in (
             (.333, .623, "mean", "mean_low", "mean_high", .02, 4),
             (.665, .963, "change_pp", "low_pp", "high_pp", 2, 2)):

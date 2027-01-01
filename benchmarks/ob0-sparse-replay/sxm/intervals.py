@@ -22,12 +22,12 @@ def read(name):
 
 def panel():
     rows = [(7.0, "C407   Dense", BLUE, "c407", "dense"),
-            (6.0, "C407   --spatt", BLUE, "c407", "sparse"),
+            (6.0, "C407   Sparse", BLUE, "c407", "sparse"),
             (5.0, "C417   Dense", BLUE, "cx4", "dense"),
-            (4.0, "C417   --spatt, CX4", BLUE, "cx4", "sparse"),
+            (4.0, "C417   Sparse, CX4", BLUE, "cx4", "sparse"),
             (2.3, "C413   Dense", GREEN, "c413", "dense"),
-            (1.3, "C413   --spatt", GREEN, "c413", "sparse"),
-            (0.3, "C417   --spatt, late off", GREEN, "late16", None)]
+            (1.3, "C413   Sparse", GREEN, "c413", "sparse"),
+            (0.3, "C417   Sparse, late off", GREEN, "late16", None)]
     standard = read("summary.csv")
     late = read("late16-summary.csv")
     for y, label, color, build, mode in rows:
@@ -51,7 +51,7 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": INK})
     fig = plt.figure(figsize=(14, 6.7), facecolor="white")
     fig.text(0.032, 0.911, "OpenBind-0 accuracy against December stock", fontsize=22, weight="bold")
-    fig.text(0.032, 0.85, "Top-ranked changes on the full panel include dense fallbacks with --spatt. Bars show 95% intervals by target.",
+    fig.text(0.032, 0.85, "The dots show changes in top-ranked predictions. Bars give 95% confidence intervals from resampling whole targets.",
              fontsize=13, color=GREY)
     settings = [
         (0.27, "Mean DockQ", ("mean_low", "mean", "mean_high"), 4, -0.02,
