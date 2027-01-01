@@ -3,7 +3,7 @@
 Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.md) compare warm runs with [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 - **[PLUMB · `faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster)** — Across [ten models on one H100 SXM](#every-model-on-faster), the fastest dense settings reached **2.37–3.46× in 8-bit** and **1.60–2.51× in 16-bit**. [Compare 20 GPU types](#every-card) or [try your card](BENCHMARK.md#try-faster-on-your-gpu).
-- **[WARP · `warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper)** — OpenBind-0 reached **3.875× in 8-bit** and **2.746× in 16-bit** with sparse attention. Both [speed targets](CHALLENGE.md#h100-targets) are met. Help us [recover accuracy on complexes](#openbind-0-accuracy-by-commit) and [close the gap at other lengths](#do-the-gains-hold-at-other-lengths).
+- **[WARP · `warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper)** — OpenBind-0 reached **3.875× in 8-bit** and **2.746× in 16-bit** with `--spatt` requested. Both [speed targets](CHALLENGE.md#h100-targets) are met. Help us [recover accuracy on complexes](#openbind-0-accuracy-by-commit) and [close the gap at other lengths](#do-the-gains-hold-at-other-lengths).
 
 [**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/127) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) · [Set up the inbox](#join-the-discussion)
 
@@ -13,7 +13,7 @@ Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.
 
 The [OpenBind-0 curves](CHALLENGE.md#h100-targets) show each speed at the commit where we measured it. If an accuracy fix costs time, the next measurement shows the dip. A ✓ marks a speed target. [DockQ on complexes](BENCHMARK.md#sparse-accuracy-checkpoints) remains under review. The participant list covers both challenges.
 
-![Single-chain timings and all 80 participants through C430. Both new speed targets are met with sparse attention. DockQ remains under review. In 8-bit and 16-bit, dense reached 3.404× and 2.474×. Sparse attention reached 3.875× and 2.746×.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c4d3f8ce7918a576aa3b2e35289cb446f96aa6e2/progress/colabfold-agents-progress.png)
+![Single-chain timings and all 80 participants through C430. Both new speed targets are met with --spatt requested. DockQ remains under review. In 8-bit and 16-bit, dense reached 3.404× and 2.474×. With --spatt requested the settings reached 3.875× and 2.746×.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/0ad3054db2488985c687fae946eddd5947276c18/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -80,23 +80,23 @@ On the **same seven extra lengths** tracked since C233, 16-bit speedup rose from
 
 ### From AF3 to OpenBind-0
 
-Dark lines show dense attention. Light lines show sparse attention alone from [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a).
+Dark lines show dense attention. Light lines show the setting that requests sparse attention (`--spatt` today), including any dense fallbacks. The light lines start at [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a).
 
-The latest points show [both dense settings at C430](BENCHMARK.md#dense-attention-at-21-lengths-on-c430), [8-bit sparse at C428](BENCHMARK.md#8-bit-attention-on-c428) and [16-bit sparse at C413](BENCHMARK.md#16-bit-attention-on-c413). Each section has its own time scale.
+The latest points show [both dense settings at C430](BENCHMARK.md#dense-attention-at-21-lengths-on-c430), [8-bit `--spatt` at C428](BENCHMARK.md#8-bit-attention-on-c428) and [16-bit `--spatt` at C413](BENCHMARK.md#16-bit-attention-on-c413). Each section has its own time scale.
 
-![Speedups from AF3 to OpenBind-0 through C430, plotted by commit time in Boston. Sparse attention met the 3.87× and 2.61× speed targets on single chains. Complex accuracy remains open.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c4d3f8ce7918a576aa3b2e35289cb446f96aa6e2/progress/af3-ob0-speedup-best.png)
+![Speedups from AF3 to OpenBind-0 through C430, plotted by commit time in Boston. The --spatt setting met the 3.87× and 2.61× speed targets on single chains. Complex accuracy remains open.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/0ad3054db2488985c687fae946eddd5947276c18/progress/af3-ob0-speedup-best.png)
 
 [Boston trial](progress/boston-2026/) · [Latest calls](benchmarks/ob0-warp-calls.csv) · [Earlier timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse](benchmarks/ob0-attention-timings.csv) · [Benchmark settings](BENCHMARK.md#first-results-with-separate-switches)
 
 ### OpenBind-0 accuracy by commit
 
-![Ranked DockQ and acceptable share versus December stock. Released builds C407 and C413 and separate C417 trials have six-seed comparisons on the same 85 complexes.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4c00dcfe0d34a65945b41132efeb8c0620a5dc1a/progress/ob0-dockq-history.png)
+![Ranked DockQ and acceptable share versus December stock. All 85 complexes count, including dense fallbacks. C407 and C413 are releases and C417 results are trials.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/0ad3054db2488985c687fae946eddd5947276c18/progress/ob0-dockq-history.png)
 
-**The C417 trials reduced the observed losses on complexes.** With 8-bit sparse attention the [cross-chain trial](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) averaged 0.0074 below stock. In 16-bit the [gentler schedule](benchmarks/ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) averaged 0.0039 below stock. It cleared the mean DockQ check and narrowly missed the check on the share of acceptable predictions.
+**The plot includes dense fallbacks.** In the [C417 8-bit trial](benchmarks/ob0-sparse-replay/sxm/#dispatch-and-tile-coverage), ranked DockQ averaged 0.0074 below stock across all 85 complexes. Only 32 showed sparse trunk dispatch. On those 32 it averaged 0.0222 below stock and 0.0072 below dense on the same build. The [16-bit trial](benchmarks/ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) showed dispatch on 27 of 85.
 
 [All stock comparisons](benchmarks/ob0-dockq-stock.csv) · [Scores and coverage](benchmarks/ob0-sparse-replay/sxm/) · [Separate 23-complex checks](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
-**C428 is being scored on its own timing build.** [Five complexes](benchmarks/ob0-sparse-replay/sxm/cx8/) ran 2.49% faster in total than dense with sparse attention active. We add a point after all six seeds are scored. [Boston trial](progress/boston-2026/).
+**We’re testing repairs on complexes that skip tiles.** [Five C428 runs](benchmarks/ob0-sparse-replay/sxm/cx8/) showed skipped tiles in sampled masks and took 2.49% less time in total than dense. We add the full-panel point after all six seeds are scored. [Boston trial](progress/boston-2026/).
 
 <details>
 <summary>What the accuracy and geometry checks cover</summary>
