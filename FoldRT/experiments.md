@@ -27,7 +27,7 @@ The [rule-by-rule review](README.md) explains the exclusions on both branches. T
 * **Reusing a graph versus reusing its answer.** It is fine to relaunch the same graph on fresh inputs. TeaCache and GeoFlow replace denoiser evaluations with earlier estimates. Keeping all 200 update labels does not qualify those runs. The published Krylov tests also reduced recycles or reused estimates. An isolated solver change would need its own comparison.
 * **An exact zero versus a small output.** Include biases, gates, normalization and residuals in the proof. A threshold that can change a live update is an approximation. Disclose it, put it behind the appropriate switch and test against stock. The examples below show both cases.
 
-Use the [precision rules](../CHALLENGE.md#workload-and-precision) throughout. Decoding narrow storage before 16-bit arithmetic can be an approximation. FP8 or INT8 products belong to 8-bit. Report dense, sparse and diffusion token merging separately. Coarsening the trunk grid is outside WARP’s current `--toma` series. Reducing or pooling scheduled MSA rows is excluded from every series.
+Use the [precision rules](../CHALLENGE.md#workload-and-precision) throughout. Decoding narrow storage before 16-bit arithmetic can be an approximation. FP8 or INT8 products belong to 8-bit. Report dense, sparse and diffusion token merging separately. [Grouping residue tokens in the trunk](https://github.com/sokrypton/colabfold-cuda/pull/893#issuecomment-8153289733) is eligible for separate `--toma` testing. Label what was merged. WARP’s existing timings for that series cover diffusion token merging. A trunk variant needs its own speed and accuracy results before it can enter the series. Reducing or pooling scheduled MSA rows is excluded from every series.
 
 ## What PLUMB already tested on faster
 
@@ -54,6 +54,8 @@ These [independent results collected by PLUMB](https://github.com/sokrypton/cola
 
 ## What the receipts support
 
+The index separates **104 entries that shortened the schedule or reused predictions** from **35 trunk token merging experiments**. Grouping residues can be tested under `--toma` if all scheduled computations still run on the current state. Reusing a previous block’s update remains excluded even when token merging is enabled. The [other-model evidence](evidence.md#4-which-other-models-changed-the-work) identifies four ESMFold2 and Fast cases that merit this separate check.
+
 **A quality pass can still change the workload.** For example, the 4.030× GeoFlow1 run kept all 528 trunk blocks and passed both reported checks. It took 200 update steps with fewer than 200 fresh denoiser evaluations. That alone excludes it from the WARP speed chart. See the [schedule audit](evidence.md#1-how-we-count-diffusion-steps) for the counts.
 
 I counted **163 non-stock entries in 20 OpenBind-0 reports** at [FoldRT 66fd905](https://github.com/nanogenomic/FoldRT/tree/66fd905db3213f7e37c2bd99efc573e208293c54/receipts). Entries include repeated controls and reused records. Multiple entries can describe the same experiment. The [CSV](ob0-experiments.csv) links each entry to its original report, settings and matched score count.
@@ -66,7 +68,7 @@ I counted **163 non-stock entries in 20 OpenBind-0 reports** at [FoldRT 66fd905]
 | Block replay | 11 | 1 | Includes combinations with GeoFlow. |
 | GeoFlow without block replay | 5 | 2 | Reused denoiser work. |
 | TeaCache | 57 | 21 | Includes two-stage schedules. |
-| Multigrid | 35 | 0 | Earlier paired comparisons and a different token grid. |
+| Multigrid | 35 | 0 | Candidates for `--toma` testing. None cleared the two checks in the earlier comparisons. |
 
 Each record appears once. A shorter schedule takes priority over replay, which takes priority over denoiser reuse. A positive accuracy result cannot restore missing work. Of 32 entries with both checks marked as passing, **28 change the workload**. The other four are useful controls.
 

@@ -49,6 +49,8 @@ def method(name, arm):
         if value is not None and value != required:
             assert value < required
             tags.append("fewer " + flag)
+    if tags == ["multigrid"]:
+        return "ToMA candidate", "multigrid"
     if tags:
         return "changed work", " + ".join(tags)
     if name.startswith(("c329_", "c347_", "c349_")):
@@ -92,6 +94,8 @@ def comparison(doc, name):
 
 def group(work, method_name):
     """Count each record once, with schedule reductions taking precedence."""
+    if work == "ToMA candidate":
+        return "multigrid"
     if work != "changed work":
         return work
     if "fewer " in method_name:
@@ -102,8 +106,7 @@ def group(work, method_name):
         return "GeoFlow"
     if "TeaCache" in method_name:
         return "TeaCache"
-    assert method_name == "multigrid"
-    return "multigrid"
+    raise ValueError(f"Unclassified schedule change: {method_name}")
 
 
 def catalog(repo):
