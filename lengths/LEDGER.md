@@ -47,6 +47,19 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 
 ## Paired checks at nearby lengths
 
+### Less padding on C421
+
+[ORBIT’s change](https://github.com/sokrypton/colabfold-cuda/pull/2312) made **all 16 paired runs faster** at the four affected lengths Gemini tested. The [16-bit contraction](https://github.com/sokrypton/colabfold-cuda/blob/c0e4596873c2333355c0abb262f2666f0ac7e005/af3/src/ctr400s.cuh#L717-L740) used to cover 624 columns with three tiles of width 208. Now two tiles cover 480 columns, or three narrower tiles cover 528. Both keep the same row alignment.
+
+| Tokens | Tiles × width | C420 ms | C421 ms | Time saved |
+|---:|---:|---:|---:|---:|
+| 441 | 2 × 240 | 982.45 | 970.26 | 12.19 ms |
+| 480 | 2 × 240 | 1,099.21 | 1,089.70 | 9.51 ms |
+| 509 | 3 × 176 | 1,175.46 | 1,171.62 | 3.84 ms |
+| 528 | 3 × 176 | 1,298.95 | 1,287.99 | 10.96 ms |
+
+[All 26 timing pairs](c421/paired-ms.csv) compare [C420](https://github.com/sokrypton/colabfold-cuda/commit/06fa0868754dd69f125abb722a3a71d82e028db2) with [C421](https://github.com/sokrypton/colabfold-cuda/commit/c0e4596873c2333355c0abb262f2666f0ac7e005). Each uses the mean of warm calls two and three on one H100 SXM, dense OpenBind-0 at level 2, ten recycles, 200 steps and five samples. All 19 output files matched for each of nine checks, including 416 and 529 tokens, 400 and 600 on the standard grid and an 8-bit run at 441. The changed range of 417–528 tokens falls between the seven standard measurements.
+
 ### Dense jobs on C418 to C420
 
 **The biggest measured saving was 225 ms at 1,360 tokens.** Two scheduling changes helped neighboring lengths, too. At 1,105 tokens the 16-bit job got faster and the 8-bit job got slower.
