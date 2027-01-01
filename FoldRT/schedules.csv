@@ -1,0 +1,12 @@
+model,configuration,lengths,stock_passes,stock_steps,stock_samples,candidate_passes,candidate_steps,candidate_samples,evidence,vs_stock_x,receipt
+boltz2,t2_r1_s10_s1_8b,7,11,200,5,2,10,1,counts at every length,19.0137,modal_h100_track2_all9_crystal16_comprehensive_receipt.json
+chai1,t2_r2_s12_s1_8b,7,11,200,5,2,12,1,counts at every length,15.0064,modal_h100_track2_cpo_mol_af2_ob07l_fix_receipt.json
+mol1,t2_r3_s24_s1_16b,7,20,200,5,4,24,1,counts at every length,12.6078,modal_h100_track2_cpo_mol_af2_ob07l_fix_receipt.json
+opendde,t2_r2_s12_s1_8b,7,11,200,5,3,12,1,counts at every length,9.2271,modal_h100_track2_cpo_mol_af2_ob07l_fix_receipt.json
+protenix2,t2_r1_s10_s1_16b,7,11,200,5,2,10,1,counts at every length,11.0782,modal_h100_track2_cpo_mol_af2_ob07l_fix_receipt.json
+rosettafold3,t2_r1_s10_s1_8b,7,11,50,5,2,10,1,counts at every length,15.5609,modal_h100_track2_all9_crystal16_comprehensive_receipt.json
+openbind0,c404_dp_b12_40_r9_geo1_s10s2_8b,7,11,,,10,,,passes from recycles + 1,5.0466,modal_h100_ob0_c404_v9_wave3_7len_receipt.json
+esmfold2,t2_p2_s14_lm_8b,5,,,,,,,timing only,15.8876,modal_h100_track2_all9_crystal16_comprehensive_receipt.json
+esmfold2_fast,t2_p2_s16_lm_8b,5,,,,,,,timing only,14.9896,modal_h100_track2_all9_crystal16_comprehensive_receipt.json
+colabfold_af2,t2_r1_msa256_8b,7,,,,,,,timing only,21.9811,modal_h100_track2_cpo_mol_af2_ob07l_fix_receipt.json
+af2_initial_guess,faster_r0_fp8,5,,,,,,,timing only,7.2107,modal_h100_af2ig_16cryst_comprehensive_receipt.json
