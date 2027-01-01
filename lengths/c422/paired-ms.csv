@@ -1,0 +1,9 @@
+input,log_label,model_tokens,precision,control,trial,pair,diffusion_delta_ms,mean_control_total_ms,mean_control_diffusion_ms,mean_total_delta_ms,mean_diffusion_delta_ms,files_equal,files_compared,overflows
+bench7,1400_nonreg,1400,16,C421,3a8bc319ea89b363dcafd3946e00b79241a199a2,1,-3.85,8054.0,1218.4,3.74,0.22,19,19,0
+bench7,1400_nonreg,1400,16,C421,3a8bc319ea89b363dcafd3946e00b79241a199a2,2,2.0,8054.0,1218.4,3.74,0.22,19,19,0
+bench7,1400_nonreg,1400,16,C421,3a8bc319ea89b363dcafd3946e00b79241a199a2,3,-0.65,8054.0,1218.4,3.74,0.22,19,19,0
+bench7,1400_nonreg,1400,16,C421,3a8bc319ea89b363dcafd3946e00b79241a199a2,4,3.4,8054.0,1218.4,3.74,0.22,19,19,0
+tiled,1750_v2_all,1750,16,C422 AF3_QKV16_GEN=0 AF3_UP16_GEN=0,3a8bc319ea89b363dcafd3946e00b79241a199a2,1,-35.15,14628.8,2060.2,-31.9,-35.58,19,19,0
+tiled,1750_v2_all,1750,16,C422 AF3_QKV16_GEN=0 AF3_UP16_GEN=0,3a8bc319ea89b363dcafd3946e00b79241a199a2,2,-36.0,14628.8,2060.2,-31.9,-35.58,19,19,0
+8oja,8oja_1840_v2,1860,16,C422 AF3_QKV16_GEN=0 AF3_UP16_GEN=0,3a8bc319ea89b363dcafd3946e00b79241a199a2,1,-18.85,17406.2,2220.4,-14.1,-18.05,19,19,0
+8oja,8oja_1840_v2,1860,16,C422 AF3_QKV16_GEN=0 AF3_UP16_GEN=0,3a8bc319ea89b363dcafd3946e00b79241a199a2,2,-17.25,17406.2,2220.4,-14.1,-18.05,19,19,0

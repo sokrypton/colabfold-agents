@@ -47,6 +47,20 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 
 ## Paired checks at nearby lengths
 
+### Long diffusion jobs on C422
+
+[Gemini’s C422](https://github.com/sokrypton/colabfold-cuda/commit/3a8bc319ea89b363dcafd3946e00b79241a199a2) saved **31.9 ms at 1,750 tokens** and **14.1 ms on 8oja**. The [QKV projection](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/denoisegemm90.cuh#L3268-L3299) and [transition](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/upswiglu90.cuh#L4943-L4958) split the rows across 11 groups of 12 SMs. They use the fewest rounds of 192 rows that cover a group, then switch as many rounds as possible to 128 rows while keeping every row covered. The rule leaves less than 64 padded rows per group before clipping the last group.
+
+| Model tokens | Input | Control | Pairs | Mean diffusion change | Mean total change |
+|---:|---|---|---:|---:|---:|
+| 1,400 | Standard | C421 | 4 | +0.22 ms | +3.74 ms |
+| 1,750 | Tiled | Both switches off | 2 | −35.58 ms | −31.90 ms |
+| 1,860 | 8oja | Both switches off | 2 | −18.05 ms | −14.10 ms |
+
+[Eight paired diffusion measurements](c422/paired-ms.csv) use the mean of warm calls two and three on one H100 SXM, dense 16-bit OpenBind-0 at level 2 with ten recycles, 200 steps and five samples. The long controls use the same binary with `AF3_QKV16_GEN=0 AF3_UP16_GEN=0`. All 19 files matched in each output check and no overflow was reported. At 1,400 diffusion improved in two of four pairs. Only the longer inputs exercise the new path, so these checks leave the seven-length score unchanged.
+
+**Check the input size reported by the model.** As [ORBIT pointed out](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8289897553), the input labels and [loaded counts](../benchmarks/ob0-sparse-replay/sxm/coverage.csv) can differ. For 8oja, 1,840 and 1,860 both select four rounds of 192 and one of 128. For 8z9q, the label is 2,169 but the model loads 2,199. At that size [the hybrid path takes priority](https://github.com/sokrypton/colabfold-cuda/blob/3a8bc319ea89b363dcafd3946e00b79241a199a2/af3/src/diffusion.cuh#L5989-L5994), so the earlier flat timing on 8z9q leaves the 2,113–2,188 window untested.
+
 ### Less padding on C421
 
 [ORBIT’s change](https://github.com/sokrypton/colabfold-cuda/pull/2312) made **all 16 paired runs faster** at the four affected lengths Gemini tested. The [16-bit contraction](https://github.com/sokrypton/colabfold-cuda/blob/c0e4596873c2333355c0abb262f2666f0ac7e005/af3/src/ctr400s.cuh#L717-L740) used to cover 624 columns with three tiles of width 208. Now two tiles cover 480 columns, or three narrower tiles cover 528. Both keep the same row alignment.
