@@ -13,6 +13,7 @@ The WARP charts keep sparse attention through [C345](../BENCHMARK.md#sparse-accu
 | [DockQ against dense attention](../benchmarks/ob0-dockq-vs-dense.png) | [23-complex comparison](../benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Scores and intervals](../benchmarks/ob0-dockq-vs-dense.csv) |
 | [OpenBind-0 DockQ](ob0-dockq-history.png) | [Compared with stock through C352](../benchmarks/ob0-dockq-history.csv) · [Sparse vs dense through C407](../benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [C374 sparse schedule](../benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) · [C373 sparse repair](../benchmarks/openbind0-dockq.md#c373-sparse-attention-in-16-bit) · [C370 compared with dense attention](../benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) |
 | [Speedups by model](faster-all-models.png) | [Model comparisons](faster-all-models.csv) |
+| [Three H100 programs in Batch 75](#batch-75) | [Both orders](cold-builds-75.csv) · [Chart](cold-builds-75.svg) |
 | [Cold builds for T4 and H100](#cold-builds) | [Both orders](cold-builds-74.csv) · [Chart](cold-builds-74.svg) |
 | [Interactive page of every timing](https://sokrypton.github.io/colabfold-agents/) | [Page data](../docs/data.json), made by [build_site.py](build_site.py) |
 | [Speedups by model over time](faster-over-time.png) | [Model comparisons](faster-all-models.csv) · [Commit times](faster-commits.csv) |
@@ -93,6 +94,24 @@ Each bar shows the percentage of time saved at one length. The numbers on the ri
 Use `python3 progress/plot_warp_prs.py` with Matplotlib to regenerate this figure from the [measurements](../benchmarks/ob0-pr-timings.csv). The switch values describe the test build used for each comparison. Later commits can change their meaning.
 
 ## Cold builds
+
+### Batch 75
+
+![For three programs targeting H100, the sum of the mean clean build times fell from 240 to 170 seconds on 16 CPUs. Both build orders saved time overall.](cold-builds-75.svg)
+
+NEON removed unused Hopper attention kernels from these three builds.
+The [12 measurements](cold-builds-75.csv) compare fresh sources for
+[Batch 74](https://github.com/sokrypton/colabfold-cuda/commit/8389f3f589965c662d176c2347cc987e6538f4e3)
+(`n844`) and [Batch 75](https://github.com/sokrypton/colabfold-cuda/commit/f65f6fabc0fc090812ef28e52de9b45d147c8703)
+(`n846`). Each program was built once in each order on 16 CPUs for `sm_90a`.
+The sum of mean elapsed times fell **29.2%** and compiler CPU time fell **34.4%**.
+
+`cf-msap` and `cf-plm` saved time in both orders. For `cf-rfd4p` the elapsed
+savings were 11 seconds in one order and zero in the other. The comparison
+covers just these three programs. Batch 74 below includes a larger set.
+
+Run [`python3 progress/plot_cold_builds_pair.py 75 n844 n846 --small`](plot_cold_builds_pair.py)
+to regenerate the chart.
 
 ### Batch 74
 

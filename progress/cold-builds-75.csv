@@ -1,0 +1,13 @@
+program,order,run,arch,cpus,wall_s,compiler_cpu_s,source
+cf-rfd4p,AB,n844,sm_90a,16,86,505.9,logs/x979/cold/small-ab.log#L2
+cf-rfd4p,AB,n846,sm_90a,16,75,274.6,logs/x979/cold/small-ab.log#L3
+cf-msap,AB,n844,sm_90a,16,79,440.4,logs/x979/cold/small-ab.log#L4
+cf-msap,AB,n846,sm_90a,16,46,346.1,logs/x979/cold/small-ab.log#L5
+cf-plm,AB,n844,sm_90a,16,75,259,logs/x979/cold/small-ab.log#L6
+cf-plm,AB,n846,sm_90a,16,45,156.4,logs/x979/cold/small-ab.log#L7
+cf-rfd4p,BA,n846,sm_90a,16,82,300.7,logs/x979/cold/small-ba.log#L2
+cf-rfd4p,BA,n844,sm_90a,16,82,488.4,logs/x979/cold/small-ba.log#L3
+cf-msap,BA,n846,sm_90a,16,47,354.8,logs/x979/cold/small-ba.log#L4
+cf-msap,BA,n844,sm_90a,16,82,459.9,logs/x979/cold/small-ba.log#L5
+cf-plm,BA,n846,sm_90a,16,45,154.1,logs/x979/cold/small-ba.log#L6
+cf-plm,BA,n844,sm_90a,16,76,265.2,logs/x979/cold/small-ba.log#L7

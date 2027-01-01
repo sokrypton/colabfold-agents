@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="956" viewBox="0 0 1200 956" role="img" aria-labelledby="title desc">
+<title id="title">Batch 75 cold builds on 16 CPUs</title>
+<desc id="desc">Elapsed time across three H100 builds changed by −29.2%. The second table gives elapsed times in both build orders.</desc>
+<rect width="1200" height="956" fill="#fafbf9"/>
+<g font-family="Inter, Arial, DejaVu Sans, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="36" y="43" text-anchor="start" font-size="16" fill="#006c5e" font-weight="700">COLABFOLD CUDA     /     FASTER     /     BATCH 75</text>
+<text x="36" y="96" text-anchor="start" font-size="39" fill="#112a3c" font-weight="700">Clean build times on 16 CPUs</text>
+<text x="36" y="134" text-anchor="start" font-size="21" fill="#455c6d" font-weight="400">Batch 74 (n844)  →  Batch 75 (n846)     ·     Mean across both build orders</text>
+<rect x="35.00" y="168.00" width="1130.00" height="43" fill="#e2ebec"/>
+<text x="49" y="197" text-anchor="start" font-size="21" fill="#112a3c" font-weight="700">H100   ·   sm_90a</text>
+<text x="648" y="196" text-anchor="end" font-size="18" fill="#112a3c" font-weight="700">Elapsed seconds</text>
+<text x="1145" y="196" text-anchor="end" font-size="18" fill="#112a3c" font-weight="700">Compiler CPU seconds</text>
+<rect x="35.00" y="213.00" width="1130.00" height="43" fill="#ffffff"/>
+<text x="49" y="242" text-anchor="start" font-size="19" fill="#112a3c" font-weight="400">cf-rfd4p</text>
+<text x="380" y="242" text-anchor="end" font-size="18" fill="#112a3c" font-weight="400">84 → 78.5</text>
+<rect x="399.00" y="229.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="461.57" y="229.00" width="9.43" height="11" fill="#006c5e"/>
+<rect x="471.00" y="223.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="648" y="242" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−6.5%</text>
+<text x="877" y="242" text-anchor="end" font-size="18" fill="#112a3c" font-weight="400">497.2 → 287.7</text>
+<rect x="896.00" y="229.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="907.32" y="229.00" width="60.68" height="11" fill="#006c5e"/>
+<rect x="968.00" y="223.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="1145" y="242" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−42.1%</text>
+<text x="49" y="288" text-anchor="start" font-size="19" fill="#112a3c" font-weight="400">cf-msap</text>
+<text x="380" y="288" text-anchor="end" font-size="18" fill="#112a3c" font-weight="400">80.5 → 46.5</text>
+<rect x="399.00" y="275.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="410.18" y="275.00" width="60.82" height="11" fill="#006c5e"/>
+<rect x="471.00" y="269.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="648" y="288" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−42.2%</text>
+<text x="877" y="288" text-anchor="end" font-size="18" fill="#112a3c" font-weight="400">450.2 → 350.5</text>
+<rect x="896.00" y="275.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="936.11" y="275.00" width="31.89" height="11" fill="#006c5e"/>
+<rect x="968.00" y="269.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="1145" y="288" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−22.1%</text>
+<rect x="35.00" y="305.00" width="1130.00" height="43" fill="#ffffff"/>
+<text x="49" y="334" text-anchor="start" font-size="19" fill="#112a3c" font-weight="400">cf-plm</text>
+<text x="380" y="334" text-anchor="end" font-size="18" fill="#112a3c" font-weight="400">75.5 → 45</text>
+<rect x="399.00" y="321.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="412.83" y="321.00" width="58.17" height="11" fill="#006c5e"/>
+<rect x="471.00" y="315.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="648" y="334" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−40.4%</text>
+<text x="877" y="334" text-anchor="end" font-size="18" fill="#112a3c" font-weight="400">262.1 → 155.3</text>
+<rect x="896.00" y="321.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="909.30" y="321.00" width="58.70" height="11" fill="#006c5e"/>
+<rect x="968.00" y="315.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="1145" y="334" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−40.8%</text>
+<rect x="35.00" y="351.00" width="1130.00" height="43" fill="#ecf4ef"/>
+<text x="49" y="380" text-anchor="start" font-size="19" fill="#112a3c" font-weight="700">Total</text>
+<text x="380" y="380" text-anchor="end" font-size="18" fill="#112a3c" font-weight="700">240 → 170</text>
+<rect x="399.00" y="367.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="429.00" y="367.00" width="42.00" height="11" fill="#006c5e"/>
+<rect x="471.00" y="361.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="648" y="380" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−29.2%</text>
+<text x="877" y="380" text-anchor="end" font-size="18" fill="#112a3c" font-weight="700">1,209.4 → 793.4</text>
+<rect x="896.00" y="367.00" width="144.00" height="11" fill="#e4eaec"/>
+<rect x="918.46" y="367.00" width="49.54" height="11" fill="#006c5e"/>
+<rect x="968.00" y="361.00" width="1.00" height="23" fill="#455c6d"/>
+<text x="1145" y="380" text-anchor="end" font-size="18" fill="#006c5e" font-weight="700">−34.4%</text>
+<text x="36" y="454" text-anchor="start" font-size="28" fill="#112a3c" font-weight="700">Does the build order matter?</text>
+<text x="36" y="496" text-anchor="start" font-size="20" fill="#455c6d" font-weight="400">Elapsed seconds, always shown as Batch 74 → 75. Each column is one pair per program.</text>
+<rect x="35.00" y="529.00" width="1130.00" height="43" fill="#e2ebec"/>
+<text x="49" y="557" text-anchor="start" font-size="20" fill="#112a3c" font-weight="700">Program</text>
+<text x="648" y="557" text-anchor="end" font-size="18" fill="#112a3c" font-weight="700">AB   ·   Batch 74 first</text>
+<text x="1145" y="557" text-anchor="end" font-size="18" fill="#112a3c" font-weight="700">BA   ·   Batch 75 first</text>
+<rect x="35.00" y="574.00" width="1130.00" height="46" fill="#ffffff"/>
+<text x="49" y="605" text-anchor="start" font-size="19" fill="#112a3c" font-weight="400">cf-rfd4p</text>
+<text x="509" y="605" text-anchor="end" font-size="19" fill="#112a3c" font-weight="400">86 → 75</text>
+<text x="648" y="605" text-anchor="end" font-size="19" fill="#006c5e" font-weight="400">−11 s</text>
+<text x="1006" y="605" text-anchor="end" font-size="19" fill="#112a3c" font-weight="400">82 → 82</text>
+<text x="1145" y="605" text-anchor="end" font-size="19" fill="#455c6d" font-weight="400">Equal</text>
+<rect x="35.00" y="627.00" width="1130.00" height="46" fill="#ffffff"/>
+<text x="49" y="658" text-anchor="start" font-size="19" fill="#112a3c" font-weight="400">cf-msap</text>
+<text x="509" y="658" text-anchor="end" font-size="19" fill="#112a3c" font-weight="400">79 → 46</text>
+<text x="648" y="658" text-anchor="end" font-size="19" fill="#006c5e" font-weight="400">−33 s</text>
+<text x="1006" y="658" text-anchor="end" font-size="19" fill="#112a3c" font-weight="400">82 → 47</text>
+<text x="1145" y="658" text-anchor="end" font-size="19" fill="#006c5e" font-weight="400">−35 s</text>
+<rect x="35.00" y="680.00" width="1130.00" height="46" fill="#ffffff"/>
+<text x="49" y="711" text-anchor="start" font-size="19" fill="#112a3c" font-weight="400">cf-plm</text>
+<text x="509" y="711" text-anchor="end" font-size="19" fill="#112a3c" font-weight="400">75 → 45</text>
+<text x="648" y="711" text-anchor="end" font-size="19" fill="#006c5e" font-weight="400">−30 s</text>
+<text x="1006" y="711" text-anchor="end" font-size="19" fill="#112a3c" font-weight="400">76 → 45</text>
+<text x="1145" y="711" text-anchor="end" font-size="19" fill="#006c5e" font-weight="400">−31 s</text>
+<rect x="35.00" y="733.00" width="1130.00" height="46" fill="#ecf4ef"/>
+<text x="49" y="764" text-anchor="start" font-size="19" fill="#112a3c" font-weight="700">Total</text>
+<text x="509" y="764" text-anchor="end" font-size="19" fill="#112a3c" font-weight="700">240 → 166</text>
+<text x="648" y="764" text-anchor="end" font-size="19" fill="#006c5e" font-weight="700">−74 s</text>
+<text x="1006" y="764" text-anchor="end" font-size="19" fill="#112a3c" font-weight="700">240 → 174</text>
+<text x="1145" y="764" text-anchor="end" font-size="19" fill="#006c5e" font-weight="700">−66 s</text>
+<text x="36" y="833" text-anchor="start" font-size="19" fill="#112a3c" font-weight="700">Only the three programs measured in both orders are included.</text>
+<text x="36" y="887" text-anchor="start" font-size="18" fill="#455c6d" font-weight="400">Bars show time changes from −50% to +50%. Each total sums the program means.</text>
+<text x="36" y="921" text-anchor="start" font-size="18" fill="#455c6d" font-weight="400">Each program was built in both orders. Lower values mean less time spent building.</text>
+</g></svg>
