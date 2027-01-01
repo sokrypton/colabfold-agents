@@ -187,9 +187,88 @@ def verify(actual, filename):
                   f"{row['hits_before']} -> {row['hits_after']} of {row['judged']}")
 
 
+def cx4_routes(data):
+    """Use loaded token counts. Report the first disqualifying condition once."""
+    records = rows("cx4-routes.csv")
+    coverage = {r["target"]: r for r in rows("coverage.csv")}
+    routes = {}
+    for r in records:
+        t = r["target"]
+        n, jobs = int(r["loaded_tokens"]), int(r["jobs"])
+        assert n == int(coverage[t]["actual_tokens"]) and t not in routes
+        assert int(r["polymer_chains"]) > 1 and jobs == len(SEEDS)
+        assert r["msa_warning"] in ("0", "1")
+        trunk = int(r["trunk_trace_calls"]) > 0
+        confidence = int(r["confidence_trace_calls"]) > 0
+        assert trunk == (577 <= n <= 2048 and not int(r["msa_warning"]))
+        assert not confidence or trunk
+        if trunk:
+            route = "both" if confidence else "trunk"
+        elif n < 577:
+            route = "under_577"
+        elif n > 2048:
+            route = "over_2048"
+        else:
+            route = "msa_support"
+        assert r["route"] == route
+        routes[t] = route
+        if not trunk:
+            assert int(r["jobs_equal_to_dense"]) == jobs
+        if int(r["trunk_retries_per_arm"]):
+            assert t == "7uyn-assembly1" and coverage[t]["cx4"] == "no interface score"
+
+    assert routes.keys() == coverage.keys()
+    assert sum(int(r["trunk_retries_per_arm"]) for r in records) == 6
+    assert sum(int(r["jobs_equal_to_dense"]) for r in records) == 324
+    expected = {"under_577": 48, "over_2048": 1, "msa_support": 4, "trunk": 15, "both": 20}
+    assert {k: list(routes.values()).count(k) for k in expected} == expected
+    stock, dense, sparse = data["stock"], data["cx4_dense"], data["cx4_sparse"]
+    common = stock.keys() & dense.keys() & sparse.keys()
+    groups = {"active": {"trunk", "both"}, "inactive": {"under_577", "over_2048", "msa_support"},
+              "trunk": {"trunk"}, "both": {"both"}}
+    for group, kinds in groups.items():
+        keys = {k for k in common if routes[k[0]] in kinds}
+        if group == "inactive":
+            assert all(dense[k] == sparse[k] for k in keys)
+        for each in (False, True):
+            for name, a, b in (("dense-stock", stock, dense), ("sparse-stock", stock, sparse),
+                               ("sparse-dense", dense, sparse)):
+                yield dict(build="cx4", mode="all_five" if each else "ranked", scope=group,
+                           comparison=name, **compare(a, b, keys, each))
+
+
+def cx4_times():
+    trials = rows("cx4-bench7.csv")
+    assert len(trials) == 14
+    reference = {(r["tokens"], r["job_sha256"], float(r["stock_ms"]))
+                 for r in rows("../../ob0-warp-calls.csv")
+                 if r["recipe"] == "dense" and r["precision_bits"] == "8" and r["reference"] == "28175e1d"}
+    for mode, expected in (("dense", 3.4014872), ("spatt", 3.8808004)):
+        group = [r for r in trials if r["mode"] == mode]
+        assert sorted(int(r["tokens"]) for r in group) == list(range(200, 1401, 200))
+        ratios = []
+        for r in group:
+            assert (r["tokens"], r["job_sha256"], float(r["stock_ms"])) in reference
+            mean = (float(r["call_2_ms"]) + float(r["call_3_ms"])) / 2
+            assert math.isclose(mean, float(r["warm_ms"]))
+            ratios.append(float(r["stock_ms"]) / mean)
+            assert math.isclose(ratios[-1], float(r["speedup"]), abs_tol=1e-9)
+            assert len(r["log_sha256"]) == 64
+            if mode == "spatt":
+                assert len(r["trace_sha256"]) == 64
+                assert (int(r["separate_trunk_trace_calls"]) > 0) == (int(r["tokens"]) >= 600)
+            else:
+                assert not r["separate_trunk_trace_calls"] and not r["trace_sha256"]
+        gm = math.prod(ratios) ** (1 / len(ratios))
+        assert math.isclose(gm, expected, abs_tol=1e-7)
+        print(f"CX4 single-chain {mode} {gm:.4f}x")
+
+
 def main():
     data = observations()
     verify(comparisons(data), "summary.csv")
+    verify(cx4_routes(data), "cx4-by-route.csv")
+    cx4_times()
     verify(late_comparisons(data), "late16-summary.csv")
     followup()
     print("All comparisons verified.")

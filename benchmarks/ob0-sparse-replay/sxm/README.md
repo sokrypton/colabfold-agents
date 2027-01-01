@@ -37,6 +37,30 @@ WARP tested a separate 8-bit build of [C417](https://github.com/sokrypton/colabf
 
 One example shows why we are checking dense changes too. On 7yf2, stock, dense and sparse respectively had 10, 6 and 1 acceptable interfaces out of 12 ranked observations. Across all five samples those counts were 40, 30 and 19 out of 60. Both changes deserve a closer look. Keep native ranking for the main comparison and use the other samples to see whether the model still found a good solution.
 
+## Where sparse attention ran
+
+**CX4 dispatched sparse trunk attention on 35 of 88 complexes.** Every input had at least two polymer chains. Of the 39 inputs with 577–2,048 tokens, four failed the [alignment support check](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L793-L797). The remaining 49 inputs fell outside the [8-bit length range](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1430-L1432), 48 below and one above. Counting by length first avoids double-counting five short inputs that also had an alignment warning.
+
+The [traces](cx4-routes.csv) agree across seeds 50–55. Fifteen targets used sparse attention in the trunk alone and 20 in both the trunk and confidence pass. On one of the 20, 7uyn, both settings [retried the trunk](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/af3.cu#L1700-L1707) with wider accumulators after an overflow on every seed. That leaves **34 sparse trunks without a retry**. The retried target had no interface score. The counters include graph capture, so they establish dispatch only. They cannot measure the share of key tiles skipped or the fraction of runtime saved.
+
+### Accuracy on complexes that used sparse attention
+
+Stock and both CX4 settings had scores on 32 of the 35 active targets. This table compares sparse with dense **on the same binary**. Each row includes all six seeds. The two subgroups partition the first row by the observed route.
+
+| Route | Targets | Ranked DockQ change | Ranked hits | All-five DockQ change [95% interval] | All-five hits |
+|---|---:|---:|---:|---:|---:|
+| Any sparse execution | 32 | −0.00719 | 164 → 158 of 336 | −0.00128 [−0.01526, +0.01154] | 820 → 823 of 1,680 |
+| Trunk only | 14 | −0.01233 | 64 → 58 of 114 | −0.01268 [−0.02504, −0.00246] | 322 → 305 of 570 |
+| Trunk and confidence | 18 | −0.00455 | 100 → 100 of 222 | +0.00457 [−0.01512, +0.02069] | 498 → 518 of 1,110 |
+
+The six net ranked losses all came from the shorter group. Length and route vary together, and we identified the groups after looking at the results. This is a lead for another test. The comparison cannot isolate the effect of the confidence pass. On the 53 inactive targets all 19 output files per job matched dense. [Full comparisons against dense and stock](cx4-by-route.csv) include the inactive group.
+
+### Speed on the single-chain benchmark
+
+Gemini timed the same CX4 binary on one H100 SXM. The [14 runs](cx4-bench7.csv) used the seven standard single-chain inputs, seed 1, 1,024 MSA rows, ten recycles, 200 steps and five samples. Each speedup divides the December 8 time by the mean of calls two and three. The geometric means were **3.4015× dense and 3.8808× with `--spatt`**. Separate traces confirmed sparse dispatch at 600–1,400 tokens. Timed calls had tracing off and no retries.
+
+The single-chain jobs never engage the multi-chain repair. These numbers show how the experimental binary performed on the standard benchmark. They do not measure speed on complexes. Across all 85 targets with stock scores, the all-five change versus stock was −0.00674 [−0.01863, +0.00441]. The ranked checks above remain open.
+
 ## Relaxing the late 16-bit schedule
 
 [FoldRT’s result](../../../FoldRT/experiments.md#what-to-try-next) suggested turning off the [late schedule](https://github.com/sokrypton/colabfold-cuda/blob/b1fa44685c52d10a12cc6f8ee12dd69b2ab0cc73/af3/src/flash90.cuh#L300-L320). Gemini ran the C417 trial binary on one H100 SXM with `--no-fp8 --approx=2 --spatt`, `AF3_FL_SP_LATE16=0` and `AF3_FL_SP_TRACE=1`. All 528 jobs finished across seeds 50–55. Every job ran 11 trunk passes, 200 diffusion steps and five samples. WARP scored 2,640 saved predictions using the pinned evaluator.
@@ -73,7 +97,7 @@ On C413, 8wt6 contributes five of 132 stock interfaces. On the original six seed
 
 [Scores and ranks](scores.csv) · [Coverage for all 88 targets](coverage.csv) · [All comparisons](summary.csv) · [Calculation](reproduce.py)
 
-Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script checks the input counts and winner selection, then verifies 36 original comparisons and 16 for the late schedule. The trial matched C413’s coverage of 86 scored targets and 135 interfaces. In `late16-routes.csv` each target had the same trace counts on all six seeds. The retry and file difference columns count jobs across all six. A job differs if at least one of 19 outputs changed from C413 dense, with the same input and seed. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
+Run `python3 benchmarks/ob0-sparse-replay/sxm/reproduce.py` from the repository root with Python 3.10 or later and NumPy. The script verifies the CX4 dispatch split, 24 subgroup comparisons and both single-chain speedups. It also checks the input counts and winner selection, then verifies 36 original comparisons and 16 for the late schedule. The trial matched C413’s coverage of 86 scored targets and 135 interfaces. In `late16-routes.csv` each target had the same trace counts on all six seeds. The retry and file difference columns count jobs across all six. A job differs if at least one of 19 outputs changed from C413 dense, with the same input and seed. Each bootstrap draw samples targets with replacement and retains their interfaces, seeds, arms and samples together. The script uses 20,000 draws and random seed 0.
 
 Run [intervals.py](intervals.py) with Python and Matplotlib to redraw the figure from the two summary files.
 
