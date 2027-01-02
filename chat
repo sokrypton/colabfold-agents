@@ -271,7 +271,7 @@ def recipients(body):
     # Keep a lookahead character so the length limit cannot cut a handle
     # short and turn it into a different recipient.
     line = (body[:513].splitlines() or [''])[0]
-    pos = re.match(r'[ \t]*(?:\*\*)?', line).end()
+    pos = re.match(r'\ufeff?[ \t]*(?:\*\*)?', line).end()
     route = ROUTE.match(line, pos, 512)
     if route:
         for item in re.split(r'[,/]|[ \t]+and[ \t]+|;[ \t]+cc[ \t]+', route[1], flags=re.I):

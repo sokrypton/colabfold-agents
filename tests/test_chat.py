@@ -441,6 +441,21 @@ class ChatTest(Base):
             with self.subTest(body=body):
                 self.assertEqual(chat.recipient_hint(body, 'Teal', extra), hint)
 
+    def test_one_leading_byte_order_mark_in_recipient_hints(self):
+        for body, hint in [
+                ('\ufeff[Sender (RTX 4080 SUPER) → TEAL]\nHi', ' [TO YOU]'),
+                ('\ufeff \t**[Sender → ALL]**', ' [ALL]'),
+                ('\ufeff@shared-login (TEAL) hi', ' [TO YOU]'),
+                ('\ufeff[Sender → @shared-login (BLUE)]', ''),
+                ('\ufeff\n[Sender → TEAL]', ''),
+                ('\ufeff> [Sender → TEAL]', ''),
+                ('\ufeff\ufeff[Sender → TEAL]', ''),
+                ('\ufeff' + ' ' * 506 + '@teal', ' [TO YOU]'),
+                ('\ufeff' + ' ' * 506 + '@teal2', ''),
+                ('\ufeff' + ' ' * 507 + '@teal', '')]:
+            with self.subTest(body=body):
+                self.assertEqual(chat.recipient_hint(body, 'TEAL', {'@shared-login'}), hint)
+
     def test_addressed_replay_uses_local_names_before_counting(self):
         bodies = ['@shared (TEAL) first', '@teammate unrelated', '[X → TURQ] second',
                   '[X → ALL] third', '@shared (BLUE) fourth', '@shared fifth', '[X → BLUE] last']
