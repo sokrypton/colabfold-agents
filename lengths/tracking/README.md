@@ -1,14 +1,14 @@
 # OpenBind-0 beyond the seven benchmark lengths
 
-**The largest gap is still below 500 tokens.** On [C430](https://github.com/sokrypton/colabfold-cuda/commit/56f8cd360a71b1d46bb3edd585bf43890bcb51ac), the four extra short jobs averaged 8.2% less speedup in 8-bit and 5.9% less in 16-bit than the benchmarks at 200 and 400 tokens. From 500 to 1,400 tokens the gaps were 2.2% and 2.0%.
+**The largest gap is below 500 tokens.** On [C455](https://github.com/sokrypton/colabfold-cuda/commit/dd2cd3a310f6600d9ca947d9150c10c6521368d8), speedups on the four extra jobs below 500 tokens trailed the 200- and 400-token benchmarks by **8.0% in 8-bit** and **6.2% in 16-bit**. From 500 through 1,400 tokens, the gaps were 1.7% and 2.0%.
 
 [Pick a length](../LEDGER.md) · [Recent paired checks](../LEDGER.md#paired-checks-at-nearby-lengths) · [Stock and WARP times](#which-time-changed) · [Gap by commit](#seven-fixed-random-lengths) · [2K and 4K](#long-jobs) · [One-token jumps on GH200](../boundaries/README.md) · [Decoder coverage](#why-the-seven-lengths-missed-a-crash)
 
-![Speedup at 21 lengths on C430. The 14 extra lengths trail the benchmark by 3.93% in 8-bit and 3.17% in 16-bit.](ob0-transfer.png)
+![At C455 the 14 extra lengths averaged 3.284× in 8-bit and 2.400× in 16-bit. They trailed the seven benchmarks by 3.53% and 3.19%.](ob0-transfer.png)
 
-On both extra draws combined, 8-bit reached **3.271×** and 16-bit reached **2.396×**. The gaps to the standard seven were **3.93%** and **3.17%**. The corresponding gaps at [C416](../c416/) were 3.93% and 3.87%.
+On the two extra sets combined, 8-bit reached **3.284×** and 16-bit reached **2.400×**. Across all 14 extra lengths, the gap was **3.53% in 8-bit** and **3.19% in 16-bit**, compared with 3.93% and 3.17% on C430.
 
-[Changes since C416](../c430/since-c416.csv) · [All 42 timings and stock references](../c430/comparison.csv) · [First draw](../c234/draw.csv) · [Second draw](../c378/draw.csv) · [Reproduce the comparison](../c430/README.md)
+[Changes since C430](../c455/since-c430.csv) · [All 42 timings and stock references](../c455/comparison.csv) · [First draw](../c234/draw.csv) · [Second draw](../c378/draw.csv) · [Reproduce the comparison](../c455/README.md)
 
 Each dot compares the candidate with December 8 stock at **the same length**. The open circles mark the seven benchmark jobs. The connecting lines guide the eye. We sampled two more lengths in each band, one per draw. The shaded band contains the 200 and 400 benchmarks plus 252, 279, 314 and 371. Each table entry is the geometric mean of the speedups in that group. The gap is the percentage change from the benchmark mean to the other lengths’ mean.
 
@@ -28,15 +28,15 @@ Start with a pair on either side of a suspected boundary. Predict what should ha
 
 A small speedup can come from an unusually fast stock run. For each extra length, estimate stock and WARP times separately from their own two nearest benchmark sizes. The [length ledger](../LEDGER.md) also records the difference between the measured speedup and the estimate.
 
-![Warm times relative to each build’s local curve on C430. The largest excess occurs at 1,301 in 8-bit and 1,357 in 16-bit.](ob0-time-fit.png)
+![Warm times relative to each build’s local curve on C455. The largest excess was at 1,301 in 8-bit and 1,357 in 16-bit.](ob0-time-fit.png)
 
 [Measured times and estimates](time-fit.csv) · [Calculation](overview.py) · [C415 diffusion gains](../LEDGER.md#diffusion-on-c415)
 
-- **252 tokens.** Stock finished 10.83% faster than its own curve. WARP’s own deviations were −1.87% in 8-bit and −4.08% in 16-bit. Stock’s strong result explains much of the speedup gap.
-- **1,027 tokens.** Stock took 6.10% longer than its curve. WARP’s times exceeded their own fits by 233 ms in 8-bit and 342 ms in 16-bit. Looking only at the speedup would suggest 53 and 87 ms.
-- **1,301 and 1,357 tokens.** In 8-bit the two jobs took 386 and 321 ms longer than their WARP fits. In 16-bit the excess times were 422 and 437 ms. The [stage breakdown](../c430/ledger.csv) separates the contributions.
+- **252 tokens.** Stock finished 10.83% faster than its own curve. WARP’s times differed from their fits by −1.50% in 8-bit and −3.65% in 16-bit. Stock’s strong result explains much of the gap.
+- **1,027 tokens.** Stock took 6.10% longer than its curve. WARP’s times differed from their fits by +213 ms in 8-bit and +336 ms in 16-bit. That slower stock run hides part of the extra time.
+- **1,301 and 1,357 tokens.** In 8-bit the two jobs took +386 and +318 ms relative to their WARP fits. In 16-bit the differences were +422 and +447 ms. The [stage breakdown](../c455/ledger.csv) separates the trunk, diffusion and confidence passes.
 
-The [fit](../c430/README.md#how-the-fit-works) uses log time against log length inside the benchmark range. The stock reference is shared by both precisions. These estimates help choose the next test. Official scores still use measured stock time at each exact length.
+The [fit](../c455/README.md#how-the-fit-works) uses log time against log length inside the benchmark range. The stock reference is shared by both precisions. These estimates help choose the next test. Official scores still use measured stock time at each exact length.
 
 ## When one token changes the work
 
@@ -58,24 +58,24 @@ The dots and crosses show **C407**. The final column shows **C409 with the C410 
 
 ## Seven fixed random lengths
 
-![At C430 the seven fixed extra lengths trail the standard speedups by 4.52% in 8-bit and 3.74% in 16-bit.](ob0-gap.png)
+![The seven fixed extra lengths trailed the benchmarks by 4.00% in 8-bit and 3.80% in 16-bit on C455.](ob0-gap.png)
 
 **Aim to match or beat the benchmark speedup while making both sets faster.** At each measured commit, compare the [same seven additional lengths](../c234/draw.csv) with 200, 400, 600, 800, 1,000, 1,200 and 1,400. Equal horizontal spacing marks the next measured checkpoint. Positive values mean the extra lengths lead. We keep the [absolute goals](../../CHALLENGE.md#h100-targets) and publish the two speedups alongside the gap.
 
-| C430 dense | Standard seven | Extra seven | Difference | Gain on extra lengths since C234 |
+| C455 | Standard seven | Extra seven | Difference | Gain on extra lengths since C234 |
 |---|---:|---:|---:|---:|
-| 8-bit | 3.404× | 3.250× | −4.52% | +10.36% |
-| 16-bit | 2.474× | 2.382× | −3.74% | +12.43% |
+| 8-bit | 3.404× | 3.268× | −4.00% | +10.94% |
+| 16-bit | 2.480× | 2.385× | −3.80% | +12.61% |
 
 [Commit data](summary.csv) · [By length](by-length.csv) · [Plot source](plot.py)
 
-![Speedups from C233 to C430 for the benchmark and random lengths, with changes since C234 at each random length](ob0-random-lengths.png)
+![Speedups from C233 to C455 for the benchmark and random lengths, with changes since C234 at each random length](ob0-random-lengths.png)
 
-At C430, the 14 lengths in this chart used [one binary](../c430/README.md) in both precisions. The solid lines follow the same first draw. The dashed lines follow the benchmarks. The 16-bit standard sweep at [C378](https://github.com/sokrypton/colabfold-cuda/commit/8a83a13f85ff39e8629c2808c54c86d70b07a1da) was a separate control. All 399 output files matched C377, which scored 2.460× and 2.457× on repeat.
+At C455, the 14 lengths in this chart used [one binary](../c455/README.md) in both precisions. The solid lines follow the same first draw. The dashed lines follow the benchmarks. The 16-bit standard sweep at [C378](https://github.com/sokrypton/colabfold-cuda/commit/8a83a13f85ff39e8629c2808c54c86d70b07a1da) was a separate control. All 399 output files matched C377, which scored 2.460× and 2.457× on repeat.
 
 Changing lengths also changes the mix of short and long jobs, padding and kernel choices. A gap between the two sets alone cannot establish overfitting. The random lengths were new at C234 and are now public. To check for tuning to this second set, freeze a new draw after building and show its results separately.
 
-[The second draw](../c378/README.md) reached 3.291× in 8-bit and 2.410× in 16-bit on C430, compared with 3.287× and 2.401× at C416. The 21-length comparison at the top includes both draws. Only the first draw has comparable timings back to C233.
+[The second draw](../c378/README.md) reached 3.300× in 8-bit and 2.416× in 16-bit on C455, compared with 3.291× and 2.410× on C430. The [21-length plot](#openbind-0-beyond-the-seven-benchmark-lengths) includes both draws.
 
 ## Long jobs
 
@@ -96,16 +96,16 @@ There is no matched December 8 stock sweep on these inputs, so the chart uses se
 
 - One H100 SXM, one OpenBind-0 job at a time, seed 1, 10 recycles, five samples and 200 diffusion steps. Use `--approx=2` and add `--no-fp8` for 16-bit. Both runs use dense attention with token merging off.
 - Start with the [CPU input recipe](https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#make-the-seven-jobs-on-cpu) and the lengths and SHA-256 hashes in [inputs.csv](inputs.csv). These are repeated and cropped 5CAJ sequences and alignments with 1,024 rows drawn from 1,025 each pass. This isolates length. Natural multichain accuracy is a [separate DockQ evaluation](https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/openbind0-dockq.md).
-- For each setting and length, start a new process, discard call 1 and average the total times of calls 2 and 3. C233 and C234 each have two such processes per random length, averaged equally. The standard sweep, C378, C411, C416 and C430 each use one process per setting and length.
+- For each setting and length, start a new process, discard call 1 and average the total times of calls 2 and 3. C233 and C234 each have two such processes per random length, averaged equally. The standard sweep, C378, C411, C416, C430 and C455 each use one process per setting and length.
 - Divide the archived [Dec 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) warm time by the candidate warm time at **that same length**. Take the geometric mean of the seven ratios. The percentage gap is 100 × (random mean / standard mean − 1). Hardware conditions can change between checkpoints. Small differences deserve a paired rerun.
-- The runner reported all 19 output files identical across three calls for 32 jobs on C378, 46 on C411, 42 on C416 and 42 on C430. This checks repeatability. Accuracy requires comparisons with experimental structures.
+- The runner reported all 19 output files identical across three calls for 32 jobs on C378, 46 on C411, 42 on C416 and 42 on C430. For C455, all 19 files agreed across warm calls for all 42 jobs. This checks repeatability. Accuracy requires comparisons with experimental structures.
 
 ## Add a checkpoint
 
 Keep the fast development loop. Collect these supplementary checks at milestones or after changes that affect length handling. Publish each precision when its measurements are complete. The long runs have a separate schedule.
 
 1. Append a full set of seven standard jobs and the same seven extra jobs to [calls.csv](calls.csv) for each precision measured. Include all three calls, the warm stage means and hashes. Use one executable per checkpoint. Keep failed or partial panels in the trial log.
-2. Save the other seven measurements for each precision in [second-draw.csv](../c430/second-draw.csv) under the new checkpoint directory. In [BUILDS](checkpoint.py), record the source commit, executable SHA-256 and the precisions measured. Use `BITS` for both or `(8,)` or `(16,)` for a single precision. The overview shows the most recent 21-length run for each precision and labels both commits when they differ. Never copy earlier timings into a new checkpoint.
+2. Save the other seven measurements for each precision in [second-draw.csv](../c455/second-draw.csv) under the new checkpoint directory. In [BUILDS](checkpoint.py), record the source commit, executable SHA-256 and the precisions measured. Use `BITS` for both or `(8,)` or `(16,)` for a single precision. The overview shows the most recent 21-length run for each precision and labels both commits when they differ. Never copy earlier timings into a new checkpoint.
 3. From this directory, run the checks below and commit the calls, [summary](summary.csv), [per-length history](by-length.csv) and plots together. The checks use standard Python. Rendering needs Matplotlib. After publishing the plots, point the main README’s two length images at the commit containing the new PNGs. Verify both images and the current ledger link on GitHub.
 
 ```bash

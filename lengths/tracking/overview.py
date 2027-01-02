@@ -165,7 +165,7 @@ def render(data, summary):
                  weight="bold" if bold else "normal")
 
     label(.045, .931, "OpenBind-0 speedup by input length", 23, INK, True)
-    label(.045, .863, f"H100 SXM   ·   {RELEASE}   ·   Dense attention   ·   Relative to Dec 8 stock at each length", 12)
+    label(.045, .863, f"H100 SXM   ·   {RELEASE}   ·   Relative to Dec 8 stock at each length", 12)
     for x, text, face, edge in [(.684, "Benchmark", "white", SUB), (.835, "Other lengths", INK, INK)]:
         fig.add_artist(Line2D([x], [.931], transform=fig.transFigure, marker="o",
                               markersize=9, markerfacecolor=face, markeredgecolor=edge, markeredgewidth=1.6))

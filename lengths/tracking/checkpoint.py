@@ -18,6 +18,8 @@ BUILDS = {
              "12da7390ff6c4d302bd0d4b61fafe8c0adfdd95646d7b613a00be8e53d696ec5", BITS),
     "C430": ("56f8cd360a71b1d46bb3edd585bf43890bcb51ac",
              "216086cde2ac712d2c1ff3c65b14fd2328ae12a2d8f1a1c2f5409a6049a995b2", BITS),
+    "C455": ("dd2cd3a310f6600d9ca947d9150c10c6521368d8",
+             "f126090d5187e5c733fdf624e4ab8a744d3899a1e200efae4bb0d078b708fcf7", BITS),
 }
 PANELS = ("standard", "random", "holdout")
 

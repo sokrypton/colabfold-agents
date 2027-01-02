@@ -47,9 +47,9 @@ def export(fig, name):
 
 def checkpoint_ticks(tags):
     """Show every measurement when it fits, then sample evenly including both ends."""
-    if len(tags) <= 6:
+    if len(tags) <= 7:
         return list(range(len(tags)))
-    return [round(i * (len(tags) - 1) / 5) for i in range(6)]
+    return [round(i * (len(tags) - 1) / 6) for i in range(7)]
 
 
 def gap_plot():
@@ -71,7 +71,7 @@ def gap_plot():
     ticks = list(range(math.floor(floor / step)*step, math.ceil(ceiling / step)*step+1, step))
     fig = plt.figure(figsize=(14.4, 5.55))
     label(fig, .043, .911, "Closing the speedup gap", 24, INK, True)
-    label(fig, .044, .827, "OpenBind-0   ·   H100 SXM   ·   Dense attention   ·   Same seven extra lengths at every commit", 13)
+    label(fig, .044, .827, "OpenBind-0   ·   H100 SXM   ·   Same seven extra lengths at each checkpoint", 13)
     label(fig, .955, .909, "Goal   0% gap", 17, INK, True, "right")
     for bits, left in ((8, .043), (16, .527)):
         tags = [t for t in all_tags if (t, bits) in cells]
@@ -97,7 +97,7 @@ def gap_plot():
             for i in idx:
                 x = fig.transFigure.inverted().transform(ax.transData.transform((i,0)))[0]
                 val = float(cells[tags[i], bits][key])
-                label(fig, x, y, f"{val:.3f}×", 12, c, key=="random_speedup", "center")
+                label(fig, x, y, f"{val:.3f}×", 11 if len(idx) == 7 else 12, c, key=="random_speedup", "center")
     rule(fig, .043, .957, .091)
     label(fig, .043, .047, "Gap = extra ÷ benchmark − 1.   Each speedup is a geometric mean against Dec 8 stock.", 11.5)
     label(fig, .957, .047, "Higher is better", 11.5, INK, True, "right")
@@ -118,7 +118,7 @@ def random_plot(data):
         raise ValueError("All random points must use the same seven lengths")
     fig = plt.figure(figsize=(14.4, 8.25))
     label(fig, .049, .934, "OpenBind-0 at seven random lengths", 24, INK, True)
-    label(fig, .05, .872, "H100 SXM   ·   Dense attention   ·   Geometric mean speedup over Dec 8 stock", 13)
+    label(fig, .05, .872, "H100 SXM   ·   Geometric mean speedup over Dec 8 stock", 13)
     rule(fig, .726, .757, .875, GUIDE, 2.3, (0, (4, 3)))
     label(fig, .766, .875, "Bench7", 12, SUB)
     rule(fig, .851, .882, .875, INK, 3)
