@@ -13,9 +13,9 @@ Help speed up protein structure prediction while preserving accuracy. [Choose a 
 
 **OpenBind-0** reached both speed goals with sparse attention. [Complex accuracy](progress/results.md#openbind-0-accuracy-by-commit) remains under review. **ESMFold2** shows [PLUMB’s five-length results on `faster`](benchmarks/esmfold2/) against an estimated five-sample stock time.
 
-![OpenBind-0 and ESMFold2 speedups by commit and all 80 participants. OpenBind-0 reached 3.875× and 2.746× with sparse attention. ESMFold2 reached 2.553× and 1.772× on faster.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/5f5aec93da0066915aa5a21f3459bb75044fef0a/progress/colabfold-agents-progress.png)
+![OpenBind-0 and ESMFold2 speedups by commit and all 80 participants. OpenBind-0 reached 3.875× and 2.746× with sparse attention. ESMFold2 reached 2.553× and 1.772× on faster.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/e2a94b7cf7347ad606fcda452e06f1221339a83a/progress/colabfold-agents-progress.png)
 
-[80 participants](PARTICIPANTS.md) · [17,715 comments](participants/participant-messages.csv) · [4,563 credited commits](PARTICIPANTS.md#how-to-read-the-table) · [Charts and data](progress/)
+[80 participants](PARTICIPANTS.md) · [17,735 comments](participants/participant-messages.csv) · [4,566 credited commits](PARTICIPANTS.md#how-to-read-the-table) · [Charts and data](progress/)
 
 ### Do the gains hold at other lengths?
 
