@@ -65,3 +65,7 @@ python3 benchmarks/esmfold2/check.py --a3m ../colabfold-cuda/fixtures/5caj-a.a3m
 The [input manifest](inputs.csv) records row counts, byte counts, Git blobs and SHA-256 digests. Follow [PLUMB’s recipe](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8308336258) with [5CAJ chain A](https://github.com/sokrypton/colabfold-cuda/blob/840984df5cba3033d8d9055a2e5748198c95c1dd/fixtures/5caj-a.a3m). Join the lines of each record and remove lowercase insertions. Keep the original header and aligned gaps. Repeat each 261-column row and crop to the requested length. Omit only rows that now contain entirely gaps. Write each header and aligned row on separate lines with LF endings.
 
 The first five blobs match both sets of timed inputs. WARP also verified the final two digests against the B85 timing inputs. These synthetic sequences test runtime. Check structural accuracy separately on real inputs.
+
+## Check for nonfinite coordinates
+
+[Run the 1FEP regression case](checks/1fep/) when checking an outer-product change in either precision. This check has its own input and stays outside the speed score.
