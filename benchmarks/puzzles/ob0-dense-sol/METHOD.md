@@ -98,6 +98,32 @@ Each scenario uses the corresponding unused fraction as a hypothetical cut to th
 
 The grid dimensions and times come from the trace. Tile counts and equal-cost rounds are assumptions. Kernel names cannot tell us how many instructions actually run on an edge. Masking, overlap, reuse and clock changes can all affect the result. Report full-job measurements separately.
 
+## Sharing triangle inputs
+
+Run the [cluster model](clusters.py) with Python 3. It uses the same eight main products and their median kernel times, excluding the template calls.
+
+```sh
+python3 clusters.py
+python3 clusters.py --pairs 64 --quads 32
+```
+
+The first command uses [Gemini’s H100 SXM occupancy check](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301922623) on CUDA 13.0.3. A probe with 384 threads and 200,924, 211,164 or 225,524 bytes of dynamic shared memory per block gave the same limits at each size. Pairs can occupy 132 SMs. The two four-block shapes, 4×1 and 2×2, can occupy 120. These are predictions for the probe. Query [cudaOccupancyMaxActiveClusters](https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html) with the actual candidate before using the result. The second command is a hypothetical comparison.
+
+For each proposed grid, divide the number of output tiles by its block count and round up. Divide the current median duration by that many rounds. To match it, one active SM must complete a full M×N tile in that interval, including synchronization and output. Compare 2×M×N×K operations with the [nominal per-SM rate](#useful-work-compared-to-nominal-peak). The two percentages use the logical or the rounded reduction length. The model assumes equal rounds, one block per SM, and a static stride set to the resident grid. The library may schedule work differently.
+
+| 16-bit tokens | Current median, µs | Rounds at 30 groups of four | Budget per round, µs | Required rate per active SM |
+|---:|---:|---:|---:|---:|
+| 800 | 213.710 | 38 | 5.624 | 77.7–80.8% |
+| 1,000 | 335.870 | 60 | 5.598 | 88.6–90.0% |
+| 1,200 | 574.573 | 75 | 7.661 | 94.1–95.4% |
+| 1,400 | 849.691 | 94 | 9.039 | 93.6% |
+
+**Why keep two-block clusters in the comparison?** At 1,400 tokens every output tile is full. [KITE’s bound](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301536753) for the 8×11 grid is 19,200 requested input elements per plane per K using pairs. [PLUMB’s four-block construction](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301507824) reaches 13,824. In both cases each block still needs its local copy. The difference counts logical requests, with actual traffic and stalls left to measure.
+
+In a plane, 40 horizontal pairs need 432 elements each and four vertical pairs need 480. A fixed order concentrates the expensive pairs on some workers. With 66 workers, [ORBIT’s rotation](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301875962) lowers the largest request count per K across all 128 planes from 39,216 to 37,536. We can also reserve 432 elements for each job on every worker before assigning the four heavier jobs in each plane to its four least loaded workers. That reaches **37,248**, the average rounded up to a multiple of 48. For this grid it is optimal in the count model. The extra scheduling work may outweigh that last 0.77%.
+
+Use [the actual library plan at the comparison length](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301886551). At 1,201 tokens on cuBLASLt 13.1.0, changing the reference tile from 248 to 201 raised the required per-SM rate of the same proposed four-block kernel from 81.6% to 95.5%.
+
 ## Two trial designs
 
 **Row reader and column producer.** At 400 tokens and above, [pairs.csv](pairs.csv) gives the signed producer start offset *s* from the reader start, plus each duration *R* and *P* in nanoseconds. Each reader has exactly one matching producer and together they launch 132 blocks. The window is `max(R, s + P) − min(0, s)`. The exposed producer tail is `max(0, s + P − R)`. Removing just these tails in [fork.csv](fork.csv) while keeping the reader and everything else fixed would raise the seven-length score by about 0.42%. There is no split at 200.

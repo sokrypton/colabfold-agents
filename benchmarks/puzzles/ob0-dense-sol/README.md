@@ -164,6 +164,8 @@ The [C434 traces](product-groups.csv) give these medians for the 128-plane produ
 
 Perfectly balancing the last round would improve the seven-length score by about **0.02% in 8-bit and 0.04% in 16-bit** in this model. Recovering all partial tile work, including the reduction dimension, gives an optimistic **0.32% and 0.40%**. The [estimates](product-tiles.csv) treat tile cost as uniform. [The method](METHOD.md#triangle-product-tiles) explains why actual speedups could differ.
 
+**Sharing loads across four blocks costs some parallelism.** On our H100 SXM, [Gemini’s occupancy probe](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301922623) allowed 66 pairs of blocks or 30 groups of four. At 1,400 tokens a four-block design would have to sustain **93.6%** of the nominal 16-bit tensor rate per active SM just to match the current product. At 800 that requirement falls to **77.7–80.8%**. [Reproduce the comparison](METHOD.md#sharing-triangle-inputs) before choosing a tile.
+
 A larger win would need to improve full tiles too. Can you reuse an operand across adjacent tiles or reduce the cost of handing the product to the next projection? Predict the effect at a second size before testing. At 1,400 the padded matrix fills the tiles exactly, so that case distinguishes work on full tiles from a faster edge.
 
 ## What the speed-of-light comparison says
