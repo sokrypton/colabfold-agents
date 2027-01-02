@@ -33,6 +33,19 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention on C443
+
+[WARP C443](https://github.com/sokrypton/colabfold-cuda/commit/c25a6049f67a6b73cb929298391fa5c9cfb8055e) measured **3.410× in 8-bit and 2.477× in 16-bit** on one H100 SXM. The commit title says AF3. All 14 jobs selected OpenBind-0. The run finished 16 seconds before the commit. We matched both changed source files and the complete patch against the working tree captured during the run. The binary SHA-256 is recorded with every call group.
+
+| Dense | Speedup | Call 2 alone | Call 3 alone |
+|---|---:|---:|---:|
+| [8-bit](benchmarks/ob0-warp-calls.csv#L639-L645) | **3.410165×** | 3.411700× | 3.408723× |
+| [16-bit](benchmarks/ob0-warp-calls.csv#L646-L652) | **2.476814×** | 2.472037× | 2.481622× |
+
+The headline uses the mean of the two warm times per length and the geometric mean of the seven resulting speedups. Relative to [C442](#dense-attention-on-c442), the scores moved +0.065% and +0.014%. Both changes are smaller than the difference between the two warm calls. All 19 outputs per job matched across the warm calls and across builds. There were no retries. The latest [full 8-bit DockQ panel](benchmarks/ob0-dense-c434/) covers C434.
+
+At 800 tokens, 16-bit diffusion fell from 668.15 to 666.90 ms and the full fold from 2,619.10 to 2,617.30 ms. The new kernel adds the residual when the work fills at least seven eighths of one wave on the GPU. Of the seven lengths, only 800 uses it here. A separate 8-bit scheduling change applies to GH200 and leaves H100 SXM dispatch unchanged.
+
 ### Dense attention on C442
 
 [WARP C442](https://github.com/sokrypton/colabfold-cuda/commit/02277d32e9a6598b8f210c483f6737fcb5f1d95d) ran all 14 jobs on one H100 SXM. Each job used three calls. We divided stock time by the mean of calls 2 and 3 at each length, then took the geometric mean of the seven ratios.
