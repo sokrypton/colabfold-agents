@@ -38,7 +38,7 @@ def read_scores(rows, build):
         values = np.array([float(r[f"q{i}"]) for i in range(5)])
         require(np.all((0 <= values) & (values <= 1)), f"Invalid DockQ at {key}")
         scores[key] = np.r_[values[picked], values]
-    return scores
+    return scores, ranks
 
 
 def summary(panel, counts, mode, base, dense):
@@ -58,13 +58,45 @@ def summary(panel, counts, mode, base, dense):
                 mean_clears=bool(limits[0, 0] > -.02), share_clears=bool(limits[0, 1] > -2))
 
 
+def joint_rows(keys, stock, trial, dense):
+    """Evaluate all interfaces of a target on one physical pose at a time."""
+    groups = {}
+    for key in keys:
+        groups.setdefault((key[0], key[-1]), []).append(key)
+    rows = []
+    for (target, seed), interfaces in sorted(groups.items()):
+        if len(interfaces) < 2:
+            continue
+        row = dict(target=target, seed=seed, interfaces=len(interfaces))
+        for name, (scores, ranks) in zip(("stock", "c417", "c434"), (stock, trial, dense)):
+            rank = ranks[target, seed]
+            order = sorted(range(5), key=lambda j: -rank[j])
+            passes = np.all([scores[key][1:] >= .23 for key in interfaces], axis=0)
+            require(passes[order[0]] == all(scores[key][0] >= .23 for key in interfaces),
+                    f"Joint pick mismatch at {target}, seed {seed}")
+            hit = next((j for j in order if passes[j]), None)
+            row[name + "_pick"] = order[0]
+            row[name + "_passes"] = int(passes.sum())
+            row[name + "_position"] = "" if hit is None else order.index(hit) + 1
+            row[name + "_margin"] = "" if hit is None else rank[order[0]] - rank[hit]
+        rows.append(row)
+    require(len(rows) == 180 and len({r["target"] for r in rows}) == 30,
+            "Multi-interface coverage changed")
+    for name in ("stock", "c417", "c434"):
+        print("Joint passes", name, "native / available / all",
+              sum(r[name + "_position"] == 1 for r in rows),
+              sum(r[name + "_passes"] > 0 for r in rows),
+              sum(r[name + "_passes"] for r in rows))
+    return rows
+
+
 def run():
     raw = (HERE / "scores.csv").read_text(encoding="utf-8")
     require(hashlib.sha256(raw.encode()).hexdigest() == DIGEST, "Changed dense inputs")
-    dense = read_scores(csv.DictReader(io.StringIO(raw)), None)
+    dense, dense_ranks = read_scores(csv.DictReader(io.StringIO(raw)), None)
     prev = read("ob0-sparse-replay/sxm/scores.csv")
-    stock = read_scores(prev, "stock")
-    trial = read_scores(prev, "cx4_dense")
+    stock, stock_ranks = read_scores(prev, "stock")
+    trial, trial_ranks = read_scores(prev, "cx4_dense")
     require(len(dense) == 810 and dense.keys() == trial.keys(), "Unexpected dense panel")
     require(stock.keys() <= dense.keys() and len(stock) == 792, "Key mismatch")
     require({k[0] for k in dense.keys() - stock.keys()} == {"8x5v-assembly1"}, "Coverage changed")
@@ -108,7 +140,8 @@ def run():
         print(f"{level:12} {len({k[0] for k, flag in zip(keys, j) if flag}):2d} targets, "
               f"{j.sum():3d} pairs, mean change {(test[j] - ref[j]).mean():+.6f}, "
               f"hit difference {(test[j] >= .23).sum() - (ref[j] >= .23).sum():+.0f}")
-    return {"summary.csv": result, "targets.csv": by_target}
+    joint = joint_rows(keys, (stock, stock_ranks), (trial, trial_ranks), (dense, dense_ranks))
+    return {"summary.csv": result, "targets.csv": by_target, "joint.csv": joint}
 
 
 def split_check(panel, stock, counts, totals):

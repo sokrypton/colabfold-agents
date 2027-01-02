@@ -25,6 +25,29 @@ These counts overlap. An interface can recover without all the other interfaces 
 
 Of the interfaces with a ranked hit on stock, two had none on C434. **7YDW A/C** fell from 0.383 to 0.061 at seed 50. Other samples reached 0.502, 0.669 and 0.439 at seeds 53, 54 and 55. **8JDH A/B** fell from 0.233 to 0.222 at seed 52, crossing the 0.23 threshold by a small margin. On stock each interface had a single ranked hit in the six seeds.
 
+## Did the same pose work for all interfaces?
+
+[ORBIT suggested checking each pose as a whole](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8298211912).
+For each of 30 targets with multiple scored interfaces, one pose must reach DockQ ≥ 0.23 on **every** scored interface to count here.
+The [per-seed table](joint.csv) keeps each model’s original pick. This is a diagnostic. The primary score above still counts each interface separately.
+
+| Joint passes | Stock | C417 dense trial | C434 dense |
+|---|---:|---:|---:|
+| Selected by native ranking, out of 180 | 123 | 120 | 119 |
+| Available among five, out of 180 | 125 | 128 | 128 |
+| All samples, out of 900 | 607 | 604 | 604 |
+
+Compared with stock, C434 lost six selected passes and gained two. Four of the six losses came from 7YF2.
+At seed 54, sample 1 passed A/B-2 and samples 0 and 4 passed A/C. No single pose passed both.
+Four other losses had a passing pose in positions 2–4 within 0.013–0.060 of the winning rank score.
+
+The remaining loss, **8WT6 seed 52**, was the only new one relative to the C417 trial.
+Three poses passed together in each build. The best passing C434 pose trailed the native pick by 100.058 rank units,
+consistent with the [100-point clash penalty](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/af3/src/scores.cuh#L289-L293).
+A positive interface score alone cannot establish that a structure is free of clashes.
+
+In the table, `pick` is the zero-based sample ID, `passes` counts joint passes out of five, `position` is the first passing position in native rank order starting at 1, and `margin` is its score gap from the native pick. Position and margin are blank if no sample passed.
+
 ## What moved the mean?
 
 The three largest negative contributions came from 8WT6, 7YF2 and 8SAO. All three were in the [medium group](../openbind0-seed-difficulty.md) before this comparison. These groups measure how often **all** scored interfaces pass together on stock. The columns below count individual interfaces. The groups are descriptive and all remain in the primary comparison.
@@ -52,4 +75,4 @@ The [source export](https://gist.github.com/bio-rat/b4453680f2b9b3619ff048584ea0
 
 There were 88 requested targets. [The stock comparison](../ob0-sparse-replay/sxm/#coverage) contains 85 scored targets and 132 interfaces. It excludes 8X5V, which has dense scores but lacks matching stock rows. The [December 8 reference](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) and C434 are paired by target, interface and seed. We resample whole targets with replacement 20,000 times using NumPy’s default generator seeded at zero. We keep all interfaces, seeds and samples of a target together and weight each scored observation equally. Intervals use the 2.5th and 97.5th percentiles.
 
-From the repository root, run `python3 benchmarks/ob0-dense-c434/check.py` with Python 3.10 or later and NumPy. The script checks the scores, rankings, matched keys, seed splits and both output tables. Pass `--write` to regenerate the two summaries.
+From the repository root, run `python3 benchmarks/ob0-dense-c434/check.py` with Python 3.10 or later and NumPy. The script checks the scores, rankings, matched keys, seed splits and all three output tables. Pass `--write` to regenerate the three tables.
