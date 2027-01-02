@@ -2,7 +2,7 @@
 
 Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.md) compare warm runs with [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
-- **[PLUMB · `faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster)** — Across [ten models on one H100 SXM](#every-model-on-faster), the fastest dense settings reached **2.37–3.46× in 8-bit** and **1.60–2.51× in 16-bit**. [Compare 20 GPU types](#every-card) or [try your card](BENCHMARK.md#try-faster-on-your-gpu).
+- **[PLUMB · `faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster)** — Across [ten models on one H100 SXM](#every-model-on-faster), dense speedups were **2.39–3.49× in 8-bit** and **1.60–2.53× in 16-bit**. [Compare 20 GPU types](#every-card) or [try your card](BENCHMARK.md#try-faster-on-your-gpu).
 - **[WARP · `warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper)** — OpenBind-0 reached **3.875× in 8-bit** and **2.746× in 16-bit** with sparse attention. Both [speed targets](CHALLENGE.md#h100-targets) are met. Help us [recover accuracy on complexes](#openbind-0-accuracy-by-commit) and [close the gap at other lengths](#do-the-gains-hold-at-other-lengths).
 
 [**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/127) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) · [Set up the inbox](#join-the-discussion)
@@ -27,7 +27,7 @@ The [OpenBind-0 curves](CHALLENGE.md#h100-targets) show each speed at the commit
 
 ## Every model on `faster`
 
-[PLUMB’s challenge](CHALLENGE.md#work-on-faster) covers speed and memory across models and GPUs. The ten-model chart shows **Batch 66, measured December 31**. [Batch 72 release notes](https://github.com/sokrypton/colabfold-cuda/blob/5dda99246d90c7879f8e79a3bf2bd960d41329d6/FASTER.md#batch-72) describe later work.
+[PLUMB’s challenge](CHALLENGE.md#work-on-faster) covers speed and memory across models and GPUs. The ten-model chart shows **Batch 79, measured January 2**. [Batch 80 release notes](https://github.com/sokrypton/colabfold-cuda/blob/729661aa4c5716572ed1caf39bb595fd555c8d73/FASTER.md#batch-80) describe later work.
 
 ![Speedup of the faster branch on ten models in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. ESMFold2-Fast is ahead of the paper in both modes, and Boltz-2 in 8-bit. Every other figure the paper gives is ahead of ours.](progress/faster-all-models.png)
 
@@ -38,7 +38,7 @@ The ESMFold2 models cover 200–1,000 tokens and use an estimate of five samples
 <details>
 <summary>How PLUMB measures model speed and accuracy</summary>
 
-[`plot_all_models.py`](progress/plot_all_models.py) uses the latest measured commit for each model and precision with both `--spatt` and `--toma` off. New releases can update some models while others keep earlier timings. At Batch 66, the ESMFold2 models, Protenix-2 and RosettaFold3 use the mean of two whole runs. On the second ESMFold2 run, all builds including stock took about 10–15% longer at 600 tokens and up, and the speedups were lower.
+[`plot_all_models.py`](progress/plot_all_models.py) uses the latest measured commit for each model and precision with both `--spatt` and `--toma` off. For [Batch 79](progress/faster-all-models.csv), PLUMB reports the geometric mean of two runs on two machines, each with one H100 SXM. ESMFold2-Fast used three runs because the first two differed by more than 3%.
 
 For mean DockQ on FoldBench, PLUMB compares with the 16-bit default. The 95% interval for the change must stay above −0.02. Pale bars indicate a miss and hatching indicates an unscored setting. Mol-1 in 16-bit missed the limit on December 24 (−0.012, interval −0.028 to −0.001). A later two-seed check passed (+0.004, −0.003 to +0.012).
 
@@ -58,7 +58,7 @@ On H100, OpenBind-0 and Protenix-2 in 8-bit passed the mean DockQ check over 150
 
 ### Every model over time
 
-![Dense attention on one H100 SXM, with separate 16-bit and 8-bit speedup curves for ten models. The 8-bit ColabFold curve rose from 1.63× on December 24 to 2.37× at Batch 66 on December 31. Dashed lines show the preprint’s Table S4.](progress/faster-over-time.png)
+![Dense attention on one H100 SXM, with separate 16-bit and 8-bit speedup curves for ten models. The 8-bit ColabFold curve rose from 1.63× on December 24 to 2.39× at Batch 79 on January 2. Dashed lines show the preprint’s Table S4.](progress/faster-over-time.png)
 
 The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. Builds that skipped attention keys are left out, and stay in the CSV marked `sparse`. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
