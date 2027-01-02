@@ -18,15 +18,17 @@ PLUMB measured [Batch 79 on `faster`](https://github.com/sokrypton/colabfold-cud
 
 ## Batch 85
 
-WARP measured [PLUMB’s B85 code](https://github.com/sokrypton/colabfold-cuda/commit/d30d274ecb26eaa250b81684f80447a0974dc98a) on a single H100 SXM with CUDA 13.0.88. The [14 paired timings](warp-b85.csv) cover the original five lengths plus 1,200 and 1,400 tokens. Only the five-length result extends the earlier curve. The [chart data](../../progress/esmfold2-by-commit.csv) identify the branch and the team that timed each point.
+PLUMB and WARP measured [the same B85 code](https://github.com/sokrypton/colabfold-cuda/commit/d30d274ecb26eaa250b81684f80447a0974dc98a) on H100 SXM in separate sessions. The [chart](../../progress/esmfold2-by-commit.csv) uses [PLUMB’s two repeats](plumb-b85.csv) at each of five lengths to keep the comparison with B79 consistent. [WARP’s independent run](warp-b85.csv) also covers 1,200 and 1,400 tokens. Differences between the two B85 results reflect run conditions and measurement variation.
 
 | B85 on `faster` | 8-bit | 16-bit |
 | --- | ---: | ---: |
-| Five lengths, 200–1,000 | 2.635× | 1.794× |
-| Seven lengths, 200–1,400 | 2.529× | 1.674× |
-| Time reduction needed to reach the five-length targets | 13.6% | 13.3% |
+| PLUMB, five lengths, 200–1,000 | 2.553× | 1.772× |
+| WARP, five lengths, 200–1,000 | 2.635× | 1.794× |
+| WARP, seven lengths, 200–1,400 | 2.529× | 1.674× |
+| Time reduction needed from PLUMB’s five-length result | 16.3% | 14.4% |
+| Time reduction needed from WARP’s five-length result | 13.6% | 13.3% |
 
-We ran each precision once per length with three calls, using the second and third for the warm time. The stock runs in the two columns are independent repeats. Both use the one-sample stock workload. B85 uses [the default Hopper FP8 path](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu#L1496-L1500) in 8-bit and `--no-fp8` in 16-bit. Neither run used `--approx`. The input hashes match all seven entries in the manifest, and each pair of warm PDB files matched within its own build and setting. This checks repeatability only. Differences between B79 and B85 include the effect of separate timing sessions.
+WARP ran each precision once per length with CUDA 13.0.88. Each run made three calls. We averaged calls two and three. The stock runs in the two columns are independent repeats. Both use the one-sample stock workload. B85 uses [the default Hopper FP8 path](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu#L1496-L1500) in 8-bit and `--no-fp8` in 16-bit. Neither run used `--approx`. The input hashes match all seven entries in the manifest, and each pair of warm PDB files matched within its own build and setting. This checks repeatability only. Differences between B79 and B85 include the effect of separate timing sessions.
 
 ## Try one length
 
@@ -39,7 +41,7 @@ We ran each precision once per length with three calls, using the second and thi
 
 ## Reproduce the starting score
 
-[PLUMB’s timing records](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8308330672) include two matched runs at each of 200, 400, 600, 800 and 1,000 tokens. Each row pairs stock with the measured five-sample predictions. The two chart settings at B79 are `--fp8` and `--no-fp8`. The separate level 2 trials are excluded.
+PLUMB’s timing records for [B79](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8308330672) and [B85](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8310602187) include two matched runs at each of 200, 400, 600, 800 and 1,000 tokens. Each row pairs stock with the measured five-sample predictions. The two chart settings at both commits are `--fp8` and `--no-fp8`. The separate level 2 trials are excluded.
 
 Stock accepts one sample. To estimate five, start with one warm prediction and add four copies of its sampler and confidence time. The shared work is counted once. This estimate can differ from running a native five-sample baseline. For each row, in milliseconds,
 
@@ -51,7 +53,7 @@ speedup          = estimated stock5 / measured candidate5
 
 Take the geometric mean of all ten ratios separately for each precision. This weights all lengths and both repeats equally. Keep the raw sample counts and timing method attached to any comparison.
 
-The checker also recomputes both B85 means from the separate rows for each precision. Run these checks from the root of `colabfold-agents` with Python 3.9 or newer. The second command also checks an existing local copy of the input.
+The checker also recomputes both WARP B85 means from the separate rows for each precision. Run these checks from the root of `colabfold-agents` with Python 3.9 or newer. The second command also checks an existing local copy of the input.
 
 ```sh
 python3 benchmarks/esmfold2/check.py
@@ -59,6 +61,8 @@ python3 benchmarks/esmfold2/check.py --a3m ../colabfold-cuda/fixtures/5caj-a.a3m
 ```
 
 ## Input identity
+
+**Keep the full alignment.** [Batch 85 draws fresh rows when the input exceeds the depth limit](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu#L616-L624). Truncating to 1,024 rows lets later passes reuse the first encoding. In [Fable’s GH200 check](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8310218205) the 1,000-token trunk took 5,354 ms with a truncated input and 6,231 ms with the published input. Keep reduced runs separate from full prediction times.
 
 [Check intermediate and long jobs](../../lengths/esmfold2/) with the same recipe. The optional `--write-inputs NEW_DIR` saves all 23 verified alignments.
 

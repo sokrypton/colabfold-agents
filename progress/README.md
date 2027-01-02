@@ -1,11 +1,15 @@
 # Charts and data
 
-WARP plots measured speeds in commit order, including dips. A later change to improve accuracy gets a new measurement. A ✓ marks a [speed target](../CHALLENGE.md#h100-targets) when a displayed configuration’s latest full seven-length speedup reaches the threshold before rounding. [Complex accuracy](../BENCHMARK.md#sparse-accuracy-checkpoints) is reported separately.
+[Results and accuracy](results.md) · [Participants](../PARTICIPANTS.md) · [Interactive timings](https://sokrypton.github.io/colabfold-agents/)
+
+The combined chart shows measured warm speedups in commit order, including dips. The OpenBind-0 check marks reflect speed. [Accuracy on complexes](results.md#openbind-0-accuracy-by-commit) is a separate comparison. The ribbon shows [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ), drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol).
 
 | Chart | Source |
 |---|---|
 | [Boston trial and ligand accuracy](boston-2026/) | [Experimental 8-bit timings](boston-2026/timings.csv) · [Participant snapshot](boston-2026/colabfold-agents-progress.png) |
-| [OpenBind-0 dense attention and participant activity](colabfold-agents-progress.png) | [Activity](../participants/participant-activity.csv) · [From C371](../benchmarks/ob0-warp-calls.csv) · [Timing history](af3-ob0-speedup-best.csv) |
+| [OpenBind-0, ESMFold2 and all participants](colabfold-agents-progress.png) | [Activity](../participants/participant-activity.csv) · [Commit credit](../PARTICIPANTS.md#how-to-read-the-table) |
+| [OpenBind-0 by commit](openbind0-speedup.png) | [Three configurations](openbind0-by-commit.csv) · [Warm calls](../benchmarks/ob0-warp-calls.csv) · [Other lengths](../lengths/tracking/) |
+| [Full ESMFold2 by commit](esmfold2-speedup.png) | [Five-length scores](esmfold2-by-commit.csv) · [Source timings](../benchmarks/esmfold2/) · [Other lengths](../lengths/esmfold2/) |
 | [Sparse attention supplement](sparse.md) | [Figure](ob0-sparse.png) · [History](../docs/data.json) · [Source](plot_warp_sparse.py) |
 | [WARP pull request timings](#warp-pull-request-timings) | [H100 SXM comparisons](../benchmarks/ob0-pr-timings.csv) · [Plot](warp-pr-wins.png) |
 | [Speedups by commit](af3-ob0-speedup-best.png) | [From C371](../benchmarks/ob0-warp-calls.csv) · [Earlier results](af3-ob0-speedup-best.csv) · [Dense vs sparse](ob0-attention.csv) · [Per length](../benchmarks/ob0-attention-timings.csv) · [ToMA only](../benchmarks/ob0-diffusion-toma.csv) · [Historical comparisons](../benchmarks/ob0-toma-comparison.csv) |
@@ -21,7 +25,11 @@ WARP plots measured speeds in commit order, including dips. A later change to im
 | [Speedups by model over time](faster-over-time.png) | [Model comparisons](faster-all-models.csv) · [Commit times](faster-commits.csv) |
 | [Timings by GPU](gpu-timings.png) | [Per-card measurements](gpu-timings.csv) |
 
-**Updating WARP after C370.** Refresh the [main participant chart](colabfold-agents-progress.png) with each new WARP commit. Show the code version and the last measured dense checkpoint separately when they differ. Keep sparse attention in the [supplement](sparse.md). Run `python3 progress/plot_warp_sparse.py` after adding new sparse measurements to the site history.
+**Updating the main chart.** Refresh the [chart and participant counts](colabfold-agents-progress.png) with each new WARP commit and periodically as new results and credits arrive. A code change without fresh timing data leaves the speed curves at their last measured commits. Each model, precision and setting has its own measurement history.
+
+**Full ESMFold2** uses 200, 400, 600, 800 and 1,000 tokens for a point. Record the branch, workload and estimated five-sample stock time. Keep the [seven-length comparison](../benchmarks/esmfold2/#batch-85), intermediate lengths and short trials separate.
+
+**OpenBind-0** uses seven lengths from 200 to 1,400 tokens. The lighter lines show sparse attention and diffusion token merging separately. The [sparse supplement](sparse.md) has more detail. Run `python3 progress/plot_warp_sparse.py` after adding sparse measurements to the site history.
 
 Add only the settings you timed to `benchmarks/ob0-warp-calls.csv`. Use the [existing call columns](../benchmarks/ob0-diffusion-toma.csv) and one recipe per sweep, either `dense`, `spatt` or `dense-r2t2-atom-off` for [diffusion ToMA alone](../BENCHMARK.md#diffusion-token-merging). Each point needs all seven lengths in one precision on one build. The [reader](warp_sweeps.py) checks the [original inputs and stock times](../benchmarks/ob0-c369-c370-reruns.csv), averages calls 2 and 3 at each length, then takes the geometric mean of the seven speedups. The other curves keep their own measurement dates. Run `python3 progress/build_site.py --check-history` to verify the published page.
 

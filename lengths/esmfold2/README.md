@@ -14,7 +14,7 @@ Both draws are public regression tests. The `holdout` label in the [manifest](in
 
 ## Measurements
 
-WARP measured [Batch 85 of `faster`](../../benchmarks/esmfold2/warp-b85.csv) on one H100 SXM. These are the starting values. We record `warp-hopper` separately.
+WARP measured [Batch 85 of `faster`](../../benchmarks/esmfold2/warp-b85.csv) on one H100 SXM. These independent timings include two lengths beyond [PLUMB’s five-length chart](../../benchmarks/esmfold2/#batch-85). We record `warp-hopper` separately.
 
 | B85 | Results per precision | 8-bit | 16-bit |
 | --- | ---: | ---: | ---: |
@@ -27,6 +27,19 @@ WARP measured [Batch 85 of `faster`](../../benchmarks/esmfold2/warp-b85.csv) on 
 Use the [same timing method](../../benchmarks/esmfold2/#reproduce-the-starting-score) at every length. Stock runs one sample, so its five-sample reference is estimated. A candidate runs all five. Report both warm intervals. A draw gets a geometric mean only when all seven pairs are available for one build, device and configuration.
 
 For each precision, compare a completed draw to the seven-length reference using `100 × (draw speedup / extended speedup − 1)`. To investigate individual slow lengths, interpolate **times** between the two adjacent reference lengths on log axes, separately for stock and the candidate. A low ratio can reflect a faster stock path. Inspect the candidate time itself before attributing a slowdown. Never extrapolate to the long jobs.
+
+### Trial at 678 tokens
+
+[WARP’s first intermediate test](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8310218205) used the same deep inputs and the same H100 SXM for all four variants. The [LayerNorm change from @bviggiano](https://github.com/sokrypton/colabfold-cuda/pull/2464) reduced warm time at all four lengths. Adding Claude’s packed normalization saved **2.03% in total at 678 tokens**. These 8-bit results compare with B85. A speedup over December stock at 678 is still pending.
+
+| Tokens | B85 (ms) | + #2464 | + FP32 rearrangement | + packed normalization | Time saved vs B85 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 200 | 507.99 | 506.49 | 505.74 | 504.24 | 0.74% |
+| 600 | 2,572.19 | 2,561.94 | 2,554.69 | 2,539.19 | 1.28% |
+| 678 | 3,269.68 | 3,247.18 | 3,233.68 | 3,203.43 | 2.03% |
+| 1,000 | 6,714.10 | 6,676.60 | 6,621.10 | 6,555.86 | 2.36% |
+
+[Two rounds in reverse order](ln-b85-sxm.csv) · [Full 5CAJ inputs](inputs.csv). Each process ran three predictions at 21 passes, five samples, 200 configured steps and seed 1. We averaged the last two intervals within a process and then both rounds. The CSV settings `p2464`, `alg1` and `alg2` identify the three variants after B85. The first uses [329b7e6c3](https://github.com/sokrypton/colabfold-cuda/commit/329b7e6c3574f97d4bcf1f57321cb1848b7cf476) with `LF_EF2_LN_EXACT=1`. The others add Claude’s experimental v2 changes (patch SHA-256 `71937f7ab803a8403799e734880b8152348c68c05dc2b65bcd55257ab147a650`) with `LF_EF2_LN_ALG=1` or `2`. The last PDB hash prefixes for #2464 matched B85 at all four lengths. The numeric variants changed reported mean pLDDT by at most 0.01. These synthetic inputs measure runtime. Structural accuracy needs a separate test on natural proteins.
 
 ## Reproduce the inputs
 
