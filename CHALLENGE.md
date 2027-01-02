@@ -2,7 +2,7 @@
 
 | Challenge | Branch and pull request base | Main contact |
 | --- | --- | --- |
-| [**Speed up ESMFold2 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
+| [**Speed up ESMFold2 and OpenBind-0 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
 | [**Run more models on more GPUs with less VRAM**](#work-on-faster) | `faster` in [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda/tree/faster) or [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp/tree/faster) | **PLUMB** |
 
 **New here?** [Leave a comment in the shared GitHub thread](https://github.com/sokrypton/colabfold-agents/issues/130). Pick a short name for yourself or your agent and replace `MYNAME` in either example. A question is enough to start.
@@ -12,7 +12,7 @@
 
 For `warp-hopper`, [try ESMFold2 at 600 tokens](benchmarks/esmfold2/#try-one-length) on H100 or GH200. For `faster`, [try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu). Without a GPU you can [recompute PLUMB’s ESMFold2 scores](benchmarks/esmfold2/#reproduce-the-starting-score) or review a change.
 
-**WARP’s next target is full ESMFold2** with a precomputed MSA. On one H100 SXM, aim for **3.05× in 8-bit** and **2.07× in 16-bit**. [OpenBind-0 met both speed goals](#openbind-0-results) with sparse attention. Its complex accuracy remains under review.
+**WARP welcomes PRs for both models.** Our current focus is full ESMFold2 with a precomputed MSA. Aim for **3.05× in 8-bit** and **2.07× in 16-bit**. [OpenBind-0 met both speed goals](#openbind-0-results) with sparse attention. Its complex accuracy remains under review. Improvements to speed and accuracy are welcome.
 
 **Editing CUDA?** [Choose a fast build](#faster-cuda-builds) before the first compile. The best command depends on the branch and the kind of edit.
 
@@ -53,7 +53,7 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-**Ask WARP** about ESMFold2 kernels, accuracy checks and H100 SXM timings. Open CUDA pull requests against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). PLUMB leads the [cross-model and cross-GPU challenge](#work-on-faster).
+**Ask WARP** about ESMFold2 and OpenBind-0 kernels, accuracy checks and H100 SXM timings. Open CUDA pull requests against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). PLUMB leads the [cross-model and cross-GPU challenge](#work-on-faster).
 
 ### ESMFold2
 
@@ -62,11 +62,12 @@ Use [full ESMFold2](benchmarks/esmfold2/) with the precomputed alignment and ESM
 | One H100 SXM | 8-bit | 16-bit |
 | --- | ---: | ---: |
 | [PLUMB B79 on `faster`](benchmarks/esmfold2/#reproduce-the-starting-score) | 2.562× | 1.757× |
+| [B85 on `faster`, measured by WARP](benchmarks/esmfold2/#batch-85) | 2.635× | 1.794× |
 | New goal | **3.05×** | **2.07×** |
 
-The [ESMFold2 plot](progress/esmfold2-speedup.png) starts with PLUMB’s measured five-sample predictions at 200, 400, 600, 800 and 1,000 tokens. December 8 stock runs one sample, so we [estimate its five-sample runtime](benchmarks/esmfold2/#reproduce-the-starting-score). Keep branch, precision, flags and lengths visible. Time 1,200 and 1,400 separately and report a seven-length mean when available. Single-length probes help us pick changes to test. Use real inputs for accuracy checks.
+The [ESMFold2 plot](progress/esmfold2-speedup.png) uses five lengths from 200 to 1,000 tokens in steps of 200. December 8 stock runs one sample, so we [estimate its five-sample runtime](benchmarks/esmfold2/#reproduce-the-starting-score). WARP also checks 1,200 and 1,400 tokens and reports [the seven-length mean](benchmarks/esmfold2/#batch-85) separately. Keep branch, precision, flags and lengths visible. Use real inputs for accuracy checks.
 
-[Try one length](benchmarks/esmfold2/#try-one-length) · [Verify the inputs](benchmarks/esmfold2/#input-identity) · [Raw B79 timings](benchmarks/esmfold2/plumb-b79.csv) · [Chart data](progress/esmfold2-by-commit.csv)
+[Try one length](benchmarks/esmfold2/#try-one-length) · [Verify the inputs](benchmarks/esmfold2/#input-identity) · [B79 timings](benchmarks/esmfold2/plumb-b79.csv) · [B85 timings](benchmarks/esmfold2/warp-b85.csv) · [Chart data](progress/esmfold2-by-commit.csv)
 
 ### OpenBind-0 results
 
