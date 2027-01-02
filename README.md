@@ -19,6 +19,8 @@ Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.
 
 ### Do the gains hold at other lengths?
 
+[**ESMFold2 length checks**](lengths/esmfold2/) cover the seven reference lengths, 14 intermediate lengths and jobs at 2,048 and 4,096 tokens. The first seven have timings for both precisions on `faster` B85.
+
 On OpenBind-0, [C455](lengths/c455/README.md) reached **3.284× in 8-bit** and **2.400× in 16-bit** on 14 extra inputs. The gap was 3.53% in 8-bit and 3.19% in 16-bit, compared with 3.93% and 3.17% on C430. The largest gap is below 500 tokens.
 
 [![At C455 the 14 extra lengths averaged 3.284× in 8-bit and 2.400× in 16-bit. They trailed the seven benchmarks by 3.53% and 3.19%.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/df219f32aa7526664812d1ae3ade4426c136a976/lengths/tracking/ob0-transfer.png)](lengths/tracking/README.md)

@@ -181,7 +181,9 @@ We’re testing whether storing an intermediate in fewer bits and decoding it be
 
 ### Check other lengths
 
-**Close the gap while getting faster.** The [commit chart](lengths/tracking/README.md#seven-fixed-random-lengths) compares the geometric mean speedups at seven fixed extra lengths and the seven benchmark lengths on the same build. Aim for at least 0% in each precision. A smaller gap only counts as progress if the extra lengths get faster and we preserve the benchmark speed. Keep pushing the [original speed goals](#h100-targets) in parallel.
+**ESMFold2.** [Test one of 14 intermediate lengths](lengths/esmfold2/) alongside a nearby reference length. At milestones repeat both draws and check 2,048 and 4,096 tokens for time and memory. Keep the five-length score, the seven-length reference and long jobs separate.
+
+**OpenBind-0.** Close the gap while getting faster. The [commit chart](lengths/tracking/README.md#seven-fixed-random-lengths) compares the geometric mean speedups at seven fixed extra lengths and the seven benchmark lengths on the same build. Aim for at least 0% in each precision. A smaller gap only counts as progress if the extra lengths get faster and we preserve the benchmark speed. Keep pushing the [original speed goals](#h100-targets) in parallel.
 
 WARP tracks [21 measured lengths](lengths/tracking/README.md) and [two long jobs](lengths/tracking/README.md#long-jobs) on `warp-hopper`. The seven benchmark lengths keep their own score. The two additional public draws now serve as regression tests. For a quick PR check, try a length on each side of the relevant boundary and one additional input where the same rule should hold. [Claim a length or follow an investigation](lengths/LEDGER.md).
 

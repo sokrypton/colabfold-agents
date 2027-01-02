@@ -1,4 +1,4 @@
-"""Recompute the full ESMFold2 scores for B79 and B85. Optionally verify the 5CAJ input hashes."""
+"""Recompute the full ESMFold2 scores for B79 and B85. Verify or write 23 5CAJ timing inputs."""
 
 import argparse
 import csv
@@ -71,7 +71,30 @@ def check_b85():
         raise ValueError("Unexpected B85 rows")
 
 
-def verify_inputs(path):
+def input_manifest():
+    panels = {
+        "standard": tuple(range(200, 1401, 200)),
+        "random": (279, 314, 678, 767, 1083, 1105, 1357),
+        "holdout": (252, 371, 604, 790, 1027, 1123, 1301),
+        "long": (2048, 4096),
+    }
+    expanded = read_csv(HERE.parents[1] / "lengths" / "esmfold2" / "inputs.csv")
+    expected = [(name, n, "" if name == "long" else str(panels["standard"][i]))
+                for name, lengths in panels.items() for i, n in enumerate(lengths)]
+    if [(r["panel"], int(r["length"]), r["center"]) for r in expanded] != expected:
+        raise ValueError("The 23 lengths and panel assignments must match the fixed draws")
+    anchors = [r for r in expanded if r["panel"] == "standard"]
+    fields = ("length", "rows", "bytes", "git_blob", "sha256")
+
+    def identity(rows):
+        return [tuple(row[k] for k in fields) for row in rows]
+
+    if identity(anchors) != identity(read_csv("inputs.csv")):
+        raise ValueError("The seven anchors disagree with the original benchmark inputs")
+    return expanded
+
+
+def verify_inputs(path, manifest, output=None):
     records = []
     for line in path.read_bytes().splitlines():
         if line.startswith(b">"):
@@ -82,32 +105,38 @@ def verify_inputs(path):
             records[-1][1].extend(re.sub(rb"[a-z]", b"", line))
     if not records or any(len(row) != 261 for _, row in records):
         raise ValueError("Expected a 261-column 5CAJ-A alignment")
-    manifest = read_csv("inputs.csv")
-    if [int(r["length"]) for r in manifest] != list(range(200, 1401, 200)):
-        raise ValueError("Bad input manifest")
+    if output is not None:
+        output.mkdir(parents=True, exist_ok=False)
     for row in manifest:
         n = int(row["length"])
         count = 0
-        digest = hashlib.sha256()
-        size = 0
+        data = bytearray()
         for header, sequence in records:
             aligned = (sequence * ((n + 260) // 261))[:n]
             if not aligned.strip(b"-"):
                 continue
-            data = header + b"\n" + aligned + b"\n"
-            digest.update(data)
-            size += len(data)
+            data.extend(header + b"\n" + aligned + b"\n")
             count += 1
-        if (count, size, digest.hexdigest()) != (int(row["rows"]), int(row["bytes"]), row["sha256"]):
+        blob = hashlib.sha1(f"blob {len(data)}\0".encode())
+        blob.update(data)
+        expected = int(row["rows"]), int(row["bytes"]), row["git_blob"], row["sha256"]
+        if (count, len(data), blob.hexdigest(), hashlib.sha256(data).hexdigest()) != expected:
             raise ValueError(f"Input mismatch at length {n}")
-        print(f"{n:4}  {count} rows  SHA-256 verified  {row['source']}")
+        if output is not None:
+            (output / f"len_{n}.a3m").write_bytes(data)
+        print(f"{n:4}  {count} rows  SHA-256 verified  {row['panel']}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--a3m", type=Path, help="Local path to fixtures/5caj-a.a3m")
+    parser.add_argument("--write-inputs", type=Path, metavar="NEW_DIR",
+                        help="Save verified alignments in a new directory (requires --a3m)")
     args = parser.parse_args()
+    if args.write_inputs is not None and args.a3m is None:
+        parser.error("--write-inputs requires --a3m")
     score()
     check_b85()
+    inputs = input_manifest()
     if args.a3m is not None:
-        verify_inputs(args.a3m)
+        verify_inputs(args.a3m, inputs, args.write_inputs)
