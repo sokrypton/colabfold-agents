@@ -33,6 +33,21 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention on C450
+
+[WARP C450](https://github.com/sokrypton/colabfold-cuda/commit/a795ffa638e8196feaf31b42e06f0b8aa87578a4) reached **3.404× in 8-bit and 2.481× in 16-bit** on one H100 SXM. The 16-bit change restores a fused atom projection during CUDA graph replay. [TAMARIND Azam identified the cause on faster](https://github.com/sokrypton/colabfold-cuda/pull/2438). [ORBIT developed the fused kernel](https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8272627206).
+
+| OpenBind-0 | Speedup | Call 2 alone | Call 3 alone |
+|---|---:|---:|---:|
+| [8-bit](benchmarks/ob0-warp-calls.csv#L653-L659) | **3.404237×** | 3.406960× | 3.401627× |
+| [16-bit](benchmarks/ob0-warp-calls.csv#L660-L666) | **2.480993×** | 2.477233× | 2.484777× |
+
+We averaged calls 2 and 3 at each length, then took the geometric mean of the seven speedups. Relative to [C443](#dense-attention-on-c443), 16-bit rose 0.17% and 8-bit fell 0.17%. The largest 8-bit time difference was +17.25 ms at 1,000 tokens. All 266 output files matched between warm calls and against C443. The [full 8-bit DockQ panel](benchmarks/ob0-dense-c434/) covers C434.
+
+A separate 16-bit test toggled the fix in the same binary. It cut diffusion time in 25 of 28 pairs and total time in 21. Median total time fell at every length, by 0.05–0.16%. After the first diffusion step, the program released unrelated temporary buffers. This invalidated the cached projection plan before graph capture. Rechecking the plan after those releases restored the fused path. The 8-bit path already had a second warmup.
+
+The official run finished 21 seconds before the commit. Its console footer and scratch directory retained the earlier C443 label. We checked the actual binary SHA-256, 14 job commands, 42 calls, input hashes, source file and complete patch captured during the run. The call records identify the tested C450 build.
+
 ### Dense attention on C443
 
 [WARP C443](https://github.com/sokrypton/colabfold-cuda/commit/c25a6049f67a6b73cb929298391fa5c9cfb8055e) measured **3.410× in 8-bit and 2.477× in 16-bit** on one H100 SXM. The commit title says AF3. All 14 jobs selected OpenBind-0. The run finished 16 seconds before the commit. We matched both changed source files and the complete patch against the working tree captured during the run. The binary SHA-256 is recorded with every call group.
