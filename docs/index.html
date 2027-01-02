@@ -423,8 +423,8 @@ function time() {
         pts.unshift([T(r[last]), r[last].speedup]);
         sparseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
       }
-      path(earlier.concat(dense), "dense attention", .89);
-    } else if (last >= 0) path(r.slice(0, last + 1), "dense attention", .89);
+      path(earlier.concat(dense), "", .89);
+    } else if (last >= 0) path(r.slice(0, last + 1), "", .89);
     // Connect actual ToMA timings even when no sparse run exists at the same commit.
     const merged = mergedHistory.filter(q => q.precision === p);
     const pts = merged.map(m => [T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
@@ -449,7 +449,7 @@ function time() {
   if (warp) {
     const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-";
     if (D.warp_dense?.length) {
-      k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · dense attention")]);
+      k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · thin lines")]);
       k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/sparse.md"}, "WARP · sparse attention supplement")]);
     } else k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
     if (showWarpSparse && D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
