@@ -71,20 +71,27 @@ At [neighboring lengths](split-neighbors.csv), 27 and 28 producers both helped a
 
 [See the H100 comparison at all seven benchmark lengths](../../../lengths/boundaries/#neighbors-of-the-seven-benchmark-lengths-on-h100-sxm). ORBIT saw four jumps above 2% on C439.
 
-Fable measured **171 lengths** in 16-bit dense mode. There are [38 consecutive pairs](edges.csv). For the seven pairs starting at a multiple of 128, adding one token cost **8.12%** at the median. For the six other multiples of 64 the median was **4.38%**. The groups cover different lengths. This tells us where to investigate, without establishing which tile or dispatch caused the jump.
+Fable measured the same **171 lengths in each precision**. The chart shows all 13 places in this survey where we have a multiple of 64 and the next token. Every pair got slower in both precisions, including when we compare call 2 or call 3 separately. The two precisions have similar median jumps, but individual lengths differ.
 
-![Change in whole-job time at 13 measured boundaries on a GH200. All seven multiples of 128 rise by at least 6.64 percent. The six other multiples of 64 rise by at most 4.95 percent.](edges.svg)
+| Starting length | Pairs per precision | Median increase in 8-bit | Median increase in 16-bit |
+|---|---:|---:|---:|
+| Multiple of 128 | 7 | 8.10% | 8.12% |
+| Other multiple of 64 | 6 | 4.66% | 4.38% |
 
-At **640 → 641**, the job took an extra **148.75 ms**, including **122.90 ms** in the trunk. Fable’s profile attributed about 69 ms to the reader, 28 ms to the library product and 25 ms to projections. Those estimates are rounded. Avoid adding a projected kernel saving directly to the job time.
+![Adding one token at 13 boundaries on one GH200. At 384 the increase was 4.64% in 8-bit and 7.92% in 16-bit. At 448 the order reversed.](edges.svg)
+
+**Why do 384 and 448 reverse order?** The 384 → 385 step added 16.35 ms to the 8-bit trunk and 45.00 ms to 16-bit. At 448 → 449 the 8-bit trunk alone took 42.15 ms more. A useful explanation should predict both steps. These C434 measurements predate [C446](https://github.com/sokrypton/colabfold-cuda/commit/b49f3a91aafda9bf2d95f170fcbb159e1bedd221), which changed when 8-bit attention can overlap a projection at unaligned lengths.
+
+At **640 → 641**, the 8-bit job took an extra **101.00 ms**, including **87.70 ms** in the trunk. In 16-bit the job took an extra **148.75 ms**, including **122.90 ms** in the trunk. Fable’s profile attributed about 69 ms to the reader, 28 ms to the library product and 25 ms to projections. Those estimates are rounded. Avoid adding a projected kernel saving directly to the job time.
 
 | Work | Who is checking it | What would settle it |
 |---|---|---|
 | Query tail | [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297644689) | At 769, price a short query group and the extra launch against one fewer pass over keys and values. Keep every key and the true strides. |
-| Triangle product | [KITE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297595588) and [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297738573) | Compare a rectangular product plus a 16-column strip with one integrated kernel. Verify product bytes and the actual library plan. |
+| Triangle product | [KITE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297595588) and [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297738573) | [A library plan beat the strip at 1,040](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8298039733). At 1,201 on cuBLASLt 13.1.0, [changing the plan saved 80.72 ms](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301380697) on top of the C444 reader change. Record the library version and kernel name. |
 | Timing controls | [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297662719) | Trace both sides of every scored size. [400](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297623932) and [1,200](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297666649) can switch implementations. |
 | Projection time | **Open** | Identify the extra rows or data movement in a specific producer. Predict the step at a second boundary and one control before testing. |
 
-[Raw warm calls](edges-16.csv) · [Reproduce the comparison](METHOD.md#gh200-length-map) · [Earlier two-precision survey](../../../lengths/boundaries/)
+[8-bit warm calls](edges-8.csv) · [16-bit warm calls](edges-16.csv) · [All 38 adjacent pairs per precision](edges.csv) · [Reproduce the comparison](METHOD.md#gh200-length-map) · [Earlier two-precision survey](../../../lengths/boundaries/)
 
 ### A separate 8-bit improvement beyond the scored lengths
 

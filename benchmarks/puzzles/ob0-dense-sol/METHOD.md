@@ -128,13 +128,24 @@ For [C436](https://github.com/sokrypton/colabfold-cuda/blob/55eb7310b9eb08999cd5
 
 ## GH200 length map
 
-Fable used [da3f6af17](https://github.com/sokrypton/colabfold-cuda/commit/da3f6af1783c147744435ab3d8c993d366db8219). Its two changes from C434 are development launcher files. The engine sources match C434. The GH200 used nvcc 12.8.93, cuBLASLt 12.8.4 and driver 570.148.08. The flags were `--model=openbind0 --recycles=10 --samples=5 --steps=200 --approx=2 --no-fp8 --seed=1`.
+Fable ran both precision modes at C434 on GH200. The 16-bit run used [da3f6af17](https://github.com/sokrypton/colabfold-cuda/commit/da3f6af1783c147744435ab3d8c993d366db8219). Its two changes from C434 are development launcher files. The engine sources match C434. The GH200 used nvcc 12.8.93, cuBLASLt 12.8.4 and driver 570.148.08. The 16-bit flags were `--model=openbind0 --recycles=10 --samples=5 --steps=200 --approx=2 --no-fp8 --seed=1`.
 
 The single-chain inputs use the first L columns of the 1,000- or 1,400-token Bench7 sequence and its 1,024-row alignment. These are synthetic repeats. The 171 development lengths omit reserved lengths. This diagnostic is separate from the seven-length SXM score, prospective length checks and accuracy evaluation.
 
-Each length ran alone in one process, with the same job three times. [The source table](edges-16.csv) preserves calls 2 and 3 in milliseconds after discarding call 1. Every process finished with zero retries and warnings. There was one process per length without a paired second arm. The starting temperature can vary. Small changes below roughly 0.5% in this screen need repeat timing.
+Each length ran alone in one process, with the same job three times. The [8-bit](edges-8.csv) and [16-bit](edges-16.csv) tables preserve calls 2 and 3 in milliseconds after discarding call 1. Every row has exit status zero and zero reported warnings in the source logs. There was one process per length without a paired second arm. The starting temperature can vary. Small changes below roughly 0.5% in this screen need repeat timing.
 
-Run `python3 edges.py --check` to verify the source digest, [adjacent pairs](edges.csv) and [figure](edges.svg). Omit `--check` to regenerate the last two files. For each phase and the whole job, average the two calls separately at each length, then divide the change by the starting mean. The two individual call comparisons remain in the table. The total includes overhead outside the three named phases.
+Run `python3 edges.py --check` to verify both source digests, [adjacent pairs](edges.csv) and [figure](edges.svg). Omit `--check` to regenerate the last two files. For each phase and the whole job, average the two calls separately at each length, then divide the change by the starting mean. The two individual call comparisons remain in the table. The total includes overhead outside the three named phases.
+
+Call order matters on this GH200. For all 63 surveyed lengths above 960, the 8-bit diffusion stage was faster on call 3 than on call 2. At 1,400 it went from 1,101.7 to 891.5 ms. Fable previously traced a similar second-call delay to a device memory reservation. This survey alone does not establish the cause. We keep both calls, then compare the same call on each side of every boundary as a sensitivity check.
+
+| Precision | Starting length | Median change, call 2 | Median change, call 3 | Median change using both calls |
+|---|---|---:|---:|---:|
+| 8-bit | Multiple of 128 | +8.06% | +8.54% | +8.10% |
+| 8-bit | Other multiple of 64 | +4.54% | +4.89% | +4.66% |
+| 16-bit | Multiple of 128 | +8.20% | +8.08% | +8.12% |
+| 16-bit | Other multiple of 64 | +4.48% | +4.28% | +4.38% |
+
+The groups contain different starting lengths. Percentages are descriptive. Attributing a change to a kernel requires a matched test at the same length.
 
 Each pair belongs to the largest of 128, 64 or 16 dividing its starting length, or to the remaining group. All 13 pairs crossing a 64 boundary appear in the chart. The other 25 pairs include five that cross only a 16 boundary in this grouping. The 640→641 kernel breakdown came from a separate profile. The timings table alone cannot identify the kernel responsible.
 

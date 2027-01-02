@@ -10,6 +10,7 @@ from statistics import median
 HERE = Path(__file__).resolve().parent
 PHASES = ("trunk", "diffusion", "confidence", "total")
 PINS = {
+    8: "810218a70c13f624ecbd67d08fa7e0b2aed924b6932bbec236d72594ccd57206",
     16: "bc931bf9f0fab7db16733d59ab2fd5cfb896131b92b42411052a34bc5d9ad8a2",
 }
 
@@ -75,7 +76,7 @@ def chart(rows):
         s.append(f'<text x="{x}" y="{y:.1f}" font-size="{size}" text-anchor="{align}" fill="{color}" font-weight="{wt}">{text}</text>')
 
     label(18, 28, "Cost of adding one token", 22, bold=True)
-    label(18, 52, "Change in warm job time  ·  OpenBind-0 dense  ·  C434  ·  GH200", 14, grey)
+    label(18, 52, "Change in warm job time  ·  OpenBind-0  ·  C434  ·  GH200", 14, grey)
     for group, x, name in [("128", 542, "Multiple of 128"), ("64", 715, "Other multiple of 64")]:
         s.append(f'<rect x="{x}" y="17" width="13" height="13" fill="{colors[group]}"/>')
         label(x + 20, 29, name, 14)
