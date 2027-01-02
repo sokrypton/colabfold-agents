@@ -90,7 +90,7 @@ The two curves show [measurements through C450](BENCHMARK.md#dense-attention-on-
 
 ![Ranked DockQ and acceptable share against December stock on 85 complexes. Dense C434 in 8-bit missed both lower bounds.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/b3d6d6f41ca4ba9aee6acd29a0a8380a71189eb5/progress/ob0-dockq-history.png)
 
-**[8-bit dense C434](benchmarks/ob0-dense-c434/) missed both ranked checks.** Mean DockQ fell 0.00544 and the share of acceptable predictions fell 0.51 percentage points. The mean’s lower confidence bound was −0.020035, just below −0.02. The secondary comparison across all five samples cleared both checks.
+**[8-bit dense C434](benchmarks/ob0-dense-c434/) missed both ranked checks.** Mean DockQ fell 0.00544 and the share of acceptable predictions fell 0.51 percentage points. The [mean was borderline](benchmarks/ob0-dense-c434/#how-close-was-the-ranked-mean). The share missed consistently. The secondary comparison across all five samples cleared both checks.
 
 Of the 22 ranked interface hits lost on individual seeds, 20 recovered on a different ranked seed. C434 also gained 18 hits. [See the seed comparison](benchmarks/ob0-dense-c434/#did-another-seed-recover-the-interface).
 

@@ -11,6 +11,26 @@
 
 The first row decides the comparison. Its lower mean bound of **−0.02003532** rounds to −0.0200. We compare the unrounded bound with −0.02. The second row helps distinguish ranking effects from the quality of the sampled predictions. Its intervals are narrower even though its mean difference is slightly larger.
 
+## How close was the ranked mean?
+
+**The mean was borderline. The acceptable share missed consistently.** [TARE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8305120020) noticed that the gap to the mean limit was smaller than the variability from using 20,000 bootstrap draws. We reproduced the check with random number seeds 0 through 199. These change which complexes appear in each resample. The predictions and the six model seeds stay fixed.
+
+| Ranked check | Runs that missed out of 200 | Fraction of the bootstrap distribution at or below the limit |
+|---|---:|---:|
+| Mean DockQ change ≤ −0.02 | 98 | 2.508% to 2.512% |
+| Acceptable share change ≤ −2 percentage points | 200 | 6.2335% |
+
+The lower endpoint of a two-sided 95% percentile interval is the 2.5th percentile. Both tail fractions exceed 2.5%. For mean DockQ, the standard deviation of the simulated lower endpoints was 0.000151. The bootstrap distribution itself puts the lower endpoint **between −0.02002 and −0.02000**. The published 20,000-draw result above remains the record for this run.
+
+### Checking the limit without random draws
+
+[The calculation](borderline.py) uses the same 85 paired complexes. To test a limit $L$, take each target’s sum of changes and subtract $L$ times its observation count. A resampled mean is at or below the limit exactly when the sum of those adjusted terms is at most zero. This handles targets with different numbers of interfaces. It also keeps all observations for each target together.
+
+- For the mean, round each adjusted term up or down on a 0.0001 grid and convolve the resulting distribution 85 times with a zero-padded FFT. The two directions bound the tail probability, up to floating-point error. At −0.02002 even the upper estimate is below 2.5%.
+- For the share, use integer hit and observation counts. Count the 85-fold sums exactly, including ties at the limit.
+
+Run `python3 borderline.py` with NumPy. Add `--repeat` to reproduce the 200 simulations. More draws reduce numerical variability in the reported endpoint. Only more independent complexes would increase the size of this panel.
+
 ## Did another seed recover the interface?
 
 C434 gained 18 ranked hits and lost 22. We checked the same interface in the saved predictions for each of those 22 losses.

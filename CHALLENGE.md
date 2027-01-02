@@ -73,7 +73,7 @@ The dense row uses [C450 individual call records](BENCHMARK.md#dense-attention-o
 
 **How to read the curves.** The [main chart](progress/colabfold-agents-progress.png) shows dense attention. Its checkmarks apply to the two visible curves. The [sparse supplement](progress/sparse.md) records the runs that cleared both new speed goals. Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
 
-**[C434 dense accuracy, 8-bit](benchmarks/ob0-dense-c434/).** On 85 complexes the change in ranked DockQ was −0.00544 with a 95% lower bound of −0.020035. The share of acceptable predictions fell 0.51 percentage points with a lower bound of −2.44 points. Both ranked checks missed. Averaging all five samples cleared both limits as a secondary check. Use the unrounded intervals to decide the result.
+**[C434 dense accuracy, 8-bit](benchmarks/ob0-dense-c434/).** On 85 complexes the change in ranked DockQ was −0.00544 with a [borderline 95% lower bound of −0.020035](benchmarks/ob0-dense-c434/#how-close-was-the-ranked-mean). The share of acceptable predictions fell 0.51 percentage points with a lower bound of −2.44 points. Both ranked checks missed. Averaging all five samples cleared both limits as a secondary check. Use the unrounded intervals to decide the result.
 
 **Why sparse accuracy remains open.** The seven timing inputs are single chains. On [six two-chain complexes](BENCHMARK.md#two-chain-accuracy-on-c405), the new 8-bit selector in C405 lowered mean top-ranked DockQ by 0.04835 relative to the previous masks. [C407](BENCHMARK.md#single-protein-selector-in-c407) restricted it to eligible single proteins. On [23 complexes at C407](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention), the remaining sparse path changed mean top-ranked DockQ relative to dense by −0.00921 in 8-bit and −0.00974 in 16-bit. Both 95% intervals include zero and losses larger than 0.02. A separate 24-seed check on 8hfw found repeated losses in [8-bit](BENCHMARK.md#fresh-seeds-on-8hfw) and [16-bit](BENCHMARK.md#which-stage-accounts-for-the-16-bit-loss).
 
@@ -334,6 +334,8 @@ On the same 132 interfaces in 85 targets, we averaged DockQ for each of seeds 50
 | Share of interfaces with DockQ ≥ 0.23 | Above −2 percentage points | Additional check for changes near the acceptance threshold |
 
 The [public kit](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) gives a combined pass only when both checks clear their limits. If only the second check misses, report **mean DockQ cleared, share missed**. Inspect which targets changed. A wide interval alone can cause a miss. Keep the experimental timing visible and label any measured loss. Preserve the original verdict of each completed test.
+
+If a lower bound is close enough that the simulation could change the verdict, flag it as borderline. Keep the original seed and result visible. A larger prespecified resample count or a [deterministic tail check](benchmarks/ob0-dense-c434/#checking-the-limit-without-random-draws) can clarify the margin. Report the follow-up separately.
 
 The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/compare.py) uses the interfaces stock could score. If a candidate misses one, it counts as unacceptable and drops out of the mean DockQ calculation. Report coverage alongside the scores.
 
