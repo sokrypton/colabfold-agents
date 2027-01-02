@@ -401,7 +401,8 @@ function time() {
   if (S.all) for (const m of D.models) { const r = D.history.filter(q => q.model === m && q.precision === S.p); if (m !== S.m && r.length) series.push({pts: r.map(q => [T(q), q.speedup]), color: "var(--muted)", faint: true, bare: true, pick: m, name: `${m}, ${S.p}: ${x2(r[r.length - 1].speedup)}\nClick to choose it`}); }
   let xs = D.history.map(T), x = [Math.min(...xs), Math.max(...xs)];
   const warp = S.m === "OpenBind-0" && !S.all;
-  // Keep the historical measurements available while the progress charts show dense and sparse only.
+  // The main chart follows dense WARP. Preserve the sparse runs for the linked supplement.
+  const showWarpSparse = false;
   const showWarpToma = false;
   const mergedHistory = showWarpToma ? D.warp_toma || [] : [];
   const tomaLines = [], sparseLines = [], denseLines = [];
@@ -416,14 +417,14 @@ function time() {
     if (dense.length && last >= 0) {
       // The shared point joins the paths. Only the sparse path owns the later default results.
       const earlier = r.slice(0, last + 1);
-      const sparse = r.slice(last + 1);
+      const sparse = showWarpSparse ? r.slice(last + 1) : [];
       if (sparse.length) {
         const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}` + (p === "8-bit" && /^C36[5-9]$/.test(q.name) ? "\nSparse diffusion · check interchain overlaps" : "")]);
         pts.unshift([T(r[last]), r[last].speedup]);
         sparseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
       }
       path(earlier.concat(dense), "dense attention", .89);
-    } else path(r, "", .55);
+    } else if (last >= 0) path(r.slice(0, last + 1), "dense attention", .89);
     // Connect actual ToMA timings even when no sparse run exists at the same commit.
     const merged = mergedHistory.filter(q => q.precision === p);
     const pts = merged.map(m => [T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
@@ -431,7 +432,7 @@ function time() {
     const parent = dense.find(v => v.name === "C368");
     if (merged[0]?.name === "C369" && parent) pts.unshift([T(parent), parent.speedup]);
     if (pts.length > 1) tomaLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .30});
-    const times = [...r, ...dense, ...merged].map(T);
+    const times = [...(showWarpSparse ? r : r.slice(0, last + 1)), ...dense, ...merged].map(T);
     x[0] = Math.min(x[0], ...times); x[1] = Math.max(x[1], ...times);
   }
   // Paint dense last so neither experimental curve hides its reference.
@@ -448,10 +449,10 @@ function time() {
   if (warp) {
     const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-";
     if (D.warp_dense?.length) {
-      k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · thin dark lines before C344 and on dense reruns")]);
-      k.push([swatch("color-mix(in srgb, var(--soft) 46%, transparent)"), h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/ob0-attention.csv"}, "WARP · light lines show sparse timings from C344")]);
+      k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · dense attention")]);
+      k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/sparse.md"}, "WARP · sparse attention supplement")]);
     } else k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
-    if (D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
+    if (showWarpSparse && D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
       k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion"}, "C365–C369 · 8-bit sparse geometry warning")]);
     }
     const afterC370 = q => /^C\d+$/.test(q.name) && Number(q.name.slice(1)) > 370;

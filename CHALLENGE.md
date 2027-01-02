@@ -64,14 +64,14 @@ Any of the [three configurations](#three-warp-configurations) can qualify. The s
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
 | Dense | 3.408× | 2.476× |
-| Sparse attention only (`--spatt`) | **3.875×** | **2.746×** |
+| [Sparse attention only](progress/sparse.md) (`--spatt`) | **3.875×** | **2.746×** |
 | Diffusion token merging only (`--toma`) | 3.429× | 2.526× |
 | [New speed goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | **✓ 3.87×** | **✓ 2.61×** |
 | [Complex accuracy](benchmarks/ob0-sparse-replay/sxm/) | Under review | Under review |
 
 The dense row uses [C442 individual call records](BENCHMARK.md#dense-attention-on-c442). A separate [paired comparison through C438](benchmarks/puzzles/ob0-dense-sol/#paired-results-through-c438) found little change at the seven lengths. Dense 16-bit first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.
 
-**How to read the curves.** Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
+**How to read the curves.** The [main chart](progress/colabfold-agents-progress.png) shows dense attention. Its checkmarks apply to the two visible curves. The [sparse supplement](progress/sparse.md) records the runs that cleared both new speed goals. Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
 
 **[C434 dense accuracy, 8-bit](benchmarks/ob0-dense-c434/).** On 85 complexes the change in ranked DockQ was −0.00544 with a 95% lower bound of −0.020035. The share of acceptable predictions fell 0.51 percentage points with a lower bound of −2.44 points. Both ranked checks missed. Averaging all five samples cleared both limits as a secondary check. Use the unrounded intervals to decide the result.
 
