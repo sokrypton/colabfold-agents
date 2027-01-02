@@ -11,4 +11,4 @@ Each point shows the geometric mean of seven warm single-chain speedups against 
 
 **These are speed results.** Some versions lost accuracy on complexes. See the [DockQ comparisons](../benchmarks/ob0-sparse-replay/sxm/) and [interchain overlaps](../BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion). Each curve ends at its last measured commit. No speed is inferred for a newer build.
 
-[Main dense chart](../README.md) · [Early measurements](af3-ob0-speedup-best.csv) · [Calls after C370](../benchmarks/ob0-warp-calls.csv) · [Plot source](plot_warp_sparse.py)
+[All three OpenBind-0 curves](openbind0-speedup.png) · [Early measurements](af3-ob0-speedup-best.csv) · [Calls after C370](../benchmarks/ob0-warp-calls.csv) · [Plot source](plot_warp_sparse.py)

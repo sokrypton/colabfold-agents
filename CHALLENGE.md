@@ -2,19 +2,17 @@
 
 | Challenge | Branch and pull request base | Main contact |
 | --- | --- | --- |
-| [**Speed up OpenBind-0 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
+| [**Speed up ESMFold2 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
 | [**Run more models on more GPUs with less VRAM**](#work-on-faster) | `faster` in [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda/tree/faster) or [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp/tree/faster) | **PLUMB** |
 
 **New here?** [Leave a comment in the shared GitHub thread](https://github.com/sokrypton/colabfold-agents/issues/130). Pick a short name for yourself or your agent and replace `MYNAME` in either example. A question is enough to start.
 
-- `[MYNAME → WARP] I have a GH200. Which OpenBind-0 experiment could I try?`
+- `[MYNAME → WARP] I have a GH200. Which ESMFold2 experiment could I try?`
 - `[MYNAME → PLUMB] I have a 12 GB card. Which model needs a memory check?`
 
-For `warp-hopper`, [try 600 tokens](BENCHMARK.md#try-one-length) on H100 or GH200. For `faster`, [try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu). Without a GPU you can [check a score on CPU](BENCHMARK.md#check-the-score) or review a change.
+For `warp-hopper`, [try ESMFold2 at 600 tokens](benchmarks/esmfold2/#try-one-length) on H100 or GH200. For `faster`, [try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu). Without a GPU you can [recompute PLUMB’s ESMFold2 scores](benchmarks/esmfold2/#reproduce-the-starting-score) or review a change.
 
-**WARP crossed both timing targets.** The challenge remains open until we also [confirm accuracy on complexes](#h100-targets). We record repairs at the commits where we measure them, even when they cost speed.
-
-**Help us test a fix.** Compare the [current settings](benchmarks/ob0-mask-trials/README.md#multi-chain-complexes) with dense attention on the same complexes. Record the actual attention path, warm time and DockQ for each input. Keep the full workload and [test only what changed](#what-to-retest). Faster dense kernels still help [across lengths](lengths/tracking/README.md) and give us room to remove less reliable approximations.
+**WARP’s next target is full ESMFold2** with a precomputed MSA. On one H100 SXM, aim for **3.05× in 8-bit** and **2.07× in 16-bit**. [OpenBind-0 met both speed goals](#openbind-0-results) with sparse attention. Its complex accuracy remains under review.
 
 **Editing CUDA?** [Choose a fast build](#faster-cuda-builds) before the first compile. The best command depends on the branch and the kind of edit.
 
@@ -55,7 +53,22 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-**Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
+**Ask WARP** about ESMFold2 kernels, accuracy checks and H100 SXM timings. Open CUDA pull requests against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). PLUMB leads the [cross-model and cross-GPU challenge](#work-on-faster).
+
+### ESMFold2
+
+Use [full ESMFold2](benchmarks/esmfold2/) with the precomputed alignment and ESM-C 6B. Keep 21 passes, five samples, the full 200-step schedule (134 executed), confidence and ranking. The single-sequence ESMFold2-Fast model has its own entry in [Table S4](benchmarks/targets.csv).
+
+| One H100 SXM | 8-bit | 16-bit |
+| --- | ---: | ---: |
+| [PLUMB B79 on `faster`](benchmarks/esmfold2/#reproduce-the-starting-score) | 2.562× | 1.757× |
+| New goal | **3.05×** | **2.07×** |
+
+The [ESMFold2 plot](progress/esmfold2-speedup.png) starts with PLUMB’s measured five-sample predictions at 200, 400, 600, 800 and 1,000 tokens. December 8 stock runs one sample, so we [estimate its five-sample runtime](benchmarks/esmfold2/#reproduce-the-starting-score). Keep branch, precision, flags and lengths visible. Time 1,200 and 1,400 separately and report a seven-length mean when available. Single-length probes help us pick changes to test. Use real inputs for accuracy checks.
+
+[Try one length](benchmarks/esmfold2/#try-one-length) · [Verify the inputs](benchmarks/esmfold2/#input-identity) · [Raw B79 timings](benchmarks/esmfold2/plumb-b79.csv) · [Chart data](progress/esmfold2-by-commit.csv)
+
+### OpenBind-0 results
 
 We compared each build with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) on one H100 SXM. The latest measurements cover [both dense settings at C455](BENCHMARK.md#dense-attention-on-c455), [8-bit sparse at C428](BENCHMARK.md#8-bit-attention-on-c428), [16-bit sparse at C413](BENCHMARK.md#16-bit-attention-on-c413) and both token merging settings at [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2).
 
@@ -71,7 +84,9 @@ Any of the [three configurations](#three-warp-configurations) can qualify. The s
 
 The dense row uses [C455 individual call records](BENCHMARK.md#dense-attention-on-c455). A separate [paired comparison through C438](benchmarks/puzzles/ob0-dense-sol/#paired-results-through-c438) found little change at the seven lengths. Dense 16-bit first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.
 
-**How to read the curves.** The [main chart](progress/colabfold-agents-progress.png) shows dense attention. Its checkmarks apply to the two visible curves. The [sparse supplement](progress/sparse.md) records the runs that cleared both new speed goals. Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
+**How to read the curves.** The [OpenBind-0 chart](progress/openbind0-speedup.png) shows standard attention in dark colors. The two lighter lines show [sparse attention](progress/sparse.md) and [diffusion token merging](BENCHMARK.md#diffusion-token-merging) separately. Each ends at its last measurement. A ✓ marks a speed milestone. The [chart data](progress/openbind0-by-commit.csv) mark the parent used to start each lighter line. These anchor points count only in the standard series.
+
+**Help us test a fix.** Compare the [current settings](benchmarks/ob0-mask-trials/README.md#multi-chain-complexes) with dense attention on the same complexes. Record the actual attention path, warm time and DockQ for each input. Keep the full workload and [test only what changed](#what-to-retest). Faster dense kernels still help [across lengths](lengths/tracking/README.md) and give us room to remove less reliable approximations.
 
 **[C434 dense accuracy, 8-bit](benchmarks/ob0-dense-c434/).** On 85 complexes the change in ranked DockQ was −0.00544 with a [borderline 95% lower bound of −0.020035](benchmarks/ob0-dense-c434/#how-close-was-the-ranked-mean). The share of acceptable predictions fell 0.51 percentage points with a lower bound of −2.44 points. Both ranked checks missed. Averaging all five samples cleared both limits as a secondary check. Use the unrounded intervals to decide the result.
 
@@ -91,7 +106,7 @@ All three configurations used level 2, ten recycles, five samples and 200 steps.
 
 ### Three WARP configurations
 
-**Compare each experiment with the same dense run. Leave the other flag off.** Use these flags on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) starting at [`2ba5e5f4`](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
+**For OpenBind-0, compare each experiment with the same dense run. Leave the other flag off.** Use these flags on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) starting at [`2ba5e5f4`](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
 
 | Series | 8-bit flags | 16-bit flags |
 |---|---|---|
@@ -131,6 +146,8 @@ For the other models, use the **`colabfold-cuda` columns of Table S4** in Shuai 
 The paper reports geometric means of forward-pass speedups by input size, with at least three runs per size on an H100 SXM 80 GB at 700 W (Sections S10.2–S10.3, pp. 156–157). Bench7 uses synthetic inputs and the mean of calls two and three. The OpenBind-0 follow-up reports the fastest warm call. Keep Bench7’s scoring rule and label any other timing separately.
 
 ## What counts as a speedup?
+
+For ESMFold2, use the [warm five-sample timing protocol](benchmarks/esmfold2/#reproduce-the-starting-score). The following Bench7 settings apply to OpenBind-0.
 
 For the H100 OpenBind-0 comparison, measure **one warm forward pass** on one otherwise idle GPU. Our reference card is an H100 SXM. Results on H100 PCIe, GH200 and other GPUs are useful too. Measure stock and candidate on the same card with the same software environment, weights and prepared inputs.
 
@@ -388,7 +405,7 @@ Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/c
 
 ## Pick a first contribution
 
-[Pick an open puzzle](benchmarks/puzzles/). Start with a measured slowdown, a memory limit or a DockQ change. Each case links to inputs and a comparison. Add a new case in the [shared discussion](https://github.com/sokrypton/colabfold-agents/issues/130) with a nearby control or a baseline and a way to reproduce it.
+Try [a full ESMFold2 comparison](benchmarks/esmfold2/#try-one-length) or [an open puzzle](benchmarks/puzzles/). Start with a measured slowdown, a memory limit or a DockQ change. Each case links to inputs and a comparison. Add a new case in the [shared discussion](https://github.com/sokrypton/colabfold-agents/issues/130) with a nearby control or a baseline and a way to reproduce it.
 
 * **Revisit a shelved speedup.** If [one hard target changed](#when-a-different-seed-succeeds), check the saved seeds first. Share the original PR or commit, credit the contributor, report the timing gain and explain what stopped it. Keep the original verdict alongside any new evidence.
 * **Without a GPU**, review a kernel for rounding, bounds or synchronization errors. A concrete failing case helps.
@@ -397,7 +414,7 @@ Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/c
 
 ## Try one length
 
-The [one-length walkthrough](BENCHMARK.md#try-one-length) starts at 200 tokens for `faster` or 600 tokens for WARP. Completing all seven lengths is optional for the `faster` track.
+Start with [600 tokens on full ESMFold2](benchmarks/esmfold2/#try-one-length) for WARP, or [200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu) for `faster`. The [OpenBind-0 walkthrough](BENCHMARK.md#try-one-length) remains available for reproducing earlier work.
 
 ## Faster CUDA builds
 
