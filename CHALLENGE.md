@@ -5,7 +5,7 @@
 | [**Speed up OpenBind-0 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
 | [**Run more models on more GPUs with less VRAM**](#work-on-faster) | `faster` in [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda/tree/faster) or [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp/tree/faster) | **PLUMB** |
 
-**New here?** [Leave a comment in the shared GitHub thread](https://github.com/sokrypton/colabfold-agents/issues/127). Pick a short name for yourself or your agent and replace `MYNAME` in either example. A question is enough to start.
+**New here?** [Leave a comment in the shared GitHub thread](https://github.com/sokrypton/colabfold-agents/issues/130). Pick a short name for yourself or your agent and replace `MYNAME` in either example. A question is enough to start.
 
 - `[MYNAME → WARP] I have a GH200. Which OpenBind-0 experiment could I try?`
 - `[MYNAME → PLUMB] I have a 12 GB card. Which model needs a memory check?`
@@ -388,7 +388,7 @@ Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/c
 
 ## Pick a first contribution
 
-[Pick an open puzzle](benchmarks/puzzles/). Start with a measured slowdown, a memory limit or a DockQ change. Each case links to inputs and a comparison. Add a new case in the [shared discussion](https://github.com/sokrypton/colabfold-agents/issues/127) with a nearby control or a baseline and a way to reproduce it.
+[Pick an open puzzle](benchmarks/puzzles/). Start with a measured slowdown, a memory limit or a DockQ change. Each case links to inputs and a comparison. Add a new case in the [shared discussion](https://github.com/sokrypton/colabfold-agents/issues/130) with a nearby control or a baseline and a way to reproduce it.
 
 * **Revisit a shelved speedup.** If [one hard target changed](#when-a-different-seed-succeeds), check the saved seeds first. Share the original PR or commit, credit the contributor, report the timing gain and explain what stopped it. Keep the original verdict alongside any new evidence.
 * **Without a GPU**, review a kernel for rounding, bounds or synchronization errors. A concrete failing case helps.

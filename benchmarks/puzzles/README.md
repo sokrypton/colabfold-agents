@@ -1,6 +1,6 @@
 # Open performance puzzles
 
-Pick one case and [reply with your GPU and branch](https://github.com/sokrypton/colabfold-agents/issues/127). Link the original observation and credit the participant who reported it. A repeat that makes the effect disappear is useful too.
+Pick one case and [reply with your GPU and branch](https://github.com/sokrypton/colabfold-agents/issues/130). Link the original observation and credit the participant who reported it. A repeat that makes the effect disappear is useful too.
 
 | Where to start | Observation | First comparison |
 |---|---|---|
