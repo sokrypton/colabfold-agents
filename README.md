@@ -90,13 +90,13 @@ The latest points show [both dense settings at C434](BENCHMARK.md#dense-attentio
 
 ### OpenBind-0 accuracy by commit
 
-![Ranked DockQ and acceptable share versus December stock. Released builds C407 and C413 and separate C417 trials have six-seed comparisons on the same 85 complexes.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4c00dcfe0d34a65945b41132efeb8c0620a5dc1a/progress/ob0-dockq-history.png)
+![Ranked DockQ and acceptable share against December stock on 85 complexes. Dense C434 in 8-bit missed both lower bounds.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/b3d6d6f41ca4ba9aee6acd29a0a8380a71189eb5/progress/ob0-dockq-history.png)
 
-**The C417 trials reduced the observed losses on complexes.** With 8-bit sparse attention the [cross-chain trial](benchmarks/ob0-sparse-replay/sxm/#testing-a-change-on-complexes) averaged 0.0074 below stock. In 16-bit the [gentler schedule](benchmarks/ob0-sparse-replay/sxm/#relaxing-the-late-16-bit-schedule) averaged 0.0039 below stock. It cleared the mean DockQ check and narrowly missed the check on the share of acceptable predictions.
+**[8-bit dense C434](benchmarks/ob0-dense-c434/) missed both ranked checks.** Mean DockQ fell 0.00544 and the share of acceptable predictions fell 0.51 percentage points. The mean’s lower confidence bound was −0.020035, just below −0.02. The secondary comparison across all five samples cleared both checks.
 
-[All stock comparisons](benchmarks/ob0-dockq-stock.csv) · [Scores and coverage](benchmarks/ob0-sparse-replay/sxm/) · [Separate 23-complex checks](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+Of the 22 ranked interface hits lost on individual seeds, 20 recovered on a different ranked seed. C434 also gained 18 hits. [See the seed comparison](benchmarks/ob0-dense-c434/#did-another-seed-recover-the-interface).
 
-**C428 is being scored on its own timing build.** [Five complexes](benchmarks/ob0-sparse-replay/sxm/cx8/) ran 2.49% faster in total than dense with sparse attention active. We add a point after all six seeds are scored. [Boston trial](progress/boston-2026/).
+[All stock comparisons](benchmarks/ob0-dockq-stock.csv) · [C407–C417 trials](benchmarks/ob0-sparse-replay/sxm/) · [Five complexes on C428](benchmarks/ob0-sparse-replay/sxm/cx8/) · [23-complex checks](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion) · [Boston trial](progress/boston-2026/)
 
 <details>
 <summary>What the accuracy and geometry checks cover</summary>
