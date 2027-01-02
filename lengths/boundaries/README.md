@@ -82,7 +82,33 @@ The 16-bit run includes three additional pairs starting at 641, 961 and 1,344. [
 
 **Check the 16-bit preload.** [KITE’s negative control](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8305679801) catches a mismatch in 135 of 144 blocks if the consumer changes order while the bias preload keeps the old order. At 1,537, block 8 needs head 1 and tiles 0–1. The old preload would fetch head 0 and tiles 23–24. Confirm that [the preload is active](https://github.com/sokrypton/colabfold-cuda/blob/b9743491b9b44b40db415813dc5cd46e10bd393f/af3/src/diffusion.cuh#L6088-L6103) on at least one launch.
 
-Run `python3 lengths/boundaries/token-waves.py` to check the mapping. The example queue assumes blocks start in index order and a pair takes 70% as long as a triple. The GPU may schedule blocks differently. For a device test, use the [input recipe](../../BENCHMARK.md#make-the-seven-jobs-on-cpu) with 1,536, 1,537, 1,600 and 1,601. Check actual kernel selection and output bytes. Report warm calls separately, since Fable found an extra pause in the second call of some 8-bit GH200 runs. A change to the block order still needs a device timing.
+Run `python3 lengths/boundaries/token-waves.py` to check the mapping. The example queue assumes blocks start in index order and a pair takes 70% as long as a triple. The GPU may schedule blocks differently. For a device test, use the [input recipe](../../BENCHMARK.md#make-the-seven-jobs-on-cpu) with 1,536, 1,537, 1,600 and 1,601. Check actual kernel selection and output bytes. Report warm calls separately, since Fable found an extra pause in the second call of some 8-bit GH200 runs.
+
+### What changed on H100 SXM
+
+[ORBIT’s C452 experiment](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8306445251) moved only the ninth block of each head to the end. At 25 tiles the eighth block is also a pair and stays in place. The final twelve blocks are pairs at both 25 and 26 tiles. The inputs, query groups, arithmetic and number of blocks stayed the same.
+
+**At 1,537 tokens the change saved 42.35 ms per 8-bit job and 28.45 ms per 16-bit job.** The table shows average savings in milliseconds, original order minus revised order. Each cell compares four pairs of processes in AB, BA, BA, AB order. Each process used the mean of warm calls 2 and 3.
+
+| Tokens | 8-bit diffusion | 16-bit diffusion | 8-bit whole job | 16-bit whole job |
+|---:|---:|---:|---:|---:|
+| 1,536 · unchanged order | +0.43 | −0.81 | +1.10 | −0.80 |
+| 1,537 | +36.13 | +26.00 | +42.35 | +28.45 |
+| 1,600 | +34.09 | +21.51 | +32.26 | +18.61 |
+| 1,601 | +5.29 | +11.66 | +9.00 | +11.14 |
+
+The 1,536-token run controls for small differences between builds. Subtracting that time from 1,537 in each build gives the following changes.
+
+| Extra time for one token | Original | Revised | Fraction recovered |
+|---|---:|---:|---:|
+| 8-bit diffusion | 128.40 ms | 92.70 ms | 27.8% |
+| 16-bit diffusion | 174.36 ms | 147.55 ms | 15.4% |
+| 8-bit whole job | 277.19 ms | 235.94 ms | 14.9% |
+| 16-bit whole job | 388.78 ms | 359.53 ms | 7.5% |
+
+Both diffusion and total time fell in all 24 active pairs. Across the individual warm calls, 48 of 48 improved in diffusion and 46 of 48 improved overall. ORBIT reports 1,824 matching output files, no retries and an active bias preload in 16-bit probes. At 1,601 the equal-duration model predicted a tie. [KITE showed](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8306487361) how variation in triple duration could explain a gain. The actual GPU issue order remains unknown.
+
+These are short tests with one recycle, five samples and 200 steps, seed 1, level 2, both optional flags off and 1,024 synthetic MSA rows. Use the [32 paired measurements](token-order.csv) from [PR 2459](https://github.com/sokrypton/colabfold-cuda/pull/2459) to reproduce the arithmetic with `python3 lengths/boundaries/token-order.py`. The [submitted change](https://github.com/sokrypton/colabfold-cuda/commit/48087bd99cb8249914cf922b4bfbe4c800c5f708) moves the switch to the host. Rebuild the driver and token units together. Set `AF3_TOK_5S3Q_TAIL=0` before startup to restore the original order. The measurements above come from the earlier device-side experiment.
 
 ## What happens at 2,048
 
