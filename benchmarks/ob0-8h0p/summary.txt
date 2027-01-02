@@ -1,0 +1,31 @@
+b2053  4101–4111
+1408 top  DockQ 0.54118  hits 11/11  OST 5  inter 3  A–B 1  E–F 0  Cα 0
+1408 all  DockQ 0.52113  hits 55/55  OST 133  inter 106  A–B 10  E–F 0  Cα 6
+2048 top  DockQ 0.54900  hits 11/11  OST 29  inter 15  A–B 7  E–F 0  Cα 0
+2048 all  DockQ 0.54315  hits 55/55  OST 458  inter 330  A–B 16  E–F 151  Cα 23
+Seeds with higher counts {'all_clashes': 10, 'ca_inter_lt3': 6}
+k384  1–4
+1408 top  DockQ 0.54325  hits 4/4  OST 4  inter 2  A–B 0  E–F 0  Cα 1
+1408 all  DockQ 0.52700  hits 20/20  OST 77  inter 53  A–B 3  E–F 0  Cα 3
+2048 top  DockQ 0.55950  hits 4/4  OST 11  inter 11  A–B 0  E–F 0  Cα 0
+2048 all  DockQ 0.54645  hits 20/20  OST 139  inter 107  A–B 7  E–F 28  Cα 6
+Seeds with higher counts {'all_clashes': 4, 'ca_inter_lt3': 3}
+H8  5–16
+1408 top  DockQ 0.51417  hits 12/12  OST 34  inter 21  A–B 3  E–F 0  Cα 1
+  Predictions with clashes 11  median 3.0  max 6  close Cα 1  bonds 0  angles 0
+  Both atom scores ≥70  0  D–E 0  C–E 0  E–F 0
+1408 all  DockQ 0.52957  hits 60/60  OST 347  inter 250  A–B 11  E–F 33  Cα 11
+  Predictions with clashes 53  median 3.0  max 55  close Cα 7  bonds 0  angles 1
+  Both atom scores ≥70  9  D–E 3  C–E 1  E–F 5
+2048 top  DockQ 0.55592  hits 12/12  OST 39  inter 32  A–B 4  E–F 0  Cα 2
+  Predictions with clashes 12  median 2.5  max 7  close Cα 2  bonds 0  angles 0
+  Both atom scores ≥70  1  D–E 0  C–E 1  E–F 0
+2048 all  DockQ 0.54710  hits 60/60  OST 395  inter 326  A–B 30  E–F 46  Cα 24
+  Predictions with clashes 50  median 2.0  max 68  close Cα 12  bonds 0  angles 0
+  Both atom scores ≥70  46  D–E 26  C–E 13  E–F 7
+Seeds with higher counts {'all_clashes': 6, 'ca_inter_lt3': 5}
+Revert conditions met {'all_clashes': False, 'ca_inter_lt3': False}
+all_clashes 1408 [73, 12, 9, 26, 22, 52, 12, 33, 22, 32, 49, 5]
+all_clashes 2048 [46, 5, 4, 23, 73, 77, 12, 48, 25, 45, 12, 25]
+ca_inter_lt3 1408 [6, 0, 0, 0, 0, 2, 1, 0, 0, 1, 1, 0]
+ca_inter_lt3 2048 [7, 0, 0, 4, 5, 2, 0, 4, 1, 0, 1, 0]
