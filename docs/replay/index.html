@@ -514,6 +514,9 @@ const PACE=[[1/60,'1 min/s'],[1/30,'2 min/s'],[1/12,'5 min/s'],[.25,'15 min/s'],
 const runs=[8,16].map(bits=>SPEED.tests.map((_,k)=>SPEED.points.filter(p=>p[1]===k&&p[2]===bits)));
 const begins=SPEED.tests.map((_,k)=>SPEED.points.find(p=>p[1]===k)[0]);
 const dense=[8,16].map(b=>SPEED.dense.filter(p=>p[1]===b));
+// the night of Dec 28: token merging and fewer alignment rows shot the line up, accuracy looked worrying, and the points were taken off the project's chart.
+// From progress/af3-ob0-speedup-best.csv in colabfold-agents at b83d34f2 (C331: a72806e0): time, 8-bit, 16-bit, commit. Sergey's message about it came at UNDONE.
+const SPIKE=[[1798419149,3.34463,2.46597,'C322'],[1798420233,3.35061,2.46752,'C323'],[1798426779,3.35541,2.46936,'C324'],[1798429408,3.37905,2.48811,'C325'],[1798434311,3.51969,2.59326,'C326'],[1798434940,3.5803,2.63689,'C327'],[1798436667,3.63758,2.70294,'C328'],[1798437071,3.70244,2.74656,'C329'],[1798438266,3.77609,2.83631,'C330'],[1798440642,3.71055,2.78749,'C331']], UNDONE=1798442874;
 const RAISED=1798306966; // higher goals were set on Dec 26, 17:42 UTC
 const GOALS=[{v:3.25,q:0},{v:2.46,q:1},{v:3.87,q:0,at:RAISED},{v:2.61,q:1,at:RAISED}], RANGE=3, ASIDE=.3, labels=GOALS.map(()=>0), GOALAT=begins.at(-1); // goals are for the last test only; q: 0 is 8-bit, 1 is 16-bit
 const hits=GOALS.map(o=>runs[o.q].at(-1).find(p=>p[3]>=o.v)?.[0]); // when each was first reached
@@ -548,7 +551,10 @@ function drawPlot(){
   GOALS.forEach(({v,q,at},i)=>{ const seen=at?Math.max(0,Math.min(1,(now-at)/21600)):1; if(!seen)return; const y=py(v), near=q?Math.max(0,Math.min(1,(now-RAISED)/21600))*3.5*(at?-1:1):0, a=px(GOALAT)+7, met=hits[i]<=now, show=h>150||!q, t=`${at?'new goal':'goal'} ${v}×`+(met?' ✓':''); c.font='600 13px '+F; const low=h<=150, off=q&&!low?(w-R-a)*ASIDE:0, tw=labels[i]=show&&!low?off+c.measureText(t).width+8:0; // 16-bit labels sit further right, in the gap between the two curves
     c.strokeStyle=c.fillStyle=met?C.gold:q?C.soft:C.ink;c.globalAlpha=.75*seen;c.lineWidth=1.5;c.setLineDash([7,5]);c.beginPath();if(off){c.moveTo(a,y);c.lineTo(a+off-8,y)}c.moveTo(a+tw,y);c.lineTo(w-R,y);c.stroke();c.setLineDash([]);
     if(show){c.globalAlpha=seen;c.textAlign=low?'right':'left';c.textBaseline='middle';c.fillText(t,low?a-13:a+off,y+near)} c.globalAlpha=1;c.textBaseline='alphabetic' });
-  const tips=[];
+  const tips=[], up=SPIKE.filter(p=>p[0]<=now), undone=now>=UNDONE, pale=Math.max(0,Math.min(1,(now-UNDONE)/10800));
+  if(up.length)[1,0].forEach(q=>{ const line=runs[q].at(-1), from=line.findLast(p=>p[0]<SPIKE[0][0]), back=line.find(p=>p[0]>=UNDONE); c.strokeStyle=q?C.soft:C.ink;c.lineWidth=(q?2:3)-pale*.75;c.lineJoin='round';c.globalAlpha=1-.5*pale;
+    c.beginPath();c.moveTo(px(from[0]),py(from[3]));for(const p of up)c.lineTo(px(p[0]),py(p[1+q])); if(undone){c.lineTo(px(UNDONE),py(up.at(-1)[1+q]));c.lineTo(px(back[0]),py(back[3]))} c.stroke();c.globalAlpha=1 });
+  if(pale&&w>=640&&h>150){c.globalAlpha=pale;c.font='500 12px '+F;c.fillStyle=C.soft;c.textAlign='right';c.textBaseline='middle';c.fillText('rolled back',px(SPIKE[4][0])-5,py(3.6));c.globalAlpha=1;c.textBaseline='alphabetic'}
   runs.forEach((tests,q)=>{ c.strokeStyle=q?C.soft:C.ink;c.lineWidth=q?2:3;c.lineJoin='round';
     for(const pts of tests){let open=false;c.beginPath();for(const p of pts){if(p[0]>now)break;const X=px(p[0]),Y=py(p[3]);open?c.lineTo(X,Y):c.moveTo(X,Y);open=true;tips[q]=p}c.stroke()}});
   c.fillStyle=C.ink;c.globalAlpha=.5;c.fillRect(x-.75,4,1.5,h-BASE-4);c.globalAlpha=1;
@@ -556,11 +562,11 @@ function drawPlot(){
   const ends=dense.map((pts,q)=>{const d=pts.filter(p=>p[0]<=now); if(d.length<2)return null;
     c.strokeStyle=q?C.soft:C.ink;c.lineWidth=2;c.setLineDash([2,3]);c.beginPath();d.forEach((p,i)=>i?c.lineTo(px(p[0]),py(p[2])):c.moveTo(px(p[0]),py(p[2])));c.stroke();c.setLineDash([]);return d.at(-1)});
   const S=now>=SPEED.split?' sparse':'', tags=[];
-  [['8-bit',C.ink],['16-bit',C.soft]].forEach(([n,k],q)=>{ if(tips[q])tags.push({v:tips[q][3],t:tips[q][0],n:n+S,k,q}); if(ends[q])tags.push({v:ends[q][2],t:ends[q][0],n:n+' dense',k,q,d:1}) });
-  if(tags.length>1){ const F1=tags.length>2?14:15, gap=F1+3; tags.forEach(o=>o.y=py(o.v)); tags.sort((a,b)=>a.y-b.y); // spread the labels so none touch
+  [['8-bit',C.ink],['16-bit',C.soft]].forEach(([n,k],q)=>{ if(tips[q]){const u=up.at(-1), v=u&&!undone?u[1+q]:tips[q][3], fall=u&&undone?Math.max(0,1-(now-UNDONE)/3600):0; tags.push({v,at:fall?v+(u[1+q]-v)*fall*fall:v,t:tips[q][0],n:n+S,k,q})} if(ends[q])tags.push({v:ends[q][2],t:ends[q][0],n:n+' dense',k,q,d:1}) });
+  if(tags.length>1){ const F1=tags.length>2?14:15, gap=F1+3; tags.forEach(o=>o.y=py(o.at??o.v)); tags.sort((a,b)=>a.y-b.y); // spread the labels so none touch
     for(let i=1;i<tags.length;i++)tags[i].y=Math.max(tags[i].y,tags[i-1].y+gap);
     let low=h-BASE-4; for(let i=tags.length-1;i>=0;i--){tags[i].y=Math.min(tags[i].y,low);low=tags[i].y-gap}
-    for(const o of tags){const X=px(o.t),Y=py(o.v); c.fillStyle=c.strokeStyle=o.k;c.beginPath();c.arc(X,Y,o.d?3:o.q?3.5:4.5,0,7);if(o.d){c.fillStyle=C.bg;c.fill();c.lineWidth=1.5;c.stroke()}else c.fill()}
+    for(const o of tags){const X=px(o.t),Y=py(o.at??o.v); c.fillStyle=c.strokeStyle=o.k;c.beginPath();c.arc(X,Y,o.d?3:o.q?3.5:4.5,0,7);if(o.d){c.fillStyle=C.bg;c.fill();c.lineWidth=1.5;c.stroke()}else c.fill()}
     for(const o of tags){c.fillStyle=o.k;c.textAlign='left';c.textBaseline='middle';c.font=(o.q||o.d?'600':'700')+` ${F1}px `+F;c.strokeStyle=C.bg;c.lineWidth=5;const t=`${o.n} ${o.v.toFixed(2)}×`;c.strokeText(t,x+10,o.y);c.fillText(t,x+10,o.y)} }
 }
 // ---- the tracker for `faster`: lamps for model and GPU pairs, and below them the pull requests merged so far, which is also the timeline
@@ -807,7 +813,7 @@ track.addEventListener('pointermove',e=>{ const t=timeAt(e); if(drag)return go(t
     const values=[8,16].filter(b=>row[b]!=null).map(b=>`${b}-bit ${row[b].toFixed(2)}×`).join(', ');
     const d=dense.map(l=>l.find(p=>p[0]===at&&p[3]===row.id));
     const extra=at>=SPEED.split&&d[0]&&d[1]?`; dense ${d[0][2].toFixed(2)}× and ${d[1][2].toFixed(2)}×`:'';
-    return `${row.id}, ${day.format(at*1000)} UTC: ${values}`+(at>=SPEED.split?' with sparse attention':'')+extra+'. '+SPEED.tests[row.test];
+    return `${row.id}, ${day.format(at*1000)} UTC: ${values}`+(at>=SPEED.split?' with sparse attention':'')+extra+'. '+SPEED.tests[row.test]+(p=>p?`\nWith token merging${/C3(29|30)/.test(p[3])?' and fewer alignment rows':''}: 8-bit ${p[1].toFixed(2)}×, 16-bit ${p[2].toFixed(2)}×, rolled back on Dec 28`:'')(SPIKE.find(p=>p[3]===row.id&&row.test===SPEED.tests.length-1));
   }).join('\n');tip.style.left=0;
   tip.style.left=Math.max(0,Math.min(track.clientWidth-tip.offsetWidth,px(at)-tip.offsetWidth/2))+'px';tip.style.top=-tip.offsetHeight-2+'px'});
 for(const n of ['pointerup','pointercancel'])track.addEventListener(n,()=>{drag=false});
