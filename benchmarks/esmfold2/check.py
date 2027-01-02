@@ -1,4 +1,4 @@
-"""Recompute the full ESMFold2 B79 score. Optionally verify the 5CAJ input hashes."""
+"""Recompute the full ESMFold2 scores for B79 and B85. Optionally verify the 5CAJ input hashes."""
 
 import argparse
 import csv
@@ -42,6 +42,35 @@ def score():
         print(f"B79  {bits:2}-bit  {geometric_mean(entries):.9f}×  ({len(entries)} pairs)")
 
 
+def check_b85():
+    rows = read_csv("warp-b85.csv")
+    for bits in (8, 16):
+        group = [row for row in rows if int(row["precision_bits"]) == bits]
+        if [int(row["length"]) for row in group] != list(range(200, 1401, 200)):
+            raise ValueError(f"Incomplete {bits}-bit sweep")
+        ratios = []
+        for row in group:
+            stock = float(row["stock1_ms"]) + 4 * (
+                float(row["stock_sampler1_ms"]) + float(row["stock_confidence1_ms"])
+            )
+            candidate = float(row["candidate5_ms"])
+            repeat_mean = (float(row["warm2_ms"]) + float(row["warm3_ms"])) / 2
+            if not all(math.isfinite(v) and v > 0 for v in (stock, candidate, repeat_mean)):
+                raise ValueError("Invalid warm time")
+            if not math.isclose(candidate, repeat_mean, abs_tol=0.011):
+                raise ValueError("Candidate time differs from the two warm intervals")
+            if not math.isclose(stock, float(row["estimated_stock5_ms"]), abs_tol=0.011):
+                raise ValueError("Incorrect five-sample estimate")
+            ratio = stock / candidate
+            if not math.isclose(ratio, float(row["speedup"]), abs_tol=1e-8):
+                raise ValueError("Incorrect per-length ratio")
+            ratios.append(ratio)
+        for count in (5, 7):
+            print(f"B85  {bits:2}-bit  {geometric_mean(ratios[:count]):.9f}×  ({count} lengths)")
+    if len(rows) != 14:
+        raise ValueError("Unexpected B85 rows")
+
+
 def verify_inputs(path):
     records = []
     for line in path.read_bytes().splitlines():
@@ -79,5 +108,6 @@ if __name__ == "__main__":
     parser.add_argument("--a3m", type=Path, help="Local path to fixtures/5caj-a.a3m")
     args = parser.parse_args()
     score()
+    check_b85()
     if args.a3m is not None:
         verify_inputs(args.a3m)

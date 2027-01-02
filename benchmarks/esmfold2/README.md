@@ -2,13 +2,13 @@
 
 WARP is optimizing one warm prediction with a precomputed alignment. The [Table S4 targets](../targets.csv) for **ESMFold2** are **3.05× in 8-bit** and **2.07× in 16-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). The single-sequence ESMFold2-Fast model has different targets.
 
-![PLUMB’s ESMFold2 speedups by commit with the two target lines](../../progress/esmfold2-speedup.png)
+![ESMFold2 speedups on faster by commit with the two target lines](../../progress/esmfold2-speedup.png)
 
 [Chart data](../../progress/esmfold2-by-commit.csv) · [All models on faster](../../progress/faster-all-models.csv) · [Settings in the paper](../../CHALLENGE.md#h100-targets) · [Join WARP](https://github.com/sokrypton/colabfold-agents/issues/130)
 
 ## Where we start
 
-PLUMB measured [Batch 79 on `faster`](https://github.com/sokrypton/colabfold-cuda/commit/840984df5cba3033d8d9055a2e5748198c95c1dd) on a 700 W H100 SXM. The chart uses the commit time in Boston. The two most recent values below use the [unrounded timings](plumb-b79.csv). Earlier points come from the published model table at its reported precision.
+PLUMB measured [Batch 79 on `faster`](https://github.com/sokrypton/colabfold-cuda/commit/840984df5cba3033d8d9055a2e5748198c95c1dd) on a 700 W H100 SXM. The chart uses the commit time in Boston. The B79 values below use the [unrounded timings](plumb-b79.csv). Earlier points come from the published model table at its reported precision.
 
 | Five lengths, 200 to 1,000 tokens | 8-bit | 16-bit |
 | --- | ---: | ---: |
@@ -16,7 +16,17 @@ PLUMB measured [Batch 79 on `faster`](https://github.com/sokrypton/colabfold-cud
 | Target | 3.05× | 2.07× |
 | Additional reduction in warm time needed from B79 | 16.0% | 15.1% |
 
-The graph starts with PLUMB’s results. WARP will report its own branch, flags, dates and lengths separately. The two longer inputs at 1,200 and 1,400 tokens are transfer checks. Keep their results out of a five-length average. If you time all seven, also report the seven-length mean and any memory limit you encountered.
+## Batch 85
+
+WARP measured [PLUMB’s B85 code](https://github.com/sokrypton/colabfold-cuda/commit/d30d274ecb26eaa250b81684f80447a0974dc98a) on a single H100 SXM with CUDA 13.0.88. The [14 paired timings](warp-b85.csv) cover the original five lengths plus 1,200 and 1,400 tokens. Only the five-length result extends the earlier curve. The [chart data](../../progress/esmfold2-by-commit.csv) identify the branch and the team that timed each point.
+
+| B85 on `faster` | 8-bit | 16-bit |
+| --- | ---: | ---: |
+| Five lengths, 200–1,000 | 2.635× | 1.794× |
+| Seven lengths, 200–1,400 | 2.529× | 1.674× |
+| Time reduction needed to reach the five-length targets | 13.6% | 13.3% |
+
+We ran each precision once per length with three calls, using the second and third for the warm time. The stock runs in the two columns are independent repeats. Both use the one-sample stock workload. B85 uses [the default Hopper FP8 path](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu#L1496-L1500) in 8-bit and `--no-fp8` in 16-bit. Neither run used `--approx`. The input hashes match all seven entries in the manifest, and each pair of warm PDB files matched within its own build and setting. This checks repeatability only. Differences between B79 and B85 include the effect of separate timing sessions.
 
 ## Try one length
 
@@ -41,7 +51,7 @@ speedup          = estimated stock5 / measured candidate5
 
 Take the geometric mean of all ten ratios separately for each precision. This weights all lengths and both repeats equally. Keep the raw sample counts and timing method attached to any comparison.
 
-Run these checks from the root of `colabfold-agents` with Python 3.9 or newer. The second command also checks an existing local copy of the input.
+The checker also recomputes both B85 means from the separate rows for each precision. Run these checks from the root of `colabfold-agents` with Python 3.9 or newer. The second command also checks an existing local copy of the input.
 
 ```sh
 python3 benchmarks/esmfold2/check.py
@@ -52,4 +62,4 @@ python3 benchmarks/esmfold2/check.py --a3m ../colabfold-cuda/fixtures/5caj-a.a3m
 
 The [input manifest](inputs.csv) records row counts, byte counts, Git blobs and SHA-256 digests. Follow [PLUMB’s recipe](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8308336258) with [5CAJ chain A](https://github.com/sokrypton/colabfold-cuda/blob/840984df5cba3033d8d9055a2e5748198c95c1dd/fixtures/5caj-a.a3m). Join the lines of each record and remove lowercase insertions. Keep the original header and aligned gaps. Repeat each 261-column row and crop to the requested length. Omit only rows that now contain entirely gaps. Write each header and aligned row on separate lines with LF endings.
 
-The first five blobs match the timed inputs. The two additional digests identify the extended inputs only. These synthetic sequences test runtime. Check structural accuracy separately on real inputs.
+The first five blobs match both sets of timed inputs. WARP also verified the final two digests against the B85 timing inputs. These synthetic sequences test runtime. Check structural accuracy separately on real inputs.
