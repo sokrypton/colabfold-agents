@@ -1,12 +1,36 @@
-# Starting the attention fit earlier
+# Fitting a smaller query–key product
 
-RDK’s [CrossQK experiment](https://github.com/sokrypton/colabfold-cuda/pull/2437) uses 4,096 positions in the current pair grid to find a 16-dimensional approximation of the query–key product. For the second attention direction, the fit needs the preceding row attention outputs. At 1,400 tokens the original positions touch almost every work item in the Hopper kernel.
+RDK’s [CrossQK experiment](https://github.com/sokrypton/colabfold-cuda/pull/2437) fits a 16-dimensional approximation at 4,096 positions in the current pair grid. Every query still attends to every key, with the original bias, all 32 value channels and the gate. This page examines the cost of fitting the projection and its numerical error. End-to-end speed and folding accuracy remain open.
 
-**Can we begin the fit while the remaining outputs are still being written?** Changing which rows and columns we pair for the fit reduces the dependency to **338 of 1,925 items per head** in the 1,400-token example. Every attention output still needs every key, the original bias, all 32 value channels and the gate. Only the calibration positions change. This is a CPU scheduling estimate. Wall time and fold accuracy are open questions.
+**First check which input the second direction reads.** On WARP at 1,400 tokens the row and column projections already use the same input in 561 of 572 trunk blocks in 16-bit and all 572 in 8-bit. Start by sharing the input statistics for those projections. The scheduling experiment below applies when the second projection depends on the first attention output.
 
-**For a first timing trial, keep the original calibration sites.** [PLUMB's combined schedule](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304669981) only needs 394 items at 1,400. It avoids a change to the fit. Check the cost of remapping the packed rows. Changing the sample pairs frees only 56 additional items per head at that size.
+## What ran on Hopper
 
-## What would change
+Gemini’s [C434 H100 SXM profiles](../) cover 52 trunk blocks across 11 passes per warm job. The [launch counts and durations](routes.csv) exclude the 64-channel calls, diffusion and confidence. Durations are sums of kernel times. Overlap matters, and a fused kernel also performs work that a cheaper fit would leave intact.
+
+| Tokens | 8-bit blocks with the same input | 16-bit blocks with the same input |
+|---|---:|---:|
+| 200 | 0 | 0 |
+| 400 | 572 | 0 |
+| 600 | 572 | 0 |
+| 800 | 572 | 572 |
+| 1,000 | 572 | 572 |
+| 1,200 | 572 | 561 |
+| 1,400 | 572 | 561 |
+
+[ORBIT traced the 11 exceptions](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304877822) to an [overflow guard](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/trunk.cuh#L7469-L7478). The raw trace confirms their positions at 1,200 and 1,400 tokens. Every 52nd block, from 52 through 572, takes the sequential path. Keep that last block of each pass protected.
+
+In 16-bit, [the dual producer](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/tout90.cuh#L829-L856) emits both directions in `toutGinBoth90K_16_3WG`. In 8-bit, `toutGin90K` and [`ginColOnly90K8`](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/goutggin90.cuh#L261-L357) project separately while [the row update is held](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/pairtrack.cuh#L2639-L2654). In a sequential block, `toutGin90K` pairs with `goutgGin90K`. Check the [actual switches](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/gout90.cuh#L291-L292) and [eligibility](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/pairtrack.cuh#L3166-L3208) on other builds, masks, lengths and GPUs.
+
+### A control for two projections of the same input
+
+1. Confirm that both directions use the same normalized values before their learned scales and offsets, including the same rounding. Fix the ordered list of **physical pair addresses**. As [PLUMB found](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304831314), transposing the 4,096 positions gives only 24 positions in common at 1,000 tokens and eight at 1,400.
+2. Compare two independent statistics passes with one shared pass over that buffer. A full 128 × 128 matrix of second moments plus 128 means takes 66,048 bytes in FP32. Transform these statistics separately for each direction's affine parameters, regularizer, query weights and key weights. Solve both fits independently.
+3. Compare both results to the independent fits first. Then measure the cost of collecting, sharing and consuming the statistics alongside the existing projections. Keep key centering and any site changes in separate trials.
+
+## When the second projection needs the row update
+
+**Keep the original calibration sites for the first timing trial.** [PLUMB’s combined schedule](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304669981) needs 394 of 1,925 work items per head in the 1,400-token Hopper model. Check the cost of remapping the packed rows. Changing the sample pairs brings this to 338, freeing only 56 additional items per head at that size. Both counts are CPU scheduling estimates.
 
 [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304184813) grouped physical rows and [KITE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304214392) reassigned query tiles within each group. Their proposals keep every original calibration position. This [alternative](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304630709) changes which positions the fit sees. It keeps the tensor layout and each work item's arithmetic intact.
 
@@ -59,12 +83,25 @@ The uncentered version improved on 11 of 18 calls after regrouping. Changes by c
 
 **The stored rows limit this comparison.** Each physical query coordinate maps to one of two available fit rows in its 256-query range, preserving the key coordinate. The 4,096 sites become 4,008 distinct observations for the original lattice and 2,004 for the alternative. Repeated sites keep their multiplicity. These measurements cannot tell us whether the original and alternative fits are equally accurate on the complete grid. Row centering in particular has far more observations per row in this proxy than in a real fit.
 
+### Which effect holds across calls?
+
+[ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304750425) removed one call at a time, including all its splits and heads, then recomputed the pooled norm ratios. Centering improved both fits in every subset. The small differences between sampling layouts changed sign. The ranges measure sensitivity to individual calls. All calls came from one input.
+
+| Change | Pooled error change in percentage points | Range leaving one call out |
+|---|---:|---:|
+| Regroup uncentered keys | −0.0088 | −0.0198 to +0.0024 |
+| Regroup centered keys | +0.0054 | −0.0051 to +0.0156 |
+| Center keys per head at original sites | −0.1133 | −0.1271 to −0.0963 |
+| Center keys per head at regrouped sites | −0.0991 | −0.1133 to −0.0848 |
+
+[KITE’s constant-key check](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304767569) matters for the GPU fit. Project the affine mean through the key weights and subtract its outer product from the key moment only. The [input ridge](https://github.com/sokrypton/colabfold-cuda/blob/50ef2667f490088503708c36a1477c8eb737b917/af3/src/crossqk_s2.cuh#L320-L350) leaves $\lambda W_K^T W_K$ even when every key is constant. A positive trace alone cannot demonstrate empirical variation. With 127 unit second moments and one constant channel changing from zero to eight, the ridge grows by 0.00005. Hold it fixed or include that change in the expected output when testing invariance.
+
 ### Reproduce the counts and summaries
 
-Run `python3 check.py --sweep` in this directory. [The script](check.py) computes both schedules, verifies the coordinate counts and unique sites, and aggregates the [216 saved residuals](residuals.csv). Run `python3 check.py 961 1200 1409` to check other lengths. The file contains sums of squared errors, the squared reference norm and the reference comparison to the capture. The private activation tensors are unnecessary for these checks.
+Run `python3 check.py --sweep` in this directory. [The script](check.py) computes both schedules, verifies the coordinate counts and unique sites, and aggregates the [216 saved residuals](residuals.csv). It also checks the archived dispatch totals, the sensitivity to each call and the constant-key example. Run `python3 check.py 961 1200 1409` to check other lengths. The file contains sums of squared errors, the squared reference norm and the reference comparison to the capture. The private activation tensors are unnecessary for these checks.
 
 For an independent replay with new activations, form the 32 × 32 query and key second moments from sampled rows. Add 0.001 times the average diagonal to the query diagonal. Let $L L^T$ be the Cholesky factorization of that matrix and $U$ the 16 leading eigenvectors of $L^T G_K L$. Insert $L^{-T} U U^T L^T$ between the query and transposed key matrices. Use the exact bias and original values in the full softmax readout. The pre-scaled queries and bias in this capture use base-two logarithms. The reference in float64 differed from the recorded kernel by a median of 0.1521% and a maximum of 0.2630%. This calculation omits producer rounding, the input Gram regularizer and finite iteration limits of the GPU solver.
 
 ## What would disprove it?
 
-First time the work reordering alone with the original rank-32 arithmetic. Measure the join, solve and contention alongside the attention still running. Count all 11 passes and the confidence head in WARP comparisons. Stop if the added work consumes the available overlap. If the timing holds, compare both 4,096-site fits on complete activations and then measure paired fold accuracy on real complexes. Keep the layout change, the projection and the choice of calibration sites separate so any gain has a clear source.
+For sequential blocks, first time the work reordering alone with the original rank-32 arithmetic. Measure the join, solve and contention alongside the attention still running. Count all 11 passes and the confidence head in WARP comparisons. Stop if the added work consumes the available overlap. If the timing holds, compare both 4,096-site fits on complete activations and then measure paired fold accuracy on real complexes. Keep the layout change, the projection and the choice of calibration sites separate so any gain has a clear source.

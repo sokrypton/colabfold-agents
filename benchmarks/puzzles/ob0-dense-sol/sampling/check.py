@@ -203,6 +203,65 @@ def accuracy_summary():
               f" range {min(changes):+.3f} to {max(changes):+.3f} percentage points")
     replay = [float(x["reference_vs_capture"]) for x in data]
     print(f"Reference vs capture, median {statistics.median(replay):.4%}, max {max(replay):.4%}")
+    print("Error change in percentage points, pooled, then range omitting one call")
+    for first, second in (("lattice", "regrouped"), ("lattice_global", "regrouped_global"),
+                          ("lattice", "lattice_global"), ("regrouped", "regrouped_global")):
+        def diff(rows):
+            return 100 * (rel(rows, second) - rel(rows, first))
+
+        pooled = diff(data)
+        omit = {c: diff([x for x in data if x["call"] != c]) for c in calls}
+        flips = sorted(int(c) for c, x in omit.items() if pooled * x < 0)
+        print(f"{first} to {second}, {pooled:+.4f}, "
+              f"{min(omit.values()):+.4f} to {max(omit.values()):+.4f}, sign reversals {flips}")
+
+
+def check_routes():
+    """Check saved H100 counts and the orientation of the calibration sites."""
+    with Path(__file__).with_name("routes.csv").open(newline="") as f:
+        records = list(csv.DictReader(f))
+    sizes = range(200, 1401, 200)
+    assert len(records) == 14
+    assert {(int(r["bits"]), int(r["tokens"])) for r in records} == {
+        (bits, n) for bits in (8, 16) for n in sizes
+    }
+    names = ("toutGinBoth90K_16_3WG", "toutGin90K", "ginColOnly90K8", "goutgGin90K")
+    print("bits, tokens, same-input and sequential blocks, intersection with transposed sample")
+    for r in records:
+        bits, n = int(r["bits"]), int(r["tokens"])
+        both, first, column, sequential = (int(r[k]) for k in names)
+        for name in names:
+            count = int(r[name])
+            duration = float(r[name + "_ms"])
+            assert count >= 0 and duration >= 0 and (count > 0) == (duration > 0)
+        assert both + first == 52 * 11 and column + sequential == first
+        assert (both if bits == 8 else column) == 0
+        order = r["sequential_blocks_1_based"]
+        if sequential in (0, 572):
+            assert order == ("none" if sequential == 0 else "all")
+        else:
+            assert bits == 16 and n > 1024 and sequential == 11
+            assert list(map(int, order.split())) == list(range(52, 573, 52))
+        sites = set(original(n))
+        overlap = len(sites & {(j, i) for i, j in sites})
+        print(bits, n, both + column, sequential, overlap)
+        if n in (1000, 1400):
+            assert overlap == {1000: 24, 1400: 8}[n]
+
+
+def ridge_control():
+    """KITE's constant-key example, retaining the uncentered input ridge."""
+    def corrected(b):
+        ridge = max(1e-6, 1e-4 * (127 + b * b) / 128)
+        for a in (1, 2):
+            for c in (1, 2):
+                centered = a * (b * b + ridge) * c - (a * b) * (c * b)
+                assert math.isclose(centered, a * c * ridge, abs_tol=1e-12)
+        return ridge
+
+    delta = corrected(8) - corrected(0)
+    assert math.isclose(delta, 0.00005)
+    print(f"Constant-key shift, input ridge change {delta:+.5f}")
 
 
 def main():
@@ -228,6 +287,8 @@ def main():
             total, _, _, early, _ = geometry(n, "Hopper")
             shares.append(early / total)
         print(f"{len(shares)} Hopper layouts, {min(shares):.2%} through {max(shares):.2%} early")
+    check_routes()
+    ridge_control()
     accuracy_summary()
 
 

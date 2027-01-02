@@ -42,7 +42,7 @@ Reply in the [shared discussion](../../../README.md#join-the-discussion) with `[
 7. **[Move fewer bytes in the triangle product](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301439747).** Use the [tile counts and timings](#how-much-can-a-different-triangle-product-save) at 800 and 1,400 to separate the cost of partial tiles from the cost of the full ones. Two [C448 reader experiments](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8303289307) reduced the number of shuffle instructions but added 2–3 ms at 600 tokens. The producer is still open.
 8. **[Separate confidence scoring from structure changes](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8303377836).** With coordinates and head fixed, ORBIT traced 82.6% of the remaining 2.429-point pLDDT difference to pair features on one 1,400-token input. [See the four replays and KITE’s control](confidence/#what-changed-when-the-inputs-were-held-fixed).
 
-[Can the projection fit start earlier?](sampling/) A CPU count for RDK’s attention experiment puts all 4,096 calibration sites in 338 of 1,925 work items per head at 1,400 tokens. The new pairing changes the fit. GPU timing and complex accuracy remain open.
+[Can both directions share the fit statistics?](sampling/) At 1,400 tokens the projections already read the same pair input in 561 of 572 trunk blocks in 16-bit and all 572 in 8-bit. The saved calls favor testing centered keys on the original sample first. Timing and complex accuracy remain open.
 
 ### What starts around the 8-bit split
 
