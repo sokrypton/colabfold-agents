@@ -599,7 +599,7 @@ function drawMerged(c,F,w,h,x){
 function setShow(v,start){ // the bottom part: OpenBind-0, or all models
   models=v; document.body.dataset.show=v?'models':'openbind'; for(const b of document.querySelectorAll('#pick button'))b.setAttribute('aria-pressed',(b.dataset.show==='models')===v); lampTime=-1; tip.hidden=$('lamp').hidden=true; calmDown();
   $('figure').setAttribute('aria-label',v?'Models timed on each GPU, and pull requests merged into faster':'Speedup over stock ColabFold CUDA on an H100');
-  if(start)return; const u=new URL(location);u.searchParams.delete('work');if(v)u.searchParams.set('show','models');else u.searchParams.delete('show');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
+  if(start)return; const u=new URL(location);u.searchParams.delete('work');if(v)u.searchParams.set('show','models');else u.searchParams.delete('show');savePanels(u);drawPlot() }
 let flat=true; // where "No bees" goes back to
 function setView(to,start){ // '2d', '3d' or 'bees' (3D with bees)
   const [cx,cy]=box4(), v=to!=='2d', was=deep; if(to==='bees')flat=!deep&&!start; bees=to==='bees'; deep=v; document.body.dataset.view=to; $('view').textContent=v?'2D':'3D'; $('bees').textContent=bees?'No bees':'Bees';
@@ -609,9 +609,11 @@ function setView(to,start){ // '2d', '3d' or 'bees' (3D with bees)
   address(to,start) }
 function address(to,start){ if(start)return; const u=new URL(location);if(to!=='2d')u.searchParams.set('view',to);else u.searchParams.delete('view');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} }
 const PANELS=['chat','chart'], away=new Set();
+function savePanels(u){ // switching away from ?show=models removes the implicit open chart
+  const v=PANELS.filter(p=>!away.has(p)).join('-')||(models?'none':'');u.searchParams.delete('hide');if(v)u.searchParams.set('open',v);else u.searchParams.delete('open');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} }
 function setPanel(k,shown,start){ // show the chat or the chart, or put it away
   away[shown?'delete':'add'](k); document.body.dataset[k]=shown?'on':'off'; $(k).textContent=(shown?'Hide ':'Show ')+k; slim=away.has('chart'); tip.hidden=true; lampTime=-1; calmDown(); if(k==='chat'&&shown)newest();
-  if(start)return; const u=new URL(location),v=PANELS.filter(p=>!away.has(p)).join('-')||(models?'none':'');u.searchParams.delete('hide');if(v)u.searchParams.set('open',v);else u.searchParams.delete('open');if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{} drawPlot() }
+  if(start)return; savePanels(new URL(location));drawPlot() }
 const timeAt=e=>{const b=track.getBoundingClientRect();const l=slim?9:L, r=slim?9:R; return Math.max(T0,Math.min(T1,T0+(e.clientX-b.left-l)/(b.width-l-r)*(T1-T0)))};
 const day=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'});
 // ---- the list, like any chat: the newest message slides in at the bottom and pushes the older ones up
