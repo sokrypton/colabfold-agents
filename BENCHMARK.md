@@ -33,6 +33,23 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention on C455
+
+[WARP C455](https://github.com/sokrypton/colabfold-cuda/commit/dd2cd3a310f6600d9ca947d9150c10c6521368d8) reached **3.404× in 8-bit and 2.480× in 16-bit** on one H100 SXM. [C454](https://github.com/sokrypton/colabfold-cuda/commit/ed61356f91d97a6b27d71f7466f07fcac17812ae) packs 8-bit queries together at 256 additional sequence lengths. None of the seven benchmark lengths use that change. C455 avoids repeated checks in the 16-bit attention kernels when the settings are known in advance. This includes the 600-token benchmark.
+
+| OpenBind-0 | Speedup | Call 2 alone | Call 3 alone |
+|---|---:|---:|---:|
+| [8-bit](benchmarks/ob0-warp-calls.csv#L681-L687) | **3.403813×** | 3.409539× | 3.398180× |
+| [16-bit](benchmarks/ob0-warp-calls.csv#L688-L694) | **2.479652×** | 2.475438× | 2.483891× |
+
+Each speedup uses the mean of calls 2 and 3 at each length and the geometric mean across lengths. The change in speedup from [C453](#dense-attention-on-c453) was -0.03% in 8-bit and -0.07% in 16-bit. All 266 output files matched between warm calls and against C453. The [full 8-bit DockQ panel](benchmarks/ob0-dense-c434/) covers C434.
+
+At 384, 640 and 768 tokens, the 8-bit changes saved a median 3.35, 9.95 and 11.50 ms per job. All 12 paired tests improved. At 512 tokens the saving was 0.10 ms, with two wins in four pairs. Use `AF3_Q_PACKED_MIN=961` to restore the earlier threshold.
+
+At 600 tokens, 16-bit runtime fell by 1.05 ms in the median of six same-binary pairs, with three wins. A separate comparison against C453 saved 2.42 ms with four wins in six. In the seven-length run, the same job took 0.90 ms less. The overall difference in both precisions was smaller than the spread between warm calls. Use `AF3_FZ42=0` to restore the earlier 16-bit path.
+
+The run finished 24 seconds before the commit. We verified the C455 binary hash, input hashes, all 42 calls and the source changes captured before and during timing. [C456](https://github.com/sokrypton/colabfold-cuda/commit/5fb16e92e67f8b95ebaaa73895f51a3fce2c5213) repairs two quick build tools and carries these measurements forward.
+
 ### Dense attention on C453
 
 [WARP C453](https://github.com/sokrypton/colabfold-cuda/commit/529331329f3b17744b72383e46fa3fd0e079d553) reached **3.405× in 8-bit and 2.481× in 16-bit** on one H100 SXM. At 400 tokens, the diffusion kernels start loading more weights while they wait for the previous operation. The 8-bit up projection also launches blocks in pairs.
