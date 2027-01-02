@@ -39,6 +39,7 @@ Reply in the [shared discussion](../../../README.md#join-the-discussion) with `[
 
 5. **[Explain the jumps after a multiple of 64](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297473630).** A one-token change at 640 adds 123 ms to the trunk on GH200. The same change at 1,280 adds 500 ms. Help explain the [projection time that remains](#one-extra-token-on-gh200) after accounting for the attention reader and triangle product.
 6. **[Shorten the time until both 8-bit kernels finish](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299457578).** At 1,000 tokens the grid reader and column projection overlap for about 98% of the shorter kernel. Use the [paired traces](pairs.csv) and [C442 scheduler](https://github.com/sokrypton/colabfold-cuda/blob/02277d32e9a6598b8f210c483f6737fcb5f1d95d/af3/src/flash90.cuh#L4578-L4602) to predict when a change to both queues would pay off.
+7. **[Move fewer bytes in the triangle product](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8301439747).** Use the [tile counts and timings](#how-much-can-a-different-triangle-product-save) at 800 and 1,400 to separate the cost of partial tiles from the cost of the full ones.
 
 ### What starts around the 8-bit split
 
