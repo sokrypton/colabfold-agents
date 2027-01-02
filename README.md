@@ -19,9 +19,9 @@ Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.
 
 ### Do the gains hold at other lengths?
 
-**The biggest gap is below 500 tokens.** On [C430](lengths/c430/README.md), dense speedups at the four extra short lengths trailed the 200- and 400-token benchmarks by 8.2% in 8-bit and 5.9% in 16-bit. From 500 to 1,400 tokens the gaps were 2.2% and 2.0%. Help us build [kernels that work across lengths](CHALLENGE.md#design-for-a-range-of-lengths).
+[C455](lengths/c455/README.md) reached **3.284× in 8-bit** and **2.400× in 16-bit** on 14 extra inputs. The gap was 3.53% in 8-bit and 3.19% in 16-bit, compared with 3.93% and 3.17% on C430. The largest gap is below 500 tokens.
 
-[![OpenBind-0 on H100 SXM at 21 lengths. On C430 the 14 additional inputs average 3.93% less speedup in 8-bit and 3.17% less in 16-bit than the seven benchmarks.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c4d3f8ce7918a576aa3b2e35289cb446f96aa6e2/lengths/tracking/ob0-transfer.png)](lengths/tracking/README.md)
+[![At C455 the 14 extra lengths averaged 3.284× in 8-bit and 2.400× in 16-bit. They trailed the seven benchmarks by 3.53% and 3.19%.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/df219f32aa7526664812d1ae3ade4426c136a976/lengths/tracking/ob0-transfer.png)](lengths/tracking/README.md)
 
 [Pick a length](lengths/LEDGER.md) · [Gap by commit](#closing-the-gap) · [2,048 and 4,096 tokens](lengths/tracking/README.md#long-jobs) · [Speed goals](CHALLENGE.md#h100-targets)
 
@@ -72,9 +72,9 @@ Stock and `faster` on the same 80 GB card, above the lengths the preprint report
 
 ### Closing the gap
 
-On the **same seven extra lengths** tracked since C233, 16-bit speedup rose from 2.362× at C416 to 2.382× at C430. The 8-bit result barely changed. The [21-length plot](#do-the-gains-hold-at-other-lengths) also includes a second set of seven.
+On the **same seven extra lengths** tracked since C233, the 8-bit speedup went from 3.250× at C430 to **3.268×** at C455. The 16-bit result went from 2.382× to **2.385×**. The [21-length comparison](#do-the-gains-hold-at-other-lengths) adds the second set of seven.
 
-[![Dense speedup gap at six commits. At C430 the seven extra lengths trail the benchmark by 4.52% in 8-bit and 3.74% in 16-bit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c4d3f8ce7918a576aa3b2e35289cb446f96aa6e2/lengths/tracking/ob0-gap.png)](lengths/tracking/README.md#seven-fixed-random-lengths)
+[![Speedup gap over seven checkpoints. The seven fixed extra lengths trailed the benchmarks by 4.00% in 8-bit and 3.80% in 16-bit on C455.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/df219f32aa7526664812d1ae3ade4426c136a976/lengths/tracking/ob0-gap.png)](lengths/tracking/README.md#seven-fixed-random-lengths)
 
 [OpenBind-0 scores](CHALLENGE.md#h100-targets) · [PR timings](progress/#warp-pull-request-timings) · [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
