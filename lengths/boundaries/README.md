@@ -8,6 +8,8 @@ Fable ran the same build at 54 lengths in 8-bit and 73 lengths in 16-bit. **Afte
 
 [All pairs](pairs.csv) · [Medians](medians.csv) · [8-bit calls](cost-8bit-dense.csv) · [16-bit calls](cost-16bit-dense.csv) · [Source](analyze.py) · [H100 SXM results](../tracking/README.md)
 
+[New C434 survey](../../benchmarks/puzzles/ob0-dense-sol/#one-extra-token-on-gh200) · Fable measured 171 lengths in dense 16-bit mode and separated 128-token boundaries from the other multiples of 64.
+
 ## What to investigate
 
 - **1,408 → 1,409.** In 8-bit, the whole job rose from 6.031 s to 7.262 s. The trunk added 1.246 s while diffusion fell by 49 ms. In 16-bit the job added 1.032 s, including 909 ms in the trunk. Both the 64-wide and 128-wide tile counts change here. [NETOCE and KITE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279978156) suggested 1,472 → 1,473 to separate them. Also check kernel selection, especially the [packed Q layout](https://github.com/sokrypton/colabfold-cuda/blob/c4eb959b29a33b11ed69226f90737d37e3da67ff/af3/src/common.cuh#L325-L331) and [two-slot reader](https://github.com/sokrypton/colabfold-cuda/blob/c4eb959b29a33b11ed69226f90737d37e3da67ff/af3/src/flash90.cuh#L3210-L3218).

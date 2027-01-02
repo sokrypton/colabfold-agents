@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="353" viewBox="0 0 940 353" role="img" aria-labelledby="title desc">
+<title id="title">Cost of one more token in dense OpenBind-0</title>
+<desc id="desc">Percent change in warm job time for measured multiples of 64. Each label gives the original length. Results on one GH200.</desc>
+<rect width="940" height="353" fill="white"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="18" y="28.0" font-size="22" text-anchor="start" fill="#142C41" font-weight="700">Cost of adding one token</text>
+<text x="18" y="52.0" font-size="14" text-anchor="start" fill="#465E72" font-weight="400">Change in warm job time  ·  OpenBind-0 dense  ·  C434  ·  GH200</text>
+<rect x="542" y="17" width="13" height="13" fill="#086970"/>
+<text x="562" y="29.0" font-size="14" text-anchor="start" fill="#142C41" font-weight="400">Multiple of 128</text>
+<rect x="715" y="17" width="13" height="13" fill="#B65420"/>
+<text x="735" y="29.0" font-size="14" text-anchor="start" fill="#142C41" font-weight="400">Other multiple of 64</text>
+<text x="18" y="85.0" font-size="16" text-anchor="start" fill="#142C41" font-weight="700">16-bit</text>
+<path d="M56 261.0H916" stroke="#99AFBD" stroke-width="1"/>
+<text x="45" y="265.0" font-size="12" text-anchor="end" fill="#465E72" font-weight="400">0%</text>
+<path d="M56 220.8H916" stroke="#E4EBF0" stroke-width="1"/>
+<text x="45" y="224.8" font-size="12" text-anchor="end" fill="#465E72" font-weight="400">3%</text>
+<path d="M56 180.5H916" stroke="#E4EBF0" stroke-width="1"/>
+<text x="45" y="184.5" font-size="12" text-anchor="end" fill="#465E72" font-weight="400">6%</text>
+<path d="M56 140.2H916" stroke="#E4EBF0" stroke-width="1"/>
+<text x="45" y="144.2" font-size="12" text-anchor="end" fill="#465E72" font-weight="400">9%</text>
+<path d="M56 100.0H916" stroke="#E4EBF0" stroke-width="1"/>
+<text x="45" y="104.0" font-size="12" text-anchor="end" fill="#465E72" font-weight="400">12%</text>
+<rect x="61" y="119.2" width="42" height="141.8" fill="#086970"/>
+<text x="82" y="113.2" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">10.57</text>
+<text x="82" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">256</text>
+<rect x="126" y="154.8" width="42" height="106.2" fill="#086970"/>
+<text x="147" y="148.8" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">7.92</text>
+<text x="147" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">384</text>
+<rect x="191" y="202.0" width="42" height="59.0" fill="#B65420"/>
+<text x="212" y="196.0" font-size="13" text-anchor="middle" fill="#B65420" font-weight="700">4.39</text>
+<text x="212" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">448</text>
+<rect x="256" y="171.9" width="42" height="89.1" fill="#086970"/>
+<text x="277" y="165.9" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">6.64</text>
+<text x="277" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">512</text>
+<rect x="321" y="221.6" width="42" height="39.4" fill="#B65420"/>
+<text x="342" y="215.6" font-size="13" text-anchor="middle" fill="#B65420" font-weight="700">2.94</text>
+<text x="342" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">576</text>
+<rect x="386" y="142.5" width="42" height="118.5" fill="#086970"/>
+<text x="407" y="136.5" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">8.83</text>
+<text x="407" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">640</text>
+<rect x="451" y="171.3" width="42" height="89.7" fill="#086970"/>
+<text x="472" y="165.3" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">6.69</text>
+<text x="472" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">768</text>
+<rect x="516" y="194.5" width="42" height="66.5" fill="#B65420"/>
+<text x="537" y="188.5" font-size="13" text-anchor="middle" fill="#B65420" font-weight="700">4.95</text>
+<text x="537" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">832</text>
+<rect x="581" y="195.6" width="42" height="65.4" fill="#B65420"/>
+<text x="602" y="189.6" font-size="13" text-anchor="middle" fill="#B65420" font-weight="700">4.87</text>
+<text x="602" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">960</text>
+<rect x="646" y="148.8" width="42" height="112.2" fill="#086970"/>
+<text x="667" y="142.8" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">8.36</text>
+<text x="667" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">1,024</text>
+<rect x="711" y="211.0" width="42" height="50.0" fill="#B65420"/>
+<text x="732" y="205.0" font-size="13" text-anchor="middle" fill="#B65420" font-weight="700">3.73</text>
+<text x="732" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">1,088</text>
+<rect x="776" y="152.1" width="42" height="108.9" fill="#086970"/>
+<text x="797" y="146.1" font-size="13" text-anchor="middle" fill="#086970" font-weight="700">8.12</text>
+<text x="797" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">1,280</text>
+<rect x="841" y="202.5" width="42" height="58.5" fill="#B65420"/>
+<text x="862" y="196.5" font-size="13" text-anchor="middle" fill="#B65420" font-weight="700">4.36</text>
+<text x="862" y="284.0" font-size="13" text-anchor="middle" fill="#142C41" font-weight="400">1,344</text>
+<text x="470" y="311.0" font-size="14" text-anchor="middle" fill="#465E72" font-weight="400">Initial length in tokens</text>
+</g>
+</svg>

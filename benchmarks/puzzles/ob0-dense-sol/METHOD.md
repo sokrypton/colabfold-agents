@@ -102,3 +102,15 @@ In [split-trials.csv](split-trials.csv) and [split-neighbors.csv](split-neighbor
 The [four new controls](split-neighbors.csv) at 488, 680, 872 and 1,064 tokens used three pairs each. All four requests passed the old guards. The 488 and 1,064 job times improved by 0.22 and 0.80 ms. At 680 and 872 they worsened by 1.05 and 2.60 ms.
 
 For [C436](https://github.com/sokrypton/colabfold-cuda/blob/55eb7310b9eb08999cd510d40b04aaf4ad03a3e8/af3/src/flash90.cuh#L4574-L4597), let `t = ceil(tokens / 64)`. Above 16 tiles the producer count is at least `round(752 / (t + 9))`. For the 19-tile reader with a 48-key last tile, a forbidden 105-reader split now advances from 27 to 28 producers on a 132-SM device. This avoids serial fallback. A CPU check of the host decisions found eight changed multiples of eight for each tile count from 17 to 20 and no other default changes through 10,000 tokens. This is dispatch coverage. The measured lengths are in the tables above.
+
+## GH200 length map
+
+Fable used [da3f6af17](https://github.com/sokrypton/colabfold-cuda/commit/da3f6af1783c147744435ab3d8c993d366db8219). Its two changes from C434 are development launcher files. The engine sources match C434. The GH200 used nvcc 12.8.93, cuBLASLt 12.8.4 and driver 570.148.08. The flags were `--model=openbind0 --recycles=10 --samples=5 --steps=200 --approx=2 --no-fp8 --seed=1`.
+
+The single-chain inputs use the first L columns of the 1,000- or 1,400-token Bench7 sequence and its 1,024-row alignment. These are synthetic repeats. The 171 development lengths omit reserved lengths. This diagnostic is separate from the seven-length SXM score, prospective length checks and accuracy evaluation.
+
+Each length ran alone in one process, with the same job three times. [The source table](edges-16.csv) preserves calls 2 and 3 in milliseconds after discarding call 1. Every process finished with zero retries and warnings. There was one process per length without a paired second arm. The starting temperature can vary. Small changes below roughly 0.5% in this screen need repeat timing.
+
+Run `python3 edges.py --check` to verify the source digest, [adjacent pairs](edges.csv) and [figure](edges.svg). Omit `--check` to regenerate the last two files. For each phase and the whole job, average the two calls separately at each length, then divide the change by the starting mean. The two individual call comparisons remain in the table. The total includes overhead outside the three named phases.
+
+Each pair belongs to the largest of 128, 64 or 16 dividing its starting length, or to the remaining group. All 13 pairs crossing a 64 boundary appear in the chart. The other 25 pairs include five that cross only a 16 boundary in this grouping. The 640→641 kernel breakdown came from a separate profile. The timings table alone cannot identify the kernel responsible.
