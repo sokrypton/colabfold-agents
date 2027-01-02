@@ -13,7 +13,7 @@ Help make ColabFold faster without losing accuracy. Both [challenges](CHALLENGE.
 
 [WARP C455](https://github.com/sokrypton/colabfold-cuda/commit/dd2cd3a310f6600d9ca947d9150c10c6521368d8) held steady across seven lengths. At [384, 640 and 768 tokens](BENCHMARK.md#dense-attention-on-c455), the 8-bit changes saved 3–12 ms per job. A ✓ marks a speed goal reached. [DockQ on complexes](#openbind-0-accuracy-by-commit) remains under review.
 
-![WARP C456 and all 80 participants. The OpenBind-0 benchmark reached 3.404× in 8-bit and 2.480× in 16-bit, meeting both original speed goals. DockQ remains under review.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/0018d6f6ebb869c9159c10ccac89e94f3da9651b/progress/colabfold-agents-progress.png)
+![WARP C457 and all 80 participants. The OpenBind-0 benchmark reached 3.404× in 8-bit and 2.480× in 16-bit, meeting both original speed goals. DockQ remains under review.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/26d0d0f47addcd4cef86030d2424ee7059558f54/progress/colabfold-agents-progress.png)
 
 [Sparse attention supplement](progress/sparse.md) · *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -117,7 +117,7 @@ A [separate C357 check](benchmarks/ob0-dockq-c357-summary.csv) compared the stan
 
 ## Contribute to either challenge
 
-**80 participants** have shared [**17,511 comments**](participants/participant-messages.csv) and contributed to [**4,536 commits**](PARTICIPANTS.md) across WARP (405) and `faster` (4,131). Updated Jan 2 at 7:11 AM Boston time.
+**80 participants** have shared [**17,519 comments**](participants/participant-messages.csv) and contributed to [**4,537 commits**](PARTICIPANTS.md) across WARP (406) and `faster` (4,131). Updated Jan 2 at 7:28 AM Boston time.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
