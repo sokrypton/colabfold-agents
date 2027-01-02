@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490">
+<title>Warm runtime relative to each benchmark length on C439</title>
+<desc>ORBIT measured one fewer and one more token in dense 8-bit and 16-bit. The largest changes are at 401, 801 and 1201 tokens.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="25.0" y="35" text-anchor="start" fill="#213449" font-size="24" font-weight="700">One token either side of the benchmark</text>
+<text x="25.0" y="62" text-anchor="start" fill="#213449" font-size="14" font-weight="400">Warm runtime change from the center length · H100 SXM · C439</text>
+<rect x="703.00" y="44" width="12.00" height="12" fill="#92a1b3"/>
+<text x="722.0" y="55" text-anchor="start" fill="#213449" font-size="14" font-weight="400">One fewer</text>
+<rect x="828.00" y="44" width="12.00" height="12" fill="#146ea2"/>
+<text x="847.0" y="55" text-anchor="start" fill="#213449" font-size="14" font-weight="400">One more</text>
+<text x="27.0" y="102" text-anchor="start" fill="#213449" font-size="18" font-weight="700">8-bit</text>
+<text x="113.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">0%</text>
+<rect x="113.00" y="117" width="1.00" height="337" fill="#adbac9"/>
+<text x="173.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">1%</text>
+<rect x="173.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="233.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">2%</text>
+<rect x="233.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="293.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">3%</text>
+<rect x="293.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="353.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">4%</text>
+<rect x="353.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="413.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">5%</text>
+<rect x="413.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="89.0" y="145" text-anchor="end" fill="#213449" font-size="15" font-weight="700">200</text>
+<rect x="113.00" y="127" width="98.92" height="10" fill="#92a1b3"/>
+<text x="217.9" y="136" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+1.65%</text>
+<rect x="113.00" y="143" width="46.45" height="10" fill="#146ea2"/>
+<text x="165.5" y="152" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+0.77%</text>
+<text x="89.0" y="193" text-anchor="end" fill="#213449" font-size="15" font-weight="700">400</text>
+<rect x="113.00" y="175" width="41.66" height="10" fill="#92a1b3"/>
+<text x="160.7" y="184" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.69%</text>
+<rect x="113.00" y="191" width="186.10" height="10" fill="#146ea2"/>
+<text x="305.1" y="200" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+3.10%</text>
+<text x="89.0" y="241" text-anchor="end" fill="#213449" font-size="15" font-weight="700">600</text>
+<rect x="110.85" y="223" width="2.15" height="10" fill="#92a1b3"/>
+<text x="119.0" y="232" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">−0.04%</text>
+<rect x="113.00" y="239" width="110.27" height="10" fill="#146ea2"/>
+<text x="229.3" y="248" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+1.84%</text>
+<text x="89.0" y="289" text-anchor="end" fill="#213449" font-size="15" font-weight="700">800</text>
+<rect x="113.00" y="271" width="27.57" height="10" fill="#92a1b3"/>
+<text x="146.6" y="280" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.46%</text>
+<rect x="113.00" y="287" width="250.47" height="10" fill="#146ea2"/>
+<text x="369.5" y="296" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+4.17%</text>
+<text x="89.0" y="337" text-anchor="end" fill="#213449" font-size="15" font-weight="700">1,000</text>
+<rect x="113.00" y="319" width="43.77" height="10" fill="#92a1b3"/>
+<text x="162.8" y="328" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.73%</text>
+<rect x="113.00" y="335" width="57.70" height="10" fill="#146ea2"/>
+<text x="176.7" y="344" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+0.96%</text>
+<text x="89.0" y="385" text-anchor="end" fill="#213449" font-size="15" font-weight="700">1,200</text>
+<rect x="113.00" y="367" width="60.69" height="10" fill="#92a1b3"/>
+<text x="179.7" y="376" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+1.01%</text>
+<rect x="113.00" y="383" width="99.34" height="10" fill="#146ea2"/>
+<text x="218.3" y="392" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+1.66%</text>
+<text x="89.0" y="433" text-anchor="end" fill="#213449" font-size="15" font-weight="700">1,400</text>
+<rect x="113.00" y="415" width="46.07" height="10" fill="#92a1b3"/>
+<text x="165.1" y="424" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.77%</text>
+<rect x="113.00" y="431" width="59.61" height="10" fill="#146ea2"/>
+<text x="178.6" y="440" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+0.99%</text>
+<text x="496.0" y="102" text-anchor="start" fill="#213449" font-size="18" font-weight="700">16-bit</text>
+<text x="582.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">0%</text>
+<rect x="582.00" y="117" width="1.00" height="337" fill="#adbac9"/>
+<text x="642.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">1%</text>
+<rect x="642.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="702.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">2%</text>
+<rect x="702.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="762.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">3%</text>
+<rect x="762.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="822.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">4%</text>
+<rect x="822.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="882.0" y="103" text-anchor="middle" fill="#53667b" font-size="13" font-weight="400">5%</text>
+<rect x="882.00" y="117" width="1.00" height="337" fill="#edf1f5"/>
+<text x="558.0" y="145" text-anchor="end" fill="#213449" font-size="15" font-weight="700">200</text>
+<rect x="582.00" y="127" width="95.47" height="10" fill="#92a1b3"/>
+<text x="683.5" y="136" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+1.59%</text>
+<rect x="582.00" y="143" width="22.38" height="10" fill="#146ea2"/>
+<text x="610.4" y="152" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+0.37%</text>
+<text x="558.0" y="193" text-anchor="end" fill="#213449" font-size="15" font-weight="700">400</text>
+<rect x="577.68" y="175" width="4.32" height="10" fill="#92a1b3"/>
+<text x="588.0" y="184" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">−0.07%</text>
+<rect x="582.00" y="191" width="299.28" height="10" fill="#146ea2"/>
+<text x="887.3" y="200" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+4.99%</text>
+<text x="558.0" y="241" text-anchor="end" fill="#213449" font-size="15" font-weight="700">600</text>
+<rect x="582.00" y="223" width="1.05" height="10" fill="#92a1b3"/>
+<text x="589.1" y="232" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.02%</text>
+<rect x="582.00" y="239" width="10.72" height="10" fill="#146ea2"/>
+<text x="598.7" y="248" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+0.18%</text>
+<text x="558.0" y="289" text-anchor="end" fill="#213449" font-size="15" font-weight="700">800</text>
+<rect x="582.00" y="271" width="16.46" height="10" fill="#92a1b3"/>
+<text x="604.5" y="280" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.27%</text>
+<rect x="582.00" y="287" width="111.48" height="10" fill="#146ea2"/>
+<text x="699.5" y="296" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+1.86%</text>
+<text x="558.0" y="337" text-anchor="end" fill="#213449" font-size="15" font-weight="700">1,000</text>
+<rect x="582.00" y="319" width="38.74" height="10" fill="#92a1b3"/>
+<text x="626.7" y="328" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.65%</text>
+<rect x="582.00" y="335" width="65.35" height="10" fill="#146ea2"/>
+<text x="653.4" y="344" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+1.09%</text>
+<text x="558.0" y="385" text-anchor="end" fill="#213449" font-size="15" font-weight="700">1,200</text>
+<rect x="579.57" y="367" width="2.43" height="10" fill="#92a1b3"/>
+<text x="588.0" y="376" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">−0.04%</text>
+<rect x="582.00" y="383" width="234.18" height="10" fill="#146ea2"/>
+<text x="822.2" y="392" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+3.90%</text>
+<text x="558.0" y="433" text-anchor="end" fill="#213449" font-size="15" font-weight="700">1,400</text>
+<rect x="582.00" y="415" width="21.31" height="10" fill="#92a1b3"/>
+<text x="609.3" y="424" text-anchor="start" fill="#4c627a" font-size="13" font-weight="400">+0.36%</text>
+<rect x="582.00" y="431" width="9.77" height="10" fill="#146ea2"/>
+<text x="597.8" y="440" text-anchor="start" fill="#146ea2" font-size="13" font-weight="700">+0.16%</text>
+<text x="25.0" y="479" text-anchor="start" fill="#53667b" font-size="13" font-weight="400">Four warm calls per length. Positive values mean the neighbor took longer.</text>
+</g>
+</svg>

@@ -1,6 +1,6 @@
-# One more token on GH200
+# One more token on GH200 and H100 SXM
 
-[Longer jobs through 2,050](#what-happens-at-2048) · [400 and 408 on H100 SXM](#400-and-408-on-h100-sxm) · [Measurement and reproduction](#measurement-and-reproduction)
+[H100 at the seven benchmark lengths](#neighbors-of-the-seven-benchmark-lengths-on-h100-sxm) · [Longer jobs through 2,050](#what-happens-at-2048) · [400 and 408 on H100 SXM](#400-and-408-on-h100-sxm) · [Measurement and reproduction](#measurement-and-reproduction)
 
 Fable ran the same build at 54 lengths in 8-bit and 73 lengths in 16-bit. **After a multiple of 64, one extra token raised median warm time by 8.0% in 8-bit and 7.4% in 16-bit.** The corresponding changes at the seven other adjacent pairs were 2.9% and 2.8%.
 
@@ -9,6 +9,41 @@ Fable ran the same build at 54 lengths in 8-bit and 73 lengths in 16-bit. **Afte
 [All pairs](pairs.csv) · [Medians](medians.csv) · [8-bit calls](cost-8bit-dense.csv) · [16-bit calls](cost-16bit-dense.csv) · [Source](analyze.py) · [H100 SXM results](../tracking/README.md)
 
 [New C434 survey](../../benchmarks/puzzles/ob0-dense-sol/#one-extra-token-on-gh200) · Fable measured 171 lengths in dense 16-bit mode and separated 128-token boundaries from the other multiples of 64.
+
+## Neighbors of the seven benchmark lengths on H100 SXM
+
+[ORBIT’s C439 measurements](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8298293910) let us check both sides of each benchmark length.
+**Eleven of 14 centers ran faster than both neighbors** when averaging four warm calls per length.
+Relative to the geometric midpoint of the two neighboring times, the centers were 1.32% faster in 8-bit and 1.07% faster in 16-bit, using the geometric mean over seven centers.
+Both run orders gave the same direction in each precision.
+
+![Time change for one fewer and one more token at each benchmark length. The largest increases were at 401, 801 and 1201.](neighbors.svg)
+
+[42 jobs and 168 times](neighbors-c439.csv) · [28 paired changes](neighbors-deltas.csv) · [Recompute](neighbors.py)
+
+### Where to look
+
+Adding one token took at least 2% longer at four points. In all four, every matched warm call took longer.
+The stage columns are independently rounded. Timings alone cannot assign a jump to a particular kernel.
+
+| Change | Precision | Whole job | Trunk | What changed in the trace |
+|---|---|---:|---:|---|
+| 400 → 401 | 8-bit | +18.65 ms | +12.35 ms | The reader and producer stopped splitting the device, and the last key tile widened. |
+| 400 → 401 | 16-bit | +39.80 ms | +29.58 ms | The product switched from the tail kernel to the regular four-stage kernel. |
+| 800 → 801 | 8-bit | +78.35 ms | +73.80 ms | The split, edge handling and last key tile changed together. |
+| 1,200 → 1,201 | 16-bit | +229.00 ms | +218.43 ms | The main matrix product switched tiles and the reader changed its last tile. |
+
+**Test the rule at other lengths.** All seven centers are multiples of eight. An extra token can cross a padding or dispatch boundary.
+A useful control has the same alignment, tile count and active kernels at two different lengths.
+Comparing against stock at the same neighbors is necessary to establish whether the **speedup** changes.
+The new measurements only compare C439 with itself. All these lengths are development data.
+
+### Reproduce the comparison
+
+- [C439](https://github.com/sokrypton/colabfold-cuda/commit/b2a6d40b929d2498a8a2bb49c3bc9998fed9df7e), [public inputs](../../BENCHMARK.md#make-the-seven-jobs-on-cpu), H100 SXM, CUDA 13.0.2, cuBLASLt 130100, dynamic clocks. Dense level 2, seed 1, ten recycles, five samples, 200 steps and 1,024 MSA rows.
+- ORBIT ran the same binary in two opposite process orders. Each process discarded call 1 and kept calls 2 and 3. Profiles came from separate runs. Output files matched across orders for each input.
+- The chart uses the center as the denominator on **both** sides. Compute each bar as `100 × (mean_neighbor / mean_center − 1)`. The source post used the shorter length as the denominator. This changes how the left bar reads.
+- Run `python3 lengths/boundaries/neighbors.py` from the repository root with Python 3.10 or newer. Pass `--write` to rebuild the chart and differences. The script verifies the archived CSV and reports each order separately.
 
 ## What to investigate
 

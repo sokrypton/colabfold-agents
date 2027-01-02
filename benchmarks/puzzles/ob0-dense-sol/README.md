@@ -51,6 +51,8 @@ At [neighboring lengths](split-neighbors.csv), 27 and 28 producers both helped a
 
 ## One extra token on GH200
 
+[See the H100 comparison at all seven benchmark lengths](../../../lengths/boundaries/#neighbors-of-the-seven-benchmark-lengths-on-h100-sxm). ORBIT saw four jumps above 2% on C439.
+
 Fable measured **171 lengths** in 16-bit dense mode. There are [38 consecutive pairs](edges.csv). For the seven pairs starting at a multiple of 128, adding one token cost **8.12%** at the median. For the six other multiples of 64 the median was **4.38%**. The groups cover different lengths. This tells us where to investigate, without establishing which tile or dispatch caused the jump.
 
 ![Change in whole-job time at 13 measured boundaries on a GH200. All seven multiples of 128 rise by at least 6.64 percent. The six other multiples of 64 rise by at most 4.95 percent.](edges.svg)
