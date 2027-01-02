@@ -2,7 +2,9 @@
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[Options against dense](#ranked-dockq-against-dense-attention) · [C407 in 8-bit](#c407-sparse-attention-in-8-bit) · [C407 in 16-bit](#c407-sparse-attention-in-16-bit) · [C374 sparse schedule](#c374-sparse-attention-in-16-bit) · [C373 sparse repair](#c373-sparse-attention-in-16-bit) · [C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
+[C434 dense](ob0-dense-c434/) · [Options against dense](#ranked-dockq-against-dense-attention) · [C407 in 8-bit](#c407-sparse-attention-in-8-bit) · [C407 in 16-bit](#c407-sparse-attention-in-16-bit) · [C374 sparse schedule](#c374-sparse-attention-in-16-bit) · [C373 sparse repair](#c373-sparse-attention-in-16-bit) · [C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
+
+**[C434 8-bit dense](ob0-dense-c434/) missed both ranked limits.** Its mean change was −0.00544 with a lower bound of −0.020035. The acceptable share fell 0.51 percentage points, with a lower bound of −2.44 points. Both limits cleared in the secondary comparison across all five samples. [BIO-RAT’s data](ob0-dense-c434/scores.csv) show that 20 of 22 ranked losses recovered on another ranked seed.
 
 [The 88-input H100 runs](ob0-sparse-replay/sxm/) compare sparse attention on **C407 in 8-bit** and **C413 in 16-bit** with both December stock and the same build in dense mode. See the [sample-level scores](ob0-sparse-replay/sxm/scores.csv), [coverage](ob0-sparse-replay/sxm/coverage.csv) and [intervals](ob0-sparse-replay/sxm/summary.csv). These comparisons use a wider set than the 23-complex series below.
 
@@ -36,7 +38,7 @@ At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit
 
 ## Change from December 8 stock
 
-![Change in mean DockQ and share of acceptable predictions for six seeds on 85 complexes. The C417 trial settings are separate from the released C407 and C413 builds.](../progress/ob0-dockq-history.png)
+![Change in mean DockQ and share of acceptable predictions for six seeds on 85 complexes. C434 adds the ranked 8-bit dense result. The C417 builds are trials.](../progress/ob0-dockq-history.png)
 
 [All stock comparisons](ob0-dockq-stock.csv) · [Early settings and controls](ob0-dockq-history.csv) · [Sparse and dense scores](ob0-dockq-vs-dense.csv) · [Earlier all-sample and attention checks](https://github.com/sokrypton/colabfold-agents/blob/64e7e5737c7f4fd3164f2a3a346306f9a02b2eda/progress/ob0-dockq-history.png)
 

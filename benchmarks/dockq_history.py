@@ -99,6 +99,23 @@ def history(check):
                 f"Bad acceptable share at {tag}")
         add(tag, bits, kind, setting, matched, f"ob0-sparse-replay/sxm/{source}", mean, share)
 
+    # Only the ranked dense selection enters history. The five-sample mean is a secondary check.
+    source = "ob0-dense-c434/summary.csv"
+    [r] = [row for row in read(ROOT / source) if row["selection"] == "ranked"]
+    require((r["commit"], r["precision_bits"], r["setting"]) == ("C434", "8", "dense")
+            and (r["targets"], r["interfaces"], r["seeds"], r["matched"], r["judged"])
+            == ("85", "132", "6", "792", "792"), "Wrong C434 build or coverage")
+    mean = tuple(float(r[k]) for k in ("mean_low", "mean", "mean_high"))
+    share = tuple(float(r[k]) for k in ("low_pp", "change_pp", "high_pp"))
+    require(math.isclose(stock_mean, float(r["stock_mean"]), abs_tol=1e-10)
+            and math.isclose(float(r["dense_mean"]) - stock_mean, mean[1], abs_tol=2e-10)
+            and r["hits_before"] == "518"
+            and math.isclose(share[1], 100 * (int(r["hits_after"]) - 518) / 792, abs_tol=1e-9),
+            "Unexpected C434 reference or change")
+    add("C434", 8, "release", "dense", 792, source, mean, share)
+    require(rows[-1]["mean_clears"] == (r["mean_clears"] == "True")
+            and rows[-1]["share_clears"] == (r["share_clears"] == "True"), "C434 verdict mismatch")
+
     def key(r):
         return int(r["commit"][1:]), r["precision_bits"], r["kind"], r["setting"]
 
@@ -203,7 +220,7 @@ def draw_history(rows):
             label(right, top + (i+.5)*.45, number(r[center], precision), 12, ink, True, "right")
     y = top + h
     label(.037, y+.59, "The lower bounds must exceed −0.02 DockQ and −2 percentage points for the share at DockQ ≥ 0.23.", 12)
-    label(.037, y+.94, "C407 has 774 of 792 paired scores. Missing predictions count as misses for the share. C417 used experimental settings.", 11.5)
+    label(.037, y+.94, "C407 has 774 paired scores. C417 used trial builds. C434’s lower mean bound is −0.020035, just below the limit.", 11.5)
     rule(y+1.27)
     label(.037, y+1.65, "Earlier settings", 17, ink, True)
     label(.963, y+1.65, "Mean DockQ change vs the same stock predictions", 12, sub, False, "right")
