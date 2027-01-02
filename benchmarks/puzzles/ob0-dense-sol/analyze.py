@@ -263,6 +263,31 @@ def split_screen(rows):
     return result
 
 
+def check_split_labels(rows):
+    """Replay the two C434 specialization guards with the default dense settings."""
+    for row in rows:
+        n = int(row["tokens"])
+        c = int(row["requested_producer_ctas"])
+        tiles = (n + 63) // 64
+        raw = (n - 1) % 64 + 1
+        # flTail8 promotes before the rounding to 16 keys in the caller.
+        promote = 961 <= n <= 1408 and tiles % 4 != 1 and 16 < raw <= 32
+        last = 48 if promote else 16 * ((raw + 15) // 16)
+        require(int(row["last_keys"]) == last, f"wrong effective tail for {n}")
+        require(n % 8 == 0 and 385 <= n <= 1408 and 0 < c < 132, "invalid split probe")
+
+        def split16(grid):
+            # Only used at 16 tiles, 4 heads, 4 rows per item group.
+            remainder = (4 * n) % grid
+            return 0 < remainder <= grid // 2
+
+        disabled = last == 48 and (
+            (tiles == 16 and split16(132) != split16(132 - c))
+            or (tiles == 19 and (132 - c) % 5 == 0))
+        expected = 0 if disabled else c
+        require(int(row["after_guard_ctas"]) == expected, f"wrong split label for {n}, {c}")
+
+
 def roofline(shapes):
     result = []
     for row in shapes:
@@ -422,6 +447,8 @@ def main():
     for r in warm.values():
         require(abs((float(r["call2_ms"])+float(r["call3_ms"]))/2-float(r["warm_ms"])) < .001,
                 "timing is not the two-call warm mean")
+    for trials in ("split-trials.csv", "split-neighbors.csv"):
+        check_split_labels(read(HERE / trials))
     pairs = read(inputs / "pairs.csv")
     joins = fork_summary(pairs)
     costs = [1 - row["producer_tail_ms"] / float(warm[8, row["tokens"]]["warm_ms"]) for row in joins]

@@ -80,3 +80,13 @@ The logical byte counts omit weights, padding, repeated tile reads and cache eff
 ```
 
 This is 110 MB at one byte and 220 MB at two. It counts the same input on multiple SMs. The four matrices' input pairs together have about 10.4 million elements before tile replication. Reducing the requests can also reduce parallelism. [short-probes.csv](short-probes.csv) records Gemini's isolated WGMMA tests with output stores and weights rotated across 24 blocks. `diff` is the test's output comparison. Multiply the two grid dimensions for the actual block count. These timings exclude the rest of diffusion and the complete model.
+
+## Which split ran?
+
+The sweep sets the requested producer block count **before** the [specialization guards](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/flash90.cuh#L4574-L4594). Gemini confirmed the order. We also inspected the compiled host function and replayed both guards on CPU for 4,480 length and grid combinations. [ORBIT spotted the affected rows](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8296194398), and [KITE checked the tail promotion](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8296224717).
+
+In [split-trials.csv](split-trials.csv) and [split-neighbors.csv](split-neighbors.csv), `requested_producer_ctas` is the requested count. `last_keys` is the reader's compiled key width after padding and rounding. `after_guard_ctas` is the result of the two host guards with the default dense settings. A zero disables the concurrent split. These are reconstructed dispatch decisions. We have no per-launch trace for the sweep arms.
+
+* At 1,000 tokens, the default [16-tile mapping](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/flash90.cuh#L957-L972) splits the final group of 4,000 items. Its remainder is 40 at 132 blocks. With 31 producers the reader gets 101 blocks and remainder 61. With 32 it gets 100 blocks and remainder 0. Both change the mapping, so the guard returns zero. Requests for 30 and 33 pass.
+* At 1,184 tokens, [the dense tail policy](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/common.cuh#L325-L332) promotes the final 32 keys to 48. With 19 tiles the scheduler rejects 105 readers because that count is divisible by five. Requests for 26 and 28 producers pass.
+* At 408 tokens, 47→48 producers saved 0.80 ms in the trunk and 0.14 ms for the job across four pairs. At 1,120–1,248 the [neighbor comparisons](split-neighbors.csv) used two pairs each. Raw deltas can differ from the subtraction of rounded times by 0.01 ms. Use these screens to choose the next trial.
