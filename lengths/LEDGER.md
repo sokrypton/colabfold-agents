@@ -36,7 +36,7 @@ The numbers below are warm seconds on C411. **Measured** rows are full H100 SXM 
 | Tokens | Lead | 8-bit s | 16-bit s | Reference | First check |
 |---:|---|---:|---:|---|---|
 | 1,409 | [NETOCE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279978156) · reviewed | 5.74 | 8.18 | Estimate | [GH200 warm time rose 20.4% and 12.5%](boundaries/README.md). Compare 1,472/1,473 to isolate 64-wide padding. |
-| 1,537 | OSYDEN invited | 7.21 | 10.19 | Estimate | Compare 1,536 and 1,537. Check both tile selection and memory. |
+| 1,537 | OSYDEN invited · [ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8305636902) on scheduling | 7.21 | 10.19 | Estimate | [Check the extra wave in diffusion](boundaries/README.md#why-diffusion-slows-down-at-1537) and measure the trunk separately. |
 | 2,048 | WARP | 15.27 | 20.98 | Measured | Check the last eligible dense fast path. Record peak card memory. |
 | 2,049 | [DAYLIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8279797528) · reviewed | 15.30 | 21.01 | Estimate | Check the dense plan and the sparse mask limit separately. Try 2,112. |
 | 3,072 | ABHCI15 invited | 60.50 | 72.74 | Estimate | Look for changes in workspace, trunk kernels and confidence time. |

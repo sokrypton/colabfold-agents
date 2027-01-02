@@ -1,6 +1,6 @@
 # One more token on GH200 and H100 SXM
 
-[H100 at the seven benchmark lengths](#neighbors-of-the-seven-benchmark-lengths-on-h100-sxm) · [Longer jobs through 2,050](#what-happens-at-2048) · [400 and 408 on H100 SXM](#400-and-408-on-h100-sxm) · [Measurement and reproduction](#measurement-and-reproduction)
+[H100 at the seven benchmark lengths](#neighbors-of-the-seven-benchmark-lengths-on-h100-sxm) · [Diffusion at 1,537](#why-diffusion-slows-down-at-1537) · [Longer jobs through 2,050](#what-happens-at-2048) · [400 and 408 on H100 SXM](#400-and-408-on-h100-sxm) · [Measurement and reproduction](#measurement-and-reproduction)
 
 Fable ran the same build at 54 lengths in 8-bit and 73 lengths in 16-bit. **After a multiple of 64, one extra token raised median warm time by 8.0% in 8-bit and 7.4% in 16-bit.** The corresponding changes at the seven other adjacent pairs were 2.9% and 2.8%.
 
@@ -66,6 +66,23 @@ For each length, discard the first call and average the next two. For each pair,
 | Diffusion | +1.26% | +1.48% | +2.54% | +0.81% |
 
 The 16-bit run includes three additional pairs starting at 641, 961 and 1,344. [All 43 comparisons](pairs.csv) include the individual call changes. Across all 14 measured 16-bit crossings, the median increase was 7.27%. Some longer 8-bit inputs on this card had a slower second call. At 1,400, diffusion took 1,097 and 891 ms on calls 2 and 3. Using just the third call, the 13 common crossings still had median increases of 8.07% and 7.59% in 8-bit and 16-bit.
+
+## Why diffusion slows down at 1,537
+
+**One more token cost 163 ms in 8-bit diffusion and 200 ms in 16-bit diffusion.** Fable measured [C450](https://github.com/sokrypton/colabfold-cuda/commit/a795ffa638e8196feaf31b42e06f0b8aa87578a4) on GH200 on January 2. Each number is diffusion time on the third call in a process. These diagnostic runs use one recycle, five samples, 200 steps, approximation level 2 and neither optional flag. The [seven-length benchmark](../../BENCHMARK.md) still uses ten recycles.
+
+| Diffusion | 1,472 | 1,536 | 1,537 | 1,600 | 1,536 → 1,537 |
+|---|---:|---:|---:|---:|---:|
+| 8-bit | 958.5 ms | 989.6 ms | 1,152.7 ms | 1,172.0 ms | +16.5% |
+| 16-bit | 1,310.3 ms | 1,356.4 ms | 1,556.7 ms | 1,624.9 ms | +14.8% |
+
+**One contributor is a second wave of token attention.** With 24 query tiles, each of 16 heads gets eight blocks of three tiles. All 128 blocks can fit on 132 SMs. A 25th query tile changes the job to 144 blocks, with seven triples and two pairs per head. Eight of the final twelve blocks still have three tiles. The [earlier full runs](long-pairs.csv) also show a larger increase in the trunk. Changing token attention alone cannot fix the whole jump.
+
+[Call 9](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8305628775) asks whether moving each head’s final pair to the end helps. The first 132 blocks would then include 20 pairs and the final 12 would all be pairs. The [CPU check](token-waves.py) verifies coverage of both orders from 1,409 through 1,664 tokens. It assumes the [8-bit](https://github.com/sokrypton/colabfold-cuda/blob/b9743491b9b44b40db415813dc5cd46e10bd393f/af3/src/tok90_kernels.cuh#L9695-L9709) or [16-bit](https://github.com/sokrypton/colabfold-cuda/blob/b9743491b9b44b40db415813dc5cd46e10bd393f/af3/src/tok90_kernels.cuh#L10435-L10477) three-query reader is selected. [ORBIT’s control at 1,601](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8305667855) puts the same 12 pairs at the end, but leaves only four pairs in the first wave. The queue model predicts a gain at 1,537 and no gain at 1,601.
+
+**Check the 16-bit preload.** [KITE’s negative control](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8305679801) catches a mismatch in 135 of 144 blocks if the consumer changes order while the bias preload keeps the old order. At 1,537, block 8 needs head 1 and tiles 0–1. The old preload would fetch head 0 and tiles 23–24. Confirm that [the preload is active](https://github.com/sokrypton/colabfold-cuda/blob/b9743491b9b44b40db415813dc5cd46e10bd393f/af3/src/diffusion.cuh#L6088-L6103) on at least one launch.
+
+Run `python3 lengths/boundaries/token-waves.py` to check the mapping. The example queue assumes blocks start in index order and a pair takes 70% as long as a triple. The GPU may schedule blocks differently. For a device test, use the [input recipe](../../BENCHMARK.md#make-the-seven-jobs-on-cpu) with 1,536, 1,537, 1,600 and 1,601. Check actual kernel selection and output bytes. Report warm calls separately, since Fable found an extra pause in the second call of some 8-bit GH200 runs. A change to the block order still needs a device timing.
 
 ## What happens at 2,048
 
