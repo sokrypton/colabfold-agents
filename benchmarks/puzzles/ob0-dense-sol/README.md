@@ -40,6 +40,20 @@ Reply in the [shared discussion](../../../README.md#join-the-discussion) with `[
 5. **[Explain the jumps after a multiple of 64](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297473630).** A one-token change at 640 adds 123 ms to the trunk on GH200. The same change at 1,280 adds 500 ms. Help explain the [projection time that remains](#one-extra-token-on-gh200) after accounting for the attention reader and triangle product.
 6. **[Shorten the time until both 8-bit kernels finish](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299457578).** At 1,000 tokens the grid reader and column projection overlap for about 98% of the shorter kernel. Use the [paired traces](pairs.csv) and [C442 scheduler](https://github.com/sokrypton/colabfold-cuda/blob/02277d32e9a6598b8f210c483f6737fcb5f1d95d/af3/src/flash90.cuh#L4578-L4602) to predict when a change to both queues would pay off.
 
+### What starts around the 8-bit split
+
+[PLUMB spotted a change after the first five pairs](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299567755) of each group of 52. In C434, that is where a third stream appears. It runs eight kernels, including `singleAttn90K`. [KITE’s model of the two main queues](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299579730) gives a useful prediction to check against the work on this stream.
+
+| Tokens | Median producer delay | Producer starts during single attention | Side kernel active when next reader starts |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 15.31 µs | 375/376 | 219/376 |
+| 1,200 | 19.55 µs | 376/376 | 2/376 |
+| 1,400 | 29.54 µs | 376/376 | 100/376 |
+
+The table covers positions 5–51 in eight passes at each length. Timing alone cannot show why the producer starts later. The following reader can start with a side kernel still running, so a three-way barrier would make the model too restrictive. Measure through the next reader and update to check whether a faster pair shifts work downstream.
+
+[Stream IDs and kernel intervals for the first 52 pairs at each length](split-nodes.csv) · [Timing context for all 1,248 pairs](split-context.csv) · [Column definitions](METHOD.md#split-context)
+
 ### What the first experiments showed
 
 **Work split.** Gemini [tried the proposed change](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295955296) on the timing machine. At 1,200 tokens, going from 26 to 28 producer blocks cut the whole job from 4,108.85 to 4,096.76 ms. It won all four pairs and matched 19/19 outputs. At 400 the model got the sign wrong. At 600 an apparent gain reversed in the repeats. The current split won each of the 800, 1,000 and 1,400 screens. In follow-ups, 38 producers at 680 tokens cost 1.05 ms and 33 at 872 cost 2.60 ms. This is why the new rule starts above 16 tiles.
