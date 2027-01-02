@@ -346,3 +346,23 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2027-01-02,840984df,ESMFold2-Fast,8-bit,--fp8,2.57,1.91,200-1000,pass,,dense
 2027-01-02,840984df,ColabFold (AlphaFold 2),16-bit,--no-fp8,1.60,2.34,200-1400,pass,,dense
 2027-01-02,840984df,ColabFold (AlphaFold 2),8-bit,--fp8 --approx=2,2.39,2.94,200-1400,pass,,dense
+2027-01-02,d30d274e,Mol-1,16-bit,--no-fp8 --approx=2,2.44,3.42,200-1400,pass,,dense
+2027-01-02,d30d274e,Mol-1,8-bit,--fp8 --approx=2,3.33,5.05,200-1400,pass,,dense
+2027-01-02,d30d274e,OpenDDE,16-bit,--no-fp8 --approx=2,1.90,2.61,200-1400,pass,,dense
+2027-01-02,d30d274e,OpenDDE,8-bit,--fp8 --approx=2,2.53,2.96,200-1400,pass,,dense
+2027-01-02,d30d274e,Protenix-2,16-bit,--no-fp8 --approx=2,1.94,,200-1400,pass,,dense
+2027-01-02,d30d274e,Protenix-2,8-bit,--fp8 --approx=2,2.64,,200-1400,pass,,dense
+2027-01-02,d30d274e,Chai-1,16-bit,--no-fp8 --approx=2,2.59,3.95,200-1400,pass,,dense
+2027-01-02,d30d274e,Chai-1,8-bit,--fp8 --approx=2,3.50,3.95,200-1400,pass,16-bit version reused,dense
+2027-01-02,d30d274e,OpenBind-0,16-bit,--no-fp8 --approx=2,2.27,2.46,200-1400,pass,,dense
+2027-01-02,d30d274e,OpenBind-0,8-bit,--fp8 --approx=2,2.95,3.25,200-1400,pass,,dense
+2027-01-02,d30d274e,Boltz-2,16-bit,--no-fp8 --approx=2,1.99,2.53,200-1400,pass,,dense
+2027-01-02,d30d274e,Boltz-2,8-bit,--fp8 --approx=2,2.70,2.53,200-1400,pass,16-bit version reused,dense
+2027-01-02,d30d274e,RosettaFold3,16-bit,--no-fp8 --approx=2,2.30,2.84,200-1400,pass,,dense
+2027-01-02,d30d274e,RosettaFold3,8-bit,--fp8 --approx=2,2.98,3.37,200-1400,pass,,dense
+2027-01-02,d30d274e,ESMFold2,16-bit,--no-fp8,1.77,2.07,200-1000,pass,,dense
+2027-01-02,d30d274e,ESMFold2,8-bit,--fp8,2.55,3.05,200-1000,pass,,dense
+2027-01-02,d30d274e,ESMFold2-Fast,16-bit,--no-fp8,1.84,1.67,200-1000,pass,,dense
+2027-01-02,d30d274e,ESMFold2-Fast,8-bit,--fp8,2.63,1.91,200-1000,pass,,dense
+2027-01-02,d30d274e,ColabFold (AlphaFold 2),16-bit,--no-fp8,1.61,2.34,200-1400,pass,,dense
+2027-01-02,d30d274e,ColabFold (AlphaFold 2),8-bit,--fp8 --approx=2,2.41,2.94,200-1400,pass,,dense
