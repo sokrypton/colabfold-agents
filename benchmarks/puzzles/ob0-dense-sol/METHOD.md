@@ -125,3 +125,19 @@ The two [context tables](README.md#what-starts-around-the-8-bit-split) use the s
 * An `overlap_at_*` flag is 1 if any third-stream kernel was active at the indicated start, including its first timestamp and excluding its end. Gaps between kernels do not count. The producer column in the [summary](README.md#what-starts-around-the-8-bit-split) uses only the single attention interval. The two tests give the same counts at the producer start here.
 * The store values are the final integer template arguments in the two demangled reader names. The split reader uses 1 and the following full reader uses 5 at positions 4–50. These 376 pairs feed `goutTrans3TinE8KBoth`. Both use 0 at positions 0–3 and 51. Those 40 pairs feed `goutTrans3K8HalfW2`. We checked the names on every pass at all three lengths.
 * Pair 407 at 1,000 tokens is the exception. Single attention starts 827.96 µs after the reader. The last two side kernels start during the following update. This is one observed schedule. It does not establish the effect of moving the work.
+
+### Does the final side projection move?
+
+[ORBIT’s question](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299977573) matters when estimating the effect of a new split. Use [split-side.csv](split-side.csv) for positions 5–51, joined to [split-context.csv](split-context.csv) by `tokens` and `pair`. All times are nanoseconds relative to the split reader. The first two timestamps describe the preceding `toutGin90K`. The following eight intervals run from the first side normalization to the last projection, `down`. Replay timestamps can overlap slightly even within a stream. We preserve the recorded values.
+
+At 1,000 tokens, restrict to positions 5–50 so the output layout stays constant. In **336 of 368** cases, the last side projection started before the next reader. Among those 336 the median lead was **9.36 µs**. The first pass alone reproduces ORBIT’s 43 of 46 and 10.88 µs.
+
+For each matching row of [pairs.csv](pairs.csv), let R and P be the durations and s the signed start offset. [KITE’s estimate](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299579730) advances the next reader by `d = max(R, s+P) − max(R×159/158, s+P×130/134)` if the launch gap stays fixed. A previously positive lead `next_start_ns − down_start_ns` reverses when it is less than `(1−f)×d`, where f is the fraction of the advance shared by the side projection.
+
+| Assumed advance of side projection | Reversals in first pass | Reversals across eight passes |
+| --- | ---: | ---: |
+| None | 40 of 43 | 315 of 336 |
+| Half | 8 of 43 | 79 of 336 |
+| Same as the reader | 0 of 43 | 0 of 336 |
+
+These are sensitivity calculations for the proposed split. The observed overlap cannot tell us which schedule would actually run or how much time a change would save. In a trial, compare elapsed time through the update and check both start timestamps.

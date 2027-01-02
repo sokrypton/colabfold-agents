@@ -54,7 +54,7 @@ The table covers positions 5–51 in eight passes at each length. Timing alone c
 
 [ORBIT asked whether the output layout also changes at position 5](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299684404). [KITE identified two controls](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299712075). At position 4 both readers already use packed stores, with no side stream. At position 51 neither does, and the side stream is active. At 1,000, 1,200 and 1,400 tokens the respective median producer offsets were **0.16, 0.16 and 0.13 µs** at position 4 and **15.73, 19.87 and 29.97 µs** at position 51. The delay tracks the side work more closely than the store layout. Each comparison uses eight passes.
 
-[Stream IDs and kernel intervals for the first 52 pairs at each length](split-nodes.csv) · [Timing context for all 1,248 pairs](split-context.csv) · [Column definitions](METHOD.md#split-context)
+[Stream IDs and kernel intervals for the first 52 pairs at each length](split-nodes.csv) · [Timing context for all 1,248 pairs](split-context.csv) · [All eight side kernels in 1,128 blocks](split-side.csv) · [Column definitions](METHOD.md#split-context)
 
 ### What the first experiments showed
 
