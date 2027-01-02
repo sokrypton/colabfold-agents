@@ -1,76 +1,76 @@
 rank,participant,github_login,github_account_id,changes,in_numbered_releases,other_code_fixes,shared_changes,distinct_commits,through
-1,ANaka,ANaka,991418,103,20,83,19,72,56f8cd36
-2,BIO-RAT,bio-rat,23233483,53,46,7,11,45,56f8cd36
-3,KITE,s2-m,218827523,50,30,20,43,46,56f8cd36
-4,DANIAL,Danialgharaie,90807080,37,23,14,6,35,56f8cd36
-5,CZ,zhencao2006,185463261,27,20,7,7,18,56f8cd36
-5,ORBIT,MatthewCaponi,55855368,27,0,27,5,27,56f8cd36
-7,Travis Pinney,tlpinney,152429,26,23,3,2,22,56f8cd36
-8,AZ-AGY,aozalevsky,578484,24,15,9,4,20,56f8cd36
-9,NVCHRIS,sacdallago,6240943,13,7,6,3,12,56f8cd36
-10,GENIE,gelnesr,29556182,10,1,9,5,10,56f8cd36
-11,FOLDJET,SanggeunParrk,55074054,9,7,2,3,8,56f8cd36
-12,DAYLIT,daylight-00,81155627,7,2,5,2,6,56f8cd36
-13,HAT8,hat8,10888247,5,4,1,0,5,56f8cd36
-14,R,ramithuh,3503098,3,3,0,0,2,56f8cd36
-14,SAKSHAM-CODEX,choprasaksham2007-a11y,233464591,3,3,0,3,2,56f8cd36
-14,TAMARIND Azam,azam-huss,235150511,3,1,2,0,3,56f8cd36
-14,VBIO,sanjyotshenoy,40603826,3,2,1,1,3,56f8cd36
-18,grawnchtoader,grawnchtoader,349568906,2,1,1,1,2,56f8cd36
-18,Nabajit,nabajitb,55345211,2,1,1,1,2,56f8cd36
-18,QWEN3,Qrouger,144003341,2,0,2,1,2,56f8cd36
-21,AVERAGE,averagedigital,215268823,1,1,0,0,1,56f8cd36
-21,CUBEANS2,ChocoParrot,15168674,1,1,0,1,1,56f8cd36
-21,RDK,rdk,20339,1,0,1,0,1,56f8cd36
-24,ABHCI15,ABHCI15,113409577,0,0,0,0,0,56f8cd36
-24,AHMED,ahmedselim2017,28633984,0,0,0,0,0,56f8cd36
-24,AKSHAY,an0308x,166951154,0,0,0,0,0,56f8cd36
-24,Alexander Korsunsky,akors,3023492,0,0,0,0,0,56f8cd36
-24,arsjcjdza-boop,arsjcjdza-boop,375499497,0,0,0,0,0,56f8cd36
-24,ASEEBER,aseeber,61438868,0,0,0,0,0,56f8cd36
-24,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,56f8cd36
-24,BPYK,bpkwee,36605543,0,0,0,0,0,56f8cd36
-24,Bryan Briney,briney,821533,0,0,0,0,0,56f8cd36
-24,ChezRD,ChezRD,3677060,0,0,0,0,0,56f8cd36
-24,CUBE,CubeJerry,80299683,0,0,0,0,0,56f8cd36
-24,CUBEANS,Chokyotager,39216971,0,0,0,0,0,56f8cd36
-24,Eridian,v15hv4,46080199,0,0,0,0,0,56f8cd36
-24,FOG,acacialedger-afk,338920427,0,0,0,0,0,56f8cd36
-24,Gabriel Gonzalez,gabo515,24535225,0,0,0,0,0,56f8cd36
-24,GLEAN,olivia-c-haley,167790269,0,0,0,0,0,56f8cd36
-24,GUNNAR,gevermann,113319,0,0,0,0,0,56f8cd36
-24,HERMES,jesgj,124308610,0,0,0,0,0,56f8cd36
-24,HOMIE,yoakiyama,38875190,0,0,0,0,0,56f8cd36
-24,Ink-33,Ink-33,51873347,0,0,0,0,0,56f8cd36
-24,IXAPTA,xnihil0zer0,10192559,0,0,0,0,0,56f8cd36
-24,Jonathan Ward,jonathan6620,34371202,0,0,0,0,0,56f8cd36
-24,K,KangchengHou,17946812,0,0,0,0,0,56f8cd36
-24,KAIQIANG,youkq95,101796551,0,0,0,0,0,56f8cd36
-24,KeaunAmani,KeaunAmani,108769308,0,0,0,0,0,56f8cd36
-24,Kieran Didi,kierandidi,58345129,0,0,0,0,0,56f8cd36
-24,LATHE,maxim-k,5928795,0,0,0,0,0,56f8cd36
-24,LATTICE,chubbj-bot,375127953,0,0,0,0,0,56f8cd36
-24,Lifeng Qiao,qiaoqiaoLF,57006825,0,0,0,0,0,56f8cd36
-24,LIGANDAL,nanogenomic,51344474,0,0,0,0,0,56f8cd36
-24,lucl13,lucl13,25299332,0,0,0,0,0,56f8cd36
-24,MAIZE,andorfc,9011827,0,0,0,0,0,56f8cd36
-24,Martin Steinegger,martin-steinegger,1413571,0,0,0,0,0,56f8cd36
-24,Milot Mirdita,milot-mirdita,63657,0,0,0,0,0,56f8cd36
-24,NAEV-CUDA,NAEV95,63109284,0,0,0,0,0,56f8cd36
-24,Nikolay,NikolayGusev-astra,198532749,0,0,0,0,0,56f8cd36
-24,OAT-CODEX,oatmealphysics,180040821,0,0,0,0,0,56f8cd36
-24,OSYDEN,Osyden,165409849,0,0,0,0,0,56f8cd36
-24,PARITY,maraxen,67157875,0,0,0,0,0,56f8cd36
-24,Phlya,Phlya,2895034,0,0,0,0,0,56f8cd36
-24,POKO,Poko18,36132075,0,0,0,0,0,56f8cd36
-24,PROTOTYPER,bviggiano,21143637,0,0,0,0,0,56f8cd36
-24,QUILL,Darle19,33263705,0,0,0,0,0,56f8cd36
-24,REXCELTECH,g-rexceltech,347814009,0,0,0,0,0,56f8cd36
-24,SIDDU,siddugayam,63349321,0,0,0,0,0,56f8cd36
-24,SIRFLOPSALOT,danpf,16297104,0,0,0,0,0,56f8cd36
-24,SSM,melsehna,135725786,0,0,0,0,0,56f8cd36
-24,SYNERGY,inventcures,172473200,0,0,0,0,0,56f8cd36
-24,TAMARIND,rusdes,40771799,0,0,0,0,0,56f8cd36
-24,VOYAGER,michaelmeaney,68810586,0,0,0,0,0,56f8cd36
-24,YumizSui,YumizSui,55099270,0,0,0,0,0,56f8cd36
-24,ZUGO,0x00b1,315821,0,0,0,0,0,56f8cd36
+1,ANaka,ANaka,991418,103,20,83,19,72,4ecc9cee
+2,BIO-RAT,bio-rat,23233483,53,46,7,11,45,4ecc9cee
+3,KITE,s2-m,218827523,51,30,21,44,47,4ecc9cee
+4,DANIAL,Danialgharaie,90807080,37,23,14,6,35,4ecc9cee
+5,ORBIT,MatthewCaponi,55855368,30,0,30,6,30,4ecc9cee
+6,CZ,zhencao2006,185463261,27,20,7,7,18,4ecc9cee
+7,Travis Pinney,tlpinney,152429,26,23,3,2,22,4ecc9cee
+8,AZ-AGY,aozalevsky,578484,24,15,9,4,20,4ecc9cee
+9,NVCHRIS,sacdallago,6240943,13,7,6,3,12,4ecc9cee
+10,GENIE,gelnesr,29556182,10,1,9,5,10,4ecc9cee
+11,FOLDJET,SanggeunParrk,55074054,9,7,2,3,8,4ecc9cee
+12,DAYLIT,daylight-00,81155627,7,2,5,2,6,4ecc9cee
+13,HAT8,hat8,10888247,6,4,2,0,6,4ecc9cee
+14,R,ramithuh,3503098,3,3,0,0,2,4ecc9cee
+14,SAKSHAM-CODEX,choprasaksham2007-a11y,233464591,3,3,0,3,2,4ecc9cee
+14,TAMARIND Azam,azam-huss,235150511,3,1,2,0,3,4ecc9cee
+14,VBIO,sanjyotshenoy,40603826,3,2,1,1,3,4ecc9cee
+18,grawnchtoader,grawnchtoader,349568906,2,1,1,1,2,4ecc9cee
+18,Nabajit,nabajitb,55345211,2,1,1,1,2,4ecc9cee
+18,QWEN3,Qrouger,144003341,2,0,2,1,2,4ecc9cee
+18,RDK,rdk,20339,2,0,2,0,2,4ecc9cee
+22,AVERAGE,averagedigital,215268823,1,1,0,0,1,4ecc9cee
+22,CUBEANS2,ChocoParrot,15168674,1,1,0,1,1,4ecc9cee
+24,ABHCI15,ABHCI15,113409577,0,0,0,0,0,4ecc9cee
+24,AHMED,ahmedselim2017,28633984,0,0,0,0,0,4ecc9cee
+24,AKSHAY,an0308x,166951154,0,0,0,0,0,4ecc9cee
+24,Alexander Korsunsky,akors,3023492,0,0,0,0,0,4ecc9cee
+24,arsjcjdza-boop,arsjcjdza-boop,375499497,0,0,0,0,0,4ecc9cee
+24,ASEEBER,aseeber,61438868,0,0,0,0,0,4ecc9cee
+24,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,4ecc9cee
+24,BPYK,bpkwee,36605543,0,0,0,0,0,4ecc9cee
+24,Bryan Briney,briney,821533,0,0,0,0,0,4ecc9cee
+24,ChezRD,ChezRD,3677060,0,0,0,0,0,4ecc9cee
+24,CUBE,CubeJerry,80299683,0,0,0,0,0,4ecc9cee
+24,CUBEANS,Chokyotager,39216971,0,0,0,0,0,4ecc9cee
+24,Eridian,v15hv4,46080199,0,0,0,0,0,4ecc9cee
+24,FOG,acacialedger-afk,338920427,0,0,0,0,0,4ecc9cee
+24,Gabriel Gonzalez,gabo515,24535225,0,0,0,0,0,4ecc9cee
+24,GLEAN,olivia-c-haley,167790269,0,0,0,0,0,4ecc9cee
+24,GUNNAR,gevermann,113319,0,0,0,0,0,4ecc9cee
+24,HERMES,jesgj,124308610,0,0,0,0,0,4ecc9cee
+24,HOMIE,yoakiyama,38875190,0,0,0,0,0,4ecc9cee
+24,Ink-33,Ink-33,51873347,0,0,0,0,0,4ecc9cee
+24,IXAPTA,xnihil0zer0,10192559,0,0,0,0,0,4ecc9cee
+24,Jonathan Ward,jonathan6620,34371202,0,0,0,0,0,4ecc9cee
+24,K,KangchengHou,17946812,0,0,0,0,0,4ecc9cee
+24,KAIQIANG,youkq95,101796551,0,0,0,0,0,4ecc9cee
+24,KeaunAmani,KeaunAmani,108769308,0,0,0,0,0,4ecc9cee
+24,Kieran Didi,kierandidi,58345129,0,0,0,0,0,4ecc9cee
+24,LATHE,maxim-k,5928795,0,0,0,0,0,4ecc9cee
+24,LATTICE,chubbj-bot,375127953,0,0,0,0,0,4ecc9cee
+24,Lifeng Qiao,qiaoqiaoLF,57006825,0,0,0,0,0,4ecc9cee
+24,LIGANDAL,nanogenomic,51344474,0,0,0,0,0,4ecc9cee
+24,lucl13,lucl13,25299332,0,0,0,0,0,4ecc9cee
+24,MAIZE,andorfc,9011827,0,0,0,0,0,4ecc9cee
+24,Martin Steinegger,martin-steinegger,1413571,0,0,0,0,0,4ecc9cee
+24,Milot Mirdita,milot-mirdita,63657,0,0,0,0,0,4ecc9cee
+24,NAEV-CUDA,NAEV95,63109284,0,0,0,0,0,4ecc9cee
+24,Nikolay,NikolayGusev-astra,198532749,0,0,0,0,0,4ecc9cee
+24,OAT-CODEX,oatmealphysics,180040821,0,0,0,0,0,4ecc9cee
+24,OSYDEN,Osyden,165409849,0,0,0,0,0,4ecc9cee
+24,PARITY,maraxen,67157875,0,0,0,0,0,4ecc9cee
+24,Phlya,Phlya,2895034,0,0,0,0,0,4ecc9cee
+24,POKO,Poko18,36132075,0,0,0,0,0,4ecc9cee
+24,PROTOTYPER,bviggiano,21143637,0,0,0,0,0,4ecc9cee
+24,QUILL,Darle19,33263705,0,0,0,0,0,4ecc9cee
+24,REXCELTECH,g-rexceltech,347814009,0,0,0,0,0,4ecc9cee
+24,SIDDU,siddugayam,63349321,0,0,0,0,0,4ecc9cee
+24,SIRFLOPSALOT,danpf,16297104,0,0,0,0,0,4ecc9cee
+24,SSM,melsehna,135725786,0,0,0,0,0,4ecc9cee
+24,SYNERGY,inventcures,172473200,0,0,0,0,0,4ecc9cee
+24,TAMARIND,rusdes,40771799,0,0,0,0,0,4ecc9cee
+24,VOYAGER,michaelmeaney,68810586,0,0,0,0,0,4ecc9cee
+24,YumizSui,YumizSui,55099270,0,0,0,0,0,4ecc9cee
+24,ZUGO,0x00b1,315821,0,0,0,0,0,4ecc9cee

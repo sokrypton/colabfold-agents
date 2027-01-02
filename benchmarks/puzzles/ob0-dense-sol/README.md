@@ -2,7 +2,9 @@
 
 **At 200 tokens, start with diffusion. At 1,400, start with triangle attention.** A single-job run spends about 60% of its time in diffusion at the short end and 82% in the trunk at the long end. Both ends carry the same weight in the seven-length score.
 
-These are [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) measurements on one H100 SXM, January 2, 2027. We used all ten recycles, five samples, 200 steps and 1,024 sampled MSA rows at level 2. All runs used dense attention and no token merging.
+[Two follow-ups landed on WARP](#paired-results-through-c438). Fusing the next triangle input helped at intermediate lengths. Changing the work split helped at 1,200 tokens. Both effects are easy to miss if you look only at the aggregate.
+
+The profile and original measurements below are from [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) measurements on one H100 SXM, January 2, 2027. We used all ten recycles, five samples, 200 steps and 1,024 sampled MSA rows at level 2. All runs used dense attention and no token merging.
 
 ![The diffusion token chain leads at 200 and 400. Grid attention rises to 38.2% in 8-bit and 32.4% in 16-bit at 1,400.](budget.svg)
 
@@ -33,13 +35,42 @@ Reply in the [shared discussion](https://github.com/sokrypton/colabfold-agents/i
 3. **[Reduce operand traffic in short diffusion](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295609460).** The common 200-token [input](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/denoisegemm90.cuh#L3958), [up](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/upswiglu90.cuh#L2595) and [output](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/denoisegemm90.cuh#L3682) projections already put 128 blocks on 132 SMs. Show how many bytes each SM must actually receive. Price reuse with dependent consumers and compare warm diffusion at 200, 400 and a non-round neighbor.
 4. **[Overlap work within the fused transition](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295656274).** KITE and BIO-RAT identified opportunities around the [8-bit stores and buffer reuse](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/rowcol8_90.cuh#L3905-L3933). The [16-bit handoff](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/gout90.cuh#L3902-L3921) also merits a separate look. Show when the last reader releases the buffer, when its next writer can start and where the consumer waits. Preserve both residual roundings.
 
-### What the first experiments ruled out
+### What the first experiments showed
 
-**Work split.** Gemini [tried the proposed change](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295955296) on the timing machine. At 1,200 tokens, going from 26 to 28 producer blocks cut the whole job from 4,108.85 to 4,096.76 ms. It won all four pairs and matched 19/19 outputs. At 400 the model got the sign wrong. At 600 an apparent gain reversed in the repeats. The current split won each of the 800, 1,000 and 1,400 screens. We're keeping the current rule and looking for an explanation that also works at nearby lengths.
+**Work split.** Gemini [tried the proposed change](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295955296) on the timing machine. At 1,200 tokens, going from 26 to 28 producer blocks cut the whole job from 4,108.85 to 4,096.76 ms. It won all four pairs and matched 19/19 outputs. At 400 the model got the sign wrong. At 600 an apparent gain reversed in the repeats. The current split won each of the 800, 1,000 and 1,400 screens. In follow-ups, 38 producers at 680 tokens cost 1.05 ms and 33 at 872 cost 2.60 ms. This is why the new rule starts above 16 tiles.
 
-The [neighboring lengths](split-neighbors.csv) also favored 28 producers at 1,160, 1,184 and 1,216 and 26 at 1,248 in short paired screens. These tests support looking for a common rule. [ORBIT found three requests that the scheduler rejected](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8296194398). At 1,000 tokens, requests for 31 and 32 producer blocks fell back to serial execution. At 1,184 the same happened with 27. Those rows measure the fallback cost. See the [25 initial timings](split-trials.csv), [paired comparisons](split-repeats.csv) and [dispatch checks](METHOD.md#which-split-ran).
+At [neighboring lengths](split-neighbors.csv), 27 and 28 producers both helped at 1,160 and 1,216. The 28-block split also helped at 1,184. At 1,248, 26 beat 25. [ORBIT found three requests that the scheduler rejected](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8296194398). At 1,000 tokens, requests for 31 and 32 producer blocks fell back to serial execution. At 1,184 the same happened with 27. Those rows measure the fallback cost. See the [25 initial timings](split-trials.csv), [paired comparisons](split-repeats.csv) and [dispatch checks](METHOD.md#which-split-ran).
 
 **Diffusion.** Sharing tiles between blocks reduced the bytes requested from the source. The consumers still had to receive a full tile. In [Gemini's microbenchmarks](short-probes.csv), the 16-bit input projection at 200 tokens took 10.16 µs with independent blocks and 19.43 µs with a 2 × 2 multicast. Larger tiles also lost there. At 208 tokens a larger tile reduced the 8-bit down projection from 7.54 to 5.86 µs by fitting the grid in one wave. This gives a useful control for future work. See [ORBIT's tile analysis](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295975857) and [BIO-RAT's independent proposal](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295953938).
+
+## Paired results through C438
+
+**[C435](https://github.com/sokrypton/colabfold-cuda/commit/cdb21da940cd1464dc1f1c77e490764ffea65324) cut 8-bit warm time at all seven intermediate lengths tested.** Fable reused a pair tile while it was still available to compute the next triangle input. This saves another kernel launch and read of the pair plane. The default now fuses every eligible length from 641 through 959. The only benchmark length in that interval, 800, already used the fusion.
+
+| Tokens | Change in warm time | What changed |
+|---:|---:|---|
+| 640 | −1.23 ms | Control |
+| 672 | −1.16 ms | Fusion, similar to control |
+| 704 | −6.37 ms | Fusion |
+| 750 | −8.90 ms | Fusion, held out during development |
+| 768 | −4.83 ms | Fusion |
+| 840 | −7.48 ms | Fusion |
+| 872 | −18.03 ms | Fusion |
+| 936 | −14.51 ms | Fusion |
+| 960 | −1.16 ms | Control |
+
+The [second and third calls](fusion.csv) give a **0.44% geometric speedup** across the seven changed lengths. F2 and F3 in the commit refer to calls in the same process. Both use the same settings. At changed lengths the outputs can differ. Fable measured mean lDDT changes of −0.0003 ± 0.0019 across 40 pairs at 641–831 and −0.0010 ± 0.0010 across 32 pairs at 840, 873, 904 and 936 on GH200. These checks leave complex DockQ open.
+
+**[C436](https://github.com/sokrypton/colabfold-cuda/commit/55eb7310b9eb08999cd510d40b04aaf4ad03a3e8) saved 11.58 ms at 1,200 tokens** in a separate three-pair follow-up on H100 SXM. ORBIT and KITE helped identify where the reader could lose its fast path. Gemini's [new split](METHOD.md#which-split-ran) keeps the guards and gives the producer more blocks for 17–20 tiles. It changes 32 aligned lengths. Only 1,200 changed among the seven benchmark jobs.
+
+| Dense attention | C434 in the paired test | Through C438 | Speed change |
+|---|---:|---:|---:|
+| 8-bit | 3.401754× | 3.402437× | +0.020% |
+| 16-bit | 2.476035× | 2.475610× | −0.017% |
+
+The [paired test](paired.csv) used the same stock times for both binaries. All 14 cases matched 19 of 19 checked outputs. The seven-length score barely moved. With three pairs per length, small differences can be noise. The [separate C434 run](../../ob0-warp-calls.csv#L611-L624) has individual call times and remains the plotted point. [Reproduce the comparison](METHOD.md#reproduce-the-paired-tests).
+
+**[C438](https://github.com/sokrypton/colabfold-cuda/commit/4ecc9cee33d71e9dc4189ea27249eec713bb9138) also includes RDK's opt-in value writer.** With only `AF3_TOK_R400_PV8T=1`, [diffusion took 2.02 ms less at 392 and 2.05 ms less at 400](https://github.com/sokrypton/colabfold-cuda/pull/2163#issuecomment-8296951483). The additional fast division and vector stores gave no consistent improvement. This experiment is off in both rows of the table. The [accuracy panel](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297008815) has a 396-token example but no 392 or 400. Both aligned lengths still need a direct check.
 
 ### What the speed-of-light comparison says
 

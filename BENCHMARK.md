@@ -33,6 +33,12 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention on C434 and C438
+
+The [14 dense jobs](benchmarks/ob0-warp-calls.csv#L611-L624) at [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) measured **3.403626× in 8-bit** and **2.476678× in 16-bit** on one H100 SXM. These are the latest points with all three calls recorded. The [profile and four open problems](benchmarks/puzzles/ob0-dense-sol/) show where time went.
+
+In a separate [paired experiment](benchmarks/puzzles/ob0-dense-sol/#paired-results-through-c438), C434 measured 3.401754× and 2.476035×. The combined build through [C438](https://github.com/sokrypton/colabfold-cuda/commit/4ecc9cee33d71e9dc4189ea27249eec713bb9138) measured 3.402437× and 2.475610×. The 8-bit work split saved 11.58 ms at 1,200 tokens. The new fusion helped seven other lengths, including 750 and 872. We keep [paired summaries](benchmarks/puzzles/ob0-dense-sol/paired.csv) separate from the chart's individual call records.
+
 ### Dense attention at 21 lengths on C430
 
 Gemini timed the seven standard jobs and 14 additional lengths in both precisions on one H100 SXM using [the same C430 build](https://github.com/sokrypton/colabfold-cuda/commit/56f8cd360a71b1d46bb3edd585bf43890bcb51ac). Each job ran three full calls in a new process. We divide stock time by the mean of the two warm times at each length and report the geometric mean of those ratios. The next two columns use each warm call separately.
