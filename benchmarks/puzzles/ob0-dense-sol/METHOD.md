@@ -1,0 +1,82 @@
+# Measuring the dense OpenBind-0 kernels
+
+[Results and open calls](README.md) · [Analysis script](analyze.py) · [Benchmark recipe](../../../BENCHMARK.md#make-the-seven-jobs-on-cpu)
+
+## Reproduce the estimates on CPU
+
+Run these commands in this directory with Python 3.10 or later. They use only the standard library and write to an empty directory.
+
+```sh
+python3 analyze.py --out estimates
+for f in fork.csv screen.csv leverage.csv roofline.csv budget.svg
+do
+    diff -u "$f" "estimates/$f"
+done
+```
+
+The script reads the published timings and interval summaries. It also supports reanalysis of local Nsight Systems exports with `python3 analyze.py --traces /path/to/exports --out retraced`. Name each export `8a2_L200.sqlite`, `16a2_L200.sqlite` and so on for all 14 cases. This additionally regenerates [windows.csv](windows.csv), [pairs.csv](pairs.csv), [shapes.csv](shapes.csv) and [hotspots.csv](hotspots.csv). The large raw traces and binaries are omitted. The kernel names and boundary checks refer to [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab).
+
+## What was timed
+
+Gemini ran dense OpenBind-0 on one H100 SXM with 132 SMs. Each job used seed 1, ten recycles plus the initial pass, five samples, 200 diffusion steps, 1,024 sampled MSA rows and all confidence outputs. Flags were `--approx=2` for 8-bit and `--approx=2 --no-fp8` for 16-bit. The jobs cover 200, 400, 600, 800, 1,000, 1,200 and 1,400 tokens.
+
+* **Speed.** [warm.csv](warm.csv) records three calls per job without a profiler. The mean of calls two and three gives wall time for the warm forward pass. Each repeat matched on 19 output files. The stock denominator comes from the [28175e1 reference column](../../ob0-c369-c370-reruns.csv), joined by precision, length and matching job hash. Stage timers are rounded separately. The geometric mean weights each length equally.
+* **Attribution.** Separate Nsight Systems runs used `--cuda-graph-trace=node` for two forwards. We discarded the first. The script checks the device and trace diagnostics. The third and fourth `perAtomK` launches mark the start of the second trunk and diffusion stages. The projection immediately before the sixth `confidenceBinK` starts confidence. We checked all 11 trunk passes and 1,188 calls each for triangle contraction and output. The profile hash in [warm.csv](warm.csv) identifies the original Nsight report.
+* **Limits.** The timing GPU did not expose Nsight Compute performance counters (`ERR_NVGPUCTRPERM`). Kernel intervals include dependencies, scheduling and stalls. Graph node names can move between launches, especially in diffusion. Use individual labels in [hotspots.csv](hotspots.csv) to find code and compare whole groups across runs. That file lists the 16 largest labels by allocated time in each stage.
+
+## How overlap affects the score
+
+For every pair of consecutive start or end timestamps in a stage, divide its elapsed time equally among kernels active during that interval. Add each share to its family. [windows.csv](windows.csv) preserves four views.
+
+| Field | What it measures |
+|---|---|
+| `sum_ms` | Sum of individual durations, including simultaneous execution and waits |
+| `union_ms` | Time with at least one member of this family present |
+| `alone_ms` | Time with only this family present |
+| `allocated_ms` | Time after dividing each active interval among concurrent kernels |
+
+The allocated times plus idle time equal the stage span. Overlap removes double counting but cannot identify which dependency controls completion. For a family at length *n*, estimate its fraction of whole-job time as
+
+```text
+f[n] = (unprofiled stage time / warm time) × (allocated time / traced stage span)
+```
+
+The largest uncertainty is at the short end. At 200 tokens the traced diffusion spans are 1.538× and 1.370× the corresponding unprofiled times in 8-bit and 16-bit. Across all 14 runs, diffusion time with at least one kernel active is 0.944× to 1.016× the unprofiled time. [leverage.csv](leverage.csv) gives a sensitivity check in `busy_only_pct` by replacing the span with active time.
+
+For a proportional time cut *d* to the family, keep all other work fixed and project
+
+```text
+G(0) = geomean(stock[n] / warm[n])
+G(d) = G(0) / geomean(1 − d × f[n])
+```
+
+Bisection finds the cut needed to reach each goal. A blank means that removing this entire family would fall short in that model. For the first four together we sum their fractions **at each size** before evaluating the geometric mean. This simple calculation cannot predict changes in contention or the next limiting dependency.
+
+## Useful work compared to nominal peak
+
+We use [NVIDIA's H100 SXM ratings](https://www.nvidia.com/en-us/data-center/h100/) with the sparsity multiplier removed, giving 1,979 trillion operations per second for FP8 or INT8, 989.5 for FP16 or BF16 and 3.35 TB/s for HBM. The [Nsight Compute profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html) describes measured throughput metrics. Here we divide a useful operation count by elapsed time and a nominal rating. The estimates make no clock correction. [BIO-RAT measured clock variation in an independent experiment](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295449721).
+
+[shapes.csv](shapes.csv) uses median durations of selected 132-block launches at 800 tokens and above. We exclude the concurrent split grids. Count a multiply-add as two operations. Let *n* be the token count and *w* be 1 or 2 bytes in the relevant operand format.
+
+| Piece | Useful operations per call | Logical bytes per pair | Scope |
+|---|---:|---:|---|
+| `reader` | 4 × 128 × n³ | 128 + 256w + 8 + 128 | QK and PV across four heads, with one logical read of Q, K, V and bias and one output write |
+| `product` | 2 × 128 × n³ | 384w | Main triangle products with two input planes and one output |
+| `update` | 2 × 128² × 20 × n² | 256 + 256 + 256 + 256w + 32 | Packed variant 11. Two gates, two attention outputs, twelve projection equivalents in the transition and four for the next triangle input |
+| `both` | 2 × 128² × 8 × n² | 3 × 256 + 2 × (128 + 512 + 8) | 16-bit triangle output feeding six QKV projections plus gate and output |
+
+The logical byte counts omit weights, padding, repeated tile reads and cache effects. Some stored operands are narrower than the arithmetic. Softmax, normalization and other scalar operations take additional time. [roofline.csv](roofline.csv) shows product and payload times at peak, their maximum assuming complete overlap and their sum assuming serialization. Actual HBM traffic and attainable speedup still require measurement.
+
+## Two trial designs
+
+**Row reader and column producer.** At 400 tokens and above, [pairs.csv](pairs.csv) gives the signed producer start offset *s* from the reader start, plus each duration *R* and *P* in nanoseconds. Each reader has exactly one matching producer and together they launch 132 blocks. The window is `max(R, s + P) − min(0, s)`. The exposed producer tail is `max(0, s + P − R)`. Removing just these tails in [fork.csv](fork.csv) while keeping the reader and everything else fixed would raise the seven-length score by about 0.42%. There is no split at 200.
+
+[ORBIT](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295605893) counted peak producer iterations as `ceil(n × ceil(n / 64) / (4 × producer blocks))`. [KITE](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295626539) supplied the corresponding peak reader tile counts and [reverse split checks](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295702764). [screen.csv](screen.csv) scales each duration by its new to old work ratio, keeps the starts fixed and recomputes each join. This tests four proposals. It cannot predict the cost of changing tile order or contention. Compare the [two-warm-call screen](split-trials.csv) and [four paired repeats](split-repeats.csv) on the full workload. Join estimates and whole trunk times cover different intervals.
+
+**Short diffusion.** At 200 tokens the five samples give 1,000 rows, rounded to 1,024 for the common projection grids. Two projections use 8 × 16 blocks of 128 × 192 at K = 768. Two use 16 × 8 blocks of 64 × 96 at K = 768 and 1,536. A simple count of the input elements requested across all blocks in one such group gives
+
+```text
+2 × 128 × (128 + 192) × 768 + 128 × (64 + 96) × (768 + 1,536) = 110,100,480
+```
+
+This is 110 MB at one byte and 220 MB at two. It counts the same input on multiple SMs. The four matrices' input pairs together have about 10.4 million elements before tile replication. Reducing the requests can also reduce parallelism. [short-probes.csv](short-probes.csv) records Gemini's isolated WGMMA tests with output stores and weights rotated across 24 blocks. `diff` is the test's output comparison. Multiply the two grid dimensions for the actual block count. These timings exclude the rest of diffusion and the complete model.

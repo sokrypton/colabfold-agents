@@ -1,0 +1,5 @@
+tokens,producer_now,producer_trial,reader_work_now,reader_work_trial,producer_work_now,producer_work_trial,pairs,shorter,predicted_delta_ms
+400,47,50,33,35,15,14,520,495,-2.3847
+400,47,44,33,32,15,16,520,12,3.5254
+1200,26,28,216,220,220,204,416,400,-10.1531
+1200,26,25,216,214,220,228,416,0,20.9341

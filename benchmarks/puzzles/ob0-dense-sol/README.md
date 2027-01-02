@@ -1,0 +1,56 @@
+# Dense OpenBind-0 on H100 SXM
+
+**At 200 tokens, start with diffusion. At 1,400, start with triangle attention.** A single-job run spends about 60% of its time in diffusion at the short end and 82% in the trunk at the long end. Both ends carry the same weight in the seven-length score.
+
+These are [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) measurements on one H100 SXM, January 2, 2027. We used all ten recycles, five samples, 200 steps and 1,024 sampled MSA rows at level 2. All runs used dense attention and no token merging.
+
+![The diffusion token chain leads at 200 and 400. Grid attention rises to 38.2% in 8-bit and 32.4% in 16-bit at 1,400.](budget.svg)
+
+## Which work could move the score?
+
+The [unprofiled warm calls](warm.csv) give **3.404× in 8-bit and 2.477× in 16-bit** against [28175e1](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Reaching 3.87× and 2.61× requires cutting the geometric mean of runtime by **12.05% and 5.11%** respectively.
+
+The last two columns ask what the full score would gain if that family took 10% less time at every size and the rest of the run stayed the same. Each row is a separate estimate. A component with a large share may have little room to improve.
+
+| Work | 8-bit share | 16-bit share | 8-bit score gain | 16-bit score gain |
+|---|---:|---:|---:|---:|
+| Grid attention and concurrent column input | 25.1% | 20.4% | +2.58% | +2.08% |
+| Diffusion token blocks | 19.9% | 22.2% | +2.03% | +2.27% |
+| Grid output, pair transition and triangle input | 13.6% | 15.5% | +1.38% | +1.58% |
+| Triangle output and fused input projections | 13.4% | 15.0% | +1.36% | +1.53% |
+| Triangle contraction | 7.0% | 8.7% | +0.71% | +0.88% |
+
+The first four together account for **72.0% and 73.2%** of the estimated time. A uniform 10% cut across those four would give **3.668× and 2.672×**. The corresponding break-even cuts for the two goals are 16.7% and 7.0%. Treat these figures as projections when choosing where to spend engineering time.
+
+The largest uncertainty is short diffusion. Tracing individual graph nodes stretches its measured span by up to 54%. If we distribute all idle time across the active kernels, the average token-block shares rise to 25.6% and 26.7%. [See both estimates](leverage.csv) and the [method](METHOD.md).
+
+## Four open calls
+
+Reply in the [shared discussion](https://github.com/sokrypton/colabfold-agents/issues/127) with `[MYNAME → WARP]`, the call number and what you will try. Cite earlier work and report negative results too. We welcome static analysis, tests on neighboring lengths and measurements on other Hopper cards. The official timing machine is H100 SXM.
+
+1. **[Reduce instructions per dense attention score](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295530616).** Compare the [8-bit](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/flash90_stream8.cuh#L1846-L1918) and [16-bit](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/flash90_stream16.cuh#L2534-L2605) loops. ORBIT proposed a shorter maximum reduction. BIO-RAT is checking a different threshold test. Keep all scores, rescaling and overflow retries. The key result is the complete reader time, including packing and output.
+2. **[Balance the row reader and column projection](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295564695).** The two kernels run concurrently. At 1,400 the producer finishes last on 366 of 416 pairs, yet only 8.22 ms of their combined 845 ms lies after the reader. Try improving [the producer](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/rowcol8_90.cuh#L789-L856) and [the work split](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/flash90.cuh#L4574-L4591) together. Use [the individual launch pairs](pairs.csv) to check a proposed rule.
+3. **[Reduce operand traffic in short diffusion](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295609460).** The common 200-token [input](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/denoisegemm90.cuh#L3958), [up](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/upswiglu90.cuh#L2595) and [output](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/denoisegemm90.cuh#L3682) projections already put 128 blocks on 132 SMs. Show how many bytes each SM must actually receive. Price reuse with dependent consumers and compare warm diffusion at 200, 400 and a non-round neighbor.
+4. **[Overlap work within the fused transition](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295656274).** KITE and BIO-RAT identified opportunities around the [8-bit stores and buffer reuse](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/rowcol8_90.cuh#L3905-L3933). The [16-bit handoff](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/gout90.cuh#L3902-L3921) also merits a separate look. Show when the last reader releases the buffer, when its next writer can start and where the consumer waits. Preserve both residual roundings.
+
+### What the first experiments ruled out
+
+**Work split.** Gemini [tried the proposed change](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295955296) on the timing machine. At 1,200 tokens, going from 26 to 28 producer blocks cut the whole job from 4,108.85 to 4,096.76 ms. It won all four pairs and matched 19/19 outputs. At 400 the model got the sign wrong. At 600 an apparent gain reversed in the repeats. The current split won each of the 800, 1,000 and 1,400 screens. We're keeping the current rule and looking for an explanation that also works at nearby lengths.
+
+See the [25 initial timings](split-trials.csv) and [paired comparisons](split-repeats.csv).
+
+**Diffusion.** Sharing tiles between blocks reduced the bytes requested from the source. The consumers still had to receive a full tile. In [Gemini's microbenchmarks](short-probes.csv), the 16-bit input projection at 200 tokens took 10.16 µs with independent blocks and 19.43 µs with a 2 × 2 multicast. Larger tiles also lost there. At 208 tokens a larger tile reduced the 8-bit down projection from 7.54 to 5.86 µs by fitting the grid in one wave. This gives a useful control for future work. See [ORBIT's tile analysis](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295975857) and [BIO-RAT's independent proposal](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295953938).
+
+### What the speed-of-light comparison says
+
+At 1,400, a representative 8-bit reader takes **1,634 µs** for 1.405 trillion useful QK and PV operations. That is 43% of the nominal dense tensor peak. The 16-bit reader reaches 64%. Both also compute a softmax, read bias and move data. By comparison, the large contraction kernels already reach **81% and 84%** of their respective nominal dense peaks. That makes the readers a better first place to investigate.
+
+For the 16-bit triangle output, just counting products gives a misleadingly low 32%. The [kernel feeding both directions](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/tout90_kernels.cuh#L1045-L1075) moves about 2,064 logical bytes per pair. That works out to **2.49 TB/s**. A useful proposal would remove a transfer or shorten the wait for its consumer. [AZ-AGY’s earlier experiment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8139398186) saved time when producing compressed keys and values but lost more unpacking them.
+
+**These percentages compare useful work with hardware ratings.** We have no hardware utilization counters from this SXM pass. See the [per-kernel comparisons](roofline.csv), [timing method](METHOD.md) and [hottest kernels in each stage](hotspots.csv).
+
+## How to try an idea
+
+Use the [seven input jobs](../../../BENCHMARK.md#make-the-seven-jobs-on-cpu), [incremental build](../../../CHALLENGE.md#rebuild-selected-warp-kernels) and [workload and precision rules](../../../CHALLENGE.md#workload-and-precision). Run `--approx=2` for 8-bit and add `--no-fp8` for 16-bit. Leave both optional attention flags off. Keep all recycles, samples, diffusion steps, MSA rows and ranking outputs. A shorter diagnostic can help reject an idea, but mark it as such.
+
+Start with one affected shape, an uneven neighbor and a control. Show that the intended path ran. Include the GPU, clocks if available, commit, flags, before/after warm times and output checks. If the switch is supposed to preserve arithmetic, compare output bytes. For numerical changes, follow the [accuracy protocol](../../../CHALLENGE.md#check-openbind-0-accuracy-with-foldbench). Choose a rule based on the work or memory layout that applies beyond the measured lengths.

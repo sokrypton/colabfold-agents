@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 704" width="1100" height="704" role="img">
+<title>Estimated share of warm OpenBind-0 runtime at seven lengths</title>
+<desc>Grid attention grows with length. The diffusion token chain leads at short lengths. Both precisions have the same color scale.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:21px;font-variant-numeric:tabular-nums}</style>
+<rect width="1100" height="704" fill="#fff"/>
+<text x="25" y="42" text-anchor="start" fill="#253444" style="font-size:32px;font-weight:700">Where dense OpenBind-0 spends time</text>
+<text x="25" y="73" text-anchor="start" fill="#4d6173" style="font-size:21px;font-weight:400">Estimated share of a warm fold on one H100 SXM, by token count</text>
+<text x="25" y="121" text-anchor="start" fill="rgb(0,106,108)" style="font-size:25px;font-weight:700">8-bit</text>
+<text x="325" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">200</text>
+<text x="425" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">400</text>
+<text x="525" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">600</text>
+<text x="625" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">800</text>
+<text x="725" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">1,000</text>
+<text x="825" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">1,200</text>
+<text x="925" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">1,400</text>
+<text x="1030" y="121" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:700">Mean</text>
+<text x="25" y="161" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Grid + column input</text>
+<rect x="277" y="134" width="96" height="39" rx="4" fill="#d2e4e5"/>
+<text x="325" y="161" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">7.1%</text>
+<rect x="377" y="134" width="96" height="39" rx="4" fill="#9ac4c5"/>
+<text x="425" y="161" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.9%</text>
+<rect x="477" y="134" width="96" height="39" rx="4" fill="#76afb0"/>
+<text x="525" y="161" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">21.6%</text>
+<rect x="577" y="134" width="96" height="39" rx="4" fill="#579d9e"/>
+<text x="625" y="161" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">26.4%</text>
+<rect x="677" y="134" width="96" height="39" rx="4" fill="#388a8c"/>
+<text x="725" y="161" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">31.3%</text>
+<rect x="777" y="134" width="96" height="39" rx="4" fill="#1e7b7d"/>
+<text x="825" y="161" text-anchor="middle" fill="#ffffff" style="font-size:20px;font-weight:400">35.3%</text>
+<rect x="877" y="134" width="96" height="39" rx="4" fill="#0b7173"/>
+<text x="925" y="161" text-anchor="middle" fill="#ffffff" style="font-size:20px;font-weight:400">38.2%</text>
+<text x="1030" y="161" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">25.1%</text>
+<text x="25" y="204" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Diffusion tokens</text>
+<rect x="277" y="177" width="96" height="39" rx="4" fill="#3a8c8e"/>
+<text x="325" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">30.9%</text>
+<rect x="377" y="177" width="96" height="39" rx="4" fill="#529a9b"/>
+<text x="425" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">27.1%</text>
+<rect x="477" y="177" width="96" height="39" rx="4" fill="#72adae"/>
+<text x="525" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">22.1%</text>
+<rect x="577" y="177" width="96" height="39" rx="4" fill="#8bbbbc"/>
+<text x="625" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">18.2%</text>
+<rect x="677" y="177" width="96" height="39" rx="4" fill="#9bc4c5"/>
+<text x="725" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.7%</text>
+<rect x="777" y="177" width="96" height="39" rx="4" fill="#aacdce"/>
+<text x="825" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">13.4%</text>
+<rect x="877" y="177" width="96" height="39" rx="4" fill="#b3d3d3"/>
+<text x="925" y="204" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">11.9%</text>
+<text x="1030" y="204" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">19.9%</text>
+<text x="25" y="247" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Pair transition + input</text>
+<rect x="277" y="220" width="96" height="39" rx="4" fill="#c1dbdb"/>
+<text x="325" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">9.7%</text>
+<rect x="377" y="220" width="96" height="39" rx="4" fill="#b1d2d2"/>
+<text x="425" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">12.2%</text>
+<rect x="477" y="220" width="96" height="39" rx="4" fill="#a0c8c8"/>
+<text x="525" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.9%</text>
+<rect x="577" y="220" width="96" height="39" rx="4" fill="#a1c8c9"/>
+<text x="625" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.8%</text>
+<rect x="677" y="220" width="96" height="39" rx="4" fill="#9fc7c7"/>
+<text x="725" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.1%</text>
+<rect x="777" y="220" width="96" height="39" rx="4" fill="#a3c9ca"/>
+<text x="825" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.5%</text>
+<rect x="877" y="220" width="96" height="39" rx="4" fill="#a5cbcb"/>
+<text x="925" y="247" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.1%</text>
+<text x="1030" y="247" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">13.6%</text>
+<text x="25" y="290" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Triangle output</text>
+<rect x="277" y="263" width="96" height="39" rx="4" fill="#d4e6e6"/>
+<text x="325" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">6.7%</text>
+<rect x="377" y="263" width="96" height="39" rx="4" fill="#b7d5d5"/>
+<text x="425" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">11.3%</text>
+<rect x="477" y="263" width="96" height="39" rx="4" fill="#a2c8c9"/>
+<text x="525" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.6%</text>
+<rect x="577" y="263" width="96" height="39" rx="4" fill="#9cc5c6"/>
+<text x="625" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.6%</text>
+<rect x="677" y="263" width="96" height="39" rx="4" fill="#9cc5c6"/>
+<text x="725" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.5%</text>
+<rect x="777" y="263" width="96" height="39" rx="4" fill="#9fc7c8"/>
+<text x="825" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.1%</text>
+<rect x="877" y="263" width="96" height="39" rx="4" fill="#a1c8c9"/>
+<text x="925" y="290" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.8%</text>
+<text x="1030" y="290" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">13.4%</text>
+<text x="25" y="333" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Triangle contraction</text>
+<rect x="277" y="306" width="96" height="39" rx="4" fill="#eff6f6"/>
+<text x="325" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">2.5%</text>
+<rect x="377" y="306" width="96" height="39" rx="4" fill="#dbeaea"/>
+<text x="425" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">5.6%</text>
+<rect x="477" y="306" width="96" height="39" rx="4" fill="#d5e6e7"/>
+<text x="525" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">6.6%</text>
+<rect x="577" y="306" width="96" height="39" rx="4" fill="#cde2e2"/>
+<text x="625" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">7.9%</text>
+<rect x="677" y="306" width="96" height="39" rx="4" fill="#cce1e2"/>
+<text x="725" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">7.9%</text>
+<rect x="777" y="306" width="96" height="39" rx="4" fill="#c4dcdd"/>
+<text x="825" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">9.3%</text>
+<rect x="877" y="306" width="96" height="39" rx="4" fill="#c4dcdd"/>
+<text x="925" y="333" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">9.3%</text>
+<text x="1030" y="333" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">7.0%</text>
+<text x="25" y="393" text-anchor="start" fill="rgb(53,78,150)" style="font-size:25px;font-weight:700">16-bit</text>
+<text x="325" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">200</text>
+<text x="425" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">400</text>
+<text x="525" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">600</text>
+<text x="625" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">800</text>
+<text x="725" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">1,000</text>
+<text x="825" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">1,200</text>
+<text x="925" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:400">1,400</text>
+<text x="1030" y="393" text-anchor="middle" fill="#253444" style="font-size:19px;font-weight:700">Mean</text>
+<text x="25" y="433" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Grid + column input</text>
+<rect x="277" y="406" width="96" height="39" rx="4" fill="#e1e5ef"/>
+<text x="325" y="433" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">5.9%</text>
+<rect x="377" y="406" width="96" height="39" rx="4" fill="#c2c9df"/>
+<text x="425" y="433" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">12.1%</text>
+<rect x="477" y="406" width="96" height="39" rx="4" fill="#b2bcd7"/>
+<text x="525" y="433" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">15.2%</text>
+<rect x="577" y="406" width="96" height="39" rx="4" fill="#8f9dc5"/>
+<text x="625" y="433" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">22.2%</text>
+<rect x="677" y="406" width="96" height="39" rx="4" fill="#7e8ebc"/>
+<text x="725" y="433" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">25.6%</text>
+<rect x="777" y="406" width="96" height="39" rx="4" fill="#6c7eb3"/>
+<text x="825" y="433" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">29.1%</text>
+<rect x="877" y="406" width="96" height="39" rx="4" fill="#5b70aa"/>
+<text x="925" y="433" text-anchor="middle" fill="#ffffff" style="font-size:20px;font-weight:400">32.4%</text>
+<text x="1030" y="433" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">20.4%</text>
+<text x="25" y="476" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Diffusion tokens</text>
+<rect x="277" y="449" width="96" height="39" rx="4" fill="#445b9e"/>
+<text x="325" y="476" text-anchor="middle" fill="#ffffff" style="font-size:20px;font-weight:400">37.1%</text>
+<rect x="377" y="449" width="96" height="39" rx="4" fill="#677ab0"/>
+<text x="425" y="476" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">30.1%</text>
+<rect x="477" y="449" width="96" height="39" rx="4" fill="#8493bf"/>
+<text x="525" y="476" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">24.3%</text>
+<rect x="577" y="449" width="96" height="39" rx="4" fill="#9ca8cc"/>
+<text x="625" y="476" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">19.6%</text>
+<rect x="677" y="449" width="96" height="39" rx="4" fill="#a8b3d2"/>
+<text x="725" y="476" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">17.3%</text>
+<rect x="777" y="449" width="96" height="39" rx="4" fill="#b5bed9"/>
+<text x="825" y="476" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.6%</text>
+<rect x="877" y="449" width="96" height="39" rx="4" fill="#c0c8de"/>
+<text x="925" y="476" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">12.4%</text>
+<text x="1030" y="476" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">22.2%</text>
+<text x="25" y="519" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Pair transition + input</text>
+<rect x="277" y="492" width="96" height="39" rx="4" fill="#c2cadf"/>
+<text x="325" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">12.0%</text>
+<rect x="377" y="492" width="96" height="39" rx="4" fill="#9ca8cc"/>
+<text x="425" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">19.6%</text>
+<rect x="477" y="492" width="96" height="39" rx="4" fill="#9aa7cb"/>
+<text x="525" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">19.9%</text>
+<rect x="577" y="492" width="96" height="39" rx="4" fill="#b6bfd9"/>
+<text x="625" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.5%</text>
+<rect x="677" y="492" width="96" height="39" rx="4" fill="#b5bed8"/>
+<text x="725" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.7%</text>
+<rect x="777" y="492" width="96" height="39" rx="4" fill="#b7c0d9"/>
+<text x="825" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">14.3%</text>
+<rect x="877" y="492" width="96" height="39" rx="4" fill="#b9c2db"/>
+<text x="925" y="519" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">13.8%</text>
+<text x="1030" y="519" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">15.5%</text>
+<text x="25" y="562" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Triangle output</text>
+<rect x="277" y="535" width="96" height="39" rx="4" fill="#e3e7f1"/>
+<text x="325" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">5.5%</text>
+<rect x="377" y="535" width="96" height="39" rx="4" fill="#d4d9e9"/>
+<text x="425" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">8.5%</text>
+<rect x="477" y="535" width="96" height="39" rx="4" fill="#b9c2db"/>
+<text x="525" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">13.8%</text>
+<rect x="577" y="535" width="96" height="39" rx="4" fill="#9ba8cb"/>
+<text x="625" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">19.7%</text>
+<rect x="677" y="535" width="96" height="39" rx="4" fill="#9ba7cb"/>
+<text x="725" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">19.9%</text>
+<rect x="777" y="535" width="96" height="39" rx="4" fill="#9eaacd"/>
+<text x="825" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">19.2%</text>
+<rect x="877" y="535" width="96" height="39" rx="4" fill="#a1adce"/>
+<text x="925" y="562" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">18.6%</text>
+<text x="1030" y="562" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">15.0%</text>
+<text x="25" y="605" text-anchor="start" fill="#253444" style="font-size:20px;font-weight:400">Triangle contraction</text>
+<rect x="277" y="578" width="96" height="39" rx="4" fill="#f5f6fa"/>
+<text x="325" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">2.0%</text>
+<rect x="377" y="578" width="96" height="39" rx="4" fill="#dee2ee"/>
+<text x="425" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">6.5%</text>
+<rect x="477" y="578" width="96" height="39" rx="4" fill="#d5dae9"/>
+<text x="525" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">8.3%</text>
+<rect x="577" y="578" width="96" height="39" rx="4" fill="#ced4e5"/>
+<text x="625" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">9.7%</text>
+<rect x="677" y="578" width="96" height="39" rx="4" fill="#cdd3e5"/>
+<text x="725" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">10.0%</text>
+<rect x="777" y="578" width="96" height="39" rx="4" fill="#c4cbe0"/>
+<text x="825" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">11.7%</text>
+<rect x="877" y="578" width="96" height="39" rx="4" fill="#c0c7de"/>
+<text x="925" y="605" text-anchor="middle" fill="#030b12" style="font-size:20px;font-weight:400">12.5%</text>
+<text x="1030" y="605" text-anchor="middle" fill="#253444" style="font-size:20px;font-weight:700">8.7%</text>
+<text x="25" y="672" text-anchor="start" fill="#4d6173" style="font-size:18px;font-weight:400">C434   ·   Dense, level 2   ·   Concurrent time is split across active kernels. Other work and gaps are omitted.</text>
+</svg>

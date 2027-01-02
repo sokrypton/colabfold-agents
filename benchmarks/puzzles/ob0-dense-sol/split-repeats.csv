@@ -1,0 +1,3 @@
+tokens,initial,trial,initial_warm_ms,trial_warm_ms,wins_total,initial_trunk_ms,trial_trunk_ms,wins_trunk,pairs,overflows
+600,40,41,1102.54,1104.08,2,717.09,719.25,1,4,0
+1200,26,28,4108.85,4096.76,4,3273.66,3260.70,4,4,0
