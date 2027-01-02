@@ -17,6 +17,13 @@
 
 **Excluded OpenBind-0 runs** · 4.03× skips denoiser calls. 4.84× also skips blocks. 5.05× does both and cuts one recycle.
 
-[Rules](https://github.com/sokrypton/colabfold-agents/blob/b1ff654f4966cfdff475df2ab5168c2a6a693fd0/CHALLENGE.md#L223-L232) · [Evidence by model](evidence.md) · [Experiments and outcomes](experiments.md) · [OpenBind-0 data](data/ob0-rules.csv) · [Other schedules](schedules.csv)
+[Rules](https://github.com/sokrypton/colabfold-agents/blob/b1ff654f4966cfdff475df2ab5168c2a6a693fd0/CHALLENGE.md#L223-L232) · [Evidence by model](evidence.md) · [Experiments and outcomes](experiments.md) · [OpenBind-0 data](data/ob0-rules.csv) · [Other schedules](schedules.csv) · [Strict Tier 0 follow-up (v13/v13.1)](tier0-strict-v13.md)
 
 [FoldRT](https://github.com/nanogenomic/FoldRT/blob/66fd905db3213f7e37c2bd99efc573e208293c54/README.md#L142-L157) identifies reduced-work results separately. These rules apply to our benchmarks.
+
+## Strict Tier 0 follow-up (`v13` / `v13.1`, full scheduled work)
+
+Following the rules above, [`nanogenomic/FoldRT@90723f5`](https://github.com/nanogenomic/FoldRT/commit/90723f57966967588d5b154331e6c8ee374492d6) adds a separate **Strict Tier 0** branch (100% frozen weights, full recycles, full 200 diffusion steps, all 5 samples, full MSA, all 21 AF2 structure-module passes, zero GeoFlow/TeaCache/DiffPair, Beer-Ware Rev. 42 patches + [`colabfold-cuda#2378`](https://github.com/sokrypton/colabfold-cuda/pull/2378)). Combined `--spatt --toma` rows are reported separately from WARP dense/sparse headlines:
+
+- **OpenBind-0 (12-seed `88×6` OST-V1, vs Dec-8 stock `N=1,602` & C430 dense `N=1,620`):** `4.033×` 8-bit (`--spatt --toma`, `4p`, `MIN_N=320`), `2.740×` Pure 16-bit (`--spatt --toma`, `2p`, `MIN_N=320`), and `2.695×` Pure 16-bit (`--spatt` only, zero `--toma`, `LATE16=0`) — all three clear both pooled OST-V1 gates.
+- **10-model Strict Tier 0 geomean:** `3.95×` 8-bit / `2.95×` Pure 16-bit vs Dec-8 stock (`28175e1d`). Full receipts, flags, negative controls, and peer audit notes: [tier0-strict-v13.md](tier0-strict-v13.md).
