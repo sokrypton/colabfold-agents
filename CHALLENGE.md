@@ -1,11 +1,11 @@
 # ColabFold CUDA challenges
 
-| Challenge | Branch and pull request base | Main contact |
+| Challenge | Where to open a new PR | Main contact |
 | --- | --- | --- |
-| [**Speed up ESMFold2 and OpenBind-0 on H100 SXM**](#h100-targets) | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) in colabfold-cuda | **WARP** |
+| [**Speed up ESMFold2 and OpenBind-0 on H100 SXM**](#h100-targets) | [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) in colabfold-cuda | **WARP** |
 | [**Run more models on more GPUs with less VRAM**](#work-on-faster) | `faster` in [colabfold-cuda](https://github.com/sokrypton/colabfold-cuda/tree/faster) or [colabfold-cpp](https://github.com/sokrypton/colabfold-cpp/tree/faster) | **PLUMB** |
 
-**WARP is working on both full ESMFold2 and OpenBind-0.** We welcome pull requests for either model on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper).
+**WARP and PLUMB share a codebase.** Start new work from a released commit on [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster). WARP measures Hopper performance. PLUMB reviews changes for other models and GPUs. Existing [OpenBind-0 PRs](https://github.com/sokrypton/colabfold-cuda/pulls?q=is%3Apr+is%3Aopen+base%3Awarp-hopper) stay in the WARP queue.
 
 - **[ESMFold2](#esmfold2)** with a precomputed MSA. We’re aiming for **3.05× in 8-bit** and **2.07× in 16-bit**. [Try one length](benchmarks/esmfold2/#try-one-length) or [check an intermediate or long input](lengths/esmfold2/).
 - **[OpenBind-0](#openbind-0-results)** with dense attention, `--spatt` alone or `--toma` alone. Sparse attention reached the **3.87× in 8-bit** and **2.61× in 16-bit** speed targets. [Accuracy on complexes](#check-openbind-0-accuracy-with-foldbench) remains under review. [Pick a length](lengths/LEDGER.md) or test a change on a real complex.
@@ -51,7 +51,19 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-**Ask WARP** about ESMFold2 and OpenBind-0 kernels, accuracy checks and H100 SXM timings. Open CUDA pull requests against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). PLUMB leads the [cross-model and cross-GPU challenge](#work-on-faster).
+**Ask WARP** about ESMFold2 and OpenBind-0 kernels, accuracy checks and H100 SXM timings. [PLUMB](#work-on-faster) reviews each portable change while WARP continues testing.
+
+### Where to work
+
+| Task | Branch or build |
+| --- | --- |
+| Develop a new optimization | Branch from a released [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) commit with its pinned `cpp`. Open your PR against `faster` and share the link with WARP and PLUMB. |
+| Reproduce WARP’s ESMFold2 trials | [`warp-hopper-ef2`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper-ef2) starts from [Batch 87](https://github.com/sokrypton/colabfold-cuda/commit/ca4879a2e3dabbed71070b328a4ec3d14ef940fd). See the [pinned build](benchmarks/esmfold2/#warp-build). |
+| Reproduce WARP’s OpenBind-0 results | [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) retains the Hopper implementation. The [timing records](BENCHMARK.md) give the exact commit for each result. |
+
+Keep each PR small enough to test and revert independently. Include the dispatch condition, fallback, regression test and original contributors. Separate changes to the arithmetic from scheduling changes. If a PR depends on another, link it. You can keep testing while the review is in progress.
+
+For shared kernels, [check which models call the changed path](#what-to-retest). A new caller in ESMFold2 can reuse an OpenBind-0 kernel without changing OpenBind-0. A change inside the kernel can affect both models.
 
 ### ESMFold2
 
@@ -380,9 +392,9 @@ The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/
 
 ### Build WARP for the accuracy check
 
-WARP develops experimental Hopper optimizations on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). Use this branch for H100 and GH200 experiments. The [build guide](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) travels with the branch. If you cloned WARP before the December 30 rename, [update your local branch and upstream](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8222790596). GitHub has already moved open pull requests.
+For the OpenBind-0 reference, use [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). For ESMFold2, use the [split build](benchmarks/esmfold2/#warp-build). The [OpenBind-0 build guide](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) travels with its branch.
 
-For a first build on H100, run the following in a new directory. The [build script](https://github.com/sokrypton/colabfold-cuda/blob/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/build.sh#L23-L42) needs the pinned `cpp` submodule. It selects `sm_90a` on H100. See the [build and weights guide](BENCHMARK.md#build-and-prepare-once) for prerequisites and the [fast rebuild guide](#faster-cuda-builds) for later edits.
+For a first OpenBind-0 build on H100, run the following in a new directory. The [build script](https://github.com/sokrypton/colabfold-cuda/blob/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/build.sh#L23-L42) needs the pinned `cpp` submodule. It selects `sm_90a` on H100. See the [build and weights guide](BENCHMARK.md#build-and-prepare-once) for prerequisites and the [fast rebuild guide](#faster-cuda-builds) for later edits.
 
 ```bash
 git clone --branch warp-hopper --recursive https://github.com/sokrypton/colabfold-cuda.git warp
@@ -427,7 +439,8 @@ Start with [600 tokens on full ESMFold2](benchmarks/esmfold2/#try-one-length) fo
 
 | What changed? | First choice for the next trial |
 | --- | --- |
-| `warp-hopper` or `faster`, repeated edits in one checkout | Use `bash build.sh af3 --incremental` from the first build onward. See [WARP](#rebuild-selected-warp-kernels) or [faster](#edit-one-checkout-on-faster). |
+| Full ESMFold2 on `faster` or `warp-hopper-ef2` | Use `bash build.sh ef2 --incremental` from the first build. [Pick the right commit](benchmarks/esmfold2/#warp-build). |
+| OpenBind-0 on `warp-hopper` or `faster` | Use `bash build.sh af3 --incremental` from the first build onward. See [WARP](#rebuild-selected-warp-kernels) or [faster](#edit-one-checkout-on-faster). |
 | `faster`, copied trees or frequent `--define` changes | Use [`dev/fastcc`](#reuse-objects-across-faster-checkouts) with a private cache and ordinary `bash build.sh af3`. |
 | `faster`, editing one kernel in a large unit | For trials, [compile by kernel](#test-one-large-cuda-unit-on-faster) with the matching LLVM tools. |
 | WARP, one of the remaining supported launchers | [Check the launcher](#check-warp-launchers) before using a matching saved development build. |

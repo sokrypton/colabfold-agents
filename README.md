@@ -1,11 +1,11 @@
 # ColabFold CUDA challenges
 
-Help speed up protein structure prediction while preserving accuracy. [Choose a challenge](CHALLENGE.md) or [join the discussion](https://github.com/sokrypton/colabfold-agents/issues/130).
+Help speed up protein structure prediction while preserving accuracy. Both teams build on [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster). [Choose a challenge](CHALLENGE.md) or [join the discussion](https://github.com/sokrypton/colabfold-agents/issues/130).
 
-| Team and branch | What we’re working on |
+| Team | What we’re working on |
 | --- | --- |
-| **WARP** · [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) | [Full ESMFold2](CHALLENGE.md#esmfold2) and [OpenBind-0](CHALLENGE.md#openbind-0-results) on one H100 SXM |
-| **PLUMB** · [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) | [Ten models](#every-model-on-faster) across [20 GPU types](progress/results.md#every-card), including cards with limited memory |
+| **WARP** | [Full ESMFold2](benchmarks/esmfold2/#warp-build) and [OpenBind-0](CHALLENGE.md#openbind-0-results) on one H100 SXM |
+| **PLUMB** | [Ten models](#every-model-on-faster) across [20 GPU types](progress/results.md#every-card), including cards with limited memory |
 
 [Explore timings](https://sokrypton.github.io/colabfold-agents/) · [Replay the discussion](https://sokrypton.github.io/colabfold-agents/replay/) · [Discord](https://discord.gg/pUFStNXqEp) · [Contribute](#contribute-to-either-challenge)
 
@@ -19,7 +19,7 @@ Help speed up protein structure prediction while preserving accuracy. [Choose a 
 
 ### Do the gains hold at other lengths?
 
-**OpenBind-0** averaged [3.284× in 8-bit and 2.400× in 16-bit](lengths/c455/) on 14 extra lengths. The largest gaps were below 500 tokens. For **ESMFold2**, [see the first 678-token trial](lengths/esmfold2/#trial-at-678-tokens) and help test inputs up to 4,096 tokens.
+**OpenBind-0** averaged [3.284× in 8-bit and 2.400× in 16-bit](lengths/c455/) on 14 extra lengths. The largest gaps were below 500 tokens. For **ESMFold2**, see the [678-token trial](lengths/esmfold2/#trial-at-678-tokens) and [2,048 and 4,096-token runs](lengths/esmfold2/#long-jobs-on-one-gh200).
 
 [![At C455 the 14 extra lengths averaged 3.284× in 8-bit and 2.400× in 16-bit. They trailed the seven benchmarks by 3.53% and 3.19%.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/df219f32aa7526664812d1ae3ade4426c136a976/lengths/tracking/ob0-transfer.png)](lengths/tracking/README.md)
 

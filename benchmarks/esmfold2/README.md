@@ -30,14 +30,36 @@ PLUMB and WARP measured [the same B85 code](https://github.com/sokrypton/colabfo
 
 WARP ran each precision once per length with CUDA 13.0.88. Each run made three calls. We averaged calls two and three. The stock runs in the two columns are independent repeats. Both use the one-sample stock workload. B85 uses [the default Hopper FP8 path](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu#L1496-L1500) in 8-bit and `--no-fp8` in 16-bit. Neither run used `--approx`. The input hashes match all seven entries in the manifest, and each pair of warm PDB files matched within its own build and setting. This checks repeatability only. Differences between B79 and B85 include the effect of separate timing sessions.
 
+## WARP build
+
+**Use the first `warp-hopper-ef2` checkpoint for ESMFold2 trials only.** The [cross-model review](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8311561735) identified an AF3 link issue and shared arithmetic and weight-cache checks in the first build. Run OpenBind-0 on its [reference checkout](../../CHALLENGE.md#build-warp-for-the-accuracy-check).
+
+For new work, branch from [Batch 87](https://github.com/sokrypton/colabfold-cuda/commit/ca4879a2e3dabbed71070b328a4ec3d14ef940fd) or a later release of [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster). Use the `cpp` commit pinned by that checkout. WARP’s experiments live on [`warp-hopper-ef2`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper-ef2). Submit independent changes to `faster` so PLUMB can check other GPUs while WARP keeps testing.
+
+To reproduce [the first WARP build](https://github.com/sokrypton/colabfold-cuda/compare/ca4879a2e3dabbed71070b328a4ec3d14ef940fd...564923129a7dfba7a25184117ffa111304f2a5d3) on H100, run these commands from the folder where you want the new checkout. Use a CUDA toolkit with Hopper support.
+
+`@bash
+git clone --branch warp-hopper-ef2 https://github.com/sokrypton/colabfold-cuda.git warp-ef2
+cd warp-ef2
+git checkout --detach 564923129a7dfba7a25184117ffa111304f2a5d3
+git submodule update --init cpp
+git -C cpp rev-parse HEAD
+bash build.sh ef2 --incremental --jobs=16
+test -x cf-ef2
+`@
+
+The expected [C++ pin](https://github.com/sokrypton/colabfold-cpp/commit/074f4c810c4958f233a346f86eabb1c9a6900b47) starts with `074f4c810`. If you already have [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), its [C465 build helper](https://github.com/sokrypton/colabfold-cuda/blob/53b3360769efb0a4322349215659254ba6176e38/scripts/build-ef2-warp.sh) builds the same checkpoint. From the root of a C465 checkout, run `bash scripts/build-ef2-warp.sh ../warp-ef2 16` with a **new** destination. The original `bash build.sh ef2` in the OpenBind-0 checkout builds the older implementation.
+
+The first WARP build includes the [16-bit trunk](https://github.com/sokrypton/colabfold-cuda/commit/fe9b4092423e061f95d0c9f651def5aaa786d9b6), [sampler](https://github.com/sokrypton/colabfold-cuda/commit/f7c5299713e0c94ab66d33f706a15404d1bffeeb) and [MSA product memory policy](https://github.com/sokrypton/colabfold-cuda/commit/564923129a7dfba7a25184117ffa111304f2a5d3). The packed BF16 trunk arithmetic requires `--approx=2`. Record that flag separately from precision. Compare a change with its actual parent before attributing a speedup.
+
 ## Try one length
 
-1. Build [`cf-ef2` on `warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/ef2) with `bash build.sh ef2` from the repository root. Use `--model=ef2`, the full precomputed A3M and the query from its first row. Start with 600 tokens. A nearby odd length can expose padding costs.
+1. Build `cf-ef2` using the [instructions above](#warp-build). Use `--model=ef2`, the full [precomputed alignment](../../lengths/esmfold2/#reproduce-the-inputs) and its first sequence. Start with 600 tokens. A nearby odd length can expose padding costs.
 2. Use seed 1, 21 passes (20 recycles), five independent samples and the 200-step schedule. The model executes 134 steps. Keep the ESM-C language model, MSA, confidence and ranking work. Report the precision path, GPU, build and any overrides you used.
 3. Compare your change with its parent on the same GPU. Run three sequential jobs in one process per setting and length, writing distinct outputs. Report the warm times and what changed. Short probes are welcome if labeled. For a score, keep the same commit and settings across lengths.
-4. Send the timings, commit link and peak memory to [WARP](https://github.com/sokrypton/colabfold-agents/issues/130). Use `warp-hopper` for Hopper PRs. For cross-GPU work on `faster`, talk to PLUMB. Credit the original participants when transferring changes.
+4. Send the timings, commit link and peak memory to [WARP](https://github.com/sokrypton/colabfold-agents/issues/130). Open new PRs against `faster`. Include the fallback, test case and original authors.
 
-**Where to look first.** Compare the sample and projection paths on the two branches before writing another version. WARP already has [batched diffusion and a concurrent fallback](https://github.com/sokrypton/colabfold-cuda/blob/ed86bdf7a2e06a8858204cc435be91442dd3f8e4/ef2/src/sampler.cuh#L244-L371) and [overlapping denoiser work](https://github.com/sokrypton/colabfold-cuda/blob/ed86bdf7a2e06a8858204cc435be91442dd3f8e4/ef2/src/diffusion.cuh#L1423-L1437). PLUMB’s [Batch 85 sampler](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/sampler.cuh#L238-L269) and [triangle scheduling change](https://github.com/sokrypton/colabfold-cuda/pull/2434) are useful comparisons. [PR #2464](https://github.com/sokrypton/colabfold-cuda/pull/2464) is a separate normalization experiment. Check which path ran on full ESMFold2.
+For example, Fable’s sampler calls [an existing Hopper kernel](https://github.com/sokrypton/colabfold-cuda/blob/ca4879a2e3dabbed71070b328a4ec3d14ef940fd/af3/src/upswiglu90.cuh#L4959) that [OpenBind-0 can also use](https://github.com/sokrypton/colabfold-cuda/blob/ca4879a2e3dabbed71070b328a4ec3d14ef940fd/af3/src/diffusion.cuh#L9529-L9555). The new call site only affects ESMFold2. If you change the kernel itself, test a case that uses it in each model.
 
 ## Reproduce the starting score
 
