@@ -57,19 +57,19 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-We compared each build with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) on one H100 SXM. The latest measurements cover [both dense settings at C450](BENCHMARK.md#dense-attention-on-c450), [8-bit sparse at C428](BENCHMARK.md#8-bit-attention-on-c428), [16-bit sparse at C413](BENCHMARK.md#16-bit-attention-on-c413) and both token merging settings at [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2).
+We compared each build with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) on one H100 SXM. The latest measurements cover [both dense settings at C453](BENCHMARK.md#dense-attention-on-c453), [8-bit sparse at C428](BENCHMARK.md#8-bit-attention-on-c428), [16-bit sparse at C413](BENCHMARK.md#16-bit-attention-on-c413) and both token merging settings at [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2).
 
 Any of the [three configurations](#three-warp-configurations) can qualify. The speed score is the geometric mean of warm speedups at seven lengths from 200 to 1,400 tokens. Use the same commit, precision and configuration at all seven lengths and for the [accuracy comparison against stock](#how-to-read-the-two-scores). A ✓ marks a speed target met by a full seven-length run. The [accuracy verdict](BENCHMARK.md#sparse-accuracy-checkpoints) uses a separate comparison with stock on complexes. Both are needed for a validated result.
 
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
-| Dense | 3.404× | 2.481× |
+| Dense | 3.405× | 2.481× |
 | [Sparse attention only](progress/sparse.md) (`--spatt`) | **3.875×** | **2.746×** |
 | Diffusion token merging only (`--toma`) | 3.429× | 2.526× |
 | [New speed goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | **✓ 3.87×** | **✓ 2.61×** |
 | [Complex accuracy](benchmarks/ob0-sparse-replay/sxm/) | Under review | Under review |
 
-The dense row uses [C450 individual call records](BENCHMARK.md#dense-attention-on-c450). A separate [paired comparison through C438](benchmarks/puzzles/ob0-dense-sol/#paired-results-through-c438) found little change at the seven lengths. Dense 16-bit first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.
+The dense row uses [C453 individual call records](BENCHMARK.md#dense-attention-on-c453). A separate [paired comparison through C438](benchmarks/puzzles/ob0-dense-sol/#paired-results-through-c438) found little change at the seven lengths. Dense 16-bit first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.
 
 **How to read the curves.** The [main chart](progress/colabfold-agents-progress.png) shows dense attention. Its checkmarks apply to the two visible curves. The [sparse supplement](progress/sparse.md) records the runs that cleared both new speed goals. Each point records the measured speed at that commit. Keep earlier points when correcting an approximation. Record the new speed and the accuracy result with the repair. [C345](BENCHMARK.md#sparse-accuracy-checkpoints) remains a reference for a full direct comparison against stock.
 

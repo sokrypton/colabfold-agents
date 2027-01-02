@@ -33,6 +33,23 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention on C453
+
+[WARP C453](https://github.com/sokrypton/colabfold-cuda/commit/529331329f3b17744b72383e46fa3fd0e079d553) reached **3.405× in 8-bit and 2.481× in 16-bit** on one H100 SXM. At 400 tokens, the diffusion kernels start loading more weights while they wait for the previous operation. The 8-bit up projection also launches blocks in pairs.
+
+| OpenBind-0 | Speedup | Call 2 alone | Call 3 alone |
+|---|---:|---:|---:|
+| [8-bit](benchmarks/ob0-warp-calls.csv#L667-L673) | **3.404930×** | 3.413234× | 3.396821× |
+| [16-bit](benchmarks/ob0-warp-calls.csv#L674-L680) | **2.481426×** | 2.475895× | 2.486995× |
+
+Each speedup uses the mean of calls 2 and 3 at each length and the geometric mean across lengths. The change in speedup from [C450](#dense-attention-on-c450) was +0.02% in 8-bit and +0.02% in 16-bit. All 266 output files matched between warm calls and against C450. The [full 8-bit DockQ panel](benchmarks/ob0-dense-c434/) covers C434.
+
+Paired tests at 400 tokens isolate the change. In 8-bit, diffusion ran faster in all six pairs and total time fell in five, with median savings of 0.83 ms and 0.40 ms respectively. The 16-bit result was mixed. Its two earlier trials saved 1.95 ms and 0.55 ms in diffusion, while the release build took 1.82 ms longer and split total time wins evenly. The 16-bit switch `AF3_OD16_PREW2X96=3` restores the earlier setting.
+
+In the separate seven-length sweep, the 400-token jobs were 0.75 ms slower in 8-bit and 0.20 ms slower in 16-bit than at C450. Both overall changes were smaller than the spread between warm calls.
+
+The run finished 18 seconds before the commit. We verified the C453 binary hash, input hashes, all 42 calls and the complete source patch captured before and during timing.
+
 ### Dense attention on C450
 
 [WARP C450](https://github.com/sokrypton/colabfold-cuda/commit/a795ffa638e8196feaf31b42e06f0b8aa87578a4) reached **3.404× in 8-bit and 2.481× in 16-bit** on one H100 SXM. The 16-bit change restores a fused atom projection during CUDA graph replay. [TAMARIND Azam identified the cause on faster](https://github.com/sokrypton/colabfold-cuda/pull/2438). [ORBIT developed the fused kernel](https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8272627206).
