@@ -33,9 +33,22 @@ The [early timing archive](progress/af3-ob0-speedup-best.csv) and [calls from C3
 
 **Leave `AF3_CONF_TOMA` unset for all three configurations.** [C390](https://github.com/sokrypton/colabfold-cuda/commit/abfcb2d731602bfecb8165aab84839a8084cd935) adds a separate [confidence pooling experiment](https://github.com/sokrypton/colabfold-cuda/pull/2020#issuecomment-8260422641) from @aozalevsky. On one H100 SXM at 1,000 tokens, enabling `AF3_CONF_TOMA=2` alongside 8-bit `--approx=2 --toma` cut the warm confidence pass from 74.1 to 23.3 ms. The five samples kept the same printed coordinates. Confidence scores changed and can affect which sample ranks first. The published curves exclude this experiment. We did not measure DockQ in this check.
 
+### Dense attention on C442
+
+[WARP C442](https://github.com/sokrypton/colabfold-cuda/commit/02277d32e9a6598b8f210c483f6737fcb5f1d95d) ran all 14 jobs on one H100 SXM. Each job used three calls. We divided stock time by the mean of calls 2 and 3 at each length, then took the geometric mean of the seven ratios.
+
+| Dense | Speedup | Call 2 alone | Call 3 alone |
+|---|---:|---:|---:|
+| [8-bit](benchmarks/ob0-warp-calls.csv#L625-L631) | **3.407962×** | 3.407505× | 3.408481× |
+| [16-bit](benchmarks/ob0-warp-calls.csv#L632-L638) | **2.476456×** | 2.473648× | 2.479284× |
+
+Compared with [C434](#dense-attention-on-c434-and-c438), speed changed by +0.13% in 8-bit and −0.01% in 16-bit. The two warm calls agreed on all 19 output files for every job. Only the 8-bit job at 400 tokens changed output across builds. The [last full dense DockQ panel](benchmarks/ob0-dense-c434/) covers C434 in 8-bit.
+
+The new 16-bit schedule handles a final tile with 1–16 keys at 19 or 20 tiles. [Separate switch tests](https://github.com/sokrypton/colabfold-cuda/commit/02277d32e9a6598b8f210c483f6737fcb5f1d95d) saved 2.11–2.77% of total time at 1,153, 1,160, 1,168, 1,217 and 1,232 tokens. These jobs changed output. None of the seven standard lengths use that schedule.
+
 ### Dense attention on C434 and C438
 
-The [14 dense jobs](benchmarks/ob0-warp-calls.csv#L611-L624) at [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) measured **3.403626× in 8-bit** and **2.476678× in 16-bit** on one H100 SXM. These are the latest points with all three calls recorded. The [profile and four open problems](benchmarks/puzzles/ob0-dense-sol/) show where time went.
+The [14 dense jobs](benchmarks/ob0-warp-calls.csv#L611-L624) at [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) measured **3.403626× in 8-bit** and **2.476678× in 16-bit** on one H100 SXM. The [profile and four open problems](benchmarks/puzzles/ob0-dense-sol/) show where time went.
 
 In a separate [paired experiment](benchmarks/puzzles/ob0-dense-sol/#paired-results-through-c438), C434 measured 3.401754× and 2.476035×. The combined build through [C438](https://github.com/sokrypton/colabfold-cuda/commit/4ecc9cee33d71e9dc4189ea27249eec713bb9138) measured 3.402437× and 2.475610×. The 8-bit work split saved 11.58 ms at 1,200 tokens. The new fusion helped seven other lengths, including 750 and 872. We keep [paired summaries](benchmarks/puzzles/ob0-dense-sol/paired.csv) separate from the chart's individual call records.
 
