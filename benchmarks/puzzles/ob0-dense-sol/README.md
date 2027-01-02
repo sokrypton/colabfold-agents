@@ -99,9 +99,30 @@ The [second and third calls](fusion.csv) give a **0.44% geometric speedup** acro
 
 The [paired test](paired.csv) used the same stock times for both binaries. All 14 cases matched 19 of 19 checked outputs. The seven-length score barely moved. With three pairs per length, small differences can be noise. The [separate C434 run](../../ob0-warp-calls.csv#L611-L624) has individual call times and remains the plotted point. [Reproduce the comparison](METHOD.md#reproduce-the-paired-tests).
 
-**[C438](https://github.com/sokrypton/colabfold-cuda/commit/4ecc9cee33d71e9dc4189ea27249eec713bb9138) also includes RDK's opt-in value writer.** With only `AF3_TOK_R400_PV8T=1`, [diffusion took 2.02 ms less at 392 and 2.05 ms less at 400](https://github.com/sokrypton/colabfold-cuda/pull/2163#issuecomment-8296951483). The additional fast division and vector stores gave no consistent improvement. This experiment is off in both rows of the table. The [accuracy panel](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297008815) has a 396-token example but no 392 or 400. Both aligned lengths still need a direct check.
+**[C438](https://github.com/sokrypton/colabfold-cuda/commit/4ecc9cee33d71e9dc4189ea27249eec713bb9138) also includes RDK's opt-in value writer.** With only `AF3_TOK_R400_PV8T=1`, [diffusion took 2.02 ms less at 392 and 2.05 ms less at 400](https://github.com/sokrypton/colabfold-cuda/pull/2163#issuecomment-8296951483). The additional fast division and vector stores gave no consistent improvement. This experiment is off in both rows of the table.
 
-### What the speed-of-light comparison says
+## The next dense changes
+
+**[C440](https://github.com/sokrypton/colabfold-cuda/commit/93d8e8d2108f3cfe4ad2e433efa730ebace8097c) kept 16-bit inputs with 16 query tiles and a short final key tile on the 4×4 reader.** Fable and Claude identified the unnecessary 4×3 detour.
+Gemini compared the two builds on H100 SXM with three paired runs per length. The 19 output files matched in each check.
+
+| Tokens | Whole job change | Faster pairs |
+|---:|---:|---:|
+| 961 | −18.08 ms | 3 of 3 |
+| 968 | −0.27 ms | 1 of 3 |
+| 984 | −32.52 ms | 3 of 3 |
+| 992 | −18.82 ms | 3 of 3 |
+| 1,000 (control) | +0.20 ms | 2 of 3 |
+
+**[C441](https://github.com/sokrypton/colabfold-cuda/commit/f8557745ff3eea487e3a854a07af614f05e685dd) enabled [RDK’s value writer](https://github.com/sokrypton/colabfold-cuda/pull/2163) for aligned inputs on the existing 8-bit diffusion route.**
+The [C438 switch test](../../ob0-pr-timings.csv#L5-L6) and the final C440 versus C441 comparison both saved about 2 ms per job at 400 tokens.
+At 392 the final build saved 0.92 ms, smaller than the 1.18 ms shift at the unchanged 396 control. We treat the 392 result as uncertain.
+
+Gemini compared five proteins with three seeds each against the 16-bit level 0 output.
+The change in top-ranked lDDT to that reference was −0.0004 at 392 and +0.0020 at 400. This checks agreement with another prediction. It cannot settle DockQ against experiment.
+Use `AF3_TOK_R400_PV8T=0` for the rollback or `=1` for the earlier all-even trial. With the switch unset, the route requires an 8-aligned length in 386–400.
+
+## What the speed-of-light comparison says
 
 At 1,400, a representative 8-bit reader takes **1,634 µs** for 1.405 trillion useful QK and PV operations. That is 43% of the nominal dense tensor peak. The 16-bit reader reaches 64%. Both also compute a softmax, read bias and move data. By comparison, the large contraction kernels already reach **81% and 84%** of their respective nominal dense peaks. That makes the readers a better first place to investigate.
 

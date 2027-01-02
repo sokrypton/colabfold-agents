@@ -2,6 +2,8 @@ change,commit,baseline,switch,before,after,recipe,tokens,calls,count_per_arm,bef
 #2224,1c956ea5344cad31580b40b8d6ceb7f04d7e5e09,staged Q and K,AF3_GIN_DIRECT_QK,0,1,dense,1400,warm,8,5661.57,5642.64,active,8,mean
 #2224,1c956ea5344cad31580b40b8d6ceb7f04d7e5e09,staged Q and K,AF3_GIN_DIRECT_QK,0,1,dense,1200,warm,8,4113.14,4101.66,active,8,mean
 #2224,1c956ea5344cad31580b40b8d6ceb7f04d7e5e09,staged Q and K,AF3_GIN_DIRECT_QK,0,1,dense,1000,warm,6,2797.50,2794.57,active,8,mean
+#2163,4ecc9cee33d71e9dc4189ea27249eec713bb9138,original V layout,AF3_TOK_R400_PV8T,0,1,dense,392,warm,6,579.43,578.75,active,8,mean
+#2163,4ecc9cee33d71e9dc4189ea27249eec713bb9138,original V layout,AF3_TOK_R400_PV8T,0,1,dense,400,warm,6,591.50,589.40,active,8,mean
 #2101,68f56348d0c048483485e076c39653b63bc494ea,no ORBIT plan,AF3_ORBIT_ANY_LEN,0,1,spatt,1405,warm,6,6496.45,6481.95,active,16,mean
 #2018,981c965c31353c4e10dc209a1e6fe783a022f698,half rows,AF3_FL_200_OUT8,0,1,dense,200,warm,12,270.31,268.72,active,8,mean
 #2018,981c965c31353c4e10dc209a1e6fe783a022f698,half rows,AF3_FL_200_OUT8,0,1,spatt,200,warm,12,270.28,269.32,active,8,mean
