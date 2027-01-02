@@ -16,7 +16,9 @@ WARP tested the trunk selector and the diffusion token mask separately. Both exp
 
 ![Ranked DockQ for dense versus two sparse settings across four complexes](dockq.png)
 
-Each run chose its own top-ranked sample. We resampled whole complexes 20,000 times, keeping their seeds and interfaces together. 8G86 contributed 32 of the 64 interface–seed pairs. Its seed 222 alone accounted for eight of the nine additional hits over dense. On 8WT6, both sparse settings had 16/20 hits.
+Each run chose its own top-ranked sample. We resampled whole complexes 20,000 times, keeping their seeds and interfaces together. 8G86 contributed 32 of the 64 interface–seed pairs. Its seed 222 alone accounted for eight of the nine additional hits over dense. On 8WT6, all four sparse configurations scored 16/20 hits on their ranked poses.
+
+[ORBIT’s check](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8311019397) found a difference hidden by that total. With seed 225, all five samples passed interface A/E in each of the dense, standard sparse, selector-only and schedule-only runs. With both changes together, none passed (best DockQ 0.1573). Across [all four seeds](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8311104266), A/E passed in 15/20 standard sparse samples, 15/20 with SEL alone, 14/20 with ENT alone and 11/20 with both. The five samples from a seed share a trunk. More targets and independent seeds are needed to estimate the change in success rate.
 
 **Setup.** [C460](https://github.com/sokrypton/colabfold-cuda/commit/ecb3ec607bcb888170714f5032d41eeeac0eca34) with [e275a9473](https://github.com/sokrypton/colabfold-cuda/commit/e275a9473cf98242460a150268afbbe466281ecd), now in [C462](https://github.com/sokrypton/colabfold-cuda/commit/1d5e70a159d095942af2d831a02bb57f49e7d091). All arms ran `--approx=2 --recycles=10 --samples=5 --steps=200` on 8G86, 8IVX, 8QLM and 8WT6. The accuracy screen used `--seeds` with one seed per process, 222 through 225, and [FoldBench 87930e9](https://github.com/sokrypton/colabfold-agents-foldbench/tree/87930e94d698921a20d0036cd913b8310694a21d). Two additional 8WT6 settings separate the selector and schedule. The 56 jobs yielded 280 samples and 1,160 scores across all samples.
 
@@ -25,6 +27,8 @@ Each run chose its own top-ranked sample. We resampled whole complexes 20,000 ti
 | `dense` | Omit `--spatt` |
 | `stock` | Standard sparse on the same binary with `--spatt`, `AF3_FL_SP_ENT=0` and `AF3_FL_SP_SEL=0x03` |
 | `ent2_sel0b` | `--spatt`, `AF3_FL_SP_ENT=2` and `AF3_FL_SP_SEL=0x0B` |
+| `ent0_sel0b` | 8WT6 only with `--spatt`, `AF3_FL_SP_ENT=0` and `AF3_FL_SP_SEL=0x0B` |
+| `ent2_sel03` | 8WT6 only with `--spatt`, `AF3_FL_SP_ENT=2` and `AF3_FL_SP_SEL=0x03` |
 
 The timing run used seed 222. Warm elapsed time per job is half the interval between the first and third CIF timestamps. The geometric mean of the four elapsed time ratios was 0.9693 against standard sparse and 0.9262 against dense. [Cross-host checks](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8309825330) found different sparse rankings even with the new selector disabled. The cause remains open.
 

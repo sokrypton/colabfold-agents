@@ -41,6 +41,30 @@ For each precision, compare a completed draw to the seven-length reference using
 
 [Two rounds in reverse order](ln-b85-sxm.csv) · [Full 5CAJ inputs](inputs.csv). Each process ran three predictions at 21 passes, five samples, 200 configured steps and seed 1. We averaged the last two intervals within a process and then both rounds. The CSV settings `p2464`, `alg1` and `alg2` identify the three variants after B85. The first uses [329b7e6c3](https://github.com/sokrypton/colabfold-cuda/commit/329b7e6c3574f97d4bcf1f57321cb1848b7cf476) with `LF_EF2_LN_EXACT=1`. The others add Claude’s experimental v2 changes (patch SHA-256 `71937f7ab803a8403799e734880b8152348c68c05dc2b65bcd55257ab147a650`) with `LF_EF2_LN_ALG=1` or `2`. The last PDB hash prefixes for #2464 matched B85 at all four lengths. The numeric variants changed reported mean pLDDT by at most 0.01. These synthetic inputs measure runtime. Structural accuracy needs a separate test on natural proteins.
 
+## Long jobs on one GH200
+
+Fable completed all five samples at **2,048 and 4,096 tokens** on a GH200 with 97,871 MiB of GPU memory. Doubling the length increased trunk time about **14×**. At 4,096 tokens the [memory check](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu#L429-L443) selected the single-GPU row split. This path [uses BF16 for triangle multiplication](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/mgtrunk.cuh#L37-L46) even in an 8-bit run. How much that switch costs remains open.
+
+| Order within one process | Allocation pool | First long trunk | Second long trunk | Entire process | Peak MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2,048 → 2,048 → 200 | Off | 28.91 s | 28.20 s | 67.2 s | 40,464 |
+| 2,048 → 2,048 → 200 | On | 28.86 s | 28.21 s | 66.3 s | 40,516 |
+| 4,096 → 200 → 4,096 | Off | 395.86 s | 394.99 s | 839.1 s | 60,201 |
+| 4,096 → 200 → 4,096 | On | 395.71 s | 395.18 s | 836.4 s | 60,206 |
+
+[All 12 folds](long-b85-gh200.csv) · [Profile request](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8311017587) · [Memory thresholds](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8311063321) · [Scratch allocations](https://github.com/sokrypton/colabfold-agents/issues/130#issuecomment-8311083555)
+
+These are capacity and scaling checks, separate from the H100 SXM series. There was one process per row. Its time and polled peak repeat across its three folds in the CSV. The two orders differ, so the second long folds have different warmups. Pooling preserved outputs byte for byte. The 4,096-token path reports no separate alignment encoder time. A blank means unavailable.
+
+<details>
+<summary>Inputs and experimental build</summary>
+
+On 2 January 2027 Fable ran a modified [Batch 85](https://github.com/sokrypton/colabfold-cuda/blob/d30d274ecb26eaa250b81684f80447a0974dc98a/ef2/src/ef2.cu) with CUDA 12.8, default 8-bit settings and `--seed=1 --passes=21 --steps=200 --samples=5`. Both long alignments match the 7,907-row [manifest](inputs.csv). The intervening 200-token control used 1,024 rows. The 4,096-token jobs moved the language model off the GPU.
+
+The binary included Fable’s sampler change (patch SHA-256 `f9f04926796a5e3df4e58850a5ba724d6ee1fe42b8edf7a0b7b7453c6258e4cb`) and the allocator experiment (edit script SHA-256 `cf27bda03587c6ad74cbd9266b3477e32359f71a5e1aafd432b398b1a0cf3bfd`). Setting `LF_DALLOC_cf27bda03587c6ad74cbd9266b3477e32359f71a5e1aafd432b398b1a0cf3bfd=1` enabled reuse of device allocations outside graph capture.
+
+</details>
+
 ## Reproduce the inputs
 
 Use the full precomputed [5CAJ-A alignment](https://github.com/sokrypton/colabfold-cuda/blob/840984df5cba3033d8d9055a2e5748198c95c1dd/fixtures/5caj-a.a3m). From the root of this repository with `colabfold-cuda` next to it, choose a new output directory.
