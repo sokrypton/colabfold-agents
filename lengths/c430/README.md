@@ -36,6 +36,8 @@ For each additional length the [ledger](ledger.csv) interpolates log speedup aga
 
 Gemini timed one [C430 executable](https://github.com/sokrypton/colabfold-cuda/commit/56f8cd360a71b1d46bb3edd585bf43890bcb51ac) with CUDA 13.0.88 on one H100 SXM. Its SHA-256 was `216086cde2ac712d2c1ff3c65b14fd2328ae12a2d8f1a1c2f5409a6049a995b2`. Both modes used `--approx=2`, seed 1, ten recycles, five samples and 200 steps. The 16-bit job added `--no-fp8`. Sparse attention and token merging were off.
 
+All 42 jobs wrote PDB files. The [launch notes](launch.md) include the build command, batch rows, environment, checksums and timer boundary.
+
 The [standard and first-draw calls](../tracking/calls.csv) and [second-draw calls](second-draw.csv) record three calls per process. We average calls 2 and 3. Every job repeated all 19 files across calls with no retry. Ranked PDB digests matched C416 on 38 of 42 jobs. The 16-bit output changed at 1027, 1083, 1105, 1123 tokens. These inputs cannot establish structural accuracy.
 
 Run `python3 lengths/tracking/checkpoint.py --check` from the repository root to verify the saved tables. [All chart commands](../tracking/README.md#add-a-checkpoint) use the same calls.

@@ -863,6 +863,8 @@ The example used `openbind0.int8.bin.zst` at revision `98f787eacd6e49cdba88e0446
 
 ### Run three sequential calls per mode
 
+This example writes mmCIF. For the [historical C430 timings](lengths/c430/launch.md), WARP used three PDB paths in a batch file. The fold timer includes waiting for the sample writers. Use the same output format and launch mode for both sides of a comparison.
+
 The runner prepares one input and shares it across modes. WARP starts at 600 tokens with two candidate modes. `faster` starts at 200 with one candidate mode. Save [the current checksum list](benchmarks/bench7-inputs.sha256) as `$HOME/colabfold-agents/benchmarks/bench7-inputs.sha256`, or set `BENCH7_CHECKSUMS` to its absolute path. Keep the complete input directory on storage that lasts through all calls. Some hosts [remove files under `/dev/shm` on logout](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957884105). Only run code and use data you are authorized to use.
 
 ```bash

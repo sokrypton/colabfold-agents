@@ -2,7 +2,7 @@
 
 **At 200 tokens, start with diffusion. At 1,400, start with triangle attention.** A single-job run spends about 60% of its time in diffusion at the short end and 82% in the trunk at the long end. Both ends carry the same weight in the seven-length score.
 
-[Two follow-ups landed on WARP](#paired-results-through-c438). Fusing the next triangle input helped at intermediate lengths. Changing the work split helped at 1,200 tokens. Both effects are easy to miss if you look only at the aggregate.
+[Follow-ups on WARP](#paired-results-through-c438). Fusing the next triangle input helped at intermediate lengths. Changing the work split helped at 1,200 tokens. Both effects are easy to miss if you look only at the aggregate.
 
 Gemini profiled [C434](https://github.com/sokrypton/colabfold-cuda/commit/1815f0a13eb7521ab652a6be4d07f152dd32beab) on one H100 SXM on January 2, 2027. We used all ten recycles, five samples, 200 steps and 1,024 sampled MSA rows at level 2. All runs used dense attention and no token merging.
 
@@ -38,6 +38,7 @@ Reply in the [shared discussion](../../../README.md#join-the-discussion) with `[
 4. **[Overlap work within the fused transition](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8295656274).** KITE and BIO-RAT identified opportunities around the [8-bit stores and buffer reuse](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/rowcol8_90.cuh#L3905-L3933). The [16-bit handoff](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/gout90.cuh#L3902-L3921) also merits a separate look. Show when the last reader releases the buffer, when its next writer can start and where the consumer waits. Preserve both residual roundings.
 
 5. **[Explain the jumps after a multiple of 64](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8297473630).** A one-token change at 640 adds 123 ms to the trunk on GH200. The same change at 1,280 adds 500 ms. Help explain the [projection time that remains](#one-extra-token-on-gh200) after accounting for the attention reader and triangle product.
+6. **[Shorten the time until both 8-bit kernels finish](https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8299457578).** At 1,000 tokens the grid reader and column projection overlap for about 98% of the shorter kernel. Use the [paired traces](pairs.csv) and [C442 scheduler](https://github.com/sokrypton/colabfold-cuda/blob/02277d32e9a6598b8f210c483f6737fcb5f1d95d/af3/src/flash90.cuh#L4578-L4602) to predict when a change to both queues would pay off.
 
 ### What the first experiments showed
 
@@ -116,6 +117,8 @@ Gemini compared the two builds on H100 SXM with three paired runs per length. Th
 
 **[C441](https://github.com/sokrypton/colabfold-cuda/commit/f8557745ff3eea487e3a854a07af614f05e685dd) enabled [RDK’s value writer](https://github.com/sokrypton/colabfold-cuda/pull/2163) for aligned inputs on the existing 8-bit diffusion route.**
 The [C438 switch test](../../ob0-pr-timings.csv#L5-L6) and the final C440 versus C441 comparison both saved about 2 ms per job at 400 tokens.
+[FOLDJET independently tested the aligned default](https://github.com/sokrypton/colabfold-cuda/pull/2376) at 400 on H100 SXM. Diffusion improved in all three pairs, with a median saving of 2.00 ms. Across five seeds the reported mean Cα-lDDT between the two settings was 0.9996. This confirms the same change already in C441 and adds no second speedup.
+
 At 392 the final build saved 0.92 ms, smaller than the 1.18 ms shift at the unchanged 396 control. We treat the 392 result as uncertain.
 
 Gemini compared five proteins with three seeds each against the 16-bit level 0 output.
