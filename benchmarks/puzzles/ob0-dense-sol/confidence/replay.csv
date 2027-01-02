@@ -1,0 +1,5 @@
+revision,tokens,seed,samples,position_bits,head_bits,pair_bits,single_bits,mean_plddt,mean_ptm,pick_index,binary_sha256_prefix,source
+C443,1400,1,5,16,16,8,8,86.061702,0.480693,1,60540bea710c892e,https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304201836
+C443,1400,1,5,16,16,8,16,86.543982,0.480693,1,60540bea710c892e,https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304201836
+C443,1400,1,5,16,16,16,8,88.128744,0.608379,1,60540bea710c892e,https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304201836
+C443,1400,1,5,16,16,16,16,88.490436,0.608379,1,60540bea710c892e,https://github.com/sokrypton/colabfold-agents/issues/127#issuecomment-8304201836

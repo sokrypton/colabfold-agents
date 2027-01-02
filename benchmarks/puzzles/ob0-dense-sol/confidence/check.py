@@ -42,15 +42,43 @@ def join(rows, sources):
     return result
 
 
+def replay():
+    """Compare the four saved feature swaps with the same head and positions."""
+    rows = read(HERE / "replay.csv")
+    domain = ("8", "16")
+    grid = {(r["pair_bits"], r["single_bits"]): r for r in rows}
+    assert len(rows) == 4 and set(grid) == {(a, b) for a in domain for b in domain}
+    for r in rows:
+        assert (r["revision"], r["tokens"], r["seed"], r["samples"]) == ("C443", "1400", "1", "5")
+        assert (r["position_bits"], r["head_bits"], r["pick_index"]) == ("16", "16", "1")
+        assert r["binary_sha256_prefix"] == "60540bea710c892e"
+
+    for metric in ("mean_plddt", "mean_ptm"):
+        m = {k: Decimal(r[metric]) for k, r in grid.items()}
+        pair = [m["8", s] - m["16", s] for s in domain]
+        single = [m[p, "8"] - m[p, "16"] for p in domain]
+        shift = m["8", "8"] - m["16", "16"]
+        assert mean(pair) + mean(single) == shift
+        if metric == "mean_ptm":
+            assert single == [0, 0]
+        else:
+            assert mean(pair) == Decimal("-2.006748")
+            assert mean(single) == Decimal("-0.421986")
+        print(f"Fixed head and positions, {metric}   difference {shift:+.6f}, "
+              f"pair {mean(pair):+.6f} ({mean(pair)/shift:.1%}), single {mean(single):+.6f}")
+
+
 def main():
+    replay()
     bench = join(read(HERE / "standard.csv"),
                  [BENCHMARKS / file for file in ("ob0-dense-calls.csv", "ob0-warp-calls.csv")])
     panels = {(tag, bits) for tag, bits, n in bench}
-    assert len(panels) == 74 and len(bench) == 518
+    assert len(panels) == 76 and len(bench) == 532
     assert all((tag, b, n) in bench for tag, b in panels for n in range(200, 1401, 200))
     print("C443  8-bit minus 16-bit    mean pLDDT   mean pTM    sample 0 pLDDT")
     for n in range(200, 1401, 200):
         x, y = (bench["C443", b, n] for b in ("8", "16"))
+        assert (x, y) == (bench["C450", "8", n], bench["C450", "16", n])
         print(f"{n:5}                       {x[0]-y[0]:+9.3f}   {x[1]-y[1]:+8.5f}    {x[2][0]-y[2][0]:+8.2f}")
     for b in ("8", "16"):
         tags = {tag for tag, bits in panels if bits == b and int(tag[1:]) >= 388}
