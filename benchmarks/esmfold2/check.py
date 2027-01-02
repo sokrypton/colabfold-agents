@@ -17,8 +17,8 @@ def read_csv(name):
         return list(csv.DictReader(handle))
 
 
-def score():
-    times = read_csv("plumb-b79.csv")
+def score(batch):
+    times = read_csv(f"plumb-b{batch}.csv")
     required = {(run, n) for run in ("r1", "r2") for n in LENGTHS}
     seen = set()
     ratios = {8: [], 16: []}
@@ -39,7 +39,7 @@ def score():
     if seen != required:
         raise ValueError(f"Missing runs {required - seen}")
     for bits, entries in ratios.items():
-        print(f"B79  {bits:2}-bit  {geometric_mean(entries):.9f}×  ({len(entries)} pairs)")
+        print(f"PLUMB B{batch}  {bits:2}-bit  {geometric_mean(entries):.9f}×  ({len(entries)} pairs)")
 
 
 def check_b85():
@@ -66,7 +66,7 @@ def check_b85():
                 raise ValueError("Incorrect per-length ratio")
             ratios.append(ratio)
         for count in (5, 7):
-            print(f"B85  {bits:2}-bit  {geometric_mean(ratios[:count]):.9f}×  ({count} lengths)")
+            print(f"WARP B85  {bits:2}-bit  {geometric_mean(ratios[:count]):.9f}×  ({count} lengths)")
     if len(rows) != 14:
         raise ValueError("Unexpected B85 rows")
 
@@ -135,7 +135,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.write_inputs is not None and args.a3m is None:
         parser.error("--write-inputs requires --a3m")
-    score()
+    score(79)
+    score(85)
     check_b85()
     inputs = input_manifest()
     if args.a3m is not None:
