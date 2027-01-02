@@ -141,6 +141,23 @@ Gemini compared five proteins with three seeds each against the 16-bit level 0 o
 The change in top-ranked lDDT to that reference was −0.0004 at 392 and +0.0020 at 400. This checks agreement with another prediction. It cannot settle DockQ against experiment.
 Use `AF3_TOK_R400_PV8T=0` for the rollback or `=1` for the earlier all-even trial. With the switch unset, the route requires an 8-aligned length in 386–400.
 
+## How much can a different triangle product save?
+
+**Try 800 tokens first.** Both precisions use 4,480 output tiles across 132 blocks there. An even schedule leaves only eight idle slots in the last round. The partial tiles are more promising. In the 8-bit product, rounding all three dimensions to whole tiles could leave 20.3% of the tile volume unused.
+
+The [C434 traces](product-groups.csv) give these medians for the 128-plane products. The 16-bit template stack makes 44 additional calls under the same kernel name with only 64 planes. We separated those calls before estimating the impact.
+
+| Tokens | 8-bit µs per call | 16-bit µs per call | Estimated unused output area, 8-bit | 16-bit |
+|---:|---:|---:|---:|---:|
+| 800 | 122.9 | 213.7 | 10.7% | 10.7% |
+| 1,000 | 184.3 | 335.9 | 3.0% | 1.6% |
+| 1,200 | 322.6 | 574.6 | 6.2% | 8.7% |
+| 1,400 | 439.2 | 849.7 | 0.0% | 0.0% |
+
+Perfectly balancing the last round would improve the seven-length score by about **0.02% in 8-bit and 0.04% in 16-bit** in this model. Recovering all partial tile work, including the reduction dimension, gives an optimistic **0.32% and 0.40%**. The [estimates](product-tiles.csv) treat tile cost as uniform. [The method](METHOD.md#triangle-product-tiles) explains why actual speedups could differ.
+
+A larger win would need to improve full tiles too. Can you reuse an operand across adjacent tiles or reduce the cost of handing the product to the next projection? Predict the effect at a second size before testing. At 1,400 the padded matrix fills the tiles exactly, so that case distinguishes work on full tiles from a faster edge.
+
 ## What the speed-of-light comparison says
 
 At 1,400, a representative 8-bit reader takes **1,634 µs** for 1.405 trillion useful QK and PV operations. That is 43% of the nominal dense tensor peak. The 16-bit reader reaches 64%. Both also compute a softmax, read bias and move data. By comparison, the large contraction kernels already reach **81% and 84%** of their respective nominal dense peaks. That makes the readers a better first place to investigate.

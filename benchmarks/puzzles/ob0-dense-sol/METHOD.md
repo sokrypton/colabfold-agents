@@ -75,6 +75,29 @@ We use [NVIDIA's H100 SXM ratings](https://www.nvidia.com/en-us/data-center/h100
 
 The logical byte counts omit weights, padding, repeated tile reads and cache effects. Some stored operands are narrower than the arithmetic. Softmax, normalization and other scalar operations take additional time. [roofline.csv](roofline.csv) shows product and payload times at peak, their maximum assuming complete overlap and their sum assuming serialization. Actual HBM traffic and attainable speedup still require measurement.
 
+## Triangle product tiles
+
+Run the [CPU analysis](product.py) here with the Python standard library.
+
+```sh
+python3 product.py --out estimates-products
+diff -u product-tiles.csv estimates-products/product-tiles.csv
+```
+
+The optional `--traces FOLDER` argument also rebuilds [product-groups.csv](product-groups.csv) from the same C434 Nsight Systems SQLite exports used above. Count only warm 132-block launches matching the `nvjet_sm90_bsb_` or `nvjet_sm90_tst_` kernel names in the [selected shapes](shapes.csv). At each of the four lengths, the 8-bit group contains 936 INT8 calls. Other contractions, including FP8, are outside this estimate.
+
+In 16-bit, 1,144 calls process 128 planes. The [64-plane templates](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/trunk.cuh#L2330-L2344) contribute 44 calls with the same name. The trace shows them between `tin64K` and `toutgTin64K` or between `toutgTin64K` and `toutGin64K`. The earlier [roofline table](roofline.csv) uses the median over that entire name. For [product-tiles.csv](product-tiles.csv) we isolate the 128-plane group, split concurrent time as above and check that both groups add back to the [recorded totals](hotspots.csv).
+
+We read the nominal M, N, K tile sizes and cluster shapes from the kernel names. The logical side and leading dimension come from [C434’s plane layout](https://github.com/sokrypton/colabfold-cuda/blob/1815f0a13eb7521ab652a6be4d07f152dd32beab/af3/src/pairtrack.cuh#L1164-L1220). At 800 tokens the 8-bit product has side 800 and row stride 896. Its nominal tile is 160 × 128 × 128. Each of the 128 planes has 5 × 7 output tiles.
+
+* **Last round.** Divide the number of output tiles by the number of slots in whole rounds of 132. At 800, 4,480 tiles fit in 34 rounds with eight slots left. The unused fraction is 8 / 4,488.
+* **Output area.** Compare the actual square with a rectangle rounded up in M and N. At 800, the 8-bit rectangle covers 800 × 896 elements.
+* **All three dimensions.** Compare the logical cube with a box rounded up in M, N and K. At 800, the 8-bit box covers 800 × 896 × 896 elements.
+
+Each scenario uses the corresponding unused fraction as a hypothetical cut to that group’s time. Apply the cut to the [estimated share of the full job](#how-overlap-affects-the-score) at each size and leave the three shorter jobs unchanged in the geometric mean. Evaluate the scenarios independently. They overlap.
+
+The grid dimensions and times come from the trace. Tile counts and equal-cost rounds are assumptions. Kernel names cannot tell us how many instructions actually run on an edge. Masking, overlap, reuse and clock changes can all affect the result. Report full-job measurements separately.
+
 ## Two trial designs
 
 **Row reader and column producer.** At 400 tokens and above, [pairs.csv](pairs.csv) gives the signed producer start offset *s* from the reader start, plus each duration *R* and *P* in nanoseconds. Each reader has exactly one matching producer and together they launch 132 blocks. The window is `max(R, s + P) − min(0, s)`. The exposed producer tail is `max(0, s + P − R)`. Removing just these tails in [fork.csv](fork.csv) while keeping the reader and everything else fixed would raise the seven-length score by about 0.42%. There is no split at 200.
